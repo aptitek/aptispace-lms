@@ -24,3 +24,5 @@ export const triggerActivityCompletion = () => {
   fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 })
   fire(0.1, { spread: 120, startVelocity: 45 })
 }
+
+export const triggerConfettiCelebration = triggerActivityCompletion

@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import Tilt from 'react-parallax-tilt'
 import { Sparkles, RotateCw } from 'lucide-react'
 import { Blackhole3D } from './Blackhole3D'
 
 export type PlayingCardSize = 'nano' | 'medium' | 'full'
-export type HoloEffect = 'solarized' | 'holo' | 'foil' | 'none'
+export type HoloEffect = 'none' | 'solarized' | 'holo' | 'cosmic'
 
 export interface PlayingCardProps {
   size?: PlayingCardSize
@@ -12,7 +12,7 @@ export interface PlayingCardProps {
   back?: React.ReactNode
   children?: React.ReactNode
   isFlipped?: boolean
-  onFlip?: (isFlipped: boolean) => void
+  onFlip?: (flipped: boolean) => void
   enableFlip?: boolean
   enableTilt?: boolean
   holoEffect?: HoloEffect
@@ -20,69 +20,54 @@ export interface PlayingCardProps {
   style?: React.CSSProperties
 }
 
-const SIZE_CONFIGS: Record<
-  PlayingCardSize,
-  {
-    width: string
-    height: string
-    borderRadius: string
-    padding: string
-    borderWidth: string
-    iconSize: number
-    logoScale: number
-  }
-> = {
+// 5:7 Standard Playing Card Dimensions
+const SIZE_CONFIGS = {
   nano: {
-    width: '90px',
-    height: '126px', // 5:7 ratio
+    width: '120px',
+    height: '168px',
     borderRadius: '10px',
-    padding: '0.4rem',
     borderWidth: '2px',
-    iconSize: 16,
-    logoScale: 0.45
+    padding: '0.4rem',
+    iconSize: 16
   },
   medium: {
-    width: '260px',
-    height: '364px', // 5:7 ratio
-    borderRadius: '18px',
-    padding: '1.25rem',
-    borderWidth: '3px',
-    iconSize: 26,
-    logoScale: 0.85
+    width: '280px',
+    height: '392px',
+    borderRadius: '16px',
+    borderWidth: '2.5px',
+    padding: '0.85rem',
+    iconSize: 22
   },
   full: {
-    width: 'min(440px, 86vw)',
-    height: 'min(616px, 78vh)', // 5:7 ratio
-    borderRadius: '24px',
-    padding: '2rem',
-    borderWidth: '4px',
-    iconSize: 36,
-    logoScale: 1.15
+    width: '380px',
+    height: '532px',
+    borderRadius: '20px',
+    borderWidth: '3px',
+    padding: '1.25rem',
+    iconSize: 28
   }
 }
 
-/**
- * 3D Relativistic Rotating Black Hole Card Back with Apti (Milkshake green) + Space (Linear bold magenta)
- */
+// Back of the card: 3D rotating blackhole with Milkshake green Apti & Linear Recursive bold magenta Space
 export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size }) => {
-  const cfg = SIZE_CONFIGS[size]
-  const scale = cfg.logoScale
+  const scale = size === 'nano' ? 0.42 : size === 'medium' ? 0.78 : 1.0
 
   return (
     <div
       style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        height: '100%',
-        width: '100%',
-        position: 'relative',
+        backgroundColor: '#00141a',
         overflow: 'hidden',
         userSelect: 'none'
       }}
     >
-      {/* 3D Canvas-rendered Relativistic Black Hole */}
+      {/* 3D Relativistic Rotating Blackhole Canvas */}
       <div
         style={{
           position: 'absolute',
@@ -162,6 +147,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   const [internalFlipped, setInternalFlipped] = useState(false)
   const isFlipped = controlledFlipped !== undefined ? controlledFlipped : internalFlipped
   const sizeConfig = SIZE_CONFIGS[size]
+  const frontScrollRef = useRef<HTMLDivElement>(null)
 
   const handleFlip = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation()
@@ -169,6 +155,13 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     const next = !isFlipped
     setInternalFlipped(next)
     onFlip?.(next)
+  }
+
+  // Explicit wheel handler ensuring wheel events directly scroll the front face
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (frontScrollRef.current) {
+      frontScrollRef.current.scrollTop += e.deltaY
+    }
   }
 
   // Default Front Face Placeholder
@@ -236,7 +229,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   const frontBody = front || children || defaultFront
   const backBody = back || defaultBack
 
-  // Holographic Foil Gradient Overlay
+  // Holographic Foil Gradient Overlay (pointerEvents: 'none' ensures it never blocks scrolling)
   const renderHoloLayer = () => {
     if (holoEffect === 'none') return null
     return (
@@ -265,6 +258,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   // Individual Card Face (Opaque Physical Slab with Inner Margin & Border)
   const renderFace = (content: React.ReactNode, isBack: boolean) => (
     <div
+      onWheel={!isBack ? handleWheel : undefined}
       style={{
         position: 'absolute',
         top: 0,
@@ -295,8 +289,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         transformStyle: 'preserve-3d',
         display: 'flex',
         flexDirection: 'column',
-        overflow: 'hidden',
-        userSelect: 'none'
+        overflow: 'hidden'
       }}
     >
       {/* Outer Card Margin Frame / Filigree Border */}
@@ -350,15 +343,21 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
 
       {/* Scrollable Content Viewport */}
       <div
+        ref={!isBack ? frontScrollRef : undefined}
+        className="card-scroll-viewport"
         style={{
-          flex: 1,
+          flex: '1 1 0%',
+          minHeight: 0,
+          height: '100%',
           padding: sizeConfig.padding,
           overflowY: 'auto',
           overflowX: 'hidden',
           position: 'relative',
           zIndex: 4,
           scrollbarWidth: 'thin',
-          scrollbarColor: 'var(--solarized-base01) transparent'
+          scrollbarColor: 'rgba(42, 161, 152, 0.5) transparent',
+          WebkitOverflowScrolling: 'touch',
+          overscrollBehavior: 'contain'
         }}
       >
         {content}
@@ -369,6 +368,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   const card3DStage = (
     <div
       onClick={enableFlip && size === 'nano' ? handleFlip : undefined}
+      onWheel={handleWheel}
       style={{
         width: sizeConfig.width,
         height: sizeConfig.height,
@@ -404,15 +404,11 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
 
   return (
     <Tilt
-      tiltMaxAngleX={size === 'full' ? 7 : 12}
-      tiltMaxAngleY={size === 'full' ? 7 : 12}
+      tiltMaxAngleX={size === 'full' ? 6 : 10}
+      tiltMaxAngleY={size === 'full' ? 6 : 10}
       perspective={1400}
       scale={size === 'nano' ? 1.05 : 1.02}
-      glareEnable={holoEffect !== 'none'}
-      glareMaxOpacity={0.28}
-      glareColor="#2aa198"
-      glarePosition="all"
-      glareBorderRadius={sizeConfig.borderRadius}
+      glareEnable={false}
       transitionSpeed={400}
       style={{
         width: sizeConfig.width,

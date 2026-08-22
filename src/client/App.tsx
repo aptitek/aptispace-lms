@@ -2,7 +2,7 @@ import React from 'react'
 import { I18nProvider } from './i18n/I18nContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { LoginPage } from './components/pages/LoginPage'
-import { ActivityHubPage } from './components/pages/ActivityHubPage'
+import { OnboardingPage } from './components/pages/OnboardingPage'
 import { Skeleton } from './components/atoms/Skeleton'
 
 const MainRouter: React.FC = () => {
@@ -34,7 +34,7 @@ const MainRouter: React.FC = () => {
     return <LoginPage />
   }
 
-  return <ActivityHubPage />
+  return <OnboardingPage />
 }
 
 export const App: React.FC = () => {

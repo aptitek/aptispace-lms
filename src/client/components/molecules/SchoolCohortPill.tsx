@@ -1,0 +1,551 @@
+import React, { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { ChevronDown, Check, Building2, Plus, X, ArrowLeft, Layers } from 'lucide-react'
+
+export interface SchoolData {
+  id: string
+  name: string
+  shortName: string
+  logoUrl?: string
+  emailDomain: string
+  emailFormat?: 'firstname.lastname' | 'f.lastname' | 'firstname_lastname'
+  cohorts: { id: string; name: string }[]
+}
+
+export const AVAILABLE_SCHOOLS: SchoolData[] = [
+  {
+    id: 'sch-aptispace',
+    name: 'AptiSpace Academy',
+    shortName: 'AptiSpace',
+    logoUrl: '/favicon.svg',
+    emailDomain: 'aptispace.edu',
+    emailFormat: 'firstname.lastname',
+    cohorts: [
+      { id: 'coh-2026-a', name: 'Cohort 2026-A' },
+      { id: 'coh-2026-b', name: 'Cohort 2026-B' },
+      { id: 'coh-masters', name: 'Edge Architect Track' },
+      { id: 'coh-research', name: 'Quantum Core Lab' }
+    ]
+  },
+  {
+    id: 'sch-epitech',
+    name: 'Epitech Digital',
+    shortName: 'Epitech',
+    logoUrl: 'https://cdn.worldvectorlogo.com/logos/epitech.svg',
+    emailDomain: 'epitech.eu',
+    emailFormat: 'firstname.lastname',
+    cohorts: [
+      { id: 'coh-promo-2026', name: 'Promo 2026' },
+      { id: 'coh-promo-2027', name: 'Promo 2027' },
+      { id: 'coh-msc', name: 'MSc Master' }
+    ]
+  },
+  {
+    id: 'sch-polytechnique',
+    name: 'École Polytechnique',
+    shortName: 'Polytechnique',
+    emailDomain: 'polytechnique.edu',
+    emailFormat: 'firstname.lastname',
+    cohorts: [
+      { id: 'coh-x2026', name: 'Promo X2026' },
+      { id: 'coh-x2025', name: 'Promo X2025' },
+      { id: 'coh-inf', name: 'Master Info' }
+    ]
+  }
+]
+
+export interface SchoolCohortPillProps {
+  selectedSchools: SchoolData[]
+  selectedCohorts: Record<string, string[]> // schoolId -> cohortIds[]
+  onToggleSchool: (school: SchoolData) => void
+  onToggleCohort: (schoolId: string, cohortId: string) => void
+  onRemoveSchool: (schoolId: string) => void
+  className?: string
+  style?: React.CSSProperties
+}
+
+export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
+  selectedSchools,
+  selectedCohorts,
+  onToggleSchool,
+  onToggleCohort,
+  onRemoveSchool,
+  className = '',
+  style
+}) => {
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeTabSchoolId, setActiveTabSchoolId] = useState<string | null>(null)
+
+  // Auto-select first school for cohort viewing if available
+  useEffect(() => {
+    if (isOpen) {
+      if (selectedSchools.length > 0 && (!activeTabSchoolId || !selectedSchools.some((s) => s.id === activeTabSchoolId))) {
+        setActiveTabSchoolId(selectedSchools[0].id)
+      }
+    }
+  }, [isOpen, selectedSchools])
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        setIsOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
+
+  // Modal Dialog content rendered via createPortal so it is NEVER clipped by card overflow or 3D transform bounds
+  const modalContent = isOpen && typeof document !== 'undefined' ? (
+    createPortal(
+      <div
+        onClick={() => setIsOpen(false)}
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(0, 20, 26, 0.82)',
+          backdropFilter: 'blur(10px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 9999,
+          padding: '1rem'
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="m3-container-transform"
+          style={{
+            width: '100%',
+            maxWidth: '520px',
+            maxHeight: '85vh',
+            backgroundColor: 'var(--solarized-base03)',
+            border: '1.5px solid var(--caelestia-glass-border)',
+            borderRadius: 'var(--md-shape-xl)',
+            padding: '1.5rem',
+            boxShadow: '0 24px 64px rgba(0,0,0,0.7), 0 0 35px rgba(42, 161, 152, 0.25)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1.25rem',
+            overflowY: 'auto'
+          }}
+        >
+          {/* Modal Header */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <Building2 size={22} color="var(--solarized-cyan)" />
+              <div>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-casual)',
+                    fontWeight: 800,
+                    fontSize: '1.25rem',
+                    margin: 0,
+                    color: 'var(--md-sys-color-on-surface)'
+                  }}
+                >
+                  Manage Schools &amp; Cohorts
+                </h3>
+                <p
+                  style={{
+                    margin: '0.15rem 0 0',
+                    fontSize: '0.75rem',
+                    color: 'var(--md-sys-color-on-surface-variant)'
+                  }}
+                >
+                  You can affiliate with multiple schools and join multiple cohorts.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="spring-tactile"
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--md-sys-color-on-surface-variant)',
+                cursor: 'pointer',
+                padding: '0.25rem',
+                display: 'flex',
+                alignItems: 'center'
+              }}
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* School Selection List */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            {AVAILABLE_SCHOOLS.map((school) => {
+              const isSchoolSelected = selectedSchools.some((s) => s.id === school.id)
+              const selectedCids = selectedCohorts[school.id] || []
+
+              return (
+                <div
+                  key={school.id}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    borderRadius: 'var(--md-shape-lg)',
+                    backgroundColor: isSchoolSelected
+                      ? 'rgba(42, 161, 152, 0.12)'
+                      : 'var(--md-sys-color-surface-container-high)',
+                    border: isSchoolSelected
+                      ? '1.5px solid var(--solarized-cyan)'
+                      : '1px solid var(--md-sys-color-outline-variant)',
+                    overflow: 'hidden',
+                    transition: 'border-color 0.2s ease, background-color 0.2s ease'
+                  }}
+                >
+                  {/* School Item Row */}
+                  <div
+                    onClick={() => onToggleSchool(school)}
+                    className="spring-tactile"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0.75rem 1rem',
+                      cursor: 'pointer',
+                      userSelect: 'none'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      {school.logoUrl ? (
+                        <img
+                          src={school.logoUrl}
+                          alt={school.name}
+                          style={{
+                            width: '24px',
+                            height: '24px',
+                            borderRadius: '4px',
+                            objectFit: 'contain'
+                          }}
+                        />
+                      ) : (
+                        <Building2 size={20} color="var(--solarized-cyan)" />
+                      )}
+
+                      <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-casual)',
+                            fontSize: '0.95rem',
+                            fontWeight: 700,
+                            color: 'var(--md-sys-color-on-surface)'
+                          }}
+                        >
+                          {school.name}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: '0.75rem',
+                            color: 'var(--solarized-blue)',
+                            fontFamily: 'var(--font-mono)'
+                          }}
+                        >
+                          @{school.emailDomain}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* School Checkbox Pill */}
+                    <div
+                      style={{
+                        padding: '0.25rem 0.65rem',
+                        borderRadius: 'var(--md-shape-full)',
+                        backgroundColor: isSchoolSelected
+                          ? 'var(--solarized-cyan)'
+                          : 'var(--md-sys-color-surface-container-highest)',
+                        color: isSchoolSelected ? '#002b36' : 'var(--md-sys-color-on-surface-variant)',
+                        fontSize: '0.75rem',
+                        fontWeight: 800,
+                        fontFamily: 'var(--font-casual)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.3rem'
+                      }}
+                    >
+                      {isSchoolSelected ? (
+                        <>
+                          <Check size={13} strokeWidth={3} />
+                          <span>Enrolled</span>
+                        </>
+                      ) : (
+                        <span>Join</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Multi-Cohort Selector for this School */}
+                  {isSchoolSelected && (
+                    <div
+                      className="m3-fade-through"
+                      style={{
+                        padding: '0.75rem 1rem',
+                        backgroundColor: 'rgba(0, 43, 54, 0.4)',
+                        borderTop: '1px solid rgba(42, 161, 152, 0.2)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.45rem'
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '0.7rem',
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.04em',
+                          color: 'var(--solarized-yellow)'
+                        }}
+                      >
+                        Select Cohort(s) for {school.shortName}:
+                      </span>
+
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                        {school.cohorts.map((cohort) => {
+                          const isChecked = selectedCids.includes(cohort.id)
+
+                          return (
+                            <button
+                              key={cohort.id}
+                              type="button"
+                              onClick={() => onToggleCohort(school.id, cohort.id)}
+                              className="spring-tactile"
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.35rem',
+                                padding: '0.35rem 0.75rem',
+                                borderRadius: 'var(--md-shape-md)',
+                                backgroundColor: isChecked
+                                  ? 'rgba(181, 137, 0, 0.25)'
+                                  : 'var(--md-sys-color-surface-container-highest)',
+                                border: isChecked
+                                  ? '1.5px solid var(--solarized-yellow)'
+                                  : '1px solid var(--md-sys-color-outline-variant)',
+                                color: isChecked
+                                  ? 'var(--solarized-yellow)'
+                                  : 'var(--md-sys-color-on-surface)',
+                                fontSize: '0.8rem',
+                                fontFamily: 'var(--font-casual)',
+                                fontWeight: isChecked ? 700 : 500,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              <div
+                                style={{
+                                  width: '14px',
+                                  height: '14px',
+                                  borderRadius: '3px',
+                                  border: isChecked ? 'none' : '1.5px solid var(--md-sys-color-outline)',
+                                  backgroundColor: isChecked ? 'var(--solarized-yellow)' : 'transparent',
+                                  color: '#002b36',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center'
+                                }}
+                              >
+                                {isChecked && <Check size={11} strokeWidth={3} />}
+                              </div>
+                              <span>{cohort.name}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Modal Footer */}
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="spring-tactile"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.6rem 1.5rem',
+                borderRadius: 'var(--md-shape-full)',
+                backgroundColor: 'var(--solarized-green)',
+                color: '#002b36',
+                border: 'none',
+                fontWeight: 800,
+                fontSize: '0.875rem',
+                fontFamily: 'var(--font-casual)',
+                cursor: 'pointer',
+                boxShadow: '0 0 16px rgba(133, 153, 0, 0.4)'
+              }}
+            >
+              <Check size={16} strokeWidth={2.5} />
+              <span>Apply Affiliations</span>
+            </button>
+          </div>
+        </div>
+      </div>,
+      document.body
+    )
+  ) : null
+
+  return (
+    <div style={{ width: '100%', ...style }} className={className}>
+      {/* Interactive Pills Display on Card */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+        {selectedSchools.map((school) => {
+          const cohortsForSchool = (selectedCohorts[school.id] || [])
+            .map((cid) => school.cohorts.find((c) => c.id === cid))
+            .filter(Boolean)
+
+          return (
+            <div
+              key={school.id}
+              onClick={() => setIsOpen(true)}
+              className="spring-tactile"
+              title="Click to edit cohorts or schools"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.35rem 0.65rem',
+                borderRadius: 'var(--md-shape-full)',
+                backgroundColor: 'rgba(7, 54, 66, 0.7)',
+                border: '1px solid var(--solarized-cyan)',
+                color: 'var(--md-sys-color-on-surface)',
+                cursor: 'pointer',
+                boxShadow: '0 0 12px rgba(42, 161, 152, 0.2)',
+                backdropFilter: 'blur(8px)'
+              }}
+            >
+              {/* School Logo with Fallback */}
+              {school.logoUrl ? (
+                <img
+                  src={school.logoUrl}
+                  alt={school.name}
+                  style={{
+                    width: '18px',
+                    height: '18px',
+                    borderRadius: '4px',
+                    objectFit: 'contain',
+                    flexShrink: 0
+                  }}
+                />
+              ) : (
+                <Building2 size={15} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
+              )}
+
+              <span
+                style={{
+                  fontFamily: 'var(--font-casual)',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  color: 'var(--solarized-cyan)'
+                }}
+              >
+                {school.shortName}
+              </span>
+
+              <span style={{ opacity: 0.5, fontSize: '0.7rem' }}>&gt;</span>
+
+              {cohortsForSchool.length > 0 ? (
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexWrap: 'wrap' }}>
+                  {cohortsForSchool.map((cohort: any) => (
+                    <span
+                      key={cohort.id}
+                      style={{
+                        fontFamily: 'var(--font-casual)',
+                        fontSize: '0.725rem',
+                        fontWeight: 600,
+                        color: 'var(--solarized-yellow)',
+                        backgroundColor: 'rgba(181, 137, 0, 0.15)',
+                        padding: '0.05rem 0.35rem',
+                        borderRadius: 'var(--md-shape-sm)'
+                      }}
+                    >
+                      {cohort.name}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <span
+                  style={{
+                    fontFamily: 'var(--font-casual)',
+                    fontSize: '0.75rem',
+                    color: 'var(--md-sys-color-on-surface-variant)',
+                    fontStyle: 'italic'
+                  }}
+                >
+                  No cohort selected
+                </span>
+              )}
+
+              {/* Remove school button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onRemoveSchool(school.id)
+                }}
+                className="spring-tactile"
+                title={`Remove ${school.name}`}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'none',
+                  border: 'none',
+                  padding: '0.1rem',
+                  marginLeft: '0.15rem',
+                  color: 'var(--md-sys-color-on-surface-variant)',
+                  cursor: 'pointer',
+                  opacity: 0.75
+                }}
+              >
+                <X size={13} />
+              </button>
+            </div>
+          )
+        })}
+
+        {/* Add / Manage Schools Pill Button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="spring-tactile"
+          title="Select Schools & Cohorts"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.35rem',
+            padding: '0.35rem 0.75rem',
+            borderRadius: 'var(--md-shape-full)',
+            backgroundColor: 'rgba(0, 43, 54, 0.35)',
+            border: '1px dashed rgba(42, 161, 152, 0.4)',
+            color: 'var(--solarized-cyan)',
+            fontSize: '0.78rem',
+            fontFamily: 'var(--font-casual)',
+            fontWeight: 700,
+            cursor: 'pointer'
+          }}
+        >
+          <Plus size={14} />
+          <span>{selectedSchools.length === 0 ? 'Select School > Cohort(s)' : 'Add School'}</span>
+          <ChevronDown size={13} style={{ opacity: 0.8 }} />
+        </button>
+      </div>
+
+      {/* Render Portal Modal Dialog */}
+      {modalContent}
+    </div>
+  )
+}
