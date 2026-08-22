@@ -49,12 +49,12 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
       <md-chip-set>
         <md-filter-chip
           label={`${t('activities.allCount')} (${counts.all})`}
-          selected={selectedType === 'all'}
+          selected={selectedType === 'all' ? true : undefined}
           onClick={() => onTypeSelect('all')}
         />
         <md-filter-chip
           label={`${t('activities.atomsCount')} (${counts.atom})`}
-          selected={selectedType === 'atom'}
+          selected={selectedType === 'atom' ? true : undefined}
           onClick={() => onTypeSelect('atom')}
           style={{
             '--md-filter-chip-selected-container-color': 'var(--activity-atom-bg)',
@@ -65,7 +65,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
         </md-filter-chip>
         <md-filter-chip
           label={`${t('activities.labsCount')} (${counts.lab})`}
-          selected={selectedType === 'lab'}
+          selected={selectedType === 'lab' ? true : undefined}
           onClick={() => onTypeSelect('lab')}
           style={{
             '--md-filter-chip-selected-container-color': 'var(--activity-lab-bg)',
@@ -76,7 +76,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
         </md-filter-chip>
         <md-filter-chip
           label={`${t('activities.evaluationsCount')} (${counts.evaluation})`}
-          selected={selectedType === 'evaluation'}
+          selected={selectedType === 'evaluation' ? true : undefined}
           onClick={() => onTypeSelect('evaluation')}
           style={{
             '--md-filter-chip-selected-container-color': 'var(--activity-eval-bg)',

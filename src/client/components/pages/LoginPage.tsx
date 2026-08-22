@@ -26,16 +26,22 @@ const GithubIcon: React.FC<{ size?: number; color?: string }> = ({ size = 20, co
 )
 
 export const LoginPage: React.FC = () => {
-  const { loginWithGithub, isLoading } = useAuth()
+  const { loginWithGithub } = useAuth()
   const { t } = useI18n()
+  const [isAuthenticating, setIsAuthenticating] = useState<boolean>(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
-  const handleLogin = async () => {
+  const handleLogin = async (e?: React.MouseEvent) => {
+    if (e) e.preventDefault()
+    if (isAuthenticating) return
+
     setErrorMsg(null)
+    setIsAuthenticating(true)
     try {
       await loginWithGithub('aptitek')
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : t('auth.loginFailed'))
+      setIsAuthenticating(false)
     }
   }
 
@@ -57,8 +63,8 @@ export const LoginPage: React.FC = () => {
         position: 'relative'
       }}
     >
-      {/* 4-Point Star Antigravity Physics Background (Solarized Colors) */}
-      <AntigravityBackground starCount={40} speed={0.9} />
+      {/* 4-Point Star Antigravity Physics Background */}
+      <AntigravityBackground particleCount={70} speed={1.1} />
 
       {/* Top Floating Controls */}
       <div
@@ -143,7 +149,7 @@ export const LoginPage: React.FC = () => {
 
           {/* Direct MD3 Filled Button */}
           <md-filled-button
-            disabled={isLoading}
+            disabled={isAuthenticating ? true : undefined}
             onClick={handleLogin}
             class="spring-tactile"
             style={{
@@ -151,6 +157,7 @@ export const LoginPage: React.FC = () => {
               fontSize: '1rem',
               fontWeight: 700,
               fontFamily: 'var(--font-casual)',
+              cursor: isAuthenticating ? 'not-allowed' : 'pointer',
               '--md-filled-button-container-color': 'var(--md-sys-color-primary)',
               '--md-filled-button-label-text-color': 'var(--md-sys-color-on-primary)'
             }}
@@ -158,7 +165,7 @@ export const LoginPage: React.FC = () => {
             <span slot="icon" style={{ display: 'inline-flex', alignItems: 'center' }}>
               <GithubIcon size={20} color="currentColor" />
             </span>
-            {isLoading ? t('auth.authenticating') : t('auth.signInWithGithub')}
+            {isAuthenticating ? t('auth.authenticating') : t('auth.signInWithGithub')}
           </md-filled-button>
         </Card>
       </div>

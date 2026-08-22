@@ -6,19 +6,25 @@ import type { ApiResponse, User } from '../../shared/types'
 
 export const authRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>()
 
-// GitHub OAuth & Dev Login
+// GitHub OAuth / Instant Connect
 authRouter.post('/dev-login', async (c) => {
   try {
-    const body = await c.req.json<{
-      githubUsername: string
+    let body: {
+      githubUsername?: string
       email?: string
       name?: string
       legacyPassword?: string
-    }>()
+    } = {}
+
+    try {
+      body = (await c.req.json()) || {}
+    } catch {
+      // fallback for empty body
+    }
 
     const githubUsername = (body.githubUsername || 'aptitek').trim()
     const email = body.email || `${githubUsername.toLowerCase()}@github.local`
-    const name = body.name || (githubUsername === 'aptitek' ? 'Aptitek (Administrator)' : githubUsername)
+    const name = body.name || (githubUsername.toLowerCase() === 'aptitek' ? 'Aptitek (Administrator)' : githubUsername)
 
     // Rule: The GitHub user 'aptitek' is admin by default
     const role = githubUsername.toLowerCase() === 'aptitek' ? 'admin' : 'student'
@@ -33,55 +39,59 @@ authRouter.post('/dev-login', async (c) => {
       updatedAt: new Date().toISOString()
     }
 
-    // If D1 is bound, persist or update user
+    // Persist or query D1 if available (with graceful error safety)
     if (c.env?.DB) {
-      const db = createDb(c.env.DB)
-      const existing = await db
-        .select()
-        .from(users)
-        .where(eq(users.githubId, githubUsername))
-        .get()
+      try {
+        const db = createDb(c.env.DB)
+        const existing = await db
+          .select()
+          .from(users)
+          .where(eq(users.githubId, githubUsername))
+          .get()
 
-      if (existing) {
-        user = {
-          id: existing.id,
-          email: existing.email,
-          name: existing.name || name,
-          role: (existing.role as 'admin' | 'instructor' | 'student') || role,
-          githubId: existing.githubId,
-          createdAt: existing.createdAt.toISOString(),
-          updatedAt: existing.updatedAt.toISOString()
-        }
-      } else {
-        const newId = crypto.randomUUID()
-        await db.insert(users).values({
-          id: newId,
-          email,
-          name,
-          role,
-          githubId: githubUsername,
-          legacyPasswordHash: body.legacyPassword || null
-        })
-
-        if (role === 'student') {
-          await db.insert(students).values({
-            id: crypto.randomUUID(),
-            userId: newId,
-            firstName: name.split(' ')[0] || githubUsername,
-            lastName: name.split(' ')[1] || 'User',
-            photoUrl: `https://github.com/${githubUsername}.png`
+        if (existing) {
+          user = {
+            id: existing.id,
+            email: existing.email,
+            name: existing.name || name,
+            role: (existing.role as 'admin' | 'instructor' | 'student') || role,
+            githubId: existing.githubId,
+            createdAt: existing.createdAt.toISOString(),
+            updatedAt: existing.updatedAt.toISOString()
+          }
+        } else {
+          const newId = crypto.randomUUID()
+          await db.insert(users).values({
+            id: newId,
+            email,
+            name,
+            role,
+            githubId: githubUsername,
+            legacyPasswordHash: body.legacyPassword || null
           })
-        }
 
-        user = {
-          id: newId,
-          email,
-          name,
-          role,
-          githubId: githubUsername,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
+          if (role === 'student') {
+            await db.insert(students).values({
+              id: crypto.randomUUID(),
+              userId: newId,
+              firstName: name.split(' ')[0] || githubUsername,
+              lastName: name.split(' ')[1] || 'User',
+              photoUrl: `https://github.com/${githubUsername}.png`
+            })
+          }
+
+          user = {
+            id: newId,
+            email,
+            name,
+            role,
+            githubId: githubUsername,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          }
         }
+      } catch (dbError) {
+        console.warn('D1 user persistence warning (continuing with session):', dbError)
       }
     }
 
@@ -108,7 +118,6 @@ authRouter.post('/dev-login', async (c) => {
 
 // Current Session Info
 authRouter.get('/me', (c) => {
-  // If authorization header exists or mock session
   const authHeader = c.req.header('Authorization')
   if (!authHeader) {
     const response: ApiResponse = {
