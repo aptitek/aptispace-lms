@@ -1,6 +1,15 @@
 import React from 'react'
 import { ThemeToggle } from '../molecules/ThemeToggle'
-import { Sparkles, BookOpen, Layers, Calendar, GraduationCap } from 'lucide-react'
+import { LanguageToggle } from '../molecules/LanguageToggle'
+import { useAuth } from '../../context/AuthContext'
+import { useI18n } from '../../i18n/I18nContext'
+import {
+  BookOpen,
+  Layers,
+  Calendar,
+  GraduationCap,
+  LogOut
+} from 'lucide-react'
 
 export interface FloatingNavbarProps {
   activeTab?: string
@@ -11,11 +20,14 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
   activeTab = 'activities',
   onTabChange
 }) => {
+  const { user, logout } = useAuth()
+  const { t } = useI18n()
+
   const navItems = [
-    { id: 'activities', label: 'Activities Hub', icon: <Layers size={16} /> },
-    { id: 'catalog', label: 'Catalogs & Modules', icon: <BookOpen size={16} /> },
-    { id: 'planning', label: 'Planning & Séances', icon: <Calendar size={16} /> },
-    { id: 'students', label: 'Students & Cohorts', icon: <GraduationCap size={16} /> }
+    { id: 'activities', label: t('navbar.activities'), icon: <Layers size={16} /> },
+    { id: 'catalog', label: t('navbar.catalog'), icon: <BookOpen size={16} /> },
+    { id: 'planning', label: t('navbar.planning'), icon: <Calendar size={16} /> },
+    { id: 'students', label: t('navbar.students'), icon: <GraduationCap size={16} /> }
   ]
 
   return (
@@ -25,7 +37,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
         top: '1.25rem',
         zIndex: 100,
         width: '100%',
-        maxWidth: '1200px',
+        maxWidth: '1240px',
         margin: '0 auto',
         padding: '0 1rem'
       }}
@@ -38,33 +50,30 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
           justifyContent: 'space-between',
           padding: '0.65rem 1.25rem',
           borderRadius: 'var(--md-shape-full)',
-          gap: '1rem'
+          gap: '1rem',
+          flexWrap: 'wrap'
         }}
       >
-        {/* Brand Logo */}
+        {/* Brand Logo with Favicon */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '0.6rem',
+            gap: '0.65rem',
             cursor: 'pointer'
           }}
           onClick={() => onTabChange?.('activities')}
         >
-          <div
+          <img
+            src="/favicon.svg"
+            alt="AptiSpace Icon"
             style={{
               width: '36px',
               height: '36px',
-              borderRadius: 'var(--md-shape-full)',
-              background: 'linear-gradient(135deg, var(--solarized-cyan), var(--solarized-blue))',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              borderRadius: 'var(--md-shape-sm)',
               boxShadow: 'var(--caelestia-glow)'
             }}
-          >
-            <Sparkles size={18} color="#002b36" />
-          </div>
+          />
           <div>
             <h1
               style={{
@@ -129,8 +138,71 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
           })}
         </div>
 
-        {/* Theme Toggle */}
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        {/* User Session, Language & Theme Controls */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          {user ? (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.65rem',
+                backgroundColor: 'var(--md-sys-color-surface-container-high)',
+                padding: '0.3rem 0.65rem 0.3rem 0.3rem',
+                borderRadius: 'var(--md-shape-full)',
+                border: '1px solid var(--md-sys-color-outline-variant)'
+              }}
+            >
+              <img
+                src={`https://github.com/${user.githubId || 'ghost'}.png`}
+                alt={user.name}
+                onError={(e) => {
+                  (e.currentTarget as HTMLElement).style.display = 'none'
+                }}
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: 'var(--md-shape-full)',
+                  border: '1px solid var(--md-sys-color-outline)'
+                }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.1 }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                  @{user.githubId || user.name}
+                </span>
+                <span
+                  style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    color: user.role === 'admin' ? 'var(--solarized-cyan)' : 'var(--solarized-blue)'
+                  }}
+                >
+                  {user.role}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={logout}
+                title={t('auth.signOut')}
+                className="spring-tactile"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--md-sys-color-on-surface-variant)',
+                  cursor: 'pointer',
+                  padding: '0.2rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  marginLeft: '0.25rem'
+                }}
+              >
+                <LogOut size={15} />
+              </button>
+            </div>
+          ) : null}
+
+          <LanguageToggle />
           <ThemeToggle />
         </div>
       </nav>

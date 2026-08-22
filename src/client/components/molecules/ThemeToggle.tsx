@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
+import { useI18n } from '../../i18n/I18nContext'
 
 export const ThemeToggle: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const { t } = useI18n()
 
   useEffect(() => {
     const savedTheme = (localStorage.getItem('aptispace-theme') as 'dark' | 'light') || 'dark'
@@ -22,7 +24,8 @@ export const ThemeToggle: React.FC = () => {
       type="button"
       onClick={toggleTheme}
       className="spring-tactile"
-      aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
+      aria-label={theme === 'dark' ? t('theme.light') : t('theme.dark')}
+      title={theme === 'dark' ? t('theme.light') : t('theme.dark')}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -43,12 +46,12 @@ export const ThemeToggle: React.FC = () => {
       {theme === 'dark' ? (
         <>
           <Sun size={16} color="var(--solarized-yellow)" />
-          <span>Solarized Light</span>
+          <span>{t('theme.light')}</span>
         </>
       ) : (
         <>
           <Moon size={16} color="var(--solarized-violet)" />
-          <span>Solarized Dark</span>
+          <span>{t('theme.dark')}</span>
         </>
       )}
     </button>

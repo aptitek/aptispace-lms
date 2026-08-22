@@ -1,5 +1,6 @@
 import React from 'react'
 import { FloatingNavbar } from '../organisms/FloatingNavbar'
+import { useI18n } from '../../i18n/I18nContext'
 
 export interface LmsLayoutProps {
   children: React.ReactNode
@@ -12,6 +13,8 @@ export const LmsLayout: React.FC<LmsLayoutProps> = ({
   activeTab = 'activities',
   onTabChange
 }) => {
+  const { t } = useI18n()
+
   return (
     <div
       style={{
@@ -32,7 +35,7 @@ export const LmsLayout: React.FC<LmsLayoutProps> = ({
       <main
         style={{
           flex: 1,
-          maxWidth: '1200px',
+          maxWidth: '1240px',
           width: '100%',
           margin: '2rem auto 0',
           padding: '0 1.25rem'
@@ -41,17 +44,51 @@ export const LmsLayout: React.FC<LmsLayoutProps> = ({
         {children}
       </main>
 
+      {/* Made by aptitek.io • Copyright 2026 */}
       <footer
         style={{
           marginTop: '4rem',
           textAlign: 'center',
           color: 'var(--md-sys-color-on-surface-variant)',
-          fontSize: '0.8125rem'
+          fontSize: '0.85rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.5rem',
+          flexWrap: 'wrap'
         }}
       >
-        <p className="m3-mono">
-          AptiSpace LMS • M3 Expressive + Solarized + Recursive Design System
-        </p>
+        <a
+          href="https://aptitek.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="spring-tactile"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            color: 'var(--md-sys-color-on-surface-variant)',
+            textDecoration: 'none',
+            padding: '0.45rem 1rem',
+            borderRadius: 'var(--md-shape-full)',
+            backgroundColor: 'var(--md-sys-color-surface-container-low)',
+            border: '1px solid var(--md-sys-color-outline-variant)'
+          }}
+        >
+          <span>{t('footer.madeBy')}</span>
+          <img
+            src="/aptitek-logo.svg"
+            alt="aptitek.io"
+            style={{
+              height: '18px',
+              display: 'inline-block',
+              verticalAlign: 'middle'
+            }}
+          />
+        </a>
+        <span className="m3-mono" style={{ opacity: 0.8 }}>
+          {t('footer.copyright')}
+        </span>
       </footer>
     </div>
   )

@@ -7,6 +7,7 @@ import { Card } from '../atoms/Card'
 import { Button } from '../atoms/Button'
 import { Badge } from '../atoms/Badge'
 import { Skeleton } from '../atoms/Skeleton'
+import { useI18n } from '../../i18n/I18nContext'
 import {
   Sparkles,
   Layers,
@@ -19,9 +20,7 @@ import {
   Clock,
   MapPin,
   Users,
-  CheckCircle2,
   FileCode2,
-  ListOrdered,
   Award,
   UploadCloud
 } from 'lucide-react'
@@ -106,6 +105,7 @@ const INITIAL_ACTIVITIES: (Activity & { tags?: string[]; author?: string })[] = 
 const TAB_ORDER = ['activities', 'catalog', 'planning', 'students']
 
 export const ActivityHubPage: React.FC = () => {
+  const { t } = useI18n()
   const [activeTab, setActiveTab] = useState<string>('activities')
   const [previousTab, setPreviousTab] = useState<string>('activities')
   const [activities] = useState<(Activity & { tags?: string[]; author?: string })[]>(INITIAL_ACTIVITIES)
@@ -175,29 +175,29 @@ export const ActivityHubPage: React.FC = () => {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
             <Badge type="atom" size="sm">
               <Sparkles size={13} color="var(--activity-atom-color)" />
-              <span>M3 Motion • Container Transform • Shared Axis</span>
+              <span>{t('activities.heroBadge')}</span>
             </Badge>
           </div>
 
           <h2 className="m3-display-medium" style={{ color: 'var(--md-sys-color-on-surface)', marginBottom: '0.5rem' }}>
             {activeTab === 'activities' && (
-              <>Central <span style={{ color: 'var(--md-sys-color-primary)' }}>Activities Hub</span></>
+              <>{t('activities.heroTitlePrefix')} <span style={{ color: 'var(--md-sys-color-primary)' }}>{t('activities.heroTitleHighlight')}</span></>
             )}
             {activeTab === 'catalog' && (
-              <>Course <span style={{ color: 'var(--solarized-blue)' }}>Catalogs & Modules</span></>
+              <>{t('catalogs.titlePrefix')} <span style={{ color: 'var(--solarized-blue)' }}>{t('catalogs.titleHighlight')}</span></>
             )}
             {activeTab === 'planning' && (
-              <>Calendar <span style={{ color: 'var(--solarized-magenta)' }}>Planning & Séances</span></>
+              <>{t('planning.titlePrefix')} <span style={{ color: 'var(--solarized-magenta)' }}>{t('planning.titleHighlight')}</span></>
             )}
             {activeTab === 'students' && (
-              <>Academic <span style={{ color: 'var(--solarized-violet)' }}>Students & Cohorts</span></>
+              <>{t('students.titlePrefix')} <span style={{ color: 'var(--solarized-violet)' }}>{t('students.titleHighlight')}</span></>
             )}
           </h2>
           <p
             className="m3-body-large"
             style={{ color: 'var(--md-sys-color-on-surface-variant)', maxWidth: '720px', lineHeight: 1.6 }}
           >
-            Container transforms, shared axis transitions, and Solarized color roles in real-time action.
+            {t('activities.heroDescription')}
           </p>
         </div>
 
@@ -207,7 +207,7 @@ export const ActivityHubPage: React.FC = () => {
           onClick={triggerReload}
           icon={<RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />}
         >
-          {isLoading ? 'Shimmering...' : 'Simulate Skeleton Reload'}
+          {isLoading ? t('common.shimmering') : t('activities.simulateReload')}
         </Button>
       </section>
 
@@ -254,7 +254,7 @@ export const ActivityHubPage: React.FC = () => {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                       <Badge type={selectedActivity.type}>{selectedActivity.type}</Badge>
-                      {selectedActivity.isLegacy && <Badge type="legacy">Legacy Content</Badge>}
+                      {selectedActivity.isLegacy && <Badge type="legacy">{t('common.legacy')}</Badge>}
                       <span className="m3-mono" style={{ fontSize: '0.75rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
                         UUID: {selectedActivity.id}
                       </span>
@@ -271,7 +271,7 @@ export const ActivityHubPage: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedActivity(null)}
                     className="spring-tactile"
-                    aria-label="Close details"
+                    aria-label={t('common.close')}
                     style={{
                       background: 'var(--md-sys-color-surface-container-high)',
                       border: '1px solid var(--md-sys-color-outline-variant)',
@@ -286,7 +286,7 @@ export const ActivityHubPage: React.FC = () => {
                 </div>
 
                 {/* Sub-Navigation for Container Transform Details */}
-                <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--caelestia-glass-border)', paddingBottom: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--caelestia-glass-border)', paddingBottom: '0.75rem', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     onClick={() => setModalTab('content')}
@@ -306,7 +306,7 @@ export const ActivityHubPage: React.FC = () => {
                     }}
                   >
                     <FileCode2 size={15} />
-                    <span>Content (MD/QMD)</span>
+                    <span>{t('activities.tabs.content')}</span>
                   </button>
 
                   <button
@@ -328,7 +328,7 @@ export const ActivityHubPage: React.FC = () => {
                     }}
                   >
                     <Award size={15} />
-                    <span>Grading Rubric</span>
+                    <span>{t('activities.tabs.rubric')}</span>
                   </button>
 
                   <button
@@ -350,7 +350,7 @@ export const ActivityHubPage: React.FC = () => {
                     }}
                   >
                     <Calendar size={15} />
-                    <span>Séances</span>
+                    <span>{t('activities.tabs.planning')}</span>
                   </button>
 
                   <button
@@ -372,16 +372,13 @@ export const ActivityHubPage: React.FC = () => {
                     }}
                   >
                     <UploadCloud size={15} />
-                    <span>Submissions</span>
+                    <span>{t('activities.tabs.submissions')}</span>
                   </button>
                 </div>
 
                 {/* Sub-Tab Contents */}
                 {modalTab === 'content' && (
                   <div className="m3-fade-through">
-                    <p style={{ color: 'var(--md-sys-color-on-surface-variant)', fontSize: '0.9rem', marginBottom: '1rem' }}>
-                      Learning resource linked to the centralized content repository:
-                    </p>
                     <div
                       style={{
                         backgroundColor: 'var(--md-sys-color-surface-container-high)',
@@ -397,7 +394,7 @@ export const ActivityHubPage: React.FC = () => {
                         </span>
                       </div>
                       <p style={{ fontSize: '0.85rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
-                        Contains Quarto/Markdown specifications, interactive code exercises, and automated unit test runners.
+                        Quarto / Markdown specification with integrated unit test suites.
                       </p>
                     </div>
                   </div>
@@ -421,7 +418,7 @@ export const ActivityHubPage: React.FC = () => {
                 {modalTab === 'planning' && (
                   <div className="m3-fade-through">
                     <p style={{ fontSize: '0.85rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
-                      This activity is scheduled in <strong>Séance #1</strong> (Cohorte 2026-A) and <strong>Séance #4</strong>.
+                      Séance #1 (Cohorte 2026-A) • Séance #4 (Cohorte 2026-B)
                     </p>
                   </div>
                 )}
@@ -440,20 +437,20 @@ export const ActivityHubPage: React.FC = () => {
                     icon={<ExternalLink size={16} />}
                     onClick={() => alert(`Opening content file: ${selectedActivity.contentUrl}`)}
                   >
-                    Open Source File
+                    {t('activities.openSourceFile')}
                   </Button>
                   <Button
                     variant="outlined"
                     icon={<Layers size={16} />}
                     onClick={() => alert(`Attaching activity ${selectedActivity.id} to séance`)}
                   >
-                    Attach to Séance
+                    {t('activities.attachToSeance')}
                   </Button>
                 </div>
               </Card>
             )}
 
-            {/* Activity Grid (with M3 Fade Through for type filter changes) */}
+            {/* Activity Grid */}
             <div key={selectedType} className="m3-fade-through">
               <ActivityCatalogGrid
                 activities={filteredActivities}
@@ -504,7 +501,7 @@ export const ActivityHubPage: React.FC = () => {
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Badge type="atom">12 Activities</Badge>
-                    <Button variant="tonal" size="sm">View Modules</Button>
+                    <Button variant="tonal" size="sm">{t('catalogs.viewModules')}</Button>
                   </div>
                 </Card>
 
@@ -523,7 +520,7 @@ export const ActivityHubPage: React.FC = () => {
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Badge type="lab">8 Workshops</Badge>
-                    <Button variant="tonal" size="sm">View Modules</Button>
+                    <Button variant="tonal" size="sm">{t('catalogs.viewModules')}</Button>
                   </div>
                 </Card>
               </div>
@@ -553,14 +550,14 @@ export const ActivityHubPage: React.FC = () => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <Calendar size={16} color="var(--solarized-magenta)" />
-                      <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>Séance #1 — Edge Storage & D1</span>
+                      <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('planning.seance')} #1 — Edge Storage & D1</span>
                     </div>
                     <span className="m3-mono" style={{ fontSize: '0.8rem', color: 'var(--md-sys-color-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <Clock size={14} /> 09:00 - 12:30
                     </span>
                   </div>
                   <p style={{ color: 'var(--md-sys-color-on-surface-variant)', fontSize: '0.875rem', marginBottom: '1rem' }}>
-                    Attached activities: <code>act-001 (Clean Arch Atom)</code> + <code>act-002 (D1 Lab)</code>
+                    {t('planning.attachedActivities')}: <code>act-001 (Clean Arch Atom)</code> + <code>act-002 (D1 Lab)</code>
                   </p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.8125rem' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
@@ -576,14 +573,14 @@ export const ActivityHubPage: React.FC = () => {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <Calendar size={16} color="var(--solarized-cyan)" />
-                      <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>Séance #2 — REST API Assessment</span>
+                      <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('planning.seance')} #2 — REST API Assessment</span>
                     </div>
                     <span className="m3-mono" style={{ fontSize: '0.8rem', color: 'var(--md-sys-color-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <Clock size={14} /> 14:00 - 17:30
                     </span>
                   </div>
                   <p style={{ color: 'var(--md-sys-color-on-surface-variant)', fontSize: '0.875rem', marginBottom: '1rem' }}>
-                    Attached activities: <code>act-003 (Multi-Tenant Evaluation)</code>
+                    {t('planning.attachedActivities')}: <code>act-003 (Multi-Tenant Evaluation)</code>
                   </p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.8125rem' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
@@ -635,7 +632,7 @@ export const ActivityHubPage: React.FC = () => {
                   <div>
                     <h4 style={{ fontWeight: 700, fontSize: '1rem' }}>Jean Dupont</h4>
                     <span className="m3-mono" style={{ fontSize: '0.75rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
-                      ID: STU-2026-081 • Cohorte A
+                      ID: STU-2026-081 • {t('students.cohort')} A
                     </span>
                   </div>
                 </Card>
@@ -659,7 +656,7 @@ export const ActivityHubPage: React.FC = () => {
                   <div>
                     <h4 style={{ fontWeight: 700, fontSize: '1rem' }}>Sophie Laurent</h4>
                     <span className="m3-mono" style={{ fontSize: '0.75rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
-                      ID: STU-2026-094 • Cohorte A
+                      ID: STU-2026-094 • {t('students.cohort')} A
                     </span>
                   </div>
                 </Card>
