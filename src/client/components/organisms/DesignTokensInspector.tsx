@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Card } from '../atoms/Card'
-import { Button } from '../atoms/Button'
-import { Sliders, Palette, Type, Sparkles } from 'lucide-react'
+import { Palette, Type } from 'lucide-react'
 
 export const DesignTokensInspector: React.FC = () => {
   const [casualValue, setCasualValue] = useState<number>(1)
@@ -41,9 +40,8 @@ export const DesignTokensInspector: React.FC = () => {
             Design System Live Inspector (M3 Expressive + Solarized + Recursive)
           </h3>
         </div>
-        <Button
-          variant="outlined"
-          size="sm"
+        <md-outlined-button
+          style={{ fontSize: '0.8125rem' }}
           onClick={() => {
             setCasualValue(1)
             setWeightValue(600)
@@ -52,7 +50,7 @@ export const DesignTokensInspector: React.FC = () => {
           }}
         >
           Reset Axes
-        </Button>
+        </md-outlined-button>
       </div>
 
       {/* Solarized Palette Swatches */}

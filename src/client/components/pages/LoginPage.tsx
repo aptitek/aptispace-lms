@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Card } from '../atoms/Card'
-import { Button } from '../atoms/Button'
 import { Ribbon } from '../atoms/Ribbon'
 import { ThemeToggle } from '../molecules/ThemeToggle'
 import { LanguageToggle } from '../molecules/LanguageToggle'
@@ -138,25 +137,25 @@ export const LoginPage: React.FC = () => {
             </div>
           )}
 
-          {/* Single Action: Sign in with GitHub */}
-          <Button
-            variant="filled"
-            size="lg"
-            fullWidth
+          {/* Direct MD3 Filled Button */}
+          <md-filled-button
             disabled={isLoading}
             onClick={handleLogin}
-            icon={<GithubIcon size={20} color="#002b36" />}
+            class="spring-tactile"
             style={{
-              background: 'linear-gradient(135deg, var(--solarized-cyan), var(--solarized-blue))',
-              color: '#002b36',
-              fontWeight: 700,
+              width: '100%',
               fontSize: '1rem',
-              padding: '0.9rem 1.5rem',
-              boxShadow: 'var(--caelestia-glow)'
+              fontWeight: 700,
+              fontFamily: 'var(--font-casual)',
+              '--md-filled-button-container-color': 'var(--md-sys-color-primary)',
+              '--md-filled-button-label-text-color': 'var(--md-sys-color-on-primary)'
             }}
           >
+            <span slot="icon" style={{ display: 'inline-flex', alignItems: 'center' }}>
+              <GithubIcon size={20} color="currentColor" />
+            </span>
             {isLoading ? t('auth.authenticating') : t('auth.signInWithGithub')}
-          </Button>
+          </md-filled-button>
         </Card>
       </div>
 

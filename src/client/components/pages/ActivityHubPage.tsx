@@ -4,10 +4,10 @@ import { SearchFilterBar } from '../molecules/SearchFilterBar'
 import { ActivityCatalogGrid } from '../organisms/ActivityCatalogGrid'
 import { DesignTokensInspector } from '../organisms/DesignTokensInspector'
 import { Card } from '../atoms/Card'
-import { Button } from '../atoms/Button'
 import { Badge } from '../atoms/Badge'
 import { Skeleton } from '../atoms/Skeleton'
 import { useI18n } from '../../i18n/I18nContext'
+import { triggerActivityCompletion } from '../../utils/confetti'
 import {
   Sparkles,
   Layers,
@@ -201,14 +201,13 @@ export const ActivityHubPage: React.FC = () => {
           </p>
         </div>
 
-        <Button
-          variant="tonal"
-          size="sm"
+        <md-filled-tonal-button
           onClick={triggerReload}
-          icon={<RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />}
+          style={{ fontSize: '0.8125rem', fontFamily: 'var(--font-casual)' }}
         >
+          <RefreshCw slot="icon" size={14} className={isLoading ? 'animate-spin' : ''} />
           {isLoading ? t('common.shimmering') : t('activities.simulateReload')}
-        </Button>
+        </md-filled-tonal-button>
       </section>
 
       {/* Dynamic Tab Views with M3 Shared Axis Easing */}
@@ -267,113 +266,35 @@ export const ActivityHubPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <button
+                  <md-icon-button
                     type="button"
                     onClick={() => setSelectedActivity(null)}
-                    className="spring-tactile"
                     aria-label={t('common.close')}
-                    style={{
-                      background: 'var(--md-sys-color-surface-container-high)',
-                      border: '1px solid var(--md-sys-color-outline-variant)',
-                      borderRadius: 'var(--md-shape-full)',
-                      padding: '0.5rem',
-                      cursor: 'pointer',
-                      color: 'var(--md-sys-color-on-surface)'
-                    }}
                   >
                     <X size={18} />
-                  </button>
+                  </md-icon-button>
                 </div>
 
-                {/* Sub-Navigation for Container Transform Details */}
-                <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--caelestia-glass-border)', paddingBottom: '0.75rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    onClick={() => setModalTab('content')}
-                    className="spring-tactile"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.4rem 0.85rem',
-                      borderRadius: 'var(--md-shape-full)',
-                      border: 'none',
-                      cursor: 'pointer',
-                      fontSize: '0.8125rem',
-                      fontWeight: modalTab === 'content' ? 700 : 500,
-                      backgroundColor: modalTab === 'content' ? 'var(--md-sys-color-primary)' : 'transparent',
-                      color: modalTab === 'content' ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)'
-                    }}
-                  >
-                    <FileCode2 size={15} />
-                    <span>{t('activities.tabs.content')}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setModalTab('rubric')}
-                    className="spring-tactile"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.4rem 0.85rem',
-                      borderRadius: 'var(--md-shape-full)',
-                      border: 'none',
-                      cursor: 'pointer',
-                      fontSize: '0.8125rem',
-                      fontWeight: modalTab === 'rubric' ? 700 : 500,
-                      backgroundColor: modalTab === 'rubric' ? 'var(--md-sys-color-primary)' : 'transparent',
-                      color: modalTab === 'rubric' ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)'
-                    }}
-                  >
-                    <Award size={15} />
-                    <span>{t('activities.tabs.rubric')}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setModalTab('planning')}
-                    className="spring-tactile"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.4rem 0.85rem',
-                      borderRadius: 'var(--md-shape-full)',
-                      border: 'none',
-                      cursor: 'pointer',
-                      fontSize: '0.8125rem',
-                      fontWeight: modalTab === 'planning' ? 700 : 500,
-                      backgroundColor: modalTab === 'planning' ? 'var(--md-sys-color-primary)' : 'transparent',
-                      color: modalTab === 'planning' ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)'
-                    }}
-                  >
-                    <Calendar size={15} />
-                    <span>{t('activities.tabs.planning')}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setModalTab('submissions')}
-                    className="spring-tactile"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      padding: '0.4rem 0.85rem',
-                      borderRadius: 'var(--md-shape-full)',
-                      border: 'none',
-                      cursor: 'pointer',
-                      fontSize: '0.8125rem',
-                      fontWeight: modalTab === 'submissions' ? 700 : 500,
-                      backgroundColor: modalTab === 'submissions' ? 'var(--md-sys-color-primary)' : 'transparent',
-                      color: modalTab === 'submissions' ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)'
-                    }}
-                  >
-                    <UploadCloud size={15} />
-                    <span>{t('activities.tabs.submissions')}</span>
-                  </button>
+                {/* Sub-Navigation using official Google MD3 Tabs */}
+                <div style={{ marginBottom: '1.5rem', borderBottom: '1px solid var(--caelestia-glass-border)' }}>
+                  <md-tabs activeTabIndex={['content', 'rubric', 'planning', 'submissions'].indexOf(modalTab)}>
+                    <md-secondary-tab active={modalTab === 'content'} onClick={() => setModalTab('content')}>
+                      <FileCode2 slot="icon" size={15} />
+                      {t('activities.tabs.content')}
+                    </md-secondary-tab>
+                    <md-secondary-tab active={modalTab === 'rubric'} onClick={() => setModalTab('rubric')}>
+                      <Award slot="icon" size={15} />
+                      {t('activities.tabs.rubric')}
+                    </md-secondary-tab>
+                    <md-secondary-tab active={modalTab === 'planning'} onClick={() => setModalTab('planning')}>
+                      <Calendar slot="icon" size={15} />
+                      {t('activities.tabs.planning')}
+                    </md-secondary-tab>
+                    <md-secondary-tab active={modalTab === 'submissions'} onClick={() => setModalTab('submissions')}>
+                      <UploadCloud slot="icon" size={15} />
+                      {t('activities.tabs.submissions')}
+                    </md-secondary-tab>
+                  </md-tabs>
                 </div>
 
                 {/* Sub-Tab Contents */}
@@ -432,20 +353,26 @@ export const ActivityHubPage: React.FC = () => {
                 )}
 
                 <div style={{ marginTop: '2rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Button
-                    variant="filled"
-                    icon={<ExternalLink size={16} />}
-                    onClick={() => alert(`Opening content file: ${selectedActivity.contentUrl}`)}
+                  <md-filled-button
+                    onClick={() => {
+                      triggerActivityCompletion()
+                      alert(`Opening content file: ${selectedActivity.contentUrl}`)
+                    }}
+                    style={{ fontFamily: 'var(--font-casual)', fontWeight: 700 }}
                   >
+                    <ExternalLink slot="icon" size={16} />
                     {t('activities.openSourceFile')}
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    icon={<Layers size={16} />}
-                    onClick={() => alert(`Attaching activity ${selectedActivity.id} to séance`)}
+                  </md-filled-button>
+                  <md-outlined-button
+                    onClick={() => {
+                      triggerActivityCompletion()
+                      alert(`Attaching activity ${selectedActivity.id} to séance`)
+                    }}
+                    style={{ fontFamily: 'var(--font-casual)', fontWeight: 700 }}
                   >
+                    <Layers slot="icon" size={16} />
                     {t('activities.attachToSeance')}
-                  </Button>
+                  </md-outlined-button>
                 </div>
               </Card>
             )}
@@ -501,7 +428,7 @@ export const ActivityHubPage: React.FC = () => {
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Badge type="atom">12 Activities</Badge>
-                    <Button variant="tonal" size="sm">{t('catalogs.viewModules')}</Button>
+                    <md-filled-tonal-button style={{ fontSize: '0.8125rem' }}>{t('catalogs.viewModules')}</md-filled-tonal-button>
                   </div>
                 </Card>
 
@@ -520,7 +447,7 @@ export const ActivityHubPage: React.FC = () => {
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Badge type="lab">8 Workshops</Badge>
-                    <Button variant="tonal" size="sm">{t('catalogs.viewModules')}</Button>
+                    <md-filled-tonal-button style={{ fontSize: '0.8125rem' }}>{t('catalogs.viewModules')}</md-filled-tonal-button>
                   </div>
                 </Card>
               </div>

@@ -1,7 +1,8 @@
 import React from 'react'
 import { Card } from '../atoms/Card'
 import { Badge } from '../atoms/Badge'
-import { Button } from '../atoms/Button'
+import { GameCard } from '../atoms/GameCard'
+import { useI18n } from '../../i18n/I18nContext'
 import { Atom, FlaskConical, Award, AlertCircle, ExternalLink, ArrowRight } from 'lucide-react'
 import type { Activity } from '../../../shared/types'
 
@@ -16,6 +17,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
   onSelect,
   index = 0
 }) => {
+  const { t } = useI18n()
   const staggerClass = `animate-stagger-item stagger-${(index % 6) + 1}`
 
   const getTypeIcon = () => {
@@ -31,11 +33,10 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
     }
   }
 
-  return (
+  const cardFront = (
     <Card
       variant="acrylic"
       interactive
-      className={staggerClass}
       style={{
         display: 'flex',
         flexDirection: 'column',
@@ -63,7 +64,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
             {activity.isLegacy && (
               <Badge type="legacy" size="sm">
                 <AlertCircle size={12} color="var(--activity-legacy-color)" />
-                <span>Legacy</span>
+                <span>{t('common.legacy')}</span>
               </Badge>
             )}
           </div>
@@ -143,15 +144,30 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
         >
           ID: {activity.id.slice(0, 8)}
         </span>
-        <Button
-          variant="tonal"
-          size="sm"
-          onClick={() => onSelect?.(activity)}
-          icon={<ArrowRight size={14} />}
+        <md-filled-tonal-button
+          onClick={(e: React.MouseEvent) => {
+            e.stopPropagation()
+            onSelect?.(activity)
+          }}
+          style={{
+            fontSize: '0.8125rem',
+            fontFamily: 'var(--font-casual)',
+            fontWeight: 700
+          }}
         >
-          Explore
-        </Button>
+          <ArrowRight slot="icon" size={14} />
+          {t('common.explore')}
+        </md-filled-tonal-button>
       </div>
     </Card>
+  )
+
+  return (
+    <GameCard
+      front={cardFront}
+      className={staggerClass}
+      enableTilt={true}
+      glareEnable={true}
+    />
   )
 }

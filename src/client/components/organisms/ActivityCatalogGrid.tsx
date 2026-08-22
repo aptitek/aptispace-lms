@@ -2,6 +2,7 @@ import React from 'react'
 import { ActivityCard } from '../molecules/ActivityCard'
 import { ActivityCardSkeleton } from '../molecules/ActivityCardSkeleton'
 import { Card } from '../atoms/Card'
+import { useI18n } from '../../i18n/I18nContext'
 import { Sparkles } from 'lucide-react'
 import type { Activity } from '../../../shared/types'
 
@@ -16,6 +17,8 @@ export const ActivityCatalogGrid: React.FC<ActivityCatalogGridProps> = ({
   onSelectActivity,
   isLoading = false
 }) => {
+  const { t } = useI18n()
+
   if (isLoading) {
     return (
       <div
@@ -65,10 +68,10 @@ export const ActivityCatalogGrid: React.FC<ActivityCatalogGridProps> = ({
           <Sparkles size={24} color="var(--md-sys-color-primary)" />
         </div>
         <h4 className="m3-headline-medium" style={{ fontSize: '1.25rem' }}>
-          No activities found
+          {t('activities.emptyTitle')}
         </h4>
         <p style={{ color: 'var(--md-sys-color-on-surface-variant)', maxWidth: '400px' }}>
-          No learning activities match your current search query or filter. Try clearing your filters.
+          {t('activities.emptyDescription')}
         </p>
       </Card>
     )

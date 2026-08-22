@@ -1,6 +1,5 @@
 import React from 'react'
-import { Input } from '../atoms/Input'
-import { Chip } from '../atoms/Chip'
+import { useI18n } from '../../i18n/I18nContext'
 import { Search, Atom, FlaskConical, Award } from 'lucide-react'
 import type { ActivityType } from '../../../shared/types'
 
@@ -19,58 +18,74 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
   onTypeSelect,
   counts
 }) => {
+  const { t } = useI18n()
+
   return (
     <div
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: '1.25rem',
         width: '100%'
       }}
     >
-      <Input
-        label="Search learning activities"
-        placeholder="Filter by title, module, tag or keyword..."
+      <md-outlined-text-field
+        label={t('activities.searchLabel')}
+        placeholder={t('activities.searchPlaceholder')}
         value={searchQuery}
-        onChange={(e) => onSearchChange(e.target.value)}
-        icon={<Search size={18} />}
-      />
-
-      <div
+        onInput={(e: any) => onSearchChange(e.target.value)}
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.65rem',
-          flexWrap: 'wrap'
+          width: '100%',
+          fontFamily: 'var(--font-casual)',
+          '--md-outlined-text-field-container-shape': 'var(--md-shape-lg)',
+          '--md-outlined-text-field-outline-color': 'var(--md-sys-color-outline-variant)',
+          '--md-outlined-text-field-focus-outline-color': 'var(--md-sys-color-primary)',
+          '--md-outlined-text-field-input-text-color': 'var(--md-sys-color-on-surface)'
         }}
       >
-        <Chip
-          label={`All Activities (${counts.all})`}
+        <Search slot="leading-icon" size={18} />
+      </md-outlined-text-field>
+
+      <md-chip-set>
+        <md-filter-chip
+          label={`${t('activities.allCount')} (${counts.all})`}
           selected={selectedType === 'all'}
           onClick={() => onTypeSelect('all')}
         />
-        <Chip
-          label={`Atoms (${counts.atom})`}
-          icon={<Atom size={14} color="var(--activity-atom-color)" />}
+        <md-filter-chip
+          label={`${t('activities.atomsCount')} (${counts.atom})`}
           selected={selectedType === 'atom'}
           onClick={() => onTypeSelect('atom')}
-          color="var(--activity-atom-color)"
-        />
-        <Chip
-          label={`Labs (${counts.lab})`}
-          icon={<FlaskConical size={14} color="var(--activity-lab-color)" />}
+          style={{
+            '--md-filter-chip-selected-container-color': 'var(--activity-atom-bg)',
+            '--md-filter-chip-selected-label-text-color': 'var(--activity-atom-color)'
+          }}
+        >
+          <Atom slot="icon" size={14} color="var(--activity-atom-color)" />
+        </md-filter-chip>
+        <md-filter-chip
+          label={`${t('activities.labsCount')} (${counts.lab})`}
           selected={selectedType === 'lab'}
           onClick={() => onTypeSelect('lab')}
-          color="var(--activity-lab-color)"
-        />
-        <Chip
-          label={`Evaluations (${counts.evaluation})`}
-          icon={<Award size={14} color="var(--activity-eval-color)" />}
+          style={{
+            '--md-filter-chip-selected-container-color': 'var(--activity-lab-bg)',
+            '--md-filter-chip-selected-label-text-color': 'var(--activity-lab-color)'
+          }}
+        >
+          <FlaskConical slot="icon" size={14} color="var(--activity-lab-color)" />
+        </md-filter-chip>
+        <md-filter-chip
+          label={`${t('activities.evaluationsCount')} (${counts.evaluation})`}
           selected={selectedType === 'evaluation'}
           onClick={() => onTypeSelect('evaluation')}
-          color="var(--activity-eval-color)"
-        />
-      </div>
+          style={{
+            '--md-filter-chip-selected-container-color': 'var(--activity-eval-bg)',
+            '--md-filter-chip-selected-label-text-color': 'var(--activity-eval-color)'
+          }}
+        >
+          <Award slot="icon" size={14} color="var(--activity-eval-color)" />
+        </md-filter-chip>
+      </md-chip-set>
     </div>
   )
 }
