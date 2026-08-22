@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react'
 import Tilt from 'react-parallax-tilt'
 import { Sparkles, RotateCw } from 'lucide-react'
 import { Blackhole3D } from './Blackhole3D'
+import { BrandLogo } from './BrandLogo'
+import { useI18n } from '../../i18n/I18nContext'
 
 export type PlayingCardSize = 'nano' | 'medium' | 'full'
 export type HoloEffect = 'none' | 'solarized' | 'holo' | 'cosmic'
@@ -25,8 +27,8 @@ const SIZE_CONFIGS = {
   nano: {
     width: '120px',
     height: '168px',
-    borderRadius: '10px',
-    borderWidth: '2px',
+    borderRadius: '12px',
+    borderWidth: '1.5px',
     padding: '0.4rem',
     iconSize: 16
   },
@@ -34,7 +36,7 @@ const SIZE_CONFIGS = {
     width: '280px',
     height: '392px',
     borderRadius: '16px',
-    borderWidth: '2.5px',
+    borderWidth: '1.5px',
     padding: '0.85rem',
     iconSize: 22
   },
@@ -42,7 +44,7 @@ const SIZE_CONFIGS = {
     width: '380px',
     height: '532px',
     borderRadius: '20px',
-    borderWidth: '3px',
+    borderWidth: '1.5px',
     padding: '1.25rem',
     iconSize: 28
   }
@@ -62,7 +64,6 @@ export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size })
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#00141a',
         overflow: 'hidden',
         userSelect: 'none'
       }}
@@ -84,7 +85,7 @@ export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size })
         <Blackhole3D size={size} />
       </div>
 
-      {/* Foreground Typography: "Apti" in Milkshake (green) + "Space" in Linear Recursive bold (magenta) */}
+      {/* Foreground Brand Typography */}
       <div
         style={{
           position: 'relative',
@@ -92,40 +93,18 @@ export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size })
           display: 'flex',
           alignItems: 'baseline',
           justifyContent: 'center',
-          gap: size === 'nano' ? '0.15rem' : '0.4rem',
           zIndex: 5,
           transform: `scale(${scale})`,
           transformOrigin: 'center center',
           pointerEvents: 'none'
         }}
       >
-        <span
+        <BrandLogo
+          size={size === 'nano' ? 'sm' : 'lg'}
           style={{
-            fontFamily: 'var(--font-milkshake)',
-            fontSize: size === 'nano' ? '1.35rem' : size === 'medium' ? '2.2rem' : '2.95rem',
-            color: 'var(--solarized-green)',
-            textShadow: '0 0 20px rgba(133, 153, 0, 0.8), 0 0 35px rgba(133, 153, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.95)',
-            letterSpacing: '0.02em',
-            display: 'inline-block'
+            filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95))'
           }}
-        >
-          Apti
-        </span>
-        <span
-          style={{
-            fontFamily: 'var(--font-casual)',
-            fontVariationSettings: "'CASL' 0, 'CRSV' 0, 'MONO' 0, 'wght' 900",
-            fontWeight: 900,
-            fontSize: size === 'nano' ? '1.2rem' : size === 'medium' ? '2rem' : '2.7rem',
-            color: 'var(--solarized-magenta)',
-            textShadow: '0 0 20px rgba(211, 54, 130, 0.8), 0 0 35px rgba(211, 54, 130, 0.4), 0 2px 4px rgba(0, 0, 0, 0.95)',
-            letterSpacing: '-0.02em',
-            textTransform: 'none',
-            display: 'inline-block'
-          }}
-        >
-          Space
-        </span>
+        />
       </div>
     </div>
   )
@@ -144,6 +123,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   className = '',
   style
 }) => {
+  const { t } = useI18n()
   const [internalFlipped, setInternalFlipped] = useState(false)
   const isFlipped = controlledFlipped !== undefined ? controlledFlipped : internalFlipped
   const sizeConfig = SIZE_CONFIGS[size]
@@ -157,10 +137,13 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     onFlip?.(next)
   }
 
-  // Explicit wheel handler ensuring wheel events directly scroll the front face
+  // Explicit smooth momentum wheel handler
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (frontScrollRef.current) {
-      frontScrollRef.current.scrollTop += e.deltaY
+      frontScrollRef.current.scrollBy({
+        top: e.deltaY * 0.9,
+        behavior: 'smooth'
+      })
     }
   }
 
@@ -184,7 +167,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           height: `${sizeConfig.iconSize * 2}px`,
           borderRadius: '50%',
           backgroundColor: 'rgba(42, 161, 152, 0.15)',
-          border: '2px solid var(--solarized-cyan)',
+          border: '1.5px solid var(--solarized-cyan)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -205,7 +188,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
               margin: 0
             }}
           >
-            Playing Card Face (Recto)
+            {t('card.placeholderTitle')}
           </h3>
           <p
             style={{
@@ -216,7 +199,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
               lineHeight: 1.5
             }}
           >
-            Solid 3D card stock with standard 5:7 playing card ratio, holographic sheen, and unified layer rotation.
+            {t('card.placeholderDesc')}
           </p>
         </div>
       )}
@@ -244,10 +227,10 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           borderRadius: sizeConfig.borderRadius,
           background:
             holoEffect === 'solarized'
-              ? 'linear-gradient(135deg, rgba(42, 161, 152, 0.16) 0%, rgba(38, 139, 210, 0.1) 30%, rgba(211, 54, 130, 0.14) 70%, rgba(181, 137, 0, 0.15) 100%)'
+              ? 'linear-gradient(135deg, rgba(42, 161, 152, 0.14) 0%, rgba(38, 139, 210, 0.08) 30%, rgba(211, 54, 130, 0.12) 70%, rgba(181, 137, 0, 0.12) 100%)'
               : holoEffect === 'holo'
-              ? 'linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.22) 30%, rgba(42,161,152,0.25) 50%, rgba(211,54,130,0.25) 70%, transparent 100%)'
-              : 'linear-gradient(140deg, rgba(255,255,255,0.18) 0%, transparent 40%, rgba(255,255,255,0.1) 100%)',
+              ? 'linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.18) 30%, rgba(42,161,152,0.2) 50%, rgba(211,54,130,0.2) 70%, transparent 100%)'
+              : 'linear-gradient(140deg, rgba(255,255,255,0.15) 0%, transparent 40%, rgba(255,255,255,0.08) 100%)',
           mixBlendMode: 'overlay',
           zIndex: 3
         }}
@@ -255,7 +238,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     )
   }
 
-  // Individual Card Face (Opaque Physical Slab with Inner Margin & Border)
+  // Individual Card Face (Clean Physical Slab with a Single Crisp Outer Border)
   const renderFace = (content: React.ReactNode, isBack: boolean) => (
     <div
       onWheel={!isBack ? handleWheel : undefined}
@@ -266,22 +249,12 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         width: '100%',
         height: '100%',
         borderRadius: sizeConfig.borderRadius,
-        // Solid opaque card backgrounds
-        backgroundColor: isBack ? '#00141a' : 'var(--solarized-base03)',
-        backgroundImage: isBack
-          ? `
-            radial-gradient(circle at 50% 50%, rgba(211, 54, 130, 0.18) 0%, rgba(0, 43, 54, 0.95) 75%),
-            repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 12px)
-          `
-          : `
-            radial-gradient(circle at 20% 20%, rgba(42, 161, 152, 0.15) 0%, transparent 60%),
-            radial-gradient(circle at 80% 80%, rgba(38, 139, 210, 0.12) 0%, transparent 60%)
-          `,
-        border: `${sizeConfig.borderWidth} solid ${isBack ? 'rgba(211, 54, 130, 0.45)' : 'rgba(42, 161, 152, 0.4)'}`,
+        // Solid opaque card backgrounds without nested inner borders
+        backgroundColor: isBack ? 'var(--md-sys-color-surface-container-lowest)' : 'var(--solarized-base03)',
+        border: `${sizeConfig.borderWidth} solid ${isBack ? 'rgba(211, 54, 130, 0.5)' : 'rgba(42, 161, 152, 0.5)'}`,
         boxShadow: `
-          0 16px 36px rgba(0, 0, 0, 0.5),
-          0 0 24px ${isBack ? 'rgba(211, 54, 130, 0.25)' : 'rgba(42, 161, 152, 0.2)'},
-          inset 0 0 24px rgba(0, 0, 0, 0.6)
+          0 12px 32px rgba(0, 0, 0, 0.55),
+          0 0 20px ${isBack ? 'rgba(211, 54, 130, 0.2)' : 'rgba(42, 161, 152, 0.18)'}
         `,
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
@@ -292,21 +265,6 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         overflow: 'hidden'
       }}
     >
-      {/* Outer Card Margin Frame / Filigree Border */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '6px',
-          left: '6px',
-          right: '6px',
-          bottom: '6px',
-          borderRadius: `calc(${sizeConfig.borderRadius} - 4px)`,
-          border: `1px solid ${isBack ? 'rgba(211, 54, 130, 0.35)' : 'rgba(42, 161, 152, 0.3)'}`,
-          pointerEvents: 'none',
-          zIndex: 2
-        }}
-      />
-
       {/* Holographic Shimmer */}
       {renderHoloLayer()}
 
@@ -316,8 +274,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           type="button"
           onClick={handleFlip}
           className="spring-tactile"
-          title="Flip Card (Recto / Verso)"
-          aria-label="Flip Card"
+          title={t('card.flipTooltip')}
+          aria-label={t('card.flipAria')}
           style={{
             position: 'absolute',
             top: '0.85rem',
@@ -326,8 +284,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             background: isBack ? 'rgba(211, 54, 130, 0.25)' : 'rgba(42, 161, 152, 0.25)',
             border: `1px solid ${isBack ? 'var(--solarized-magenta)' : 'var(--solarized-cyan)'}`,
             borderRadius: 'var(--md-shape-full)',
-            width: '34px',
-            height: '34px',
+            width: '32px',
+            height: '32px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -337,31 +295,37 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             backdropFilter: 'blur(8px)'
           }}
         >
-          <RotateCw size={16} />
+          <RotateCw size={15} />
         </button>
       )}
 
-      {/* Scrollable Content Viewport */}
-      <div
-        ref={!isBack ? frontScrollRef : undefined}
-        className="card-scroll-viewport"
-        style={{
-          flex: '1 1 0%',
-          minHeight: 0,
-          height: '100%',
-          padding: sizeConfig.padding,
-          overflowY: 'auto',
-          overflowX: 'hidden',
-          position: 'relative',
-          zIndex: 4,
-          scrollbarWidth: 'thin',
-          scrollbarColor: 'rgba(42, 161, 152, 0.5) transparent',
-          WebkitOverflowScrolling: 'touch',
-          overscrollBehavior: 'contain'
-        }}
-      >
-        {content}
-      </div>
+      {/* Content Viewport */}
+      {isBack ? (
+        <div style={{ width: '100%', height: '100%', position: 'relative', zIndex: 4 }}>
+          {content}
+        </div>
+      ) : (
+        <div
+          ref={frontScrollRef}
+          className="card-scroll-viewport"
+          style={{
+            flex: '1 1 0%',
+            minHeight: 0,
+            height: '100%',
+            padding: sizeConfig.padding,
+            overflowY: 'auto',
+            overflowX: 'hidden',
+            position: 'relative',
+            zIndex: 4,
+            scrollbarWidth: 'thin',
+            scrollbarColor: 'rgba(42, 161, 152, 0.5) transparent',
+            WebkitOverflowScrolling: 'touch',
+            overscrollBehavior: 'contain'
+          }}
+        >
+          {content}
+        </div>
+      )}
     </div>
   )
 

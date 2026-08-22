@@ -19,8 +19,8 @@ export const Card: React.FC<CardProps> = ({
       case 'acrylic':
         return {
           backgroundColor: 'var(--caelestia-glass-bg)',
-          backdropFilter: 'var(--caelestia-glass-blur)',
-          WebkitBackdropFilter: 'var(--caelestia-glass-blur)',
+          backdropFilter: 'var(--caelestia-blur)',
+          WebkitBackdropFilter: 'var(--caelestia-blur)',
           border: '1px solid var(--caelestia-glass-border)',
           boxShadow: 'var(--caelestia-shadow)'
         }

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronDown, Check, Building2, Plus, X, ArrowLeft, Layers } from 'lucide-react'
+import { ChevronDown, Check, Building2, Plus, X } from 'lucide-react'
+import { useI18n } from '../../i18n/I18nContext'
+import { useBridgeQuery } from '../../context/BridgeContext'
 
 export interface SchoolData {
   id: string
@@ -73,6 +75,10 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
   className = '',
   style
 }) => {
+  const { t } = useI18n()
+  const { data: remoteSchools } = useBridgeQuery<SchoolData[]>('/api/bridge/schools')
+  const schoolsList = remoteSchools && remoteSchools.length > 0 ? remoteSchools : AVAILABLE_SCHOOLS
+
   const [isOpen, setIsOpen] = useState(false)
   const [activeTabSchoolId, setActiveTabSchoolId] = useState<string | null>(null)
 
@@ -107,8 +113,9 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(0, 20, 26, 0.82)',
-          backdropFilter: 'blur(10px)',
+          backgroundColor: 'var(--caelestia-modal-backdrop)',
+          backdropFilter: 'var(--caelestia-blur)',
+          WebkitBackdropFilter: 'var(--caelestia-blur)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -127,7 +134,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
             border: '1.5px solid var(--caelestia-glass-border)',
             borderRadius: 'var(--md-shape-xl)',
             padding: '1.5rem',
-            boxShadow: '0 24px 64px rgba(0,0,0,0.7), 0 0 35px rgba(42, 161, 152, 0.25)',
+            boxShadow: 'var(--caelestia-shadow), 0 0 35px rgba(42, 161, 152, 0.25)',
             display: 'flex',
             flexDirection: 'column',
             gap: '1.25rem',
@@ -148,7 +155,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                     color: 'var(--md-sys-color-on-surface)'
                   }}
                 >
-                  Manage Schools &amp; Cohorts
+                  {t('schools.manageTitle')}
                 </h3>
                 <p
                   style={{
@@ -157,7 +164,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                     color: 'var(--md-sys-color-on-surface-variant)'
                   }}
                 >
-                  You can affiliate with multiple schools and join multiple cohorts.
+                  {t('schools.manageDescription')}
                 </p>
               </div>
             </div>
@@ -166,6 +173,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
               type="button"
               onClick={() => setIsOpen(false)}
               className="spring-tactile"
+              aria-label={t('common.close')}
               style={{
                 background: 'none',
                 border: 'none',
@@ -182,7 +190,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
 
           {/* School Selection List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            {AVAILABLE_SCHOOLS.map((school) => {
+            {schoolsList.map((school) => {
               const isSchoolSelected = selectedSchools.some((s) => s.id === school.id)
               const selectedCids = selectedCohorts[school.id] || []
 
@@ -263,7 +271,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                         backgroundColor: isSchoolSelected
                           ? 'var(--solarized-cyan)'
                           : 'var(--md-sys-color-surface-container-highest)',
-                        color: isSchoolSelected ? '#002b36' : 'var(--md-sys-color-on-surface-variant)',
+                        color: isSchoolSelected ? 'var(--solarized-base03)' : 'var(--md-sys-color-on-surface-variant)',
                         fontSize: '0.75rem',
                         fontWeight: 800,
                         fontFamily: 'var(--font-casual)',
@@ -275,10 +283,10 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                       {isSchoolSelected ? (
                         <>
                           <Check size={13} strokeWidth={3} />
-                          <span>Enrolled</span>
+                          <span>{t('schools.enrolled')}</span>
                         </>
                       ) : (
-                        <span>Join</span>
+                        <span>{t('schools.join')}</span>
                       )}
                     </div>
                   </div>
@@ -305,7 +313,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                           color: 'var(--solarized-yellow)'
                         }}
                       >
-                        Select Cohort(s) for {school.shortName}:
+                        {t('schools.selectCohortsFor').replace('{school}', school.shortName)}
                       </span>
 
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -346,7 +354,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                                   borderRadius: '3px',
                                   border: isChecked ? 'none' : '1.5px solid var(--md-sys-color-outline)',
                                   backgroundColor: isChecked ? 'var(--solarized-yellow)' : 'transparent',
-                                  color: '#002b36',
+                                  color: 'var(--solarized-base03)',
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'center'
@@ -379,7 +387,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                 padding: '0.6rem 1.5rem',
                 borderRadius: 'var(--md-shape-full)',
                 backgroundColor: 'var(--solarized-green)',
-                color: '#002b36',
+                color: 'var(--solarized-base03)',
                 border: 'none',
                 fontWeight: 800,
                 fontSize: '0.875rem',
@@ -389,7 +397,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
               }}
             >
               <Check size={16} strokeWidth={2.5} />
-              <span>Apply Affiliations</span>
+              <span>{t('schools.apply')}</span>
             </button>
           </div>
         </div>
@@ -405,14 +413,14 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
         {selectedSchools.map((school) => {
           const cohortsForSchool = (selectedCohorts[school.id] || [])
             .map((cid) => school.cohorts.find((c) => c.id === cid))
-            .filter(Boolean)
+            .filter((c): c is { id: string; name: string } => Boolean(c))
 
           return (
             <div
               key={school.id}
               onClick={() => setIsOpen(true)}
               className="spring-tactile"
-              title="Click to edit cohorts or schools"
+              title={t('schools.editTooltip')}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -424,7 +432,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                 color: 'var(--md-sys-color-on-surface)',
                 cursor: 'pointer',
                 boxShadow: '0 0 12px rgba(42, 161, 152, 0.2)',
-                backdropFilter: 'blur(8px)'
+                backdropFilter: 'var(--caelestia-blur)'
               }}
             >
               {/* School Logo with Fallback */}
@@ -459,7 +467,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
 
               {cohortsForSchool.length > 0 ? (
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexWrap: 'wrap' }}>
-                  {cohortsForSchool.map((cohort: any) => (
+                  {cohortsForSchool.map((cohort) => (
                     <span
                       key={cohort.id}
                       style={{
@@ -485,7 +493,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                     fontStyle: 'italic'
                   }}
                 >
-                  No cohort selected
+                  {t('schools.noCohortSelected')}
                 </span>
               )}
 
@@ -497,7 +505,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                   onRemoveSchool(school.id)
                 }}
                 className="spring-tactile"
-                title={`Remove ${school.name}`}
+                title={t('schools.removeSchool').replace('{name}', school.name)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -522,7 +530,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           type="button"
           onClick={() => setIsOpen(true)}
           className="spring-tactile"
-          title="Select Schools & Cohorts"
+          title={t('schools.selectSchoolsAndCohorts')}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -539,7 +547,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           }}
         >
           <Plus size={14} />
-          <span>{selectedSchools.length === 0 ? 'Select School > Cohort(s)' : 'Add School'}</span>
+          <span>{selectedSchools.length === 0 ? t('schools.selectSchoolFirst') : t('schools.addSchool')}</span>
           <ChevronDown size={13} style={{ opacity: 0.8 }} />
         </button>
       </div>

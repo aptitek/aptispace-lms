@@ -20,32 +20,32 @@ export const Ribbon: React.FC<RibbonProps> = ({
       case 'cyan':
         return {
           bg: 'linear-gradient(135deg, rgba(42, 161, 152, 0.95), rgba(38, 139, 210, 0.95))',
-          color: '#002b36',
+          color: 'var(--solarized-base03)',
           glow: '0 0 14px rgba(42, 161, 152, 0.5)'
         }
       case 'blue':
         return {
           bg: 'linear-gradient(135deg, rgba(38, 139, 210, 0.95), rgba(108, 113, 196, 0.95))',
-          color: '#ffffff',
+          color: 'var(--solarized-base3)',
           glow: '0 0 14px rgba(38, 139, 210, 0.5)'
         }
       case 'yellow':
         return {
           bg: 'linear-gradient(135deg, rgba(181, 137, 0, 0.95), rgba(203, 75, 22, 0.95))',
-          color: '#002b36',
+          color: 'var(--solarized-base03)',
           glow: '0 0 14px rgba(181, 137, 0, 0.5)'
         }
       case 'violet':
         return {
           bg: 'linear-gradient(135deg, rgba(108, 113, 196, 0.95), rgba(211, 54, 130, 0.95))',
-          color: '#ffffff',
+          color: 'var(--solarized-base3)',
           glow: '0 0 14px rgba(108, 113, 196, 0.5)'
         }
       case 'pink':
       default:
         return {
           bg: 'linear-gradient(135deg, rgba(225, 48, 133, 0.92), rgba(211, 54, 130, 0.95))',
-          color: '#ffffff',
+          color: 'var(--solarized-base3)',
           glow: '0 0 16px rgba(211, 54, 130, 0.6)'
         }
     }

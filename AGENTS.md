@@ -6,12 +6,15 @@
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18+ with TypeScript |
+| Frontend | React 18+ with TypeScript, Vite |
 | Backend | Cloudflare Workers with Hono framework |
 | Database | Cloudflare D1 (SQLite) via Drizzle ORM |
 | Storage | Cloudflare R2 (object storage) |
 | Cache / KV | Cloudflare KV |
+| Styling / Tokens | Material 3 Design Tokens (CSS Custom Properties), `@material/web` |
 | Design System | Atomic Design (atoms → molecules → organisms → templates → pages) |
+| Localization | Custom React i18n Context (`src/client/i18n`) |
+| Testing | Vitest (`tests/`) |
 
 ## Core Principles
 
@@ -23,33 +26,25 @@ All code in this project must follow these principles:
 - **SRP** — Single Responsibility. Each module, component, and function should do one thing well.
 - **SOLID** — Follow SOLID principles for maintainable, extensible code.
 
-## Skill Collection
+## Mandatory Skill-First Execution
 
-This workspace has **80 curated development skills** registered via `.agents/skills.json`. They cover:
+This workspace contains **curated development skills** across 10 distinct domains registered via `.agents/skills.json`.
 
-| Domain | Skills |
-|---|---|
-| Software Principles | Clean code, TDD, refactoring, code review, simplification |
-| Atomic Design System | Design systems, tokens, Radix UI, shadcn, visual quality |
-| React | Functional patterns, fp-ts, optimistic UI, data contracts |
-| TypeScript | fp-ts, scaffolding, MCP tools, Vitest, Drizzle ORM |
-| Web Frontend | Accessibility, SEO, Lighthouse, i18n, observability |
-| Cloudflare | Workers, security audit, Hono framework |
-| Testing | E2E (Playwright, Cypress), Jest, Vitest, quality analysis |
-| Architecture | ADRs, API design, DDD tactical patterns |
-| Auth & Database | Auth patterns, Clerk, Supabase, Neon, Drizzle migrations |
-| LMS Specific | Moodle API, lesson generation, i18n for learners |
+**Before writing code, refactoring, or planning changes:**
+1. Consult the **Skill Routing Matrix** in [guideline.md](./guideline.md).
+2. Activate the relevant skills for the task domain (e.g., `clean-code-guard`, `design-system`, `vitest-skill`, `hono`, `drizzle-orm-expert`, `lesson-generator`).
+3. Include the **`[Pre-Execution Check]`** block in your output.
 
-**Before writing code**, check if a relevant skill exists for the task at hand. Read its `SKILL.md` to follow established patterns and best practices.
-
-See the full skill inventory: [skills/lms-cloudflare-stack/README.md](./skills/lms-cloudflare-stack/README.md)
+Full Skill Inventory: [skills/lms-cloudflare-stack/README.md](./skills/lms-cloudflare-stack/README.md)  
+Comprehensive Engineering Guidelines: [guideline.md](./guideline.md)
 
 ## Conventions
 
-- **Component structure**: Follow Atomic Design — atoms, molecules, organisms, templates, pages.
+- **Component structure**: Follow Atomic Design — `atoms`, `material`, `molecules`, `organisms`, `templates`, `pages`.
+- **Design tokens**: Use Material 3 CSS variables (`var(--md-sys-color-...)`). Zero hardcoded hex colors or inline `style=` attributes.
 - **State management**: Prefer React hooks and context; escalate to external state only when justified.
-- **API layer**: Use Hono on Cloudflare Workers. Define typed API contracts between frontend and backend.
-- **Database**: Define schemas with Drizzle ORM. Use migrations for all schema changes.
-- **Testing**: Unit tests with Vitest, E2E with Playwright. Aim for meaningful coverage, not 100%.
+- **API layer**: Use Hono on Cloudflare Workers. Define typed API contracts between frontend and backend in `src/shared/`.
+- **Database**: Define schemas in `src/server/db/schema.ts` with Drizzle ORM (`drizzle-orm/sqlite-core`). Use migrations for all schema changes.
+- **Testing**: Unit & integration tests with Vitest. Run `npm run test` and `npm run lint`.
 - **Accessibility**: All UI must meet WCAG 2.1 AA. Use semantic HTML and ARIA where needed.
-- **Error handling**: Use `fp-ts` Option/Either patterns for type-safe error handling where appropriate.
+- **Localization**: No hardcoded text. All user strings must use `useI18n()` and `src/client/i18n/translations.ts`.

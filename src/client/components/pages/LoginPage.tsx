@@ -4,6 +4,7 @@ import { Ribbon } from '../atoms/Ribbon'
 import { AntigravityBackground } from '../atoms/AntigravityBackground'
 import { ThemeToggle } from '../molecules/ThemeToggle'
 import { LanguageToggle } from '../molecules/LanguageToggle'
+import { Footer } from '../molecules/Footer'
 import { useAuth } from '../../context/AuthContext'
 import { useI18n } from '../../i18n/I18nContext'
 import { AlertCircle } from 'lucide-react'
@@ -97,13 +98,13 @@ export const LoginPage: React.FC = () => {
           }}
         >
           {/* Pink Alpha Ribbon in Corner */}
-          <Ribbon text="ALPHA" variant="pink" position="top-right" />
+          <Ribbon text={t('common.alpha')} variant="pink" position="top-right" />
 
           {/* AptiSpace Brand Logo */}
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
             <img
               src="/aptispace-logo.svg"
-              alt="AptiSpace Logo"
+              alt={t('auth.signInTitle')}
               style={{
                 height: '68px',
                 maxWidth: '100%',
@@ -170,52 +171,7 @@ export const LoginPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Made by aptitek.io • Copyright 2026 */}
-      <footer
-        style={{
-          marginTop: '2.5rem',
-          textAlign: 'center',
-          color: 'var(--md-sys-color-on-surface-variant)',
-          fontSize: '0.85rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.5rem',
-          flexWrap: 'wrap'
-        }}
-      >
-        <a
-          href="https://aptitek.io"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="spring-tactile"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            color: 'var(--md-sys-color-on-surface-variant)',
-            textDecoration: 'none',
-            padding: '0.4rem 0.85rem',
-            borderRadius: 'var(--md-shape-full)',
-            backgroundColor: 'var(--md-sys-color-surface-container-low)',
-            border: '1px solid var(--md-sys-color-outline-variant)'
-          }}
-        >
-          <span>{t('footer.madeBy')}</span>
-          <img
-            src="/aptitek-logo.svg"
-            alt="aptitek.io"
-            style={{
-              height: '17px',
-              display: 'inline-block',
-              verticalAlign: 'middle'
-            }}
-          />
-        </a>
-        <span className="m3-mono" style={{ opacity: 0.8 }}>
-          {t('footer.copyright')}
-        </span>
-      </footer>
+      <Footer style={{ marginTop: '2.5rem' }} />
     </div>
   )
 }

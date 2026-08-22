@@ -3,15 +3,15 @@ import { useI18n } from '../../i18n/I18nContext'
 import { Languages } from 'lucide-react'
 
 export const LanguageToggle: React.FC = () => {
-  const { locale, toggleLocale } = useI18n()
+  const { locale, toggleLocale, t } = useI18n()
 
   return (
     <button
       type="button"
       onClick={toggleLocale}
       className="spring-tactile"
-      aria-label={`Change language, current is ${locale.toUpperCase()}`}
-      title={locale === 'fr' ? 'Switch to English' : 'Passer en Français'}
+      aria-label={t('theme.languageAria')}
+      title={locale === 'fr' ? t('theme.switchToEnglish') : t('theme.switchToFrench')}
       style={{
         display: 'inline-flex',
         alignItems: 'center',

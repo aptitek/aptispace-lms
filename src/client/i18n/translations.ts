@@ -14,11 +14,15 @@ export const en = {
     admin: 'Admin',
     student: 'Student',
     instructor: 'Instructor',
-    legacy: 'Legacy'
+    legacy: 'Legacy',
+    alpha: 'ALPHA'
   },
   theme: {
     light: 'Light mode',
-    dark: 'Dark mode'
+    dark: 'Dark mode',
+    switchToEnglish: 'Switch to English',
+    switchToFrench: 'Passer en Français',
+    languageAria: 'Change language, current is English'
   },
   auth: {
     signInTitle: 'AptiSpace',
@@ -29,54 +33,81 @@ export const en = {
     adminNotice: 'GitHub user @aptitek receives Admin role by default.',
     loginFailed: 'Login failed. Please check your credentials.'
   },
-  navbar: {
-    activities: 'Activities Hub',
-    catalog: 'Catalogs & Modules',
-    planning: 'Planning & Séances',
-    students: 'Students & Cohorts'
+  onboarding: {
+    cadetPassport: 'CADET PASSPORT',
+    firstName: 'First Name',
+    firstNamePlaceholder: 'First name',
+    familyName: 'Family Name',
+    familyNamePlaceholder: 'FAMILY NAME',
+    affiliationCohorts: 'Affiliation & Cohorts',
+    emailSuffix: 'Email',
+    clickToEdit: 'Click to edit',
+    usernamePlaceholder: 'username',
+    emptySchoolPrompt: 'Select school(s) above to configure institutional email(s)',
+    passportComplete: 'Passport Complete',
+    fillAllFields: 'Fill all fields',
+    nextStepAria: 'Next Step',
+    completeButtonTitle: 'Complete Onboarding & Enter AptiSpace',
+    ready: 'Ready',
+    next: 'Next'
   },
-  activities: {
-    heroBadge: 'M3 Motion • Container Transform • Shared Axis',
-    heroTitlePrefix: 'Central',
-    heroTitleHighlight: 'Activities Hub',
-    heroDescription: 'Explore atoms (theory), labs (hands-on workshops), and evaluations unified in one pedagogical catalog with physics-based spring animations.',
-    searchPlaceholder: 'Filter by title, module, tag or keyword...',
-    searchLabel: 'Search learning activities',
-    allCount: 'All Activities',
-    atomsCount: 'Atoms',
-    labsCount: 'Labs',
-    evaluationsCount: 'Evaluations',
-    emptyTitle: 'No activities found',
-    emptyDescription: 'No learning activities match your current search query or filter. Try clearing your filters.',
-    simulateReload: 'Simulate Skeleton Reload',
-    openSourceFile: 'Open Source File',
-    attachToSeance: 'Attach to Séance',
-    tabs: {
-      content: 'Content (MD/QMD)',
-      rubric: 'Grading Rubric',
-      planning: 'Séances',
-      submissions: 'Submissions'
-    }
+  schools: {
+    manageTitle: 'Manage Schools & Cohorts',
+    manageDescription: 'You can affiliate with multiple schools and join multiple cohorts.',
+    enrolled: 'Enrolled',
+    join: 'Join',
+    selectCohortsFor: 'Select Cohort(s) for {school}:',
+    apply: 'Apply Affiliations',
+    editTooltip: 'Click to edit cohorts or schools',
+    noCohortSelected: 'No cohort selected',
+    removeSchool: 'Remove {name}',
+    selectSchoolsAndCohorts: 'Select Schools & Cohorts',
+    selectSchoolFirst: 'Select School > Cohort(s)',
+    addSchool: 'Add School'
   },
-  catalogs: {
-    titlePrefix: 'Course',
-    titleHighlight: 'Catalogs & Modules',
-    viewModules: 'View Modules'
+  avatar: {
+    updatePhoto: 'Update Cadet Photo',
+    tabUpload: 'Upload',
+    tabUrl: 'Image URL',
+    tabClipboard: 'Clipboard',
+    dropzoneTitle: 'Click to browse or drop an image',
+    dropzoneSubtitle: 'Select or drop an image file',
+    uploading: 'Uploading image...',
+    urlPlaceholder: 'https://example.com/avatar.jpg',
+    applyUrl: 'Apply Image URL',
+    clipboardInstructions: 'Copy any image (from web, screenshot, or Figma) and click below or press Ctrl+V.',
+    pasteButton: 'Paste from Clipboard',
+    errorInvalidImage: 'Please select a valid image file.',
+    errorNoImageClipboard: 'No image or image URL found in clipboard.',
+    errorClipboardAccess: 'Could not access clipboard. Please paste an image URL or use file upload.',
+    tooltip: 'Click to change profile picture',
+    alt: 'Cadet Avatar'
   },
-  planning: {
-    titlePrefix: 'Calendar',
-    titleHighlight: 'Planning & Séances',
-    seance: 'Séance',
-    attachedActivities: 'Attached activities'
+  editable: {
+    clickToEdit: 'Click to edit {field}',
+    defaultField: 'field',
+    placeholder: 'Click to edit...',
+    saveTooltip: 'Save changes (Enter)',
+    cancelTooltip: 'Cancel (Esc)'
   },
-  students: {
-    titlePrefix: 'Academic',
-    titleHighlight: 'Students & Cohorts',
-    cohort: 'Cohort'
+  card: {
+    flipTooltip: 'Flip Card (Recto / Verso)',
+    flipAria: 'Flip Card',
+    placeholderTitle: 'Playing Card Face (Recto)',
+    placeholderDesc: 'Solid 3D card stock with standard 5:7 playing card ratio, holographic sheen, and unified layer rotation.'
   },
   footer: {
     madeBy: 'Made by',
     copyright: '• Copyright 2026'
+  },
+  bridge: {
+    synced: 'All changes synced',
+    saving: 'Saving changes...',
+    savedLocally: 'Saved locally',
+    offline: 'Offline mode (changes stored locally)',
+    error: 'Sync error (will retry)',
+    quotaSaved: '{count} requests saved by edge bridge',
+    flushNow: 'Sync now'
   }
 }
 
@@ -96,11 +127,15 @@ export const fr: TranslationSchema = {
     admin: 'Admin',
     student: 'Étudiant',
     instructor: 'Formateur',
-    legacy: 'Hérité'
+    legacy: 'Hérité',
+    alpha: 'ALPHA'
   },
   theme: {
     light: 'Mode clair',
-    dark: 'Mode sombre'
+    dark: 'Mode sombre',
+    switchToEnglish: 'Switch to English',
+    switchToFrench: 'Passer en Français',
+    languageAria: 'Changer de langue, langue actuelle : Français'
   },
   auth: {
     signInTitle: 'AptiSpace',
@@ -111,53 +146,80 @@ export const fr: TranslationSchema = {
     adminNotice: "L'utilisateur GitHub @aptitek reçoit le rôle Admin par défaut.",
     loginFailed: 'Échec de la connexion. Veuillez vérifier vos identifiants.'
   },
-  navbar: {
-    activities: 'Hub Activités',
-    catalog: 'Catalogues & Modules',
-    planning: 'Planning & Séances',
-    students: 'Étudiants & Promotions'
+  onboarding: {
+    cadetPassport: 'PASSEPORT CADET',
+    firstName: 'Prénom',
+    firstNamePlaceholder: 'Prénom',
+    familyName: 'Nom de famille',
+    familyNamePlaceholder: 'NOM DE FAMILLE',
+    affiliationCohorts: 'Affiliation & Promotions',
+    emailSuffix: 'Email',
+    clickToEdit: 'Cliquer pour modifier',
+    usernamePlaceholder: 'identifiant',
+    emptySchoolPrompt: 'Sélectionnez un ou plusieurs établissements pour configurer votre email institutionnel',
+    passportComplete: 'Passeport complet',
+    fillAllFields: 'Remplir tous les champs',
+    nextStepAria: 'Étape suivante',
+    completeButtonTitle: 'Finaliser l’intégration et entrer dans AptiSpace',
+    ready: 'Prêt',
+    next: 'Suivant'
   },
-  activities: {
-    heroBadge: 'M3 Mouvement • Transformation de Conteneur • Axe Partagé',
-    heroTitlePrefix: 'Hub Central des',
-    heroTitleHighlight: 'Activités',
-    heroDescription: 'Explorez les atomes (théorie), labs (ateliers pratiques) et évaluations unifiés au sein d’un même catalogue pédagogique avec animations physiques à ressort.',
-    searchPlaceholder: 'Filtrer par titre, module, tag ou mot-clé...',
-    searchLabel: 'Rechercher une activité pédagogique',
-    allCount: 'Toutes les activités',
-    atomsCount: 'Atomes',
-    labsCount: 'Labs',
-    evaluationsCount: 'Évaluations',
-    emptyTitle: 'Aucune activité trouvée',
-    emptyDescription: 'Aucune activité ne correspond à vos critères de recherche. Essayez de réinitialiser vos filtres.',
-    simulateReload: 'Simuler le chargement squelette',
-    openSourceFile: 'Ouvrir le fichier source',
-    attachToSeance: 'Attacher à une séance',
-    tabs: {
-      content: 'Contenu (MD/QMD)',
-      rubric: 'Grille de notation',
-      planning: 'Séances',
-      submissions: 'Rendus'
-    }
+  schools: {
+    manageTitle: 'Gérer les établissements & promotions',
+    manageDescription: 'Vous pouvez être affilié à plusieurs écoles et rejoindre plusieurs promotions.',
+    enrolled: 'Inscrit',
+    join: 'Rejoindre',
+    selectCohortsFor: 'Sélectionnez la/les promotion(s) pour {school} :',
+    apply: 'Appliquer les affiliations',
+    editTooltip: 'Cliquer pour modifier les écoles ou promotions',
+    noCohortSelected: 'Aucune promotion sélectionnée',
+    removeSchool: 'Retirer {name}',
+    selectSchoolsAndCohorts: 'Sélectionner écoles et promotions',
+    selectSchoolFirst: 'Choisir École > Promotion(s)',
+    addSchool: 'Ajouter une école'
   },
-  catalogs: {
-    titlePrefix: 'Catalogues de',
-    titleHighlight: 'Cours & Modules',
-    viewModules: 'Voir les modules'
+  avatar: {
+    updatePhoto: 'Modifier la photo de profil',
+    tabUpload: 'Téléverser',
+    tabUrl: 'URL de l’image',
+    tabClipboard: 'Presse-papiers',
+    dropzoneTitle: 'Cliquer pour parcourir ou déposer une image',
+    dropzoneSubtitle: 'Sélectionnez ou déposez un fichier image',
+    uploading: 'Téléversement de l’image...',
+    urlPlaceholder: 'https://example.com/avatar.jpg',
+    applyUrl: 'Appliquer l’URL',
+    clipboardInstructions: 'Copiez une image (du web, capture ou Figma) puis cliquez ci-dessous ou faites Ctrl+V.',
+    pasteButton: 'Coller depuis le presse-papiers',
+    errorInvalidImage: 'Veuillez sélectionner un fichier image valide.',
+    errorNoImageClipboard: 'Aucune image ou URL d’image trouvée dans le presse-papiers.',
+    errorClipboardAccess: 'Impossible d’accéder au presse-papiers. Veuillez coller une URL ou téléverser un fichier.',
+    tooltip: 'Cliquer pour modifier la photo de profil',
+    alt: 'Avatar Cadet'
   },
-  planning: {
-    titlePrefix: 'Planning &',
-    titleHighlight: 'Séances de Cours',
-    seance: 'Séance',
-    attachedActivities: 'Activités rattachées'
+  editable: {
+    clickToEdit: 'Cliquer pour modifier {field}',
+    defaultField: 'champ',
+    placeholder: 'Cliquer pour modifier...',
+    saveTooltip: 'Enregistrer (Entrée)',
+    cancelTooltip: 'Annuler (Échap)'
   },
-  students: {
-    titlePrefix: 'Annuaire des',
-    titleHighlight: 'Étudiants & Promotions',
-    cohort: 'Promotion'
+  card: {
+    flipTooltip: 'Retourner la carte (Recto / Verso)',
+    flipAria: 'Retourner la carte',
+    placeholderTitle: 'Face de la carte (Recto)',
+    placeholderDesc: 'Support de carte 3D physique au format standard 5:7, reflets holographiques et rotation unifiée.'
   },
   footer: {
     madeBy: 'Réalisé par',
     copyright: '• Copyright 2026'
+  },
+  bridge: {
+    synced: 'Toutes les modifications sont synchronisées',
+    saving: 'Enregistrement en cours...',
+    savedLocally: 'Enregistré localement',
+    offline: 'Mode hors ligne (modifications conservées localement)',
+    error: 'Erreur de synchronisation (nouvel essai prévu)',
+    quotaSaved: '{count} requêtes économisées par le pont edge',
+    flushNow: 'Synchroniser maintenant'
   }
 }

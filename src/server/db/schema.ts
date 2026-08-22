@@ -8,6 +8,7 @@ import { relations } from 'drizzle-orm'
 export const users = sqliteTable('users', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   email: text('email').notNull().unique(),
+  name: text('name'),
   role: text('role', { enum: ['admin', 'instructor', 'student'] }).notNull().default('student'),
   githubId: text('github_id').unique(),
   legacyPasswordHash: text('legacy_password_hash'),

@@ -1,5 +1,4 @@
 export * from './ThemeToggle'
 export * from './LanguageToggle'
-export * from './ActivityCard'
-export * from './ActivityCardSkeleton'
-export * from './SearchFilterBar'
+export * from './SchoolCohortPill'
+export * from './Footer'

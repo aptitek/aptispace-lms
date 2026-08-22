@@ -6,6 +6,7 @@ interface AuthContextType {
   isLoading: boolean
   loginWithGithub: (username?: string) => Promise<User>
   linkLegacyAccount: (email: string, legacyPass: string, githubUser: string) => Promise<User>
+  updateUser: (partial: Partial<User>) => void
   logout: () => void
 }
 
@@ -26,6 +27,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     setIsLoading(false)
   }, [])
+
+  const updateUser = (partial: Partial<User>) => {
+    setUser((prev) => {
+      if (!prev) return null
+      const updated: User = {
+        ...prev,
+        ...partial,
+        updatedAt: new Date().toISOString()
+      }
+      try {
+        localStorage.setItem('aptispace_auth_user', JSON.stringify(updated))
+      } catch {
+        // storage disabled/quota
+      }
+      return updated
+    })
+  }
 
   const loginWithGithub = async (username: string = 'aptitek'): Promise<User> => {
     setIsLoading(true)
@@ -93,6 +111,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         loginWithGithub,
         linkLegacyAccount,
+        updateUser,
         logout
       }}
     >

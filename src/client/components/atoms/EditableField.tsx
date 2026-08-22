@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Pencil, Check, X } from 'lucide-react'
+import { useI18n } from '../../i18n/I18nContext'
 
 export interface EditableFieldProps {
   value: string
@@ -17,17 +18,19 @@ export const EditableField: React.FC<EditableFieldProps> = ({
   value,
   onSave,
   label,
-  placeholder = 'Click to edit...',
+  placeholder,
   variant = 'body',
   color,
   className = '',
   style,
   readOnly = false
 }) => {
+  const { t } = useI18n()
+  const defaultPlaceholder = placeholder || t('editable.placeholder')
   const [isEditing, setIsEditing] = useState(false)
   const [currentText, setCurrentText] = useState(value)
   const [isHovered, setIsHovered] = useState(false)
-  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | any>(null)
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null)
 
   // Sync internal state when external value changes
   useEffect(() => {
@@ -180,7 +183,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
               e.preventDefault()
               handleCommit()
             }}
-            title="Save changes (Enter)"
+            title={t('editable.saveTooltip')}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -189,7 +192,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
               height: '24px',
               borderRadius: 'var(--md-shape-full)',
               backgroundColor: 'var(--solarized-green)',
-              color: '#002b36',
+              color: 'var(--solarized-base03)',
               border: 'none',
               cursor: 'pointer'
             }}
@@ -202,7 +205,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
               e.preventDefault()
               handleCancel()
             }}
-            title="Cancel (Esc)"
+            title={t('editable.cancelTooltip')}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -223,13 +226,15 @@ export const EditableField: React.FC<EditableFieldProps> = ({
     )
   }
 
+  const editLabel = label || t('editable.defaultField')
+
   return (
     <div
       onClick={() => !readOnly && setIsEditing(true)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`spring-tactile ${className}`}
-      title={readOnly ? undefined : `Click to edit ${label || 'field'}`}
+      title={readOnly ? undefined : t('editable.clickToEdit').replace('{field}', editLabel)}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -251,7 +256,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
           opacity: currentText ? 1 : 0.6
         }}
       >
-        {currentText || placeholder}
+        {currentText || defaultPlaceholder}
       </span>
 
       {!readOnly && isHovered && (

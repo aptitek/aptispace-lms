@@ -1,2 +1,2 @@
-export * from './ActivityHubPage'
 export * from './LoginPage'
+export * from './OnboardingPage'

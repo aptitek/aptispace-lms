@@ -145,6 +145,7 @@ body[data-theme='dark'] {
   --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
   --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
   --caelestia-glass-border: rgba(147, 161, 161, 0.18);
+  --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
   --caelestia-blur: blur(20px) saturate(180%);
   --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
   --caelestia-shadow: 0 16px 36px -8px rgba(0, 20, 26, 0.7);
@@ -196,6 +197,7 @@ body[data-theme='light'] {
   --caelestia-glass-bg: rgba(253, 246, 227, 0.75);
   --caelestia-glass-hover: rgba(238, 232, 213, 0.9);
   --caelestia-glass-border: rgba(88, 110, 117, 0.2);
+  --caelestia-modal-backdrop: rgba(7, 54, 66, 0.75);
   --caelestia-blur: blur(20px) saturate(180%);
   --caelestia-glow: 0 0 24px rgba(38, 139, 210, 0.25);
   --caelestia-shadow: 0 16px 36px -8px rgba(88, 110, 117, 0.25);
@@ -222,4 +224,47 @@ body[data-theme='light'] {
     filter: drop-shadow(0 0 28px rgba(211, 54, 130, 0.7)) drop-shadow(0 0 45px rgba(133, 153, 0, 0.45));
   }
 }
+
+/* =========================================================================
+ * Universal Smooth Momentum Scrolling & Scrollbar Design
+ * ========================================================================= */
+
+html, body {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42, 161, 152, 0.45) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(42, 161, 152, 0.4);
+  border-radius: 9999px;
+  border: 1px solid rgba(42, 161, 152, 0.2);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--solarized-cyan);
+  box-shadow: 0 0 10px rgba(42, 161, 152, 0.6);
+}
+
+.card-scroll-viewport {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
 

@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Camera, Upload, Link as LinkIcon, Clipboard, Check, X, Loader2 } from 'lucide-react'
+import { useI18n } from '../../i18n/I18nContext'
+import type { ApiResponse } from '../../../shared/types'
 
 export interface EditableAvatarProps {
   src: string
@@ -14,10 +16,12 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
   src,
   onSave,
   size = 76,
-  alt = 'Cadet Avatar',
+  alt,
   className = '',
   style
 }) => {
+  const { t } = useI18n()
+  const defaultAlt = alt || t('avatar.alt')
   const [isOpen, setIsOpen] = useState(false)
   const [activeTab, setActiveTab] = useState<'upload' | 'url' | 'clipboard'>('upload')
   const [urlInput, setUrlInput] = useState('')
@@ -34,7 +38,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
   // Upload a File to Cloudflare R2
   const uploadFile = async (file: File) => {
     if (!file.type.startsWith('image/')) {
-      setUploadError('Please select a valid image file.')
+      setUploadError(t('avatar.errorInvalidImage'))
       return
     }
 
@@ -50,7 +54,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
         body: formData
       })
 
-      const json: any = await response.json()
+      const json = (await response.json()) as ApiResponse<{ url: string }>
       if (json.success && json.data?.url) {
         setPreviewSrc(json.data.url)
         onSave(json.data.url)
@@ -108,9 +112,9 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
         return
       }
 
-      setUploadError('No image or image URL found in clipboard.')
+      setUploadError(t('avatar.errorNoImageClipboard'))
     } catch (err) {
-      setUploadError('Could not access clipboard. Please paste an image URL or use file upload.')
+      setUploadError(t('avatar.errorClipboardAccess'))
     } finally {
       setIsUploading(false)
     }
@@ -157,7 +161,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={`spring-tactile ${className}`}
-        title="Click to change profile picture (R2, URL, or Clipboard)"
+        title={t('avatar.tooltip')}
         style={{
           position: 'relative',
           width: `${size}px`,
@@ -172,8 +176,8 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
         {/* Profile Image */}
         <img
           src={previewSrc}
-          alt={alt}
-          onError={() => setPreviewSrc(`https://api.dicebear.com/7.x/bottts/svg?seed=${alt}`)}
+          alt={defaultAlt}
+          onError={() => setPreviewSrc(`https://api.dicebear.com/7.x/bottts/svg?seed=${defaultAlt}`)}
           style={{
             width: '100%',
             height: '100%',
@@ -241,8 +245,9 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 20, 26, 0.8)',
-            backdropFilter: 'blur(10px)',
+            backgroundColor: 'var(--caelestia-modal-backdrop)',
+            backdropFilter: 'var(--caelestia-blur)',
+            WebkitBackdropFilter: 'var(--caelestia-blur)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -260,7 +265,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
               border: '1px solid var(--caelestia-glass-border)',
               borderRadius: 'var(--md-shape-xl)',
               padding: '1.75rem',
-              boxShadow: '0 20px 48px rgba(0,0,0,0.6), 0 0 30px rgba(42, 161, 152, 0.25)',
+              boxShadow: 'var(--caelestia-shadow), 0 0 30px rgba(42, 161, 152, 0.25)',
               display: 'flex',
               flexDirection: 'column',
               gap: '1.25rem'
@@ -279,13 +284,14 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                     color: 'var(--md-sys-color-on-surface)'
                   }}
                 >
-                  Update Cadet Photo
+                  {t('avatar.updatePhoto')}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="spring-tactile"
+                aria-label={t('common.close')}
                 style={{
                   background: 'none',
                   border: 'none',
@@ -306,9 +312,9 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                 style={{
                   padding: '0.6rem 0.85rem',
                   borderRadius: 'var(--md-shape-md)',
-                  backgroundColor: 'rgba(220, 50, 47, 0.15)',
-                  border: '1px solid var(--solarized-red)',
-                  color: 'var(--solarized-red)',
+                  backgroundColor: 'var(--md-sys-color-error-container)',
+                  border: '1px solid var(--md-sys-color-error)',
+                  color: 'var(--md-sys-color-on-error-container)',
                   fontSize: '0.8rem'
                 }}
               >
@@ -329,14 +335,14 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
               }}
             >
               {[
-                { id: 'upload', label: 'Upload R2', icon: Upload },
-                { id: 'url', label: 'Image URL', icon: LinkIcon },
-                { id: 'clipboard', label: 'Clipboard', icon: Clipboard }
+                { id: 'upload', label: t('avatar.tabUpload'), icon: Upload },
+                { id: 'url', label: t('avatar.tabUrl'), icon: LinkIcon },
+                { id: 'clipboard', label: t('avatar.tabClipboard'), icon: Clipboard }
               ].map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setActiveTab(id as any)}
+                  onClick={() => setActiveTab(id as 'upload' | 'url' | 'clipboard')}
                   className="spring-tactile"
                   style={{
                     display: 'flex',
@@ -387,17 +393,17 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                 {isUploading ? (
                   <>
                     <Loader2 size={32} color="var(--solarized-cyan)" className="animate-spin" />
-                    <span style={{ fontSize: '0.85rem', color: 'var(--solarized-cyan)' }}>Uploading to R2...</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--solarized-cyan)' }}>{t('avatar.uploading')}</span>
                   </>
                 ) : (
                   <>
                     <Upload size={32} color="var(--solarized-cyan)" />
                     <div>
                       <p style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem', color: 'var(--md-sys-color-on-surface)' }}>
-                        Click to browse or drop an image
+                        {t('avatar.dropzoneTitle')}
                       </p>
                       <p style={{ margin: '0.25rem 0 0', fontSize: '0.75rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
-                        Stores directly in Cloudflare R2 Object Storage
+                        {t('avatar.dropzoneSubtitle')}
                       </p>
                     </div>
                   </>
@@ -410,7 +416,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                 <input
                   type="url"
-                  placeholder="https://example.com/avatar.jpg"
+                  placeholder={t('avatar.urlPlaceholder')}
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
                   style={{
@@ -447,7 +453,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   }}
                 >
                   <Check size={16} />
-                  <span>Apply Image URL</span>
+                  <span>{t('avatar.applyUrl')}</span>
                 </button>
               </div>
             )}
@@ -456,7 +462,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             {activeTab === 'clipboard' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'center' }}>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--md-sys-color-on-surface-variant)', lineHeight: 1.5 }}>
-                  Copy any image (from web, screenshot, or Figma) and click below or press <kbd style={{ padding: '0.15rem 0.4rem', borderRadius: '4px', background: 'rgba(255,255,255,0.1)' }}>Ctrl+V</kbd>.
+                  {t('avatar.clipboardInstructions')}
                 </p>
                 <button
                   type="button"
@@ -471,7 +477,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                     padding: '0.75rem 1.25rem',
                     borderRadius: 'var(--md-shape-full)',
                     backgroundColor: 'var(--solarized-magenta)',
-                    color: '#ffffff',
+                    color: 'var(--solarized-base3)',
                     border: 'none',
                     fontWeight: 700,
                     fontFamily: 'var(--font-casual)',
@@ -480,7 +486,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   }}
                 >
                   {isUploading ? <Loader2 size={16} className="animate-spin" /> : <Clipboard size={16} />}
-                  <span>Paste from Clipboard</span>
+                  <span>{t('avatar.pasteButton')}</span>
                 </button>
               </div>
             )}
