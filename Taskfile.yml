@@ -1,0 +1,87 @@
+version: '3'
+
+vars:
+  DIST_DIR: dist
+  WRANGLER_DIR: .wrangler
+
+tasks:
+  default:
+    desc: List all available tasks
+    cmds:
+      - task --list
+
+  install:
+    desc: Install project dependencies
+    cmds:
+      - npm install
+
+  dev:
+    desc: Run local development server (Vite + Hono API + React)
+    cmds:
+      - npm run dev
+
+  build:
+    desc: Build both frontend and backend for production
+    cmds:
+      - npm run build
+
+  build:client:
+    desc: Build frontend React client assets
+    cmds:
+      - npm run build:client
+
+  build:server:
+    desc: Build Cloudflare Worker backend
+    cmds:
+      - npm run build:server
+
+  lint:
+    desc: Run TypeScript type checking
+    cmds:
+      - npm run lint
+
+  test:
+    desc: Run test suite with Vitest
+    cmds:
+      - npm run test
+
+  test:watch:
+    desc: Run tests in watch mode
+    cmds:
+      - npm run test:watch
+
+  test:coverage:
+    desc: Run tests with coverage reporting
+    cmds:
+      - npm run test:coverage
+
+  migrate:generate:
+    desc: Generate Drizzle migration files from database schema
+    cmds:
+      - npm run db:generate
+
+  migrate:local:
+    desc: Apply D1 migrations to local development database
+    cmds:
+      - npm run db:migrate:local
+
+  migrate:remote:
+    desc: Apply D1 migrations to remote Cloudflare database
+    cmds:
+      - npm run db:migrate:remote
+
+  db:studio:
+    desc: Open Drizzle Studio for database inspection
+    cmds:
+      - npm run db:studio
+
+  preview:
+    desc: Preview production build locally with Wrangler
+    deps: [build:client]
+    cmds:
+      - npm run preview
+
+  clean:
+    desc: Clean build artifacts and temporary caches
+    cmds:
+      - rm -rf {{.DIST_DIR}} {{.WRANGLER_DIR}} node_modules/.vite .cache

@@ -1,0 +1,287 @@
+@import './styles/tokens.css';
+
+/* =========================================================================
+ * Base & Reset
+ * ========================================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark light;
+}
+
+body {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--md-duration-medium) var(--md-sys-motion-easing-standard),
+              color var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+/* =========================================================================
+ * M3 Expressive Typography Styles with Recursive
+ * ========================================================================= */
+
+.m3-display-large {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual-expressive);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.m3-display-medium {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual-expressive);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.m3-headline-large {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.m3-headline-medium {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.m3-title-medium {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.m3-body-large {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.m3-body-medium {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.m3-label-large {
+  font-family: var(--font-casual);
+  font-variation-settings: var(--font-style-casual);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.m3-mono {
+  font-family: var(--font-mono);
+  font-variation-settings: var(--font-style-mono);
+}
+
+/* =========================================================================
+ * Caelestia Hyprland Acrylic & Glass Utilities
+ * ========================================================================= */
+
+.caelestia-acrylic {
+  background: var(--caelestia-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  border: 1px solid var(--caelestia-glass-border);
+  box-shadow: var(--caelestia-shadow);
+}
+
+.caelestia-acrylic-interactive {
+  background: var(--caelestia-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  border: 1px solid var(--caelestia-glass-border);
+  box-shadow: var(--caelestia-shadow);
+  transition: transform var(--md-duration-medium) var(--md-motion-spring-default),
+              background var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-duration-medium) var(--md-motion-spring-default);
+}
+
+.caelestia-acrylic-interactive:hover {
+  transform: translateY(-4px) scale(1.015);
+  background: var(--caelestia-glass-hover);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--caelestia-shadow), var(--caelestia-glow);
+}
+
+/* =========================================================================
+ * M3 Motion Transition Patterns (How Motion Works)
+ * ========================================================================= */
+
+/* 1. M3 Container Transform Pattern */
+@keyframes m3-container-transform-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.90) translateY(24px);
+    border-radius: var(--md-shape-xl);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-radius: var(--md-shape-xl);
+  }
+}
+
+.m3-container-transform {
+  animation: m3-container-transform-enter var(--md-duration-spring) var(--md-motion-spring-default) forwards;
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+}
+
+/* 2. M3 Shared Axis X Pattern (Asymmetrical Tab Transitions) */
+@keyframes m3-shared-axis-x-enter-forward {
+  0% {
+    opacity: 0;
+    transform: translateX(30px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes m3-shared-axis-x-enter-backward {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.m3-shared-axis-forward {
+  animation: m3-shared-axis-x-enter-forward var(--md-duration-spring) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+.m3-shared-axis-backward {
+  animation: m3-shared-axis-x-enter-backward var(--md-duration-spring) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+/* 3. M3 Fade Through Pattern (Cross-fade for Filter Updates) */
+@keyframes m3-fade-through {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.m3-fade-through {
+  animation: m3-fade-through var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+/* 4. Tactile Micro-Interactions (State Layers & Selection) */
+.spring-tactile {
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast),
+              box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
+              background-color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.spring-tactile:hover {
+  transform: translateY(-2px);
+}
+
+.spring-tactile:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+/* Stagger Animations */
+@keyframes m3-fade-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stagger-item {
+  animation: m3-fade-slide-up var(--md-duration-spring) var(--md-sys-motion-easing-emphasized-decelerate) both;
+}
+
+.stagger-1 { animation-delay: 35ms; }
+.stagger-2 { animation-delay: 70ms; }
+.stagger-3 { animation-delay: 105ms; }
+.stagger-4 { animation-delay: 140ms; }
+.stagger-5 { animation-delay: 175ms; }
+.stagger-6 { animation-delay: 210ms; }
+
+/* =========================================================================
+ * Skeleton Shimmer Pulse
+ * ========================================================================= */
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s infinite ease-in-out;
+}
+
+/* Custom Scrollbar styled for Solarized */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline);
+  border-radius: var(--md-shape-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-primary);
+}

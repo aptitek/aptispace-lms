@@ -1,0 +1,14 @@
+{
+  "entries": [
+    { "path": "skills/lms-cloudflare-stack/01-software-principles" },
+    { "path": "skills/lms-cloudflare-stack/02-atomic-design-system" },
+    { "path": "skills/lms-cloudflare-stack/03-react" },
+    { "path": "skills/lms-cloudflare-stack/04-typescript" },
+    { "path": "skills/lms-cloudflare-stack/05-web-frontend" },
+    { "path": "skills/lms-cloudflare-stack/06-cloudflare" },
+    { "path": "skills/lms-cloudflare-stack/07-testing" },
+    { "path": "skills/lms-cloudflare-stack/08-architecture" },
+    { "path": "skills/lms-cloudflare-stack/09-auth-database" },
+    { "path": "skills/lms-cloudflare-stack/10-lms-specific" }
+  ]
+}
