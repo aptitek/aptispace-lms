@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm'
+import { eq, or, and } from 'drizzle-orm'
 import {
   type Database,
   users,
@@ -44,7 +44,7 @@ export interface SeedResult {
 
 /**
  * Idempotently seeds the development database with explicit mock data.
- * Will safely bypass existing rows to maintain data integrity.
+ * Will safely bypass existing rows to maintain data integrity and prevent unique constraint errors.
  */
 export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResult> {
   if (!isDevEnvironment(env)) {
@@ -68,7 +68,7 @@ export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResu
     const existingSchool = await db
       .select({ id: schools.id })
       .from(schools)
-      .where(eq(schools.id, schoolData.id))
+      .where(or(eq(schools.id, schoolData.id), eq(schools.slug, schoolData.slug)))
       .get()
 
     if (!existingSchool) {
@@ -108,7 +108,13 @@ export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResu
   const existingAdmin = await db
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.id, MOCK_ADMIN_PERSONA.id))
+    .where(
+      or(
+        eq(users.id, MOCK_ADMIN_PERSONA.id),
+        eq(users.githubId, MOCK_ADMIN_PERSONA.githubUsername),
+        eq(users.email, MOCK_ADMIN_PERSONA.email)
+      )
+    )
     .get()
 
   if (!existingAdmin) {
@@ -128,8 +134,16 @@ export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResu
   const existingStudentUser = await db
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.id, MOCK_STUDENT_PERSONA.id))
+    .where(
+      or(
+        eq(users.id, MOCK_STUDENT_PERSONA.id),
+        eq(users.githubId, MOCK_STUDENT_PERSONA.githubUsername),
+        eq(users.email, MOCK_STUDENT_PERSONA.email)
+      )
+    )
     .get()
+
+  const studentUserId = existingStudentUser?.id || MOCK_STUDENT_PERSONA.id
 
   if (!existingStudentUser) {
     await db.insert(users).values({
@@ -149,13 +163,13 @@ export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResu
   const existingStudent = await db
     .select({ id: students.id })
     .from(students)
-    .where(eq(students.userId, MOCK_STUDENT_PERSONA.id))
+    .where(or(eq(students.id, studentEntityId), eq(students.userId, studentUserId)))
     .get()
 
   if (!existingStudent) {
     await db.insert(students).values({
       id: studentEntityId,
-      userId: MOCK_STUDENT_PERSONA.id,
+      userId: studentUserId,
       firstName: MOCK_STUDENT_PERSONA.studentProfile?.firstName || 'Elena',
       lastName: MOCK_STUDENT_PERSONA.studentProfile?.lastName || 'ROSTOVA',
       photoUrl: MOCK_STUDENT_PERSONA.studentProfile?.photoUrl || null,
@@ -171,7 +185,12 @@ export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResu
     const existingEnrollment = await db
       .select({ studentId: enrollments.studentId })
       .from(enrollments)
-      .where(eq(enrollments.studentId, studentRecordId))
+      .where(
+        and(
+          eq(enrollments.studentId, studentRecordId),
+          eq(enrollments.cohortId, MOCK_STUDENT_PERSONA.cohortId)
+        )
+      )
       .get()
 
     if (!existingEnrollment) {
@@ -208,7 +227,7 @@ export async function seedDevDatabase(db: Database, env?: Env): Promise<SeedResu
     const existingMod = await db
       .select({ id: modules.id })
       .from(modules)
-      .where(eq(modules.id, mod.id))
+      .where(or(eq(modules.id, mod.id), eq(modules.code, mod.code)))
       .get()
 
     if (!existingMod) {

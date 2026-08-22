@@ -104,7 +104,7 @@ authRouter.post('/dev-login', async (c) => {
             const studentPhoto =
               body.personaKey === 'student'
                 ? MOCK_STUDENT_PERSONA.studentProfile?.photoUrl
-                : `https://github.com/${githubUsername}.png`
+                : `https://avatars.githubusercontent.com/${githubUsername}`
 
             await db.insert(students).values({
               id: crypto.randomUUID(),

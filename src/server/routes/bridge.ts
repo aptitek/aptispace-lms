@@ -57,16 +57,31 @@ export const MASTER_SCHOOLS: BridgeSchoolDto[] = [
   }
 ]
 
+import { MOCK_STUDENT_PERSONA } from '../../shared/mockData'
+
 // In-memory persistent cache for mock / fast edge session fallback
 const inMemoryProfiles = new Map<string, BridgeUserProfileDto>()
 
 // Default fallback profile generator
 const getDefaultProfile = (userId: string = 'usr-aptitek'): BridgeUserProfileDto => {
+  if (userId === MOCK_STUDENT_PERSONA.id || userId.toLowerCase().includes('elena')) {
+    return {
+      id: userId,
+      firstName: MOCK_STUDENT_PERSONA.studentProfile?.firstName || 'Elena',
+      familyName: MOCK_STUDENT_PERSONA.studentProfile?.lastName || 'ROSTOVA',
+      avatarUrl: MOCK_STUDENT_PERSONA.avatarUrl,
+      selectedSchools: [MASTER_SCHOOLS[0]],
+      selectedCohorts: { 'sch-aptispace': ['coh-masters'] },
+      schoolEmails: { 'sch-aptispace': 'elena.rostova' },
+      updatedAt: new Date().toISOString()
+    }
+  }
+
   return {
     id: userId,
     firstName: 'Alex',
     familyName: 'DUPONT',
-    avatarUrl: 'https://github.com/aptitek.png',
+    avatarUrl: 'https://avatars.githubusercontent.com/aptitek',
     selectedSchools: [MASTER_SCHOOLS[0]],
     selectedCohorts: { 'sch-aptispace': ['coh-2026-a'] },
     schoolEmails: { 'sch-aptispace': 'alex.dupont' },
@@ -150,7 +165,7 @@ bridgeRouter.get('/profile', async (c) => {
           id: userId,
           firstName: studentRecord.firstName,
           familyName: studentRecord.lastName,
-          avatarUrl: studentRecord.photoUrl || `https://github.com/aptitek.png`,
+          avatarUrl: studentRecord.photoUrl || `https://avatars.githubusercontent.com/aptitek`,
           selectedSchools: matchedSchools.length > 0 ? matchedSchools : [MASTER_SCHOOLS[0]],
           selectedCohorts: Object.keys(selectedCohorts).length > 0 ? selectedCohorts : { 'sch-aptispace': ['coh-2026-a'] },
           schoolEmails: {},

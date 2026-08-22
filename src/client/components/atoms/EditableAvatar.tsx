@@ -177,7 +177,6 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
         <img
           src={previewSrc}
           alt={defaultAlt}
-          crossOrigin="anonymous"
           referrerPolicy="no-referrer"
           onError={() => setPreviewSrc(`https://api.dicebear.com/7.x/bottts/svg?seed=${defaultAlt}`)}
           style={{

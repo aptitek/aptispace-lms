@@ -1,9 +1,13 @@
 import React, { useState, useRef } from 'react'
-import Tilt from 'react-parallax-tilt'
+import TiltComponent from 'react-parallax-tilt'
 import { Sparkles, RotateCw } from 'lucide-react'
 import { Blackhole3D } from './Blackhole3D'
 import { BrandLogo } from './BrandLogo'
 import { useI18n } from '../../i18n/I18nContext'
+
+// Safe interop for React Parallax Tilt component
+const Tilt = ((TiltComponent as any)?.default || TiltComponent) as typeof TiltComponent
+
 
 export type PlayingCardSize = 'nano' | 'medium' | 'full'
 export type HoloEffect = 'none' | 'solarized' | 'holo' | 'cosmic'

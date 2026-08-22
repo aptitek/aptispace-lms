@@ -229,7 +229,6 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                         <img
                           src={school.logoUrl}
                           alt={school.name}
-                          crossOrigin="anonymous"
                           referrerPolicy="no-referrer"
                           style={{
                             width: '24px',
@@ -442,7 +441,6 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                 <img
                   src={school.logoUrl}
                   alt={school.name}
-                  crossOrigin="anonymous"
                   referrerPolicy="no-referrer"
                   style={{
                     width: '18px',

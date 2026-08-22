@@ -23,10 +23,10 @@ VALUES
   ('coh-inf', 'sch-polytechnique', 'Master Info', '2025-2026', unixepoch(), unixepoch());
 
 -- 3. Users (Admin & Student)
-INSERT OR IGNORE INTO `users` (`id`, `email`, `role`, `github_id`, `legacy_password_hash`, `created_at`, `updated_at`)
+INSERT OR IGNORE INTO `users` (`id`, `email`, `name`, `role`, `github_id`, `legacy_password_hash`, `created_at`, `updated_at`)
 VALUES
-  ('usr-admin-aptitek', 'admin@aptispace.edu', 'admin', 'aptitek', NULL, unixepoch(), unixepoch()),
-  ('usr-student-elena', 'elena.rostova@aptispace.edu', 'student', 'elena-rostova', NULL, unixepoch(), unixepoch());
+  ('usr-admin-aptitek', 'admin@aptispace.edu', 'Aptitek (Administrator)', 'admin', 'aptitek', NULL, unixepoch(), unixepoch()),
+  ('usr-student-elena', 'elena.rostova@aptispace.edu', 'Elena Rostova', 'student', 'elena-rostova', NULL, unixepoch(), unixepoch());
 
 -- 4. Students profile for Elena Rostova
 INSERT OR IGNORE INTO `students` (`id`, `user_id`, `first_name`, `last_name`, `photo_url`, `created_at`, `updated_at`)

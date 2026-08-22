@@ -59,7 +59,10 @@ export const OnboardingPage: React.FC = () => {
       ? user.name.split(' ').slice(1).join(' ').toUpperCase()
       : 'DUPONT')
 
-  const defaultAvatar = `https://github.com/${user?.githubId || 'aptitek'}.png`
+  const defaultAvatar =
+    user?.githubId === 'elena-rostova'
+      ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80'
+      : `https://avatars.githubusercontent.com/${user?.githubId || 'aptitek'}`
 
   const [avatarUrl, setAvatarUrl] = useState(savedLocal?.avatarUrl || defaultAvatar)
   const [firstName, setFirstName] = useState(initialFirstName)

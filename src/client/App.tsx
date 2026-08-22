@@ -25,7 +25,7 @@ const MainRouter: React.FC = () => {
     return <LoginPage />
   }
 
-  return <OnboardingPage />
+  return <OnboardingPage key={user.id} />
 }
 
 export const App: React.FC = () => {

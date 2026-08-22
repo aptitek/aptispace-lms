@@ -118,6 +118,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         isLoading,
         loginWithGithub,
+        loginWithPersona,
         linkLegacyAccount,
         updateUser,
         logout

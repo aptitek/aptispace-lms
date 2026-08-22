@@ -24,7 +24,7 @@ export const MOCK_ADMIN_PERSONA: MockPersona = {
   email: 'admin@aptispace.edu',
   role: 'admin',
   githubUsername: 'aptitek',
-  avatarUrl: 'https://github.com/aptitek.png',
+  avatarUrl: 'https://avatars.githubusercontent.com/aptitek',
   title: 'Administrator',
   description: 'Full platform access & edge configuration'
 }
