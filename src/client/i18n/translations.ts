@@ -31,7 +31,15 @@ export const en = {
     authenticating: 'Signing in...',
     signOut: 'Sign out',
     adminNotice: 'GitHub user @aptitek receives Admin role by default.',
-    loginFailed: 'Login failed. Please check your credentials.'
+    loginFailed: 'Login failed. Please check your credentials.',
+    devQuickLoginTitle: 'Instant Persona Access',
+    devQuickLoginSubtitle: 'Pre-seeded roles with isolated permissions and realistic student data',
+    loginAsAdmin: 'Log in as Admin (Aptitek)',
+    loginAsStudent: 'Log in as Student (Elena Rostova)',
+    adminRoleBadge: 'ADMIN',
+    studentRoleBadge: 'STUDENT',
+    devBadge: 'DEV MODE',
+    orDivider: 'OR INSTANT PERSONAS'
   },
   onboarding: {
     cadetPassport: 'CADET PASSPORT',
@@ -144,7 +152,15 @@ export const fr: TranslationSchema = {
     authenticating: 'Connexion en cours...',
     signOut: 'Déconnexion',
     adminNotice: "L'utilisateur GitHub @aptitek reçoit le rôle Admin par défaut.",
-    loginFailed: 'Échec de la connexion. Veuillez vérifier vos identifiants.'
+    loginFailed: 'Échec de la connexion. Veuillez vérifier vos identifiants.',
+    devQuickLoginTitle: 'Accès Rapide Personas',
+    devQuickLoginSubtitle: 'Rôles pré-configurés avec permissions dédiées et données étudiantes réalistes',
+    loginAsAdmin: 'Connexion Admin (Aptitek)',
+    loginAsStudent: 'Connexion Étudiante (Elena Rostova)',
+    adminRoleBadge: 'ADMIN',
+    studentRoleBadge: 'ÉTUDIANTE',
+    devBadge: 'MODE DEV',
+    orDivider: 'OU PERSONAS IMMÉDIATS'
   },
   onboarding: {
     cadetPassport: 'PASSEPORT CADET',

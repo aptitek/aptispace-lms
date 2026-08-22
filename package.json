@@ -16,6 +16,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply aptispace-lms-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply aptispace-lms-db --remote",
+    "db:seed:local": "wrangler d1 execute aptispace-lms-db --local --file=drizzle/seed.sql",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

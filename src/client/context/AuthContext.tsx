@@ -4,7 +4,8 @@ import type { User, ApiResponse } from '../../shared/types'
 interface AuthContextType {
   user: User | null
   isLoading: boolean
-  loginWithGithub: (username?: string) => Promise<User>
+  loginWithGithub: (username?: string, personaKey?: 'admin' | 'student') => Promise<User>
+  loginWithPersona: (personaKey: 'admin' | 'student') => Promise<User>
   linkLegacyAccount: (email: string, legacyPass: string, githubUser: string) => Promise<User>
   updateUser: (partial: Partial<User>) => void
   logout: () => void
@@ -45,13 +46,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     })
   }
 
-  const loginWithGithub = async (username: string = 'aptitek'): Promise<User> => {
+  const loginWithGithub = async (
+    username: string = 'aptitek',
+    personaKey?: 'admin' | 'student'
+  ): Promise<User> => {
     setIsLoading(true)
     try {
       const res = await fetch('/api/auth/dev-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ githubUsername: username })
+        body: JSON.stringify({ githubUsername: username, personaKey })
       })
 
       const json = (await res.json()) as ApiResponse<{ user: User; token: string }>
@@ -66,6 +70,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } finally {
       setIsLoading(false)
     }
+  }
+
+  const loginWithPersona = async (personaKey: 'admin' | 'student'): Promise<User> => {
+    return loginWithGithub(personaKey === 'admin' ? 'aptitek' : 'elena-rostova', personaKey)
   }
 
   const linkLegacyAccount = async (

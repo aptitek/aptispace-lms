@@ -44,4 +44,35 @@ describe('Server API & Auth Routes', () => {
     expect(json.data.user.githubId).toBe('john_doe')
     expect(json.data.user.role).toBe('student')
   })
+
+  it('POST /api/auth/dev-login with personaKey admin grants admin role', async () => {
+    const res = await app.request('/api/auth/dev-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ personaKey: 'admin' })
+    })
+
+    expect(res.status).toBe(200)
+    const json = await res.json()
+    expect(json.success).toBe(true)
+    expect(json.data.user.role).toBe('admin')
+    expect(json.data.user.githubId).toBe('aptitek')
+    expect(json.data.user.email).toBe('admin@aptispace.edu')
+  })
+
+  it('POST /api/auth/dev-login with personaKey student grants student role and Elena Rostova data', async () => {
+    const res = await app.request('/api/auth/dev-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ personaKey: 'student' })
+    })
+
+    expect(res.status).toBe(200)
+    const json = await res.json()
+    expect(json.success).toBe(true)
+    expect(json.data.user.role).toBe('student')
+    expect(json.data.user.name).toBe('Elena Rostova')
+    expect(json.data.user.githubId).toBe('elena-rostova')
+  })
 })
+

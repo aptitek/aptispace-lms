@@ -3,14 +3,16 @@ import { eq } from 'drizzle-orm'
 import { createDb, users, students } from '../db'
 import type { Env, AppVariables } from '../types'
 import type { ApiResponse, User } from '../../shared/types'
+import { MOCK_ADMIN_PERSONA, MOCK_STUDENT_PERSONA } from '../../shared/mockData'
 
 export const authRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>()
 
-// GitHub OAuth / Instant Connect
+// GitHub OAuth / Instant Connect / Dev Quick Login
 authRouter.post('/dev-login', async (c) => {
   try {
     let body: {
       githubUsername?: string
+      personaKey?: 'admin' | 'student'
       email?: string
       name?: string
       legacyPassword?: string
@@ -22,15 +24,33 @@ authRouter.post('/dev-login', async (c) => {
       // fallback for empty body
     }
 
-    const githubUsername = (body.githubUsername || 'aptitek').trim()
-    const email = body.email || `${githubUsername.toLowerCase()}@github.local`
-    const name = body.name || (githubUsername.toLowerCase() === 'aptitek' ? 'Aptitek (Administrator)' : githubUsername)
+    let githubUsername = (body.githubUsername || '').trim()
+    let email = body.email
+    let name = body.name
+    let role: 'admin' | 'instructor' | 'student' = 'student'
+    let personaId: string | undefined
 
-    // Rule: The GitHub user 'aptitek' is admin by default
-    const role = githubUsername.toLowerCase() === 'aptitek' ? 'admin' : 'student'
+    if (body.personaKey === 'admin' || githubUsername.toLowerCase() === 'aptitek' || (!body.personaKey && !githubUsername)) {
+      githubUsername = MOCK_ADMIN_PERSONA.githubUsername
+      email = email || MOCK_ADMIN_PERSONA.email
+      name = name || MOCK_ADMIN_PERSONA.name
+      role = MOCK_ADMIN_PERSONA.role
+      personaId = MOCK_ADMIN_PERSONA.id
+    } else if (body.personaKey === 'student' || githubUsername.toLowerCase() === 'elena-rostova') {
+      githubUsername = MOCK_STUDENT_PERSONA.githubUsername
+      email = email || MOCK_STUDENT_PERSONA.email
+      name = name || MOCK_STUDENT_PERSONA.name
+      role = MOCK_STUDENT_PERSONA.role
+      personaId = MOCK_STUDENT_PERSONA.id
+    } else {
+      email = email || `${githubUsername.toLowerCase()}@github.local`
+      name = name || githubUsername
+      role = 'student'
+      personaId = `usr-${githubUsername.toLowerCase()}`
+    }
 
     let user: User = {
-      id: `usr-${githubUsername.toLowerCase()}`,
+      id: personaId,
       email,
       name,
       role,
@@ -60,7 +80,7 @@ authRouter.post('/dev-login', async (c) => {
             updatedAt: existing.updatedAt.toISOString()
           }
         } else {
-          const newId = crypto.randomUUID()
+          const newId = personaId || crypto.randomUUID()
           await db.insert(users).values({
             id: newId,
             email,
@@ -71,12 +91,27 @@ authRouter.post('/dev-login', async (c) => {
           })
 
           if (role === 'student') {
+            const studentFirstName =
+              body.personaKey === 'student'
+                ? MOCK_STUDENT_PERSONA.studentProfile?.firstName || 'Elena'
+                : name.split(' ')[0] || githubUsername
+
+            const studentLastName =
+              body.personaKey === 'student'
+                ? MOCK_STUDENT_PERSONA.studentProfile?.lastName || 'ROSTOVA'
+                : name.split(' ')[1] || 'User'
+
+            const studentPhoto =
+              body.personaKey === 'student'
+                ? MOCK_STUDENT_PERSONA.studentProfile?.photoUrl
+                : `https://github.com/${githubUsername}.png`
+
             await db.insert(students).values({
               id: crypto.randomUUID(),
               userId: newId,
-              firstName: name.split(' ')[0] || githubUsername,
-              lastName: name.split(' ')[1] || 'User',
-              photoUrl: `https://github.com/${githubUsername}.png`
+              firstName: studentFirstName,
+              lastName: studentLastName,
+              photoUrl: studentPhoto || null
             })
           }
 
