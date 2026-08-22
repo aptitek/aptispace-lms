@@ -25,6 +25,30 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist/client',
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('@material/web') || id.includes('lit')) {
+              return 'vendor-material'
+            }
+            if (id.includes('react-dom') || id.includes('/react/')) {
+              return 'vendor-react'
+            }
+            if (id.includes('lucide-react') || id.includes('react-icons')) {
+              return 'vendor-icons'
+            }
+            if (
+              id.includes('canvas-confetti') ||
+              id.includes('react-parallax-tilt') ||
+              id.includes('react-card-flip')
+            ) {
+              return 'vendor-effects'
+            }
+          }
+        }
+      }
+    }
   }
 })

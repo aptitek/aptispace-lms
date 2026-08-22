@@ -1,5 +1,6 @@
 import React from 'react'
 import { FloatingNavbar } from '../organisms/FloatingNavbar'
+import { AntigravityBackground } from '../atoms/AntigravityBackground'
 import { useI18n } from '../../i18n/I18nContext'
 
 export interface LmsLayoutProps {
@@ -27,9 +28,13 @@ export const LmsLayout: React.FC<LmsLayoutProps> = ({
           radial-gradient(circle at 85% 85%, var(--activity-lab-bg) 0%, transparent 40%)
         `,
         backgroundAttachment: 'fixed',
-        paddingBottom: '4rem'
+        paddingBottom: '4rem',
+        position: 'relative'
       }}
     >
+      {/* 4-Point Star Antigravity Physics Background (Solarized Colors) */}
+      <AntigravityBackground starCount={45} speed={0.85} />
+
       <FloatingNavbar activeTab={activeTab} onTabChange={onTabChange} />
 
       <main

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Card } from '../atoms/Card'
 import { Ribbon } from '../atoms/Ribbon'
+import { AntigravityBackground } from '../atoms/AntigravityBackground'
 import { ThemeToggle } from '../molecules/ThemeToggle'
 import { LanguageToggle } from '../molecules/LanguageToggle'
 import { useAuth } from '../../context/AuthContext'
@@ -56,6 +57,9 @@ export const LoginPage: React.FC = () => {
         position: 'relative'
       }}
     >
+      {/* 4-Point Star Antigravity Physics Background (Solarized Colors) */}
+      <AntigravityBackground starCount={40} speed={0.9} />
+
       {/* Top Floating Controls */}
       <div
         style={{
