@@ -51,18 +51,41 @@ export const ActivityHubPage: React.FC = () => {
           <img
             src="/favicon.svg"
             alt="AptiSpace"
-            style={{ width: '32px', height: '32px', borderRadius: 'var(--md-shape-sm)' }}
-          />
-          <span
             style={{
-              fontFamily: 'var(--font-casual)',
-              fontWeight: 800,
-              fontSize: '1.1rem',
-              color: 'var(--md-sys-color-on-surface)'
+              width: '36px',
+              height: '36px',
+              borderRadius: '10px',
+              filter: 'drop-shadow(0 0 12px rgba(42, 161, 152, 0.4))'
             }}
-          >
-            AptiSpace <span style={{ color: 'var(--md-sys-color-primary)' }}>LMS</span>
-          </span>
+          />
+          <div style={{ display: 'flex', alignItems: 'baseline', userSelect: 'none' }}>
+            <span
+              style={{
+                fontFamily: 'var(--font-milkshake)',
+                fontSize: '1.75rem',
+                color: 'var(--solarized-green)',
+                textShadow: '0 0 14px rgba(133, 153, 0, 0.5)',
+                display: 'inline-block'
+              }}
+            >
+              Apti
+            </span>
+            <span
+              style={{
+                fontFamily: 'var(--font-casual)',
+                fontVariationSettings: "'CASL' 0, 'CRSV' 0, 'MONO' 0, 'wght' 900",
+                fontWeight: 900,
+                fontSize: '1.5rem',
+                color: 'var(--solarized-magenta)',
+                textShadow: '0 0 14px rgba(211, 54, 130, 0.5)',
+                letterSpacing: '-0.02em',
+                marginLeft: '0.15rem',
+                display: 'inline-block'
+              }}
+            >
+              Space
+            </span>
+          </div>
         </div>
 
         {/* Size Switcher Pills & Account Controls */}

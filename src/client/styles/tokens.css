@@ -4,6 +4,14 @@
  * + Solarized Palette + Recursive Casual Font + Caelestia Acrylic
  * ========================================================================= */
 
+@font-face {
+  font-family: 'Milkshake';
+  src: url('/fonts/Milkshake.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Solarized Primitive Palette */
   --solarized-base03: #002b36;
@@ -23,10 +31,11 @@
   --solarized-cyan: #2aa198;
   --solarized-green: #859900;
 
-  /* Typography: Recursive Variable Font */
+  /* Typography: Recursive Variable Font & Milkshake Script */
   --font-family-recursive: 'Recursive', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-casual: var(--font-family-recursive);
   --font-mono: var(--font-family-recursive);
+  --font-milkshake: 'Milkshake', 'Pacifico', cursive;
 
   /* Recursive Variation Settings */
   --font-style-casual: 'CASL' 1, 'CRSV' 0.5, 'MONO' 0;
@@ -195,3 +204,22 @@ body[data-theme='light'] {
   --skeleton-base: #eee8d5;
   --skeleton-highlight: #fcf8ee;
 }
+
+@keyframes spin-blackhole {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-blackhole-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 16px rgba(211, 54, 130, 0.4)) drop-shadow(0 0 28px rgba(42, 161, 152, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(211, 54, 130, 0.7)) drop-shadow(0 0 45px rgba(133, 153, 0, 0.45));
+  }
+}
+

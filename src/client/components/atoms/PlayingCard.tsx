@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Tilt from 'react-parallax-tilt'
-import { Sparkles, RotateCw, ShieldCheck, Cpu } from 'lucide-react'
+import { Sparkles, RotateCw } from 'lucide-react'
+import { Blackhole3D } from './Blackhole3D'
 
 export type PlayingCardSize = 'nano' | 'medium' | 'full'
 export type HoloEffect = 'solarized' | 'holo' | 'foil' | 'none'
@@ -28,15 +29,17 @@ const SIZE_CONFIGS: Record<
     padding: string
     borderWidth: string
     iconSize: number
+    logoScale: number
   }
 > = {
   nano: {
     width: '90px',
     height: '126px', // 5:7 ratio
     borderRadius: '10px',
-    padding: '0.5rem',
+    padding: '0.4rem',
     borderWidth: '2px',
-    iconSize: 16
+    iconSize: 16,
+    logoScale: 0.45
   },
   medium: {
     width: '260px',
@@ -44,7 +47,8 @@ const SIZE_CONFIGS: Record<
     borderRadius: '18px',
     padding: '1.25rem',
     borderWidth: '3px',
-    iconSize: 26
+    iconSize: 26,
+    logoScale: 0.85
   },
   full: {
     width: 'min(440px, 86vw)',
@@ -52,8 +56,94 @@ const SIZE_CONFIGS: Record<
     borderRadius: '24px',
     padding: '2rem',
     borderWidth: '4px',
-    iconSize: 36
+    iconSize: 36,
+    logoScale: 1.15
   }
+}
+
+/**
+ * 3D Relativistic Rotating Black Hole Card Back with Apti (Milkshake green) + Space (Linear bold magenta)
+ */
+export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size }) => {
+  const cfg = SIZE_CONFIGS[size]
+  const scale = cfg.logoScale
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100%',
+        width: '100%',
+        position: 'relative',
+        overflow: 'hidden',
+        userSelect: 'none'
+      }}
+    >
+      {/* 3D Canvas-rendered Relativistic Black Hole */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1
+        }}
+      >
+        <Blackhole3D size={size} />
+      </div>
+
+      {/* Foreground Typography: "Apti" in Milkshake (green) + "Space" in Linear Recursive bold (magenta) */}
+      <div
+        style={{
+          position: 'relative',
+          marginTop: size === 'nano' ? '3.5rem' : size === 'medium' ? '12.5rem' : '20rem',
+          display: 'flex',
+          alignItems: 'baseline',
+          justifyContent: 'center',
+          gap: size === 'nano' ? '0.15rem' : '0.4rem',
+          zIndex: 5,
+          transform: `scale(${scale})`,
+          transformOrigin: 'center center',
+          pointerEvents: 'none'
+        }}
+      >
+        <span
+          style={{
+            fontFamily: 'var(--font-milkshake)',
+            fontSize: size === 'nano' ? '1.35rem' : size === 'medium' ? '2.2rem' : '2.95rem',
+            color: 'var(--solarized-green)',
+            textShadow: '0 0 20px rgba(133, 153, 0, 0.8), 0 0 35px rgba(133, 153, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.95)',
+            letterSpacing: '0.02em',
+            display: 'inline-block'
+          }}
+        >
+          Apti
+        </span>
+        <span
+          style={{
+            fontFamily: 'var(--font-casual)',
+            fontVariationSettings: "'CASL' 0, 'CRSV' 0, 'MONO' 0, 'wght' 900",
+            fontWeight: 900,
+            fontSize: size === 'nano' ? '1.2rem' : size === 'medium' ? '2rem' : '2.7rem',
+            color: 'var(--solarized-magenta)',
+            textShadow: '0 0 20px rgba(211, 54, 130, 0.8), 0 0 35px rgba(211, 54, 130, 0.4), 0 2px 4px rgba(0, 0, 0, 0.95)',
+            letterSpacing: '-0.02em',
+            textTransform: 'none',
+            display: 'inline-block'
+          }}
+        >
+          Space
+        </span>
+      </div>
+    </div>
+  )
 }
 
 export const PlayingCard: React.FC<PlayingCardProps> = ({
@@ -140,64 +230,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     </div>
   )
 
-  // Default Back Face Placeholder (Authentic Decorative Card Back)
-  const defaultBack = (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '100%',
-        gap: '1.25rem',
-        textAlign: 'center',
-        color: 'var(--md-sys-color-on-surface)'
-      }}
-    >
-      <div
-        style={{
-          width: `${sizeConfig.iconSize * 2}px`,
-          height: `${sizeConfig.iconSize * 2}px`,
-          borderRadius: '50%',
-          backgroundColor: 'rgba(211, 54, 130, 0.15)',
-          border: '2px solid var(--solarized-magenta)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 0 20px rgba(211, 54, 130, 0.35)'
-        }}
-      >
-        <Cpu size={sizeConfig.iconSize} color="var(--solarized-magenta)" />
-      </div>
-
-      {size !== 'nano' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <h3
-            style={{
-              fontFamily: 'var(--font-casual)',
-              fontSize: size === 'medium' ? '1.25rem' : '1.65rem',
-              fontWeight: 800,
-              color: 'var(--solarized-magenta)',
-              margin: 0
-            }}
-          >
-            Card Back (Verso)
-          </h3>
-          <p
-            style={{
-              fontSize: size === 'medium' ? '0.825rem' : '0.925rem',
-              color: 'var(--md-sys-color-on-surface-variant)',
-              maxWidth: '300px',
-              margin: 0,
-              lineHeight: 1.5
-            }}
-          >
-            Fully rotated card back with dedicated decorative geometric pattern, solution notes, or metadata.
-          </p>
-        </div>
-      )}
-    </div>
-  )
+  // Default Back Face: 3D rotating colorful blackhole + Apti (Milkshake green) + Space (Linear bold magenta)
+  const defaultBack = <BlackholeCardBack size={size} />
 
   const frontBody = front || children || defaultFront
   const backBody = back || defaultBack
@@ -238,23 +272,22 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         width: '100%',
         height: '100%',
         borderRadius: sizeConfig.borderRadius,
-        // Solid opaque card backgrounds to prevent see-through
-        backgroundColor: isBack ? 'var(--solarized-base02)' : 'var(--solarized-base03)',
+        // Solid opaque card backgrounds
+        backgroundColor: isBack ? '#00141a' : 'var(--solarized-base03)',
         backgroundImage: isBack
           ? `
-            radial-gradient(circle at 50% 50%, rgba(211, 54, 130, 0.15) 0%, transparent 70%),
-            repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 12px),
-            repeating-linear-gradient(-45deg, rgba(42, 161, 152, 0.03) 0px, rgba(42, 161, 152, 0.03) 2px, transparent 2px, transparent 12px)
+            radial-gradient(circle at 50% 50%, rgba(211, 54, 130, 0.18) 0%, rgba(0, 43, 54, 0.95) 75%),
+            repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 12px)
           `
           : `
             radial-gradient(circle at 20% 20%, rgba(42, 161, 152, 0.15) 0%, transparent 60%),
             radial-gradient(circle at 80% 80%, rgba(38, 139, 210, 0.12) 0%, transparent 60%)
           `,
-        border: `${sizeConfig.borderWidth} solid ${isBack ? 'rgba(211, 54, 130, 0.4)' : 'rgba(42, 161, 152, 0.4)'}`,
+        border: `${sizeConfig.borderWidth} solid ${isBack ? 'rgba(211, 54, 130, 0.45)' : 'rgba(42, 161, 152, 0.4)'}`,
         boxShadow: `
-          0 16px 36px rgba(0, 0, 0, 0.4),
-          0 0 24px ${isBack ? 'rgba(211, 54, 130, 0.2)' : 'rgba(42, 161, 152, 0.2)'},
-          inset 0 0 20px rgba(0, 0, 0, 0.5)
+          0 16px 36px rgba(0, 0, 0, 0.5),
+          0 0 24px ${isBack ? 'rgba(211, 54, 130, 0.25)' : 'rgba(42, 161, 152, 0.2)'},
+          inset 0 0 24px rgba(0, 0, 0, 0.6)
         `,
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
@@ -275,7 +308,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           right: '6px',
           bottom: '6px',
           borderRadius: `calc(${sizeConfig.borderRadius} - 4px)`,
-          border: `1px solid ${isBack ? 'rgba(211, 54, 130, 0.3)' : 'rgba(42, 161, 152, 0.3)'}`,
+          border: `1px solid ${isBack ? 'rgba(211, 54, 130, 0.35)' : 'rgba(42, 161, 152, 0.3)'}`,
           pointerEvents: 'none',
           zIndex: 2
         }}
