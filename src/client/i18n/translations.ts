@@ -20,9 +20,10 @@ export const en = {
   theme: {
     light: 'Light mode',
     dark: 'Dark mode',
-    switchToEnglish: 'Switch to English',
-    switchToFrench: 'Passer en Français',
-    languageAria: 'Change language, current is English'
+    switchToEnglish: 'English (UK)',
+    switchToFrench: 'Français (FR)',
+    languageAria: 'Change language, current is English',
+    currentLanguage: 'Language: English'
   },
   auth: {
     signInTitle: 'AptiSpace',
@@ -30,6 +31,7 @@ export const en = {
     signInWithGithub: 'Sign in with GitHub',
     authenticating: 'Signing in...',
     signOut: 'Sign out',
+    disconnect: 'Disconnect',
     adminNotice: 'GitHub user @aptitek receives Admin role by default.',
     loginFailed: 'Login failed. Please check your credentials.',
     devQuickLoginTitle: 'Instant Persona Access',
@@ -57,7 +59,11 @@ export const en = {
     nextStepAria: 'Next Step',
     completeButtonTitle: 'Complete Onboarding & Enter AptiSpace',
     ready: 'Ready',
-    next: 'Next'
+    next: 'Next',
+    dockPassport: 'Minimize to top bar',
+    expandPassport: 'Open full passport',
+    dockedAria: 'Cadet Passport docked in top bar. Click to expand.',
+    activeBadge: 'ACTIVE'
   },
   schools: {
     manageTitle: 'Manage Schools & Cohorts',
@@ -207,9 +213,10 @@ export const fr: TranslationSchema = {
   theme: {
     light: 'Mode clair',
     dark: 'Mode sombre',
-    switchToEnglish: 'Switch to English',
-    switchToFrench: 'Passer en Français',
-    languageAria: 'Changer de langue, langue actuelle : Français'
+    switchToEnglish: 'English (UK)',
+    switchToFrench: 'Français (FR)',
+    languageAria: 'Changer de langue, langue actuelle : Français',
+    currentLanguage: 'Langue : Français'
   },
   auth: {
     signInTitle: 'AptiSpace',
@@ -217,6 +224,7 @@ export const fr: TranslationSchema = {
     signInWithGithub: 'Se connecter avec GitHub',
     authenticating: 'Connexion en cours...',
     signOut: 'Déconnexion',
+    disconnect: 'Déconnexion',
     adminNotice: "L'utilisateur GitHub @aptitek reçoit le rôle Admin par défaut.",
     loginFailed: 'Échec de la connexion. Veuillez vérifier vos identifiants.',
     devQuickLoginTitle: 'Accès Rapide Personas',
@@ -244,7 +252,11 @@ export const fr: TranslationSchema = {
     nextStepAria: 'Étape suivante',
     completeButtonTitle: 'Finaliser l’intégration et entrer dans AptiSpace',
     ready: 'Prêt',
-    next: 'Suivant'
+    next: 'Suivant',
+    dockPassport: 'Ranger dans la barre supérieure',
+    expandPassport: 'Ouvrir le passeport complet',
+    dockedAria: 'Passeport Cadet rangé dans la barre. Cliquer pour agrandir.',
+    activeBadge: 'ACTIF'
   },
   schools: {
     manageTitle: 'Gérer les établissements & promotions',

@@ -39,8 +39,14 @@ function guessUserLanguage(): Locale {
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined)
 
-export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>(guessUserLanguage)
+export interface I18nProviderProps {
+  children: React.ReactNode
+  initialLocale?: Locale
+}
+
+export const I18nProvider: React.FC<I18nProviderProps> = ({ children, initialLocale }) => {
+  const [locale, setLocaleState] = useState<Locale>(() => initialLocale || guessUserLanguage())
+
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale)

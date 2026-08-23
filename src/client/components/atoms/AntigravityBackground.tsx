@@ -8,25 +8,35 @@ export interface AntigravityBackgroundProps {
   style?: React.CSSProperties
 }
 
-// Strict Real Star Colors: Blue, Red, Orange, Yellow, White (No green, pink, purple, or cyan)
-const STELLAR_COLORS = [
-  { hex: '#ffffff', weight: 4 }, // Pure White
-  { hex: '#fdf6e3', weight: 4 }, // Warm Solarized White
+// Strict Real Star Colors: Dark and Light Theme Palettes (No full white/black)
+const STELLAR_COLORS_DARK = [
+  { hex: '#fffdf5', weight: 4 }, // Warm Luminous Cream
+  { hex: '#fdf6e3', weight: 4 }, // Solarized Base3
   { hex: '#268bd2', weight: 2 }, // Stellar Blue
   { hex: '#b58900', weight: 2 }, // Stellar Yellow
   { hex: '#cb4b16', weight: 1 }, // Stellar Orange
   { hex: '#dc322f', weight: 1 }  // Stellar Red
 ]
 
-// Weighted color picker
-const getRandomStellarColor = () => {
-  const totalWeight = STELLAR_COLORS.reduce((acc, c) => acc + c.weight, 0)
+const STELLAR_COLORS_LIGHT = [
+  { hex: '#2aa198', weight: 3 }, // Solarized Cyan
+  { hex: '#268bd2', weight: 3 }, // Solarized Blue
+  { hex: '#6c71c4', weight: 2 }, // Solarized Violet
+  { hex: '#d33682', weight: 2 }, // Solarized Magenta
+  { hex: '#b58900', weight: 2 }, // Solarized Yellow
+  { hex: '#073642', weight: 2 }  // Solarized Deep Teal
+]
+
+// Weighted color picker based on active theme
+const getRandomStellarColor = (isLight = false) => {
+  const palette = isLight ? STELLAR_COLORS_LIGHT : STELLAR_COLORS_DARK
+  const totalWeight = palette.reduce((acc, c) => acc + c.weight, 0)
   let random = Math.random() * totalWeight
-  for (const c of STELLAR_COLORS) {
+  for (const c of palette) {
     if (random < c.weight) return c.hex
     random -= c.weight
   }
-  return '#ffffff'
+  return isLight ? '#2aa198' : '#fffdf5'
 }
 
 interface WarpStar {
@@ -108,16 +118,17 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
     // Helper to spawn or reset a star in 3D hyperspace volume
     const spawnStar = (star?: WarpStar): WarpStar => {
       const spread = Math.max(width, height) * 1.2
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light'
       return {
         x: (Math.random() - 0.5) * spread,
         y: (Math.random() - 0.5) * spread,
         z: star ? maxZ : Math.random() * maxZ,
         prevZ: star ? maxZ : Math.random() * maxZ,
-        color: getRandomStellarColor(),
+        color: getRandomStellarColor(isLight),
         baseRadius: 3 + Math.random() * 6,
         rotation: Math.random() * Math.PI * 2,
         rotationSpeed: (Math.random() - 0.5) * 0.03,
-        opacity: 0.2 + Math.random() * 0.7,
+        opacity: isLight ? 0.4 + Math.random() * 0.5 : 0.2 + Math.random() * 0.7,
         twinkleSpeed: 0.02 + Math.random() * 0.04,
         twinkleOffset: Math.random() * Math.PI * 2
       }
@@ -163,7 +174,8 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
         context.shadowBlur = 0
         context.beginPath()
         context.arc(0, 0, r * 0.24, 0, Math.PI * 2)
-        context.fillStyle = '#ffffff'
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light'
+        context.fillStyle = isLight ? '#073642' : '#fffdf5'
         context.fill()
       }
 

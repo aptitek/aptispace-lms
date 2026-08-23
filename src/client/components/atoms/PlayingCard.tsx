@@ -29,34 +29,35 @@ export interface PlayingCardProps {
 // 5:7 Standard Playing Card Dimensions
 const SIZE_CONFIGS = {
   nano: {
-    width: '120px',
-    height: '168px',
-    borderRadius: '12px',
+    width: '48px',
+    height: '68px',
+    borderRadius: 'var(--md-shape-sm)',
     borderWidth: '1.5px',
-    padding: '0.4rem',
-    iconSize: 16
+    padding: 'var(--space-1)',
+    iconSize: 12
   },
   medium: {
     width: '280px',
     height: '392px',
-    borderRadius: '16px',
+    borderRadius: 'var(--md-shape-lg)',
     borderWidth: '1.5px',
-    padding: '0.85rem',
-    iconSize: 22
+    padding: 'var(--space-4)',
+    iconSize: 24
   },
   full: {
-    width: '380px',
-    height: '532px',
-    borderRadius: '20px',
+    width: '384px',
+    height: '536px',
+    borderRadius: 'var(--md-shape-xl)',
     borderWidth: '1.5px',
-    padding: '1.25rem',
+    padding: 'var(--space-5)',
     iconSize: 28
   }
 }
 
 // Back of the card: 3D rotating blackhole with Milkshake green Apti & Linear Recursive bold magenta Space
 export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size }) => {
-  const scale = size === 'nano' ? 0.42 : size === 'medium' ? 0.78 : 1.0
+  const scale = size === 'nano' ? 0.28 : size === 'medium' ? 0.78 : 1.0
+
 
   return (
     <div
@@ -106,7 +107,7 @@ export const BlackholeCardBack: React.FC<{ size: PlayingCardSize }> = ({ size })
         <BrandLogo
           size={size === 'nano' ? 'sm' : 'lg'}
           style={{
-            filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95))'
+            filter: 'drop-shadow(0 2px 4px rgba(0, 20, 26, 0.95))'
           }}
         />
       </div>
@@ -233,8 +234,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             holoEffect === 'solarized'
               ? 'linear-gradient(135deg, rgba(42, 161, 152, 0.14) 0%, rgba(38, 139, 210, 0.08) 30%, rgba(211, 54, 130, 0.12) 70%, rgba(181, 137, 0, 0.12) 100%)'
               : holoEffect === 'holo'
-              ? 'linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.18) 30%, rgba(42,161,152,0.2) 50%, rgba(211,54,130,0.2) 70%, transparent 100%)'
-              : 'linear-gradient(140deg, rgba(255,255,255,0.15) 0%, transparent 40%, rgba(255,255,255,0.08) 100%)',
+              ? 'linear-gradient(115deg, transparent 0%, rgba(253, 246, 227, 0.18) 30%, rgba(42,161,152,0.2) 50%, rgba(211,54,130,0.2) 70%, transparent 100%)'
+              : 'linear-gradient(140deg, rgba(253, 246, 227, 0.15) 0%, transparent 40%, rgba(253, 246, 227, 0.08) 100%)',
           mixBlendMode: 'overlay',
           zIndex: 3
         }}
@@ -253,13 +254,14 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
         width: '100%',
         height: '100%',
         borderRadius: sizeConfig.borderRadius,
-        // Solid opaque card backgrounds without nested inner borders
-        backgroundColor: isBack ? 'var(--md-sys-color-surface-container-lowest)' : 'var(--solarized-base03)',
-        border: `${sizeConfig.borderWidth} solid ${isBack ? 'rgba(211, 54, 130, 0.5)' : 'rgba(42, 161, 152, 0.5)'}`,
-        boxShadow: `
-          0 12px 32px rgba(0, 0, 0, 0.55),
-          0 0 20px ${isBack ? 'rgba(211, 54, 130, 0.2)' : 'rgba(42, 161, 152, 0.18)'}
-        `,
+        // Solid opaque/acrylic card backgrounds with semantic tokens
+        backgroundColor: isBack ? 'var(--solarized-base03)' : 'var(--caelestia-glass-bg)',
+        backdropFilter: isBack ? 'none' : 'var(--caelestia-blur)',
+        WebkitBackdropFilter: isBack ? 'none' : 'var(--caelestia-blur)',
+        border: `${sizeConfig.borderWidth} solid ${isBack ? 'rgba(211, 54, 130, 0.5)' : 'var(--caelestia-glass-border)'}`,
+        boxShadow: isBack
+          ? '0 12px 32px rgba(0, 20, 26, 0.55), 0 0 20px rgba(211, 54, 130, 0.2)'
+          : 'var(--caelestia-shadow), 0 0 20px rgba(42, 161, 152, 0.18)',
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
         transform: isBack ? 'rotateY(180deg)' : 'rotateY(0deg)',
@@ -294,8 +296,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: 'var(--solarized-base3)',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+            color: 'var(--md-sys-color-on-surface)',
+            boxShadow: 'var(--caelestia-shadow)',
             backdropFilter: 'blur(8px)'
           }}
         >

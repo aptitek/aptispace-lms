@@ -120,7 +120,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 9999,
-          padding: '1rem'
+          padding: 'var(--space-4)'
         }}
       >
         <div
@@ -130,21 +130,21 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
             width: '100%',
             maxWidth: '520px',
             maxHeight: '85vh',
-            backgroundColor: 'var(--solarized-base03)',
+            backgroundColor: 'var(--md-sys-color-surface-container-high)',
             border: '1.5px solid var(--caelestia-glass-border)',
             borderRadius: 'var(--md-shape-xl)',
-            padding: '1.5rem',
-            boxShadow: 'var(--caelestia-shadow), 0 0 35px rgba(42, 161, 152, 0.25)',
+            padding: 'var(--space-6)',
+            boxShadow: 'var(--caelestia-shadow), var(--caelestia-glow)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '1.25rem',
+            gap: 'var(--space-5)',
             overflowY: 'auto'
           }}
         >
           {/* Modal Header */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-              <Building2 size={22} color="var(--solarized-cyan)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+              <Building2 size={24} color="var(--solarized-cyan)" />
               <div>
                 <h3
                   style={{
@@ -159,7 +159,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                 </h3>
                 <p
                   style={{
-                    margin: '0.15rem 0 0',
+                    margin: 'var(--space-1) 0 0',
                     fontSize: '0.75rem',
                     color: 'var(--md-sys-color-on-surface-variant)'
                   }}
@@ -179,7 +179,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                 border: 'none',
                 color: 'var(--md-sys-color-on-surface-variant)',
                 cursor: 'pointer',
-                padding: '0.25rem',
+                padding: 'var(--space-1)',
                 display: 'flex',
                 alignItems: 'center'
               }}
@@ -189,7 +189,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           </div>
 
           {/* School Selection List */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
             {schoolsList.map((school) => {
               const isSchoolSelected = selectedSchools.some((s) => s.id === school.id)
               const selectedCids = selectedCohorts[school.id] || []
@@ -202,13 +202,13 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                     flexDirection: 'column',
                     borderRadius: 'var(--md-shape-lg)',
                     backgroundColor: isSchoolSelected
-                      ? 'rgba(42, 161, 152, 0.12)'
+                      ? 'var(--activity-atom-bg)'
                       : 'var(--md-sys-color-surface-container-high)',
                     border: isSchoolSelected
                       ? '1.5px solid var(--solarized-cyan)'
                       : '1px solid var(--md-sys-color-outline-variant)',
                     overflow: 'hidden',
-                    transition: 'border-color 0.2s ease, background-color 0.2s ease'
+                    transition: 'border-color var(--md-duration-short) ease, background-color var(--md-duration-short) ease'
                   }}
                 >
                   {/* School Item Row */}
@@ -219,12 +219,12 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      padding: '0.75rem 1rem',
+                      padding: 'var(--space-3) var(--space-4)',
                       cursor: 'pointer',
                       userSelect: 'none'
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                       {school.logoUrl ? (
                         <img
                           src={school.logoUrl}
@@ -263,27 +263,26 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                         </span>
                       </div>
                     </div>
-
                     {/* School Checkbox Pill */}
                     <div
                       style={{
-                        padding: '0.25rem 0.65rem',
+                        padding: 'var(--space-1) var(--space-2)',
                         borderRadius: 'var(--md-shape-full)',
                         backgroundColor: isSchoolSelected
                           ? 'var(--solarized-cyan)'
                           : 'var(--md-sys-color-surface-container-highest)',
-                        color: isSchoolSelected ? 'var(--solarized-base03)' : 'var(--md-sys-color-on-surface-variant)',
+                        color: isSchoolSelected ? 'var(--md-sys-color-surface)' : 'var(--md-sys-color-on-surface-variant)',
                         fontSize: '0.75rem',
                         fontWeight: 800,
                         fontFamily: 'var(--font-casual)',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '0.3rem'
+                        gap: 'var(--space-1)'
                       }}
                     >
                       {isSchoolSelected ? (
                         <>
-                          <Check size={13} strokeWidth={3} />
+                          <Check size={12} strokeWidth={3} />
                           <span>{t('schools.enrolled')}</span>
                         </>
                       ) : (
@@ -297,12 +296,12 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                     <div
                       className="m3-fade-through"
                       style={{
-                        padding: '0.75rem 1rem',
-                        backgroundColor: 'rgba(0, 43, 54, 0.4)',
-                        borderTop: '1px solid rgba(42, 161, 152, 0.2)',
+                        padding: 'var(--space-3) var(--space-4)',
+                        backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
+                        borderTop: '1px solid var(--md-sys-color-outline-variant)',
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '0.45rem'
+                        gap: 'var(--space-2)'
                       }}
                     >
                       <span
@@ -317,7 +316,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                         {t('schools.selectCohortsFor').replace('{school}', school.shortName)}
                       </span>
 
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
                         {school.cohorts.map((cohort) => {
                           const isChecked = selectedCids.includes(cohort.id)
 
@@ -330,9 +329,9 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                               style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
-                                gap: '0.35rem',
-                                padding: '0.35rem 0.75rem',
-                                borderRadius: 'var(--md-shape-md)',
+                                gap: 'var(--space-1)',
+                                padding: 'var(--space-1) var(--space-2)',
+                                borderRadius: 'var(--md-shape-sm)',
                                 backgroundColor: isChecked
                                   ? 'rgba(181, 137, 0, 0.25)'
                                   : 'var(--md-sys-color-surface-container-highest)',
@@ -348,21 +347,15 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                                 cursor: 'pointer'
                               }}
                             >
-                              <div
+                              <span
                                 style={{
-                                  width: '14px',
-                                  height: '14px',
-                                  borderRadius: '3px',
-                                  border: isChecked ? 'none' : '1.5px solid var(--md-sys-color-outline)',
+                                  width: '8px',
+                                  height: '8px',
+                                  borderRadius: 'var(--md-shape-xs)',
                                   backgroundColor: isChecked ? 'var(--solarized-yellow)' : 'transparent',
-                                  color: 'var(--solarized-base03)',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center'
+                                  border: `1.5px solid ${isChecked ? 'var(--solarized-yellow)' : 'var(--md-sys-color-outline)'}`
                                 }}
-                              >
-                                {isChecked && <Check size={11} strokeWidth={3} />}
-                              </div>
+                              />
                               <span>{cohort.name}</span>
                             </button>
                           )
@@ -375,8 +368,16 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
             })}
           </div>
 
-          {/* Modal Footer */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+          {/* Modal Footer / Save Action */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'flex-end',
+              gap: 'var(--space-3)',
+              paddingTop: 'var(--space-3)',
+              borderTop: '1px solid var(--md-sys-color-outline-variant)'
+            }}
+          >
             <button
               type="button"
               onClick={() => setIsOpen(false)}
@@ -384,17 +385,17 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.6rem 1.5rem',
+                gap: 'var(--space-2)',
+                padding: 'var(--space-2) var(--space-6)',
                 borderRadius: 'var(--md-shape-full)',
                 backgroundColor: 'var(--solarized-green)',
-                color: 'var(--solarized-base03)',
+                color: 'var(--md-sys-color-surface)',
                 border: 'none',
                 fontWeight: 800,
                 fontSize: '0.875rem',
                 fontFamily: 'var(--font-casual)',
                 cursor: 'pointer',
-                boxShadow: '0 0 16px rgba(133, 153, 0, 0.4)'
+                boxShadow: 'var(--caelestia-glow)'
               }}
             >
               <Check size={16} strokeWidth={2.5} />
@@ -410,7 +411,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
   return (
     <div style={{ width: '100%', ...style }} className={className}>
       {/* Interactive Pills Display on Card */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', alignItems: 'center' }}>
         {selectedSchools.map((school) => {
           const cohortsForSchool = (selectedCohorts[school.id] || [])
             .map((cid) => school.cohorts.find((c) => c.id === cid))
@@ -425,14 +426,14 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.35rem 0.65rem',
+                gap: 'var(--space-1)',
+                padding: 'var(--space-1) var(--space-2)',
                 borderRadius: 'var(--md-shape-full)',
-                backgroundColor: 'rgba(7, 54, 66, 0.7)',
+                backgroundColor: 'var(--md-sys-color-surface-container-high)',
                 border: '1px solid var(--solarized-cyan)',
                 color: 'var(--md-sys-color-on-surface)',
                 cursor: 'pointer',
-                boxShadow: '0 0 12px rgba(42, 161, 152, 0.2)',
+                boxShadow: 'var(--caelestia-shadow)',
                 backdropFilter: 'var(--caelestia-blur)'
               }}
             >
@@ -443,15 +444,15 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                   alt={school.name}
                   referrerPolicy="no-referrer"
                   style={{
-                    width: '18px',
-                    height: '18px',
-                    borderRadius: '4px',
+                    width: '16px',
+                    height: '16px',
+                    borderRadius: 'var(--md-shape-xs)',
                     objectFit: 'contain',
                     flexShrink: 0
                   }}
                 />
               ) : (
-                <Building2 size={15} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
+                <Building2 size={16} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
               )}
 
               <span
@@ -468,7 +469,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
               <span style={{ opacity: 0.5, fontSize: '0.7rem' }}>&gt;</span>
 
               {cohortsForSchool.length > 0 ? (
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)', flexWrap: 'wrap' }}>
                   {cohortsForSchool.map((cohort) => (
                     <span
                       key={cohort.id}
@@ -478,8 +479,8 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                         fontWeight: 600,
                         color: 'var(--solarized-yellow)',
                         backgroundColor: 'rgba(181, 137, 0, 0.15)',
-                        padding: '0.05rem 0.35rem',
-                        borderRadius: 'var(--md-shape-sm)'
+                        padding: '2px var(--space-1)',
+                        borderRadius: 'var(--md-shape-xs)'
                       }}
                     >
                       {cohort.name}
@@ -514,14 +515,14 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                   justifyContent: 'center',
                   background: 'none',
                   border: 'none',
-                  padding: '0.1rem',
-                  marginLeft: '0.15rem',
+                  padding: 'var(--space-1)',
+                  marginLeft: 'var(--space-1)',
                   color: 'var(--md-sys-color-on-surface-variant)',
                   cursor: 'pointer',
                   opacity: 0.75
                 }}
               >
-                <X size={13} />
+                <X size={12} />
               </button>
             </div>
           )
@@ -536,11 +537,11 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.35rem',
-            padding: '0.35rem 0.75rem',
+            gap: 'var(--space-1)',
+            padding: 'var(--space-1) var(--space-3)',
             borderRadius: 'var(--md-shape-full)',
-            backgroundColor: 'rgba(0, 43, 54, 0.35)',
-            border: '1px dashed rgba(42, 161, 152, 0.4)',
+            backgroundColor: 'var(--md-sys-color-surface-container-low)',
+            border: '1px dashed var(--md-sys-color-outline-variant)',
             color: 'var(--solarized-cyan)',
             fontSize: '0.78rem',
             fontFamily: 'var(--font-casual)',
@@ -548,9 +549,9 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
             cursor: 'pointer'
           }}
         >
-          <Plus size={14} />
+          <Plus size={16} />
           <span>{selectedSchools.length === 0 ? t('schools.selectSchoolFirst') : t('schools.addSchool')}</span>
-          <ChevronDown size={13} style={{ opacity: 0.8 }} />
+          <ChevronDown size={14} style={{ opacity: 0.8 }} />
         </button>
       </div>
 

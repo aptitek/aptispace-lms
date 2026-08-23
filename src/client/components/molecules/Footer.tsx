@@ -13,14 +13,14 @@ export const Footer: React.FC<FooterProps> = ({ className = '', style }) => {
     <footer
       className={className}
       style={{
-        padding: '2rem 1rem',
+        padding: 'var(--space-8) var(--space-4)',
         textAlign: 'center',
         color: 'var(--md-sys-color-on-surface-variant)',
         fontSize: '0.85rem',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: '0.5rem',
+        gap: 'var(--space-2)',
         flexWrap: 'wrap',
         position: 'relative',
         zIndex: 10,
@@ -35,10 +35,10 @@ export const Footer: React.FC<FooterProps> = ({ className = '', style }) => {
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '0.5rem',
+          gap: 'var(--space-2)',
           color: 'var(--md-sys-color-on-surface-variant)',
           textDecoration: 'none',
-          padding: '0.4rem 0.85rem',
+          padding: 'var(--space-2) var(--space-3)',
           borderRadius: 'var(--md-shape-full)',
           backgroundColor: 'var(--md-sys-color-surface-container-low)',
           border: '1px solid var(--md-sys-color-outline-variant)'
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ className = '', style }) => {
           src="/aptitek-logo.svg"
           alt="aptitek.io"
           style={{
-            height: '17px',
+            height: '16px',
             display: 'inline-block',
             verticalAlign: 'middle'
           }}

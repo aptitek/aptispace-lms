@@ -202,11 +202,11 @@ export const Blackhole3D: React.FC<Blackhole3DProps> = ({ size = 'full', classNa
       ctx.shadowBlur = 8
       ctx.stroke()
 
-      // Jet-Black Singularity Core Void
+      // Singularity Core Void
       ctx.beginPath()
       ctx.arc(0, 0, eventHorizonRadius, 0, Math.PI * 2)
       ctx.fillStyle = '#00141a'
-      ctx.shadowColor = '#000000'
+      ctx.shadowColor = '#00141a'
       ctx.shadowBlur = 16
       ctx.fill()
 

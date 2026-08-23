@@ -2,19 +2,17 @@ import React, { useState } from 'react'
 import { PlayingCard } from '../atoms/PlayingCard'
 import { EditableField } from '../atoms/EditableField'
 import { EditableAvatar } from '../atoms/EditableAvatar'
-import { BrandLogo } from '../atoms/BrandLogo'
-import { SyncStatusBadge } from '../atoms/SyncStatusBadge'
 import { SchoolCohortPill, type SchoolData } from '../molecules/SchoolCohortPill'
 import { AntigravityBackground } from '../atoms/AntigravityBackground'
-import { LanguageToggle } from '../molecules/LanguageToggle'
-import { ThemeToggle } from '../molecules/ThemeToggle'
+import { TopBar } from '../organisms/TopBar'
 import { Footer } from '../molecules/Footer'
 import { useAuth } from '../../context/AuthContext'
 import { useBridgeMutation, useBridgeQuery } from '../../context/BridgeContext'
 import type { BridgeUserProfileDto } from '../../../shared'
 import { useI18n } from '../../i18n/I18nContext'
 import { triggerConfettiCelebration } from '../../utils/confetti'
-import { LogOut, Check, User, Shield, Mail, ArrowUpCircle, ArrowRight } from 'lucide-react'
+import { LogOut, Check, User, Shield, Mail, ArrowUpCircle, ArrowRight, Minimize2, Sparkles, Maximize2 } from 'lucide-react'
+
 
 // Helper to sanitize name into email slug (strip accents, spaces, special chars)
 const slugify = (text: string): string => {
@@ -74,7 +72,8 @@ export const OnboardingPage: React.FC = () => {
 
   // Store customized email username per school ID (one email per school)
   const [schoolEmails, setSchoolEmails] = useState<Record<string, string>>(savedLocal?.schoolEmails || {})
-  const [isCompleted, setIsCompleted] = useState(false)
+  const [isCompleted, setIsCompleted] = useState(savedLocal?.isCompleted || false)
+  const [isDocked, setIsDocked] = useState<boolean>(savedLocal?.isDocked || false)
   const hasHydratedRef = React.useRef(false)
 
   const saveLocalState = (patch: Record<string, unknown>) => {
@@ -88,6 +87,8 @@ export const OnboardingPage: React.FC = () => {
         selectedSchools,
         selectedCohorts,
         schoolEmails,
+        isDocked,
+        isCompleted,
         ...patch,
         updatedAt: new Date().toISOString()
       }
@@ -96,6 +97,7 @@ export const OnboardingPage: React.FC = () => {
       // Ignore
     }
   }
+
 
   // Hydrate from persisted bridge profile on initial load if no local state
   React.useEffect(() => {
@@ -257,59 +259,57 @@ export const OnboardingPage: React.FC = () => {
         paddingBottom: '0.5rem'
       }}
     >
-      {/* Top Header: Cadet ID Header (Space Academy text removed) */}
+      {/* Top Header: Cadet ID Header */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: '0.5rem',
-          paddingBottom: '0.6rem',
-          borderBottom: '1px solid rgba(42, 161, 152, 0.2)'
+          gap: 'var(--space-2)',
+          paddingBottom: 'var(--space-2)',
+          borderBottom: '1px solid var(--md-sys-color-outline-variant)'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              padding: '0.2rem 0.65rem',
-              borderRadius: 'var(--md-shape-full)',
-              backgroundColor: 'rgba(42, 161, 152, 0.15)',
-              border: '1px solid var(--solarized-cyan)',
-              fontSize: '0.75rem',
-              fontWeight: 800,
-              color: 'var(--solarized-cyan)',
-              letterSpacing: '0.05em'
-            }}
-          >
-            <Shield size={13} />
-            <span>{t('onboarding.cadetPassport')}</span>
-          </span>
-        </div>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 'var(--space-1)',
+            padding: 'var(--space-1) var(--space-2)',
+            borderRadius: 'var(--md-shape-full)',
+            backgroundColor: 'var(--activity-atom-bg)',
+            border: '1px solid var(--solarized-cyan)',
+            fontSize: '0.75rem',
+            fontWeight: 800,
+            color: 'var(--solarized-cyan)',
+            letterSpacing: '0.05em'
+          }}
+        >
+          <Shield size={12} />
+          <span>{t('onboarding.cadetPassport')}</span>
+        </span>
       </div>
 
       {/* Primary Identity Section: Editable Avatar + First Name + Family Name (ALL CAPS) */}
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
         {/* Editable Avatar Atom */}
         <EditableAvatar
           src={avatarUrl}
           onSave={handleAvatarChange}
-          size={82}
+          size={80}
           alt={`${firstName} ${familyName}`}
         />
 
         {/* First Name & Family Name Stack */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', flex: 1 }}>
           {/* First Name Field */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.15rem',
-              padding: '0.4rem 0.75rem',
+              gap: 'var(--space-1)',
+              padding: 'var(--space-2) var(--space-3)',
               borderRadius: 'var(--md-shape-md)',
               backgroundColor: 'var(--md-sys-color-surface-container-low)',
               border: '1px solid var(--md-sys-color-outline-variant)'
@@ -341,8 +341,8 @@ export const OnboardingPage: React.FC = () => {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.15rem',
-              padding: '0.4rem 0.75rem',
+              gap: 'var(--space-1)',
+              padding: 'var(--space-2) var(--space-3)',
               borderRadius: 'var(--md-shape-md)',
               backgroundColor: 'var(--md-sys-color-surface-container-low)',
               border: '1px solid var(--md-sys-color-outline-variant)'
@@ -372,7 +372,7 @@ export const OnboardingPage: React.FC = () => {
       </div>
 
       {/* Middle Section: Multi-School > Cohort(s) Pills + Per-School Emails */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
         {/* Dynamic Multi-School & Cohort Pills */}
         <div>
           <span
@@ -383,7 +383,7 @@ export const OnboardingPage: React.FC = () => {
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
               color: 'var(--solarized-cyan)',
-              marginBottom: '0.35rem'
+              marginBottom: 'var(--space-1)'
             }}
           >
             {t('onboarding.affiliationCohorts')}
@@ -399,7 +399,7 @@ export const OnboardingPage: React.FC = () => {
 
         {/* Institutional Emails: One Email Per Selected School */}
         {selectedSchools.length > 0 ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
             {selectedSchools.map((school) => {
               const username =
                 schoolEmails[school.id] !== undefined
@@ -413,16 +413,16 @@ export const OnboardingPage: React.FC = () => {
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.25rem',
-                    padding: '0.55rem 0.85rem',
+                    gap: 'var(--space-1)',
+                    padding: 'var(--space-2) var(--space-3)',
                     borderRadius: 'var(--md-shape-md)',
-                    backgroundColor: 'rgba(7, 54, 66, 0.55)',
-                    border: '1px solid var(--solarized-cyan)',
-                    boxShadow: '0 0 12px rgba(42, 161, 152, 0.15)'
+                    backgroundColor: 'var(--md-sys-color-surface-container)',
+                    border: '1px solid var(--md-sys-color-outline-variant)',
+                    boxShadow: 'var(--caelestia-shadow)'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
                       <Mail size={12} color="var(--solarized-cyan)" />
                       <span
                         style={{
@@ -452,11 +452,11 @@ export const OnboardingPage: React.FC = () => {
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '0.2rem',
+                      gap: 'var(--space-1)',
                       backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
-                      padding: '0.35rem 0.6rem',
+                      padding: 'var(--space-1) var(--space-2)',
                       borderRadius: 'var(--md-shape-sm)',
-                      border: '1px solid rgba(42, 161, 152, 0.25)',
+                      border: '1px solid var(--md-sys-color-outline-variant)',
                       overflow: 'hidden'
                     }}
                   >
@@ -465,7 +465,7 @@ export const OnboardingPage: React.FC = () => {
                       onSave={(val) => handleSaveEmailUsername(school.id, val)}
                       label={t('onboarding.usernamePlaceholder')}
                       placeholder={t('onboarding.usernamePlaceholder')}
-                      variant="subtitle"
+                      variant="mono"
                       color="var(--md-sys-color-on-surface)"
                       style={{ flexShrink: 1, minWidth: '80px' }}
                     />
@@ -478,7 +478,7 @@ export const OnboardingPage: React.FC = () => {
                         fontWeight: 700,
                         color: 'var(--solarized-blue)',
                         userSelect: 'none',
-                        paddingLeft: '0.2rem'
+                        paddingLeft: 'var(--space-1)'
                       }}
                     >
                       @{school.emailDomain}
@@ -494,52 +494,68 @@ export const OnboardingPage: React.FC = () => {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.55rem 0.85rem',
+              gap: 'var(--space-2)',
+              padding: 'var(--space-2) var(--space-3)',
               borderRadius: 'var(--md-shape-md)',
-              backgroundColor: 'rgba(0, 43, 54, 0.25)',
-              border: '1px dashed rgba(42, 161, 152, 0.25)',
+              backgroundColor: 'var(--md-sys-color-surface-container-low)',
+              border: '1px dashed var(--md-sys-color-outline-variant)',
               color: 'var(--md-sys-color-on-surface-variant)',
               fontSize: '0.75rem',
               fontFamily: 'var(--font-casual)'
             }}
           >
-            <ArrowUpCircle size={14} color="var(--solarized-cyan)" style={{ opacity: 0.8, flexShrink: 0 }} />
+            <ArrowUpCircle size={16} color="var(--solarized-cyan)" style={{ opacity: 0.8, flexShrink: 0 }} />
             <span>{t('onboarding.emptySchoolPrompt')}</span>
           </div>
         )}
       </div>
 
-      {/* Footer Info (Confirm button removed from inside card) */}
+      {/* Footer Info: User ID + Disconnect Button */}
       <div
         style={{
           marginTop: 'auto',
-          paddingTop: '0.65rem',
-          borderTop: '1px solid rgba(42, 161, 152, 0.2)',
+          paddingTop: 'var(--space-2)',
+          borderTop: '1px solid var(--md-sys-color-outline-variant)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '0.75rem'
+          gap: 'var(--space-3)'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
           <User size={14} color="var(--solarized-cyan)" />
           <span style={{ fontSize: '0.825rem', color: 'var(--md-sys-color-on-surface-variant)', fontFamily: 'var(--font-casual)' }}>
             @{user?.githubId || 'aptitek'}
           </span>
         </div>
 
-        <span
-          style={{
-            fontSize: '0.725rem',
-            fontFamily: 'var(--font-casual)',
-            fontWeight: 700,
-            color: isFormComplete ? 'var(--solarized-green)' : 'var(--md-sys-color-on-surface-variant)',
-            opacity: 0.9
-          }}
-        >
-          {isFormComplete ? t('onboarding.passportComplete') : t('onboarding.fillAllFields')}
-        </span>
+        {/* Disconnect Button (Moved from Top Bar to Bottom of Passport Card) */}
+        {user && (
+          <button
+            type="button"
+            onClick={logout}
+            title={t('auth.signOut')}
+            aria-label={t('auth.signOut')}
+            className="spring-tactile"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--space-1)',
+              padding: 'var(--space-1) var(--space-2)',
+              borderRadius: 'var(--md-shape-full)',
+              backgroundColor: 'rgba(220, 50, 47, 0.12)',
+              border: '1px solid rgba(220, 50, 47, 0.35)',
+              color: 'var(--solarized-red)',
+              cursor: 'pointer',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              fontFamily: 'var(--font-casual)'
+            }}
+          >
+            <LogOut size={12} />
+            <span>{t('auth.disconnect')}</span>
+          </button>
+        )}
       </div>
     </div>
   )
@@ -563,151 +579,105 @@ export const OnboardingPage: React.FC = () => {
       {/* 3D Hyperspace Warp / Stellar Background */}
       <AntigravityBackground particleCount={75} speed={1.1} />
 
-      {/* Top Header / Brand Logo & Controls */}
-      <header
-        style={{
-          position: 'sticky',
-          top: '1rem',
-          zIndex: 50,
-          width: '100%',
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 1.25rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between'
+      {/* Streamlined & Responsive Top Bar Organism */}
+      <TopBar
+        isDocked={isDocked}
+        onExpandPassport={() => setIsDocked(false)}
+        passportData={{
+          firstName,
+          familyName,
+          avatarUrl,
+          selectedSchools,
+          isFormComplete
         }}
-      >
-        {/* Brand Logo & Stylized AptiSpace Text */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <img
-            src="/favicon.svg"
-            alt="AptiSpace"
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              filter: 'drop-shadow(0 0 12px rgba(42, 161, 152, 0.4))'
-            }}
-          />
-          <BrandLogo size="md" />
-        </div>
+      />
 
-        {/* Top Controls: SyncStatusBadge, Language, Theme, and Logout */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <SyncStatusBadge />
-          <LanguageToggle />
-          <ThemeToggle />
-
-          {user && (
-            <button
-              type="button"
-              onClick={logout}
-              title={t('auth.signOut')}
-              aria-label={t('auth.signOut')}
-              className="spring-tactile"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.35rem 0.75rem',
-                borderRadius: 'var(--md-shape-full)',
-                backgroundColor: 'var(--md-sys-color-surface-container-high)',
-                border: '1px solid var(--md-sys-color-outline-variant)',
-                color: 'var(--md-sys-color-on-surface-variant)',
-                cursor: 'pointer',
-                fontSize: '0.8rem',
-                fontFamily: 'var(--font-casual)'
-              }}
-            >
-              <LogOut size={14} />
-              <span>{t('auth.signOut')}</span>
-            </button>
-          )}
-        </div>
-      </header>
-
-      {/* Main Canvas: PlayingCard Centered + Big Next Action Button on the Right */}
+      {/* Main Canvas: Full PlayingCard Centered + Next Action Button */}
       <main
         style={{
           flex: 1,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '2rem 1rem',
+          padding: 'var(--space-8) var(--space-4)',
           position: 'relative',
           zIndex: 10
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '2rem',
-            position: 'relative'
-          }}
-        >
-          {/* Central Playing Card */}
-          <PlayingCard size="full" front={onboardingCardFront} />
-
-          {/* Big Next Button to the Right of the Card (Available once all fields are complete) */}
+        {!isDocked && (
           <div
+            className="m3-container-transform"
             style={{
               display: 'flex',
-              flexDirection: 'column',
               alignItems: 'center',
-              gap: '0.6rem',
-              width: '72px',
-              opacity: isFormComplete ? 1 : 0,
-              pointerEvents: isFormComplete ? 'auto' : 'none',
-              transform: isFormComplete ? 'scale(1) translateX(0)' : 'scale(0.85) translateX(-15px)',
-              transition: 'all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)'
+              justifyContent: 'center',
+              gap: 'var(--space-8)',
+              position: 'relative'
             }}
           >
-            <button
-              type="button"
-              onClick={handleCompleteOnboarding}
-              className="spring-tactile"
-              title={t('onboarding.completeButtonTitle')}
-              aria-label={t('onboarding.nextStepAria')}
+            {/* Central Playing Card */}
+            <PlayingCard size="full" front={onboardingCardFront} />
+
+            {/* Big Next Button to the Right of the Card (Available once all fields are complete) */}
+            <div
               style={{
-                width: '68px',
-                height: '68px',
-                borderRadius: '50%',
-                backgroundColor: isCompleted ? 'var(--solarized-green)' : 'var(--solarized-cyan)',
-                color: 'var(--solarized-base03)',
-                border: 'none',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                boxShadow: isCompleted
-                  ? '0 0 30px rgba(133, 153, 0, 0.75), 0 8px 24px rgba(0,0,0,0.5)'
-                  : '0 0 30px rgba(42, 161, 152, 0.7), 0 8px 24px rgba(0,0,0,0.5)'
+                gap: 'var(--space-2)',
+                width: '72px',
+                opacity: isFormComplete ? 1 : 0,
+                pointerEvents: isFormComplete ? 'auto' : 'none',
+                transform: isFormComplete ? 'scale(1) translateX(0)' : 'scale(0.85) translateX(-16px)',
+                transition: 'all var(--md-duration-medium) var(--md-sys-motion-easing-standard)'
               }}
             >
-              {isCompleted ? <Check size={32} strokeWidth={3} /> : <ArrowRight size={32} strokeWidth={3} />}
-            </button>
-            <span
-              style={{
-                fontFamily: 'var(--font-casual)',
-                fontWeight: 800,
-                fontSize: '0.85rem',
-                color: isCompleted ? 'var(--solarized-green)' : 'var(--solarized-cyan)',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                textShadow: '0 2px 10px rgba(0,0,0,0.9)',
-                userSelect: 'none'
-              }}
-            >
-              {isCompleted ? t('onboarding.ready') : t('onboarding.next')}
-            </span>
+              <button
+                type="button"
+                onClick={handleCompleteOnboarding}
+                className="spring-tactile"
+                title={t('onboarding.completeButtonTitle')}
+                aria-label={t('onboarding.nextStepAria')}
+                style={{
+                  width: '64px',
+                  height: '64px',
+                  borderRadius: 'var(--md-shape-full)',
+                  backgroundColor: isCompleted ? 'var(--solarized-green)' : 'var(--solarized-cyan)',
+                  color: 'var(--md-sys-color-surface-container-lowest)',
+                  border: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: isCompleted
+                    ? '0 0 32px rgba(133, 153, 0, 0.75), 0 8px 24px rgba(0, 20, 26, 0.3)'
+                    : '0 0 32px rgba(42, 161, 152, 0.7), 0 8px 24px rgba(0, 20, 26, 0.3)'
+                }}
+              >
+                {isCompleted ? <Check size={32} strokeWidth={3} /> : <ArrowRight size={32} strokeWidth={3} />}
+              </button>
+              <span
+                style={{
+                  fontFamily: 'var(--font-casual)',
+                  fontWeight: 800,
+                  fontSize: '0.85rem',
+                  color: isCompleted ? 'var(--solarized-green)' : 'var(--solarized-cyan)',
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  textShadow: '0 2px 10px rgba(0, 20, 26, 0.4)',
+                  userSelect: 'none'
+                }}
+              >
+                {isCompleted ? t('onboarding.ready') : t('onboarding.next')}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </main>
 
       <Footer />
     </div>
   )
 }
+
+

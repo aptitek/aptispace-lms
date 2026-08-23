@@ -34,7 +34,7 @@
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
   border: 1px solid var(--md-sys-color-outline-variant);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 20, 26, 0.28), 0 2px 6px rgba(0, 20, 26, 0.12);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   animation: toast-slide-in var(--md-duration-spring) var(--md-motion-spring-default) forwards;

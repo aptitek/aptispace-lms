@@ -277,7 +277,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             borderRadius: '50%',
             objectFit: 'cover',
             border: '2.5px solid var(--solarized-cyan)',
-            backgroundColor: 'var(--solarized-base02)',
+            backgroundColor: 'var(--md-sys-color-surface-container-high)',
             display: 'block'
           }}
         />
@@ -291,7 +291,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             right: 0,
             bottom: 0,
             borderRadius: '50%',
-            backgroundColor: isHovered ? 'rgba(0, 43, 54, 0.75)' : 'transparent',
+            backgroundColor: isHovered ? 'var(--caelestia-modal-backdrop)' : 'transparent',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -308,7 +308,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
+              boxShadow: '0 2px 8px rgba(0, 20, 26, 0.3)'
             }}
           >
             <Camera size={16} />
@@ -348,7 +348,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             zIndex: 1000,
-            padding: '1rem',
+            padding: 'var(--space-4)',
             boxSizing: 'border-box'
           }}
         >
@@ -358,21 +358,21 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             style={{
               width: '100%',
               maxWidth: '460px',
-              backgroundColor: 'var(--solarized-base03)',
+              backgroundColor: 'var(--md-sys-color-surface-container-high)',
               border: '1px solid var(--caelestia-glass-border)',
               borderRadius: 'var(--md-shape-xl)',
-              padding: '1.5rem',
-              boxShadow: 'var(--caelestia-shadow), 0 0 35px rgba(42, 161, 152, 0.25)',
+              padding: 'var(--space-6)',
+              boxShadow: 'var(--caelestia-shadow), var(--caelestia-glow)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '1rem',
+              gap: 'var(--space-4)',
               boxSizing: 'border-box',
               overflow: 'hidden'
             }}
           >
             {/* Modal Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', minWidth: 0 }}>
                 <Camera size={20} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
                 <h3
                   id="avatar-dialog-title"
@@ -400,7 +400,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   border: 'none',
                   color: 'var(--md-sys-color-on-surface-variant)',
                   cursor: 'pointer',
-                  padding: '0.3rem',
+                  padding: 'var(--space-1)',
                   display: 'flex',
                   alignItems: 'center',
                   borderRadius: 'var(--md-shape-full)',
@@ -416,8 +416,8 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.85rem',
-                padding: '0.65rem 0.85rem',
+                gap: 'var(--space-3)',
+                padding: 'var(--space-2) var(--space-3)',
                 borderRadius: 'var(--md-shape-lg)',
                 backgroundColor: 'var(--md-sys-color-surface-container-low)',
                 border: '1px solid var(--md-sys-color-outline-variant)',
@@ -448,7 +448,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                     borderRadius: '50%',
                     objectFit: 'cover',
                     border: '2px solid var(--solarized-cyan)',
-                    backgroundColor: 'var(--solarized-base02)'
+                    backgroundColor: 'var(--md-sys-color-surface-container-high)'
                   }}
                 />
                 {isUploading && (
@@ -460,7 +460,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                       right: 0,
                       bottom: 0,
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(0, 43, 54, 0.8)',
+                      backgroundColor: 'var(--caelestia-modal-backdrop)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center'
@@ -577,20 +577,20 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                 border: isDragOver ? '2px dashed var(--solarized-magenta)' : '2px dashed var(--solarized-cyan)',
                 borderRadius: 'var(--md-shape-lg)',
                 backgroundColor: isDragOver
-                  ? 'rgba(211, 54, 130, 0.1)'
+                  ? 'var(--activity-eval-bg)'
                   : 'var(--md-sys-color-surface-container-highest)',
-                padding: '0.85rem 1rem',
+                padding: 'var(--space-3) var(--space-4)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.6rem',
+                gap: 'var(--space-2)',
                 transition: 'all var(--md-duration-short) var(--md-sys-motion-easing-standard)',
-                boxShadow: isDragOver ? '0 0 20px rgba(211, 54, 130, 0.3)' : 'none',
+                boxShadow: isDragOver ? 'var(--caelestia-glow)' : 'none',
                 boxSizing: 'border-box'
               }}
             >
               {/* Drop / Paste Prompt Header */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', minWidth: 0 }}>
                   <Upload size={14} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
                   <span
                     style={{
@@ -614,10 +614,10 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.3rem',
-                    padding: '0.25rem 0.6rem',
+                    gap: 'var(--space-1)',
+                    padding: 'var(--space-1) var(--space-2)',
                     borderRadius: 'var(--md-shape-full)',
-                    backgroundColor: 'rgba(42, 161, 152, 0.15)',
+                    backgroundColor: 'var(--activity-atom-bg)',
                     border: '1px solid var(--solarized-cyan)',
                     color: 'var(--solarized-cyan)',
                     fontSize: '0.72rem',
@@ -648,9 +648,9 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                 placeholder={t('avatar.pastePlaceholder')}
                 style={{
                   width: '100%',
-                  padding: '0.55rem 0.75rem',
+                  padding: 'var(--space-2) var(--space-3)',
                   borderRadius: 'var(--md-shape-md)',
-                  backgroundColor: 'var(--solarized-base03)',
+                  backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
                   border: '1px solid var(--md-sys-color-outline-variant)',
                   color: 'var(--md-sys-color-on-surface)',
                   fontFamily: 'var(--font-mono)',
@@ -682,9 +682,9 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '0.5rem',
+                gap: 'var(--space-2)',
                 flexWrap: 'wrap',
-                paddingTop: '0.2rem'
+                paddingTop: 'var(--space-1)'
               }}
             >
               <button
@@ -694,10 +694,10 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.35rem',
-                  padding: '0.45rem 0.75rem',
+                  gap: 'var(--space-1)',
+                  padding: 'var(--space-2) var(--space-3)',
                   borderRadius: 'var(--md-shape-full)',
-                  backgroundColor: 'rgba(211, 54, 130, 0.15)',
+                  backgroundColor: 'var(--activity-eval-bg)',
                   border: '1px solid var(--solarized-magenta)',
                   color: 'var(--solarized-magenta)',
                   fontSize: '0.78rem',
@@ -707,17 +707,17 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   flexShrink: 0
                 }}
               >
-                <Sparkles size={13} />
+                <Sparkles size={14} />
                 <span>{t('avatar.randomize')}</span>
               </button>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginLeft: 'auto', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginLeft: 'auto', flexShrink: 0 }}>
                 <button
                   type="button"
                   onClick={handleClose}
                   className="spring-tactile"
                   style={{
-                    padding: '0.45rem 0.85rem',
+                    padding: 'var(--space-2) var(--space-4)',
                     borderRadius: 'var(--md-shape-full)',
                     backgroundColor: 'transparent',
                     border: '1px solid var(--md-sys-color-outline-variant)',
@@ -739,8 +739,8 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.35rem',
-                    padding: '0.45rem 1.1rem',
+                    gap: 'var(--space-1)',
+                    padding: 'var(--space-2) var(--space-4)',
                     borderRadius: 'var(--md-shape-full)',
                     backgroundColor: 'var(--md-sys-color-primary)',
                     color: 'var(--md-sys-color-on-primary)',
@@ -749,13 +749,13 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                     fontWeight: 700,
                     fontFamily: 'var(--font-casual)',
                     cursor: 'pointer',
-                    boxShadow: '0 0 12px rgba(42, 161, 152, 0.35)'
+                    boxShadow: 'var(--caelestia-glow)'
                   }}
                 >
                   {isUploading ? (
-                    <Loader2 size={13} className="animate-spin" />
+                    <Loader2 size={14} className="animate-spin" />
                   ) : (
-                    <Check size={13} />
+                    <Check size={14} />
                   )}
                   <span>{t('common.save')}</span>
                 </button>

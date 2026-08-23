@@ -7,7 +7,7 @@ export interface EditableFieldProps {
   onSave: (newValue: string) => void
   label?: string
   placeholder?: string
-  variant?: 'title' | 'subtitle' | 'body' | 'badge' | 'multiline'
+  variant?: 'title' | 'subtitle' | 'body' | 'badge' | 'multiline' | 'mono'
   color?: string
   className?: string
   style?: React.CSSProperties
@@ -85,6 +85,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
       case 'title':
         return {
           fontFamily: 'var(--font-casual)',
+          fontVariationSettings: 'var(--font-style-casual)',
           fontSize: '1.45rem',
           fontWeight: 800,
           lineHeight: 1.25,
@@ -93,13 +94,24 @@ export const EditableField: React.FC<EditableFieldProps> = ({
       case 'subtitle':
         return {
           fontFamily: 'var(--font-casual)',
+          fontVariationSettings: 'var(--font-style-casual)',
           fontSize: '0.95rem',
           fontWeight: 600,
           color: color || 'var(--md-sys-color-on-surface-variant)'
         }
+      case 'mono':
+        return {
+          fontFamily: 'var(--font-mono)',
+          fontVariationSettings: 'var(--font-style-mono)',
+          fontSize: '0.85rem',
+          fontWeight: 700,
+          lineHeight: 1.4,
+          color: color || 'var(--md-sys-color-on-surface)'
+        }
       case 'badge':
         return {
           fontFamily: 'var(--font-casual)',
+          fontVariationSettings: 'var(--font-style-casual)',
           fontSize: '0.75rem',
           fontWeight: 700,
           textTransform: 'uppercase',
@@ -111,6 +123,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
       default:
         return {
           fontFamily: 'var(--font-casual)',
+          fontVariationSettings: 'var(--font-style-casual)',
           fontSize: '0.875rem',
           fontWeight: 400,
           lineHeight: 1.5,
@@ -133,7 +146,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
       >
         {variant === 'multiline' ? (
           <textarea
-            ref={inputRef}
+            ref={inputRef as React.RefObject<HTMLTextAreaElement>}
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -151,12 +164,12 @@ export const EditableField: React.FC<EditableFieldProps> = ({
               lineHeight: 1.5,
               resize: 'vertical',
               outline: 'none',
-              boxShadow: '0 0 12px rgba(42, 161, 152, 0.25)'
+              boxShadow: 'var(--caelestia-glow)'
             }}
           />
         ) : (
           <input
-            ref={inputRef}
+            ref={inputRef as React.RefObject<HTMLInputElement>}
             type="text"
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
@@ -164,13 +177,13 @@ export const EditableField: React.FC<EditableFieldProps> = ({
             onBlur={handleCommit}
             style={{
               width: '100%',
-              padding: variant === 'badge' ? '0.2rem 0.5rem' : '0.4rem 0.65rem',
+              padding: variant === 'badge' ? '0.2rem 0.5rem' : '0.3rem 0.55rem',
               borderRadius: variant === 'badge' ? 'var(--md-shape-full)' : 'var(--md-shape-sm)',
               backgroundColor: 'var(--md-sys-color-surface-container-highest)',
               border: '1.5px solid var(--md-sys-color-primary)',
               color: color || 'var(--md-sys-color-on-surface)',
               outline: 'none',
-              boxShadow: '0 0 10px rgba(42, 161, 152, 0.25)',
+              boxShadow: 'var(--caelestia-glow)',
               ...getTypographyStyle()
             }}
           />
@@ -192,7 +205,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
               height: '24px',
               borderRadius: 'var(--md-shape-full)',
               backgroundColor: 'var(--solarized-green)',
-              color: 'var(--solarized-base03)',
+              color: 'var(--md-sys-color-surface)',
               border: 'none',
               cursor: 'pointer'
             }}
@@ -242,7 +255,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
         cursor: readOnly ? 'default' : 'pointer',
         padding: '0.15rem 0.35rem',
         borderRadius: 'var(--md-shape-sm)',
-        backgroundColor: isHovered && !readOnly ? 'rgba(42, 161, 152, 0.1)' : 'transparent',
+        backgroundColor: isHovered && !readOnly ? 'var(--activity-atom-bg)' : 'transparent',
         borderBottom: isHovered && !readOnly ? '1px dashed var(--md-sys-color-primary)' : '1px solid transparent',
         transition: 'background-color 0.15s ease, border-color 0.15s ease',
         maxWidth: '100%',

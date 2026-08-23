@@ -88,9 +88,9 @@ export const Ribbon: React.FC<RibbonProps> = ({
           padding: size === 'sm' ? '0.2rem 0' : '0.3rem 0',
           background: bg,
           color,
-          boxShadow: `0 3px 10px rgba(0, 0, 0, 0.35), ${glow}`,
-          borderTop: '1px solid rgba(255, 255, 255, 0.35)',
-          borderBottom: '1px solid rgba(0, 0, 0, 0.25)',
+          boxShadow: `0 3px 10px rgba(0, 20, 26, 0.35), ${glow}`,
+          borderTop: '1px solid rgba(253, 246, 227, 0.35)',
+          borderBottom: '1px solid rgba(0, 20, 26, 0.25)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
           userSelect: 'none'
