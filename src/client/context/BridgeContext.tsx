@@ -1,14 +1,25 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
-import type { BridgeSyncStatus } from '../../shared'
+import type { BridgeSyncStatus, BridgeErrorInfo, BridgeDiagnosticReport } from '../../shared'
 import { bridgeClient, BridgeClient, type BridgeQueryOptions } from '../bridge/bridgeClient'
 import { bridgeMutationQueue } from '../bridge/mutationQueue'
+import { bridgeDiagnostics, BridgeDiagnosticsManager } from '../bridge/bridgeDiagnostics'
+import { useToast } from './ToastContext'
+import { useI18n } from '../i18n/I18nContext'
 
 interface BridgeContextType {
   client: BridgeClient
   status: BridgeSyncStatus
   pendingCount: number
   savedRequestsCount: number
+  errors: BridgeErrorInfo[]
+  isInspectorOpen: boolean
+  openInspector: () => void
+  closeInspector: () => void
   flush: () => Promise<void>
+  clearErrors: () => void
+  diagnostics: BridgeDiagnosticsManager
+  generateReport: () => BridgeDiagnosticReport
+  uploadToPastebin: (userNote?: string) => Promise<{ success: boolean; url?: string; dumpId?: string; isFallback?: boolean; error?: string }>
 }
 
 const BridgeContext = createContext<BridgeContextType | undefined>(undefined)
@@ -17,20 +28,68 @@ export const BridgeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [status, setStatus] = useState<BridgeSyncStatus>(bridgeMutationQueue.getStatus())
   const [pendingCount, setPendingCount] = useState<number>(bridgeMutationQueue.getPendingCount())
   const [savedRequestsCount, setSavedRequestsCount] = useState<number>(bridgeClient.getSavedRequestsCount())
+  const [errors, setErrors] = useState<BridgeErrorInfo[]>(bridgeDiagnostics.getRecentErrors())
+  const [isInspectorOpen, setIsInspectorOpen] = useState<boolean>(false)
+
+  const { showToast } = useToast()
+  const { t } = useI18n()
+
+  const openInspector = useCallback(() => setIsInspectorOpen(true), [])
+  const closeInspector = useCallback(() => setIsInspectorOpen(false), [])
+
+  const clearErrors = useCallback(() => {
+    bridgeDiagnostics.clearErrors()
+    setErrors([])
+  }, [])
 
   useEffect(() => {
-    const unsubscribe = bridgeMutationQueue.subscribe((newStatus) => {
+    const unsubQueue = bridgeMutationQueue.subscribe((newStatus) => {
       setStatus(newStatus)
       setPendingCount(bridgeMutationQueue.getPendingCount())
       setSavedRequestsCount(bridgeClient.getSavedRequestsCount())
     })
-    return unsubscribe
-  }, [])
+
+    const unsubDiagnostics = bridgeDiagnostics.subscribe((event) => {
+      if (event.type === 'error' && event.error) {
+        setErrors(bridgeDiagnostics.getRecentErrors())
+        
+        // Show approachable natural language toast notification
+        const userMsg = t(event.error.userMessageKey as any) || event.error.message
+        const userAction = event.error.userActionKey ? t(event.error.userActionKey as any) : undefined
+
+        showToast({
+          type: 'error',
+          title: t('toast.errorOccurred'),
+          message: `${userMsg}${userAction ? ` (${userAction})` : ''}`,
+          actionLabel: t('toast.viewDetails'),
+          onAction: () => openInspector(),
+          duration: 9000
+        })
+      }
+    })
+
+    return () => {
+      unsubQueue()
+      unsubDiagnostics()
+    }
+  }, [t, showToast, openInspector])
 
   const flush = useCallback(async () => {
     await bridgeClient.flush()
     setSavedRequestsCount(bridgeClient.getSavedRequestsCount())
   }, [])
+
+  const generateReport = useCallback(() => {
+    return bridgeDiagnostics.generateReport(savedRequestsCount)
+  }, [savedRequestsCount])
+
+  const uploadToPastebin = useCallback(
+    async (userNote?: string) => {
+      const report = bridgeDiagnostics.generateReport(savedRequestsCount)
+      return bridgeDiagnostics.uploadToPastebin(report, userNote)
+    },
+    [savedRequestsCount]
+  )
 
   return (
     <BridgeContext.Provider
@@ -39,7 +98,15 @@ export const BridgeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         status,
         pendingCount,
         savedRequestsCount,
-        flush
+        errors,
+        isInspectorOpen,
+        openInspector,
+        closeInspector,
+        flush,
+        clearErrors,
+        diagnostics: bridgeDiagnostics,
+        generateReport,
+        uploadToPastebin
       }}
     >
       {children}
@@ -56,8 +123,32 @@ export const useBridge = () => {
 }
 
 export const useBridgeStatus = () => {
-  const { status, pendingCount, savedRequestsCount, flush } = useBridge()
-  return { status, pendingCount, savedRequestsCount, flush }
+  const {
+    status,
+    pendingCount,
+    savedRequestsCount,
+    errors,
+    isInspectorOpen,
+    openInspector,
+    closeInspector,
+    flush,
+    clearErrors,
+    generateReport,
+    uploadToPastebin
+  } = useBridge()
+  return {
+    status,
+    pendingCount,
+    savedRequestsCount,
+    errors,
+    isInspectorOpen,
+    openInspector,
+    closeInspector,
+    flush,
+    clearErrors,
+    generateReport,
+    uploadToPastebin
+  }
 }
 
 export function useBridgeQuery<T>(

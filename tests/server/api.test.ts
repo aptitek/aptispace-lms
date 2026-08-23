@@ -74,5 +74,32 @@ describe('Server API & Auth Routes', () => {
     expect(json.data.user.name).toBe('Elena Rostova')
     expect(json.data.user.githubId).toBe('elena-rostova')
   })
+
+  it('POST /api/storage/delete safely handles missing or null STORAGE binding in test env', async () => {
+    const res = await app.request('/api/storage/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: '/api/storage/file/avatars/avatar-test.png' })
+    })
+
+    expect(res.status).toBe(200)
+    const json = await res.json()
+    expect(json.success).toBe(true)
+    expect(json.data.deleted).toBe(true)
+    expect(json.data.key).toBe('avatars/avatar-test.png')
+  })
+
+  it('DELETE /api/storage/file/:key safely handles deletion', async () => {
+    const res = await app.request('/api/storage/file/avatars/avatar-dummy.png', {
+      method: 'DELETE'
+    })
+
+    expect(res.status).toBe(200)
+    const json = await res.json()
+    expect(json.success).toBe(true)
+    expect(json.data.deleted).toBe(true)
+    expect(json.data.key).toBe('avatars/avatar-dummy.png')
+  })
 })
+
 

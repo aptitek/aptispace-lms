@@ -1,10 +1,13 @@
 import React from 'react'
 import { I18nProvider } from './i18n/I18nContext'
-import { AuthProvider, useAuth } from './context/AuthContext'
+import { ToastProvider } from './context/ToastContext'
 import { BridgeProvider } from './context/BridgeContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import { LoginPage } from './components/pages/LoginPage'
 import { OnboardingPage } from './components/pages/OnboardingPage'
 import { Skeleton } from './components/atoms/Skeleton'
+import { ToastContainer } from './components/molecules/ToastContainer'
+import { BridgeInspectorModal } from './components/organisms/BridgeInspectorModal'
 
 const MainRouter: React.FC = () => {
   const { user, isLoading } = useAuth()
@@ -31,11 +34,16 @@ const MainRouter: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <I18nProvider>
-      <BridgeProvider>
-        <AuthProvider>
-          <MainRouter />
-        </AuthProvider>
-      </BridgeProvider>
+      <ToastProvider>
+        <BridgeProvider>
+          <AuthProvider>
+            <MainRouter />
+            <ToastContainer />
+            <BridgeInspectorModal />
+          </AuthProvider>
+        </BridgeProvider>
+      </ToastProvider>
     </I18nProvider>
   )
 }
+

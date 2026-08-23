@@ -1,10 +1,14 @@
 import type { ApiResponse, BridgeBatchQueryRequest, BridgeBatchQueryResponse } from '../../shared'
 import { bridgeCache, BridgeCacheManager } from './cacheManager'
 import { bridgeMutationQueue, BridgeMutationQueue } from './mutationQueue'
+import { bridgeDiagnostics, BridgeDiagnosticsManager } from './bridgeDiagnostics'
+import { BridgeError } from './bridgeError'
 
 export interface BridgeQueryOptions {
   ttlMs?: number
   forceRefresh?: boolean
+  retries?: number
+  retryDelayMs?: number
 }
 
 export class BridgeClient {
@@ -13,7 +17,8 @@ export class BridgeClient {
 
   constructor(
     private cache: BridgeCacheManager = bridgeCache,
-    private queue: BridgeMutationQueue = bridgeMutationQueue
+    private queue: BridgeMutationQueue = bridgeMutationQueue,
+    private diagnostics: BridgeDiagnosticsManager = bridgeDiagnostics
   ) {}
 
   public getSavedRequestsCount(): number {
@@ -29,7 +34,7 @@ export class BridgeClient {
     options: BridgeQueryOptions = {}
   ): Promise<T> {
     const cacheKey = `query_${url}`
-    const { ttlMs = 5 * 60 * 1000, forceRefresh = false } = options
+    const { ttlMs = 5 * 60 * 1000, forceRefresh = false, retries = 2, retryDelayMs = 400 } = options
 
     // 1. Check cache if not forcing refresh
     if (!forceRefresh) {
@@ -69,33 +74,57 @@ export class BridgeClient {
 
     console.debug(`%c[Bridge:Fetch]%c Dispatching HTTP request to ${url}`, 'color: #f59e0b; font-weight: bold;', 'color: inherit;')
 
-    // 3. Initiate request with promise coalescing
+    // 3. Initiate request with exponential backoff & promise coalescing
     const requestPromise = (async () => {
-      try {
-        let result: ApiResponse<T>
+      let attempt = 0
+      let lastError: unknown
 
-        if (fetcher) {
-          result = await fetcher()
-        } else {
-          const res = await fetch(url, {
-            headers: { Accept: 'application/json' }
-          })
-          if (!res.ok) {
-            throw new Error(`Query failed: ${res.statusText}`)
+      while (attempt <= retries) {
+        try {
+          let result: ApiResponse<T>
+
+          if (fetcher) {
+            result = await fetcher()
+          } else {
+            const res = await fetch(url, {
+              headers: { Accept: 'application/json' }
+            })
+            if (!res.ok) {
+              throw new Error(`Query failed: ${res.status} ${res.statusText}`)
+            }
+            result = (await res.json()) as ApiResponse<T>
           }
-          result = (await res.json()) as ApiResponse<T>
-        }
 
-        if (!result.success || result.data === undefined) {
-          throw new Error(result.error || 'Failed to fetch data')
-        }
+          if (!result.success || result.data === undefined) {
+            throw new Error(result.error || 'Failed to fetch data')
+          }
 
-        this.cache.set(cacheKey, result.data, ttlMs)
-        return result.data
-      } finally {
-        this.inFlightRequests.delete(cacheKey)
+          this.cache.set(cacheKey, result.data, ttlMs)
+          return result.data
+        } catch (err) {
+          lastError = err
+          attempt++
+
+          if (attempt <= retries) {
+            // Exponential backoff + jitter
+            const backoffMs = retryDelayMs * Math.pow(2, attempt - 1) + Math.random() * 100
+            console.warn(`[Bridge:Retry] Retrying ${url} in ${Math.round(backoffMs)}ms (attempt ${attempt}/${retries})...`)
+            await new Promise((r) => setTimeout(r, backoffMs))
+          }
+        }
       }
-    })()
+
+      // If all retries fail, classify and log error
+      const bridgeErr = this.diagnostics.logError(lastError, {
+        endpoint: url,
+        method: 'GET',
+        attempts: attempt,
+        retries
+      })
+      throw bridgeErr
+    })().finally(() => {
+      this.inFlightRequests.delete(cacheKey)
+    })
 
     this.inFlightRequests.set(cacheKey, requestPromise)
     return requestPromise
@@ -163,22 +192,32 @@ export class BridgeClient {
   public async batchQuery(keys: string[]): Promise<Record<string, unknown>> {
     const payload: BridgeBatchQueryRequest = { keys }
 
-    const res = await fetch('/api/bridge/batch-query', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
+    try {
+      const res = await fetch('/api/bridge/batch-query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
 
-    if (!res.ok) {
-      throw new Error(`Batch query failed: ${res.statusText}`)
+      if (!res.ok) {
+        throw new Error(`Batch query failed: ${res.status} ${res.statusText}`)
+      }
+
+      const json = (await res.json()) as ApiResponse<BridgeBatchQueryResponse>
+      if (!json.success || !json.data) {
+        throw new Error(json.error || 'Batch query rejected')
+      }
+
+      return json.data.results
+    } catch (err) {
+      const bridgeErr = this.diagnostics.logError(err, {
+        endpoint: '/api/bridge/batch-query',
+        method: 'POST',
+        keysCount: keys.length,
+        keys
+      })
+      throw bridgeErr
     }
-
-    const json = (await res.json()) as ApiResponse<BridgeBatchQueryResponse>
-    if (!json.success || !json.data) {
-      throw new Error(json.error || 'Batch query rejected')
-    }
-
-    return json.data.results
   }
 
   /**

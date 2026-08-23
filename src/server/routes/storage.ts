@@ -100,3 +100,51 @@ storageRouter.get('/file/:key{.+}', async (c) => {
 
   return new Response(object.body, { headers })
 })
+
+// Delete image from Cloudflare R2 by path param
+storageRouter.delete('/file/:key{.+}', async (c) => {
+  try {
+    const key = c.req.param('key')
+    if (c.env?.STORAGE && key) {
+      await c.env.STORAGE.delete(key)
+    }
+    return c.json<ApiResponse<{ deleted: boolean; key: string }>>({
+      success: true,
+      data: { deleted: true, key },
+      timestamp: new Date().toISOString()
+    })
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : 'Failed to delete image'
+    return c.json<ApiResponse>({ success: false, error: errorMsg }, 500)
+  }
+})
+
+// Delete image from Cloudflare R2 by JSON payload (key or URL)
+storageRouter.post('/delete', async (c) => {
+  try {
+    const body = await c.req.json<{ key?: string; url?: string }>()
+    let key = body.key
+
+    if (!key && body.url) {
+      // Extract key from URL like '/api/storage/file/avatars/avatar-xxx.png'
+      const match = body.url.match(/\/api\/storage\/file\/(.+)$/)
+      if (match) {
+        key = match[1]
+      }
+    }
+
+    if (key && c.env?.STORAGE) {
+      await c.env.STORAGE.delete(key)
+    }
+
+    return c.json<ApiResponse<{ deleted: boolean; key?: string }>>({
+      success: true,
+      data: { deleted: true, key },
+      timestamp: new Date().toISOString()
+    })
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : 'Failed to delete image'
+    return c.json<ApiResponse>({ success: false, error: errorMsg }, 500)
+  }
+})
+

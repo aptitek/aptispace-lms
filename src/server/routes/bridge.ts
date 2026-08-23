@@ -9,7 +9,9 @@ import type {
   BridgeBatchSyncRequest,
   BridgeBatchSyncResult,
   BridgeSchoolDto,
-  BridgeUserProfileDto
+  BridgeUserProfileDto,
+  BridgeDebugDumpRequest,
+  BridgeDebugDumpResponse
 } from '../../shared'
 
 export const bridgeRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>()
@@ -426,3 +428,92 @@ bridgeRouter.post('/sync', async (c) => {
     return c.json(response, 400)
   }
 })
+
+/* =========================================================================
+ * 5. POST /api/bridge/debug-dump
+ * Ephemeral bridge diagnostics dump endpoint for developer sharing
+ * ========================================================================= */
+const DEBUG_DUMPS_MEMORY = new Map<string, { report: unknown; userNote?: string; expiresAt: number }>()
+
+bridgeRouter.post('/debug-dump', async (c) => {
+  try {
+    const body = (await c.req.json()) as BridgeDebugDumpRequest
+    if (!body || !body.report) {
+      return c.json({ success: false, error: 'Invalid dump payload', timestamp: new Date().toISOString() }, 400)
+    }
+
+    const dumpId = `dump_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
+    const expiresAtMs = Date.now() + 7 * 24 * 60 * 60 * 1000 // 7 days TTL
+    const expiresAt = new Date(expiresAtMs).toISOString()
+
+    DEBUG_DUMPS_MEMORY.set(dumpId, {
+      report: body.report,
+      userNote: body.userNote,
+      expiresAt: expiresAtMs
+    })
+
+    // Housekeeping: remove expired dumps
+    const now = Date.now()
+    for (const [key, val] of DEBUG_DUMPS_MEMORY.entries()) {
+      if (val.expiresAt < now) {
+        DEBUG_DUMPS_MEMORY.delete(key)
+      }
+    }
+
+    const origin = new URL(c.req.url).origin
+    const viewUrl = `${origin}/api/bridge/debug-dump/${dumpId}`
+
+    const response: ApiResponse<BridgeDebugDumpResponse> = {
+      success: true,
+      data: {
+        dumpId,
+        viewUrl,
+        expiresAt
+      },
+      timestamp: new Date().toISOString()
+    }
+
+    return c.json(response, 201)
+  } catch (err) {
+    return c.json(
+      {
+        success: false,
+        error: err instanceof Error ? err.message : 'Failed to create debug dump',
+        timestamp: new Date().toISOString()
+      },
+      500
+    )
+  }
+})
+
+/* =========================================================================
+ * 6. GET /api/bridge/debug-dump/:id
+ * Retrieve debug dump report
+ * ========================================================================= */
+bridgeRouter.get('/debug-dump/:id', (c) => {
+  const dumpId = c.req.param('id')
+  const dump = DEBUG_DUMPS_MEMORY.get(dumpId)
+
+  if (!dump || dump.expiresAt < Date.now()) {
+    return c.json(
+      {
+        success: false,
+        error: 'Debug dump not found or expired',
+        timestamp: new Date().toISOString()
+      },
+      404
+    )
+  }
+
+  return c.json({
+    success: true,
+    data: {
+      dumpId,
+      report: dump.report,
+      userNote: dump.userNote,
+      expiresAt: new Date(dump.expiresAt).toISOString()
+    },
+    timestamp: new Date().toISOString()
+  })
+})
+

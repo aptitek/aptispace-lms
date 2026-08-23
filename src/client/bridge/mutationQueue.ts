@@ -5,13 +5,17 @@ import type {
   ApiResponse,
   BridgeSyncStatus
 } from '../../shared'
+import { bridgeDiagnostics } from './bridgeDiagnostics'
 
 const QUEUE_STORAGE_KEY = 'aptispace_bridge_mutation_queue'
 const DEBOUNCE_MS = 1500
+const MAX_AUTO_RETRIES = 5
 
 export class BridgeMutationQueue {
   private queue: BridgeMutation[] = []
   private debounceTimer: ReturnType<typeof setTimeout> | null = null
+  private retryTimer: ReturnType<typeof setTimeout> | null = null
+  private retryAttempts = 0
   private status: BridgeSyncStatus = 'idle'
   private listeners = new Set<(status: BridgeSyncStatus) => void>()
   private isOnline: boolean =
@@ -28,6 +32,7 @@ export class BridgeMutationQueue {
     if (typeof window !== 'undefined') {
       window.addEventListener('online', () => {
         this.isOnline = true
+        this.retryAttempts = 0
         if (this.queue.length > 0) {
           this.flush()
         } else {
@@ -78,6 +83,16 @@ export class BridgeMutationQueue {
     return this.queue.length
   }
 
+  public getQueue(): BridgeMutation[] {
+    return [...this.queue]
+  }
+
+  public clearQueue(): void {
+    this.queue = []
+    this.saveToStorage()
+    this.setStatus('idle')
+  }
+
   public subscribe(callback: (status: BridgeSyncStatus) => void): () => void {
     this.listeners.add(callback)
     callback(this.status)
@@ -98,7 +113,8 @@ export class BridgeMutationQueue {
       id: crypto.randomUUID ? crypto.randomUUID() : `mut-${Date.now()}-${Math.random()}`,
       type,
       payload,
-      timestamp: Date.now()
+      timestamp: Date.now(),
+      retryCount: 0
     }
 
     if (existingIndex >= 0) {
@@ -149,6 +165,10 @@ export class BridgeMutationQueue {
       clearTimeout(this.debounceTimer)
       this.debounceTimer = null
     }
+    if (this.retryTimer) {
+      clearTimeout(this.retryTimer)
+      this.retryTimer = null
+    }
 
     if (this.queue.length === 0) {
       this.setStatus('idle')
@@ -195,7 +215,7 @@ export class BridgeMutationQueue {
       })
 
       if (!res.ok) {
-        throw new Error(`Sync failed with HTTP ${res.status}`)
+        throw new Error(`Sync failed with HTTP ${res.status} ${res.statusText}`)
       }
 
       const json = (await res.json()) as ApiResponse<BridgeBatchSyncResult>
@@ -203,15 +223,26 @@ export class BridgeMutationQueue {
         throw new Error(json.error || 'Server sync rejected')
       }
 
-      const { processedIds } = json.data
+      const { processedIds, failedIds } = json.data
       console.debug(
         `%c[Bridge:Sync:Success]%c Server acknowledged ${processedIds.length} mutations`,
         'color: #4ade80; font-weight: bold;',
         'color: inherit;',
         json.data
       )
+
+      if (failedIds && failedIds.length > 0) {
+        failedIds.forEach((fail) => {
+          bridgeDiagnostics.logError(new Error(fail.error), {
+            mutationId: fail.id,
+            action: 'batch_sync_mutation_rejected'
+          })
+        })
+      }
+
       this.queue = this.queue.filter((m) => !processedIds.includes(m.id))
       this.saveToStorage()
+      this.retryAttempts = 0
 
       this.setStatus(this.queue.length > 0 ? 'saving' : 'synced')
 
@@ -224,10 +255,37 @@ export class BridgeMutationQueue {
         }, 2500)
       }
     } catch (err) {
-      console.warn('Bridge sync attempt failed:', err)
+      this.retryAttempts++
+      console.warn(`Bridge sync attempt failed (attempt ${this.retryAttempts}):`, err)
+
+      // Increment retryCount on pending mutations
+      this.queue.forEach((m) => {
+        m.retryCount = (m.retryCount || 0) + 1
+      })
+      this.saveToStorage()
+
+      const bridgeErr = bridgeDiagnostics.logError(err, {
+        endpoint: '/api/bridge/sync',
+        method: 'POST',
+        mutationsCount: this.queue.length,
+        retryAttempt: this.retryAttempts
+      })
+
       this.setStatus(this.isOnline ? 'error' : 'offline')
+
+      // Auto-retry transient failures with exponential backoff if online & under max retries
+      if (this.isOnline && this.retryAttempts <= MAX_AUTO_RETRIES && bridgeErr.category !== 'validation') {
+        const backoffMs = Math.min(1000 * Math.pow(2, this.retryAttempts - 1) + Math.random() * 500, 30000)
+        console.info(`[Bridge:AutoRetry] Scheduling mutation sync retry in ${Math.round(backoffMs)}ms...`)
+        this.retryTimer = setTimeout(() => {
+          if (this.queue.length > 0 && this.isOnline) {
+            this.flush()
+          }
+        }, backoffMs)
+      }
     }
   }
 }
 
 export const bridgeMutationQueue = new BridgeMutationQueue()
+

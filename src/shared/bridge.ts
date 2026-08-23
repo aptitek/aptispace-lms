@@ -68,3 +68,69 @@ export interface BridgeUserProfileDto {
   schoolEmails: Record<string, string>
   updatedAt: string
 }
+
+/* =========================================================================
+ * Bridge Diagnostics & Error Taxonomy
+ * ========================================================================= */
+
+export type BridgeErrorCategory =
+  | 'network'
+  | 'timeout'
+  | 'server'
+  | 'auth'
+  | 'rate_limit'
+  | 'offline'
+  | 'validation'
+  | 'serialization'
+  | 'unknown'
+
+export interface BridgeErrorInfo {
+  id: string
+  category: BridgeErrorCategory
+  code: string
+  message: string
+  userMessageKey: string
+  userActionKey?: string
+  status?: number
+  timestamp: number
+  isoTimestamp: string
+  context?: {
+    endpoint?: string
+    method?: string
+    mutationType?: BridgeMutationType | string
+    mutationCount?: number
+    retryCount?: number
+    isOnline?: boolean
+    [key: string]: unknown
+  }
+  stack?: string
+}
+
+export interface BridgeDiagnosticReport {
+  timestamp: string
+  status: BridgeSyncStatus
+  isOnline: boolean
+  pendingMutationsCount: number
+  savedRequestsCount: number
+  cachedKeysCount: number
+  recentErrors: BridgeErrorInfo[]
+  environment: {
+    userAgent: string
+    viewport: string
+    language: string
+    timezone: string
+    memoryUsageMB?: number
+  }
+}
+
+export interface BridgeDebugDumpRequest {
+  report: BridgeDiagnosticReport
+  userNote?: string
+}
+
+export interface BridgeDebugDumpResponse {
+  dumpId: string
+  viewUrl: string
+  expiresAt: string
+}
+

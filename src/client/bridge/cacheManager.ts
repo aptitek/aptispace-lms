@@ -71,6 +71,13 @@ export class BridgeCacheManager {
   }
 
   /**
+   * Return number of active cached items
+   */
+  getKeysCount(): number {
+    return this.memoryCache.size
+  }
+
+  /**
    * Clear all bridge caches
    */
   clear(): void {

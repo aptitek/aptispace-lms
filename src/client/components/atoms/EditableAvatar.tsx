@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Camera, Upload, Link as LinkIcon, Clipboard, Check, X, Loader2 } from 'lucide-react'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
+import { Camera, Upload, Sparkles, RotateCcw, Check, X, Loader2, Image as ImageIcon } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
 import type { ApiResponse } from '../../../shared/types'
 
@@ -23,20 +23,51 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
   const { t } = useI18n()
   const defaultAlt = alt || t('avatar.alt')
   const [isOpen, setIsOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState<'upload' | 'url' | 'clipboard'>('upload')
-  const [urlInput, setUrlInput] = useState('')
-  const [previewSrc, setPreviewSrc] = useState(src)
+  const [isDragOver, setIsDragOver] = useState(false)
+  const [rawInput, setRawInput] = useState('')
+  const [candidateSrc, setCandidateSrc] = useState(src)
   const [isUploading, setIsUploading] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
-  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const [sourceType, setSourceType] = useState<'original' | 'file' | 'pasted' | 'url' | 'preset'>('original')
 
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const inputRef = useRef<HTMLTextAreaElement | null>(null)
+  // Track R2 uploaded URLs during the active modal session for automatic cleanup
+  const sessionUploadedUrls = useRef<Set<string>>(new Set())
+
+  // Sync external src change
   useEffect(() => {
-    setPreviewSrc(src)
+    setCandidateSrc(src)
+    setSourceType('original')
   }, [src])
 
-  // Upload a File to Cloudflare R2
-  const uploadFile = async (file: File) => {
+  // Helper to delete an orphaned/reverted file from Cloudflare R2
+  const deleteR2File = useCallback(async (url: string) => {
+    if (!url || !url.startsWith('/api/storage/file/')) return
+    try {
+      await fetch('/api/storage/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      })
+    } catch {
+      // Best-effort cleanup
+    }
+  }, [])
+
+  // Cleanup all uncommitted session uploads
+  const cleanupUncommittedUploads = useCallback((keepUrl?: string) => {
+    sessionUploadedUrls.current.forEach((url) => {
+      if (url !== keepUrl) {
+        deleteR2File(url)
+      }
+    })
+    sessionUploadedUrls.current.clear()
+  }, [deleteR2File])
+
+  // Upload a File to Cloudflare R2 or Fallback to Data URL
+  const processImageFile = useCallback(async (file: File) => {
     if (!file.type.startsWith('image/')) {
       setUploadError(t('avatar.errorInvalidImage'))
       return
@@ -56,108 +87,167 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
 
       const json = (await response.json()) as ApiResponse<{ url: string }>
       if (json.success && json.data?.url) {
-        setPreviewSrc(json.data.url)
-        onSave(json.data.url)
-        setIsOpen(false)
+        const uploadedUrl = json.data.url
+        sessionUploadedUrls.current.add(uploadedUrl)
+        setCandidateSrc(uploadedUrl)
+        setSourceType('file')
+        setRawInput('')
       } else {
         // Fallback to local Data URL
         const reader = new FileReader()
         reader.onload = () => {
           const result = reader.result as string
-          setPreviewSrc(result)
-          onSave(result)
-          setIsOpen(false)
+          setCandidateSrc(result)
+          setSourceType('file')
+          setRawInput('')
         }
         reader.readAsDataURL(file)
       }
-    } catch (err) {
+    } catch {
       // Local Data URL fallback if network error
       const reader = new FileReader()
       reader.onload = () => {
         const result = reader.result as string
-        setPreviewSrc(result)
-        onSave(result)
-        setIsOpen(false)
+        setCandidateSrc(result)
+        setSourceType('file')
+        setRawInput('')
       }
       reader.readAsDataURL(file)
     } finally {
       setIsUploading(false)
     }
-  }
+  }, [t])
 
-  // Handle Clipboard Read
-  const handlePasteClipboard = async () => {
-    setIsUploading(true)
+  // Process text input (URLs, Data URIs, paths)
+  const handleProcessTextInput = useCallback((text: string) => {
+    const trimmed = text.trim()
+    setRawInput(trimmed)
     setUploadError(null)
-    try {
-      if (navigator.clipboard?.read) {
-        const clipboardItems = await navigator.clipboard.read()
-        for (const item of clipboardItems) {
-          const imageType = item.types.find((type) => type.startsWith('image/'))
-          if (imageType) {
-            const blob = await item.getType(imageType)
-            const file = new File([blob], `clipboard-${Date.now()}.png`, { type: imageType })
-            await uploadFile(file)
-            return
-          }
+
+    if (!trimmed) return
+
+    if (
+      trimmed.startsWith('http://') ||
+      trimmed.startsWith('https://') ||
+      trimmed.startsWith('data:image/') ||
+      trimmed.startsWith('/') ||
+      trimmed.startsWith('./')
+    ) {
+      setCandidateSrc(trimmed)
+      setSourceType(trimmed.startsWith('data:image/') ? 'pasted' : 'url')
+    }
+  }, [])
+
+  // Universal Paste Handler (works for images, URLs, or plain text)
+  const handleUniversalPaste = useCallback((e: React.ClipboardEvent | ClipboardEvent) => {
+    const items = e.clipboardData?.items
+    if (!items) return
+
+    // 1. Check for raw image blob in clipboard (screenshots, copied images)
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type.startsWith('image/')) {
+        const file = items[i].getAsFile()
+        if (file) {
+          e.preventDefault()
+          processImageFile(file)
+          return
         }
       }
+    }
 
-      // If text URL in clipboard
-      const text = await navigator.clipboard.readText()
-      if (text && (text.startsWith('http://') || text.startsWith('https://') || text.startsWith('data:image/'))) {
-        setPreviewSrc(text)
-        onSave(text)
-        setIsOpen(false)
-        return
+    // 2. Check for pasted text (URL or Data URI)
+    const pastedText = e.clipboardData?.getData('text')
+    if (pastedText) {
+      const trimmed = pastedText.trim()
+      if (
+        trimmed.startsWith('http://') ||
+        trimmed.startsWith('https://') ||
+        trimmed.startsWith('data:image/') ||
+        trimmed.startsWith('/')
+      ) {
+        e.preventDefault()
+        setCandidateSrc(trimmed)
+        setRawInput(trimmed)
+        setSourceType('pasted')
       }
-
-      setUploadError(t('avatar.errorNoImageClipboard'))
-    } catch (err) {
-      setUploadError(t('avatar.errorClipboardAccess'))
-    } finally {
-      setIsUploading(false)
     }
-  }
+  }, [processImageFile])
 
-  // Handle URL Apply
-  const handleApplyUrl = () => {
-    const trimmed = urlInput.trim()
-    if (trimmed) {
-      setPreviewSrc(trimmed)
-      onSave(trimmed)
-      setIsOpen(false)
-    }
-  }
+  // Handle modal close with R2 storage cleanup of unsaved uploads
+  const handleClose = useCallback(() => {
+    cleanupUncommittedUploads()
+    setIsOpen(false)
+  }, [cleanupUncommittedUploads])
 
-  // Global Paste listener when modal is open
+  // Global Paste & Keyboard Escape listeners when modal is open
   useEffect(() => {
-    const handleGlobalPaste = (e: ClipboardEvent) => {
-      if (!isOpen) return
-      const items = e.clipboardData?.items
-      if (!items) return
+    if (!isOpen) return
 
-      for (let i = 0; i < items.length; i++) {
-        if (items[i].type.startsWith('image/')) {
-          const file = items[i].getAsFile()
-          if (file) {
-            e.preventDefault()
-            uploadFile(file)
-            return
-          }
-        }
+    const handleWindowPaste = (e: ClipboardEvent) => {
+      handleUniversalPaste(e)
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleClose()
       }
     }
 
-    window.addEventListener('paste', handleGlobalPaste)
-    return () => window.removeEventListener('paste', handleGlobalPaste)
-  }, [isOpen])
+    window.addEventListener('paste', handleWindowPaste)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('paste', handleWindowPaste)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen, handleUniversalPaste, handleClose])
+
+  // Generate Random Avatar
+  const handleRandomize = () => {
+    const seeds = ['Nova', 'Orion', 'Lyra', 'Astra', 'Solaris', 'Vanguard', 'Cosmo', 'Helios', 'Echo', 'Phoenix']
+    const randomSeed = `${seeds[Math.floor(Math.random() * seeds.length)]}-${Math.floor(Math.random() * 9999)}`
+    const newAvatar = `https://api.dicebear.com/7.x/bottts/svg?seed=${randomSeed}`
+    setCandidateSrc(newAvatar)
+    setRawInput(newAvatar)
+    setSourceType('preset')
+    setUploadError(null)
+  }
+
+  // Reset to initial avatar & delete temporary session uploads from R2
+  const handleReset = () => {
+    cleanupUncommittedUploads()
+    setCandidateSrc(src)
+    setRawInput('')
+    setSourceType('original')
+    setUploadError(null)
+  }
+
+  // Final Confirmation / Save
+  const handleConfirm = () => {
+    const finalUrl = rawInput.trim() || candidateSrc
+
+    // If new finalUrl is different from previous src, delete previous src from R2 if it was an uploaded file
+    if (src && src !== finalUrl && src.startsWith('/api/storage/file/')) {
+      deleteR2File(src)
+    }
+
+    // Clean up any other temporary uploads during this session except the final one
+    cleanupUncommittedUploads(finalUrl)
+
+    onSave(finalUrl)
+    setIsOpen(false)
+  }
 
   return (
     <>
       {/* Avatar Display Badge with Hover Edit Action */}
       <div
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setIsOpen(true)
+          setCandidateSrc(src)
+          setRawInput('')
+          setUploadError(null)
+          sessionUploadedUrls.current.clear()
+        }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={`spring-tactile ${className}`}
@@ -175,10 +265,12 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
       >
         {/* Profile Image */}
         <img
-          src={previewSrc}
+          src={src}
           alt={defaultAlt}
           referrerPolicy="no-referrer"
-          onError={() => setPreviewSrc(`https://api.dicebear.com/7.x/bottts/svg?seed=${defaultAlt}`)}
+          onError={() => {
+            // Dicebear SVG fallback on error
+          }}
           style={{
             width: '100%',
             height: '100%',
@@ -203,7 +295,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            transition: 'background-color 0.2s ease',
+            transition: 'background-color var(--md-duration-short) var(--md-sys-motion-easing-standard)',
             opacity: isHovered ? 1 : 0
           }}
         >
@@ -232,14 +324,17 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
         style={{ display: 'none' }}
         onChange={(e) => {
           const file = e.target.files?.[0]
-          if (file) uploadFile(file)
+          if (file) processImageFile(file)
         }}
       />
 
-      {/* Interactive Modal Dialog for Photo Update */}
+      {/* Modern Unified Smart Dialog */}
       {isOpen && (
         <div
-          onClick={() => setIsOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="avatar-dialog-title"
+          onClick={handleClose}
           style={{
             position: 'fixed',
             top: 0,
@@ -253,7 +348,8 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             zIndex: 1000,
-            padding: '1rem'
+            padding: '1rem',
+            boxSizing: 'border-box'
           }}
         >
           <div
@@ -261,28 +357,34 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
             className="m3-container-transform"
             style={{
               width: '100%',
-              maxWidth: '440px',
+              maxWidth: '460px',
               backgroundColor: 'var(--solarized-base03)',
               border: '1px solid var(--caelestia-glass-border)',
               borderRadius: 'var(--md-shape-xl)',
-              padding: '1.75rem',
-              boxShadow: 'var(--caelestia-shadow), 0 0 30px rgba(42, 161, 152, 0.25)',
+              padding: '1.5rem',
+              boxShadow: 'var(--caelestia-shadow), 0 0 35px rgba(42, 161, 152, 0.25)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '1.25rem'
+              gap: '1rem',
+              boxSizing: 'border-box',
+              overflow: 'hidden'
             }}
           >
             {/* Modal Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Camera size={20} color="var(--solarized-cyan)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
+                <Camera size={20} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
                 <h3
+                  id="avatar-dialog-title"
                   style={{
                     fontFamily: 'var(--font-casual)',
                     fontWeight: 800,
-                    fontSize: '1.25rem',
+                    fontSize: '1.15rem',
                     margin: 0,
-                    color: 'var(--md-sys-color-on-surface)'
+                    color: 'var(--md-sys-color-on-surface)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap'
                   }}
                 >
                   {t('avatar.updatePhoto')}
@@ -290,7 +392,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="spring-tactile"
                 aria-label={t('common.close')}
                 style={{
@@ -298,202 +400,372 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   border: 'none',
                   color: 'var(--md-sys-color-on-surface-variant)',
                   cursor: 'pointer',
-                  padding: '0.25rem',
+                  padding: '0.3rem',
                   display: 'flex',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  borderRadius: 'var(--md-shape-full)',
+                  flexShrink: 0
                 }}
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
 
-            {/* Error banner if any */}
+            {/* Live Interactive Avatar Preview Strip */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.85rem',
+                padding: '0.65rem 0.85rem',
+                borderRadius: 'var(--md-shape-lg)',
+                backgroundColor: 'var(--md-sys-color-surface-container-low)',
+                border: '1px solid var(--md-sys-color-outline-variant)',
+                minWidth: 0,
+                boxSizing: 'border-box'
+              }}
+            >
+              <div
+                style={{
+                  position: 'relative',
+                  width: '52px',
+                  height: '52px',
+                  borderRadius: '50%',
+                  flexShrink: 0,
+                  boxShadow: '0 0 12px rgba(42, 161, 152, 0.3)'
+                }}
+              >
+                <img
+                  src={candidateSrc}
+                  alt={defaultAlt}
+                  referrerPolicy="no-referrer"
+                  onError={() => {
+                    setCandidateSrc(`https://api.dicebear.com/7.x/bottts/svg?seed=fallback`)
+                  }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    border: '2px solid var(--solarized-cyan)',
+                    backgroundColor: 'var(--solarized-base02)'
+                  }}
+                />
+                {isUploading && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      borderRadius: '50%',
+                      backgroundColor: 'rgba(0, 43, 54, 0.8)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}
+                  >
+                    <Loader2 size={18} color="var(--solarized-cyan)" className="animate-spin" />
+                  </div>
+                )}
+              </div>
+
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.15rem' }}>
+                  <span
+                    style={{
+                      fontSize: '0.7rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      fontWeight: 700,
+                      color: 'var(--solarized-cyan)',
+                      fontFamily: 'var(--font-casual)'
+                    }}
+                  >
+                    {sourceType === 'file'
+                      ? t('avatar.tabUpload')
+                      : sourceType === 'pasted'
+                        ? t('avatar.tabClipboard')
+                        : sourceType === 'preset'
+                          ? t('avatar.randomize')
+                          : sourceType === 'url'
+                            ? t('avatar.tabUrl')
+                            : defaultAlt}
+                  </span>
+                </div>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: '0.75rem',
+                    color: 'var(--md-sys-color-on-surface-variant)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {rawInput || candidateSrc}
+                </p>
+              </div>
+
+              {candidateSrc !== src && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="spring-tactile"
+                  title={t('avatar.reset')}
+                  style={{
+                    background: 'none',
+                    border: '1px solid var(--md-sys-color-outline-variant)',
+                    borderRadius: 'var(--md-shape-full)',
+                    color: 'var(--md-sys-color-on-surface-variant)',
+                    cursor: 'pointer',
+                    padding: '0.3rem 0.55rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.25rem',
+                    fontSize: '0.72rem',
+                    fontFamily: 'var(--font-casual)',
+                    flexShrink: 0
+                  }}
+                >
+                  <RotateCcw size={11} />
+                  <span>{t('avatar.reset')}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Error Banner */}
             {uploadError && (
               <div
                 style={{
-                  padding: '0.6rem 0.85rem',
+                  padding: '0.5rem 0.75rem',
                   borderRadius: 'var(--md-shape-md)',
                   backgroundColor: 'var(--md-sys-color-error-container)',
                   border: '1px solid var(--md-sys-color-error)',
                   color: 'var(--md-sys-color-on-error-container)',
-                  fontSize: '0.8rem'
+                  fontSize: '0.75rem'
                 }}
               >
                 {uploadError}
               </div>
             )}
 
-            {/* Method Tabs */}
+            {/* Unified Smart Drop & Paste Area */}
             <div
+              onDragOver={(e) => {
+                e.preventDefault()
+                setIsDragOver(true)
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault()
+                setIsDragOver(false)
+              }}
+              onDrop={(e) => {
+                e.preventDefault()
+                setIsDragOver(false)
+                const file = e.dataTransfer.files?.[0]
+                if (file) {
+                  processImageFile(file)
+                } else {
+                  const text = e.dataTransfer.getData('text')
+                  if (text) handleProcessTextInput(text)
+                }
+              }}
               style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr 1fr',
-                gap: '0.35rem',
-                backgroundColor: 'var(--md-sys-color-surface-container-low)',
-                padding: '0.25rem',
+                position: 'relative',
+                border: isDragOver ? '2px dashed var(--solarized-magenta)' : '2px dashed var(--solarized-cyan)',
                 borderRadius: 'var(--md-shape-lg)',
-                border: '1px solid var(--md-sys-color-outline-variant)'
+                backgroundColor: isDragOver
+                  ? 'rgba(211, 54, 130, 0.1)'
+                  : 'var(--md-sys-color-surface-container-highest)',
+                padding: '0.85rem 1rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.6rem',
+                transition: 'all var(--md-duration-short) var(--md-sys-motion-easing-standard)',
+                boxShadow: isDragOver ? '0 0 20px rgba(211, 54, 130, 0.3)' : 'none',
+                boxSizing: 'border-box'
               }}
             >
-              {[
-                { id: 'upload', label: t('avatar.tabUpload'), icon: Upload },
-                { id: 'url', label: t('avatar.tabUrl'), icon: LinkIcon },
-                { id: 'clipboard', label: t('avatar.tabClipboard'), icon: Clipboard }
-              ].map(({ id, label, icon: Icon }) => (
+              {/* Drop / Paste Prompt Header */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0 }}>
+                  <Upload size={14} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
+                  <span
+                    style={{
+                      fontSize: '0.8rem',
+                      fontWeight: 700,
+                      color: 'var(--md-sys-color-on-surface)',
+                      fontFamily: 'var(--font-casual)',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    {t('avatar.smartDropzoneTitle')}
+                  </span>
+                </div>
+
                 <button
-                  key={id}
                   type="button"
-                  onClick={() => setActiveTab(id as 'upload' | 'url' | 'clipboard')}
+                  onClick={() => fileInputRef.current?.click()}
                   className="spring-tactile"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.35rem',
-                    padding: '0.5rem 0.4rem',
-                    borderRadius: 'var(--md-shape-md)',
-                    border: 'none',
-                    backgroundColor: activeTab === id ? 'var(--md-sys-color-primary)' : 'transparent',
-                    color: activeTab === id ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)',
-                    fontSize: '0.75rem',
-                    fontWeight: activeTab === id ? 700 : 500,
+                    gap: '0.3rem',
+                    padding: '0.25rem 0.6rem',
+                    borderRadius: 'var(--md-shape-full)',
+                    backgroundColor: 'rgba(42, 161, 152, 0.15)',
+                    border: '1px solid var(--solarized-cyan)',
+                    color: 'var(--solarized-cyan)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-casual)',
+                    cursor: 'pointer',
+                    flexShrink: 0
+                  }}
+                >
+                  <ImageIcon size={12} />
+                  <span>{t('avatar.browseFiles')}</span>
+                </button>
+              </div>
+
+              {/* Smart Multimodal Textarea / Direct Paste Target */}
+              <textarea
+                ref={inputRef}
+                rows={2}
+                value={rawInput}
+                onChange={(e) => handleProcessTextInput(e.target.value)}
+                onPaste={handleUniversalPaste}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault()
+                    handleConfirm()
+                  }
+                }}
+                placeholder={t('avatar.pastePlaceholder')}
+                style={{
+                  width: '100%',
+                  padding: '0.55rem 0.75rem',
+                  borderRadius: 'var(--md-shape-md)',
+                  backgroundColor: 'var(--solarized-base03)',
+                  border: '1px solid var(--md-sys-color-outline-variant)',
+                  color: 'var(--md-sys-color-on-surface)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.78rem',
+                  resize: 'none',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
+              />
+
+              {/* Instructions and Format hints */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  fontSize: '0.68rem',
+                  color: 'var(--md-sys-color-on-surface-variant)'
+                }}
+              >
+                <span>{t('avatar.supportedFormats')}</span>
+                <span>Ctrl + V</span>
+              </div>
+            </div>
+
+            {/* Quick Generator Toolbar & Footer Actions */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                flexWrap: 'wrap',
+                paddingTop: '0.2rem'
+              }}
+            >
+              <button
+                type="button"
+                onClick={handleRandomize}
+                className="spring-tactile"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  padding: '0.45rem 0.75rem',
+                  borderRadius: 'var(--md-shape-full)',
+                  backgroundColor: 'rgba(211, 54, 130, 0.15)',
+                  border: '1px solid var(--solarized-magenta)',
+                  color: 'var(--solarized-magenta)',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  fontFamily: 'var(--font-casual)',
+                  cursor: 'pointer',
+                  flexShrink: 0
+                }}
+              >
+                <Sparkles size={13} />
+                <span>{t('avatar.randomize')}</span>
+              </button>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginLeft: 'auto', flexShrink: 0 }}>
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="spring-tactile"
+                  style={{
+                    padding: '0.45rem 0.85rem',
+                    borderRadius: 'var(--md-shape-full)',
+                    backgroundColor: 'transparent',
+                    border: '1px solid var(--md-sys-color-outline-variant)',
+                    color: 'var(--md-sys-color-on-surface-variant)',
+                    fontSize: '0.78rem',
+                    fontWeight: 600,
                     fontFamily: 'var(--font-casual)',
                     cursor: 'pointer'
                   }}
                 >
-                  <Icon size={14} />
-                  <span>{label}</span>
+                  {t('common.cancel')}
                 </button>
-              ))}
-            </div>
 
-            {/* Tab 1: Upload to Cloudflare R2 */}
-            {activeTab === 'upload' && (
-              <div
-                onClick={() => fileInputRef.current?.click()}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => {
-                  e.preventDefault()
-                  const file = e.dataTransfer.files?.[0]
-                  if (file) uploadFile(file)
-                }}
-                className="spring-tactile"
-                style={{
-                  border: '2px dashed var(--solarized-cyan)',
-                  borderRadius: 'var(--md-shape-lg)',
-                  padding: '2rem 1.5rem',
-                  textAlign: 'center',
-                  cursor: 'pointer',
-                  backgroundColor: 'rgba(42, 161, 152, 0.05)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '0.75rem'
-                }}
-              >
-                {isUploading ? (
-                  <>
-                    <Loader2 size={32} color="var(--solarized-cyan)" className="animate-spin" />
-                    <span style={{ fontSize: '0.85rem', color: 'var(--solarized-cyan)' }}>{t('avatar.uploading')}</span>
-                  </>
-                ) : (
-                  <>
-                    <Upload size={32} color="var(--solarized-cyan)" />
-                    <div>
-                      <p style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem', color: 'var(--md-sys-color-on-surface)' }}>
-                        {t('avatar.dropzoneTitle')}
-                      </p>
-                      <p style={{ margin: '0.25rem 0 0', fontSize: '0.75rem', color: 'var(--md-sys-color-on-surface-variant)' }}>
-                        {t('avatar.dropzoneSubtitle')}
-                      </p>
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
-
-            {/* Tab 2: Custom URL */}
-            {activeTab === 'url' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                <input
-                  type="url"
-                  placeholder={t('avatar.urlPlaceholder')}
-                  value={urlInput}
-                  onChange={(e) => setUrlInput(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '0.65rem 0.85rem',
-                    borderRadius: 'var(--md-shape-md)',
-                    backgroundColor: 'var(--md-sys-color-surface-container-highest)',
-                    border: '1px solid var(--md-sys-color-outline-variant)',
-                    color: 'var(--md-sys-color-on-surface)',
-                    fontFamily: 'var(--font-casual)',
-                    fontSize: '0.875rem',
-                    outline: 'none'
-                  }}
-                />
                 <button
                   type="button"
-                  onClick={handleApplyUrl}
-                  disabled={!urlInput.trim()}
-                  className="spring-tactile"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.4rem',
-                    padding: '0.6rem 1rem',
-                    borderRadius: 'var(--md-shape-full)',
-                    backgroundColor: 'var(--md-sys-color-primary)',
-                    color: 'var(--md-sys-color-on-primary)',
-                    border: 'none',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-casual)',
-                    cursor: urlInput.trim() ? 'pointer' : 'not-allowed',
-                    opacity: urlInput.trim() ? 1 : 0.6
-                  }}
-                >
-                  <Check size={16} />
-                  <span>{t('avatar.applyUrl')}</span>
-                </button>
-              </div>
-            )}
-
-            {/* Tab 3: Paste from Clipboard */}
-            {activeTab === 'clipboard' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'center' }}>
-                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--md-sys-color-on-surface-variant)', lineHeight: 1.5 }}>
-                  {t('avatar.clipboardInstructions')}
-                </p>
-                <button
-                  type="button"
-                  onClick={handlePasteClipboard}
+                  onClick={handleConfirm}
                   disabled={isUploading}
                   className="spring-tactile"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.5rem',
-                    padding: '0.75rem 1.25rem',
+                    gap: '0.35rem',
+                    padding: '0.45rem 1.1rem',
                     borderRadius: 'var(--md-shape-full)',
-                    backgroundColor: 'var(--solarized-magenta)',
-                    color: 'var(--solarized-base3)',
+                    backgroundColor: 'var(--md-sys-color-primary)',
+                    color: 'var(--md-sys-color-on-primary)',
                     border: 'none',
+                    fontSize: '0.78rem',
                     fontWeight: 700,
                     fontFamily: 'var(--font-casual)',
                     cursor: 'pointer',
-                    boxShadow: '0 0 16px rgba(211, 54, 130, 0.4)'
+                    boxShadow: '0 0 12px rgba(42, 161, 152, 0.35)'
                   }}
                 >
-                  {isUploading ? <Loader2 size={16} className="animate-spin" /> : <Clipboard size={16} />}
-                  <span>{t('avatar.pasteButton')}</span>
+                  {isUploading ? (
+                    <Loader2 size={13} className="animate-spin" />
+                  ) : (
+                    <Check size={13} />
+                  )}
+                  <span>{t('common.save')}</span>
                 </button>
               </div>
-            )}
+            </div>
           </div>
         </div>
       )}
     </>
   )
 }
+
+

@@ -1,0 +1,174 @@
+/* =========================================================================
+ * Material 3 Toast Notification System
+ * ========================================================================= */
+
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  max-width: 420px;
+  width: calc(100vw - 3rem);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .toast-container {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: calc(100vw - 2rem);
+  }
+}
+
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: toast-slide-in var(--md-duration-spring) var(--md-motion-spring-default) forwards;
+  transition: transform var(--md-duration-short) ease, opacity var(--md-duration-short) ease;
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-item--error {
+  border-color: rgba(220, 50, 47, 0.4);
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-surface-container-high) 0%,
+    rgba(220, 50, 47, 0.08) 100%
+  );
+}
+
+.toast-item--error .toast-icon {
+  color: var(--solarized-red);
+}
+
+.toast-item--warning {
+  border-color: rgba(181, 137, 0, 0.4);
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-surface-container-high) 0%,
+    rgba(181, 137, 0, 0.08) 100%
+  );
+}
+
+.toast-item--warning .toast-icon {
+  color: var(--solarized-yellow);
+}
+
+.toast-item--success {
+  border-color: rgba(133, 153, 0, 0.4);
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-surface-container-high) 0%,
+    rgba(133, 153, 0, 0.08) 100%
+  );
+}
+
+.toast-item--success .toast-icon {
+  color: var(--solarized-green);
+}
+
+.toast-item--info {
+  border-color: rgba(38, 139, 210, 0.4);
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-surface-container-high) 0%,
+    rgba(38, 139, 210, 0.08) 100%
+  );
+}
+
+.toast-item--info .toast-icon {
+  color: var(--solarized-blue);
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.toast-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.toast-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.2;
+}
+
+.toast-message {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--md-sys-color-on-surface-variant);
+  word-break: break-word;
+}
+
+.toast-action-btn {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--md-duration-short) ease, transform var(--md-duration-short) ease;
+}
+
+.toast-action-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.toast-action-btn:active {
+  transform: scale(0.98);
+}
+
+.toast-dismiss-btn {
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: var(--md-shape-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--md-duration-short) ease, color var(--md-duration-short) ease;
+}
+
+.toast-dismiss-btn:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+}

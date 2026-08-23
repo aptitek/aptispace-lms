@@ -80,5 +80,65 @@ describe('Server Bridge Edge Routes', () => {
     expect(profJson.data.familyName).toBe('CURIE')
     expect(profJson.data.schoolEmails['sch-aptispace']).toBe('marie.curie')
   })
+
+  it('POST /api/bridge/debug-dump creates ephemeral dump and GET /api/bridge/debug-dump/:id retrieves it', async () => {
+    const dumpPayload = {
+      report: {
+        timestamp: new Date().toISOString(),
+        status: 'error',
+        isOnline: true,
+        pendingMutationsCount: 2,
+        savedRequestsCount: 10,
+        cachedKeysCount: 3,
+        recentErrors: [
+          {
+            id: 'err-1',
+            category: 'network',
+            code: 'ERR_NETWORK_FAILED',
+            message: 'Network dropped',
+            userMessageKey: 'bridge.errors.network',
+            timestamp: Date.now(),
+            isoTimestamp: new Date().toISOString()
+          }
+        ],
+        environment: {
+          userAgent: 'Vitest Test Agent',
+          viewport: '1920x1080',
+          language: 'en-US',
+          timezone: 'UTC'
+        }
+      },
+      userNote: 'User experienced network drops during submission'
+    }
+
+    const postRes = await app.request('/api/bridge/debug-dump', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dumpPayload)
+    })
+
+    expect(postRes.status).toBe(201)
+    const postJson = await postRes.json()
+    expect(postJson.success).toBe(true)
+    expect(postJson.data.dumpId).toBeDefined()
+    expect(postJson.data.viewUrl).toContain('/api/bridge/debug-dump/dump_')
+
+    // Retrieve via GET
+    const getRes = await app.request(`/api/bridge/debug-dump/${postJson.data.dumpId}`)
+    expect(getRes.status).toBe(200)
+    const getJson = await getRes.json()
+    expect(getJson.success).toBe(true)
+    expect(getJson.data.userNote).toBe('User experienced network drops during submission')
+    expect(getJson.data.report.status).toBe('error')
+    expect(getJson.data.report.recentErrors[0].code).toBe('ERR_NETWORK_FAILED')
+  })
+
+  it('GET /api/bridge/debug-dump/:id returns 404 for non-existent dump', async () => {
+    const res = await app.request('/api/bridge/debug-dump/dump_non_existent_123')
+    expect(res.status).toBe(404)
+    const json = await res.json()
+    expect(json.success).toBe(false)
+  })
 })
+
 

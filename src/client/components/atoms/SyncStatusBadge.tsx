@@ -13,7 +13,7 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({
   className = '',
   showQuotaSavings = true
 }) => {
-  const { status, savedRequestsCount, flush } = useBridgeStatus()
+  const { status, savedRequestsCount, errors, openInspector } = useBridgeStatus()
   const { t } = useI18n()
 
   const getStatusConfig = () => {
@@ -55,16 +55,13 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({
   const { icon, text, statusClass } = getStatusConfig()
 
   return (
-    <div
-      className={`sync-badge-container ${statusClass} ${className}`}
+    <button
+      type="button"
+      className={`sync-badge-container ${statusClass} ${errors.length > 0 && status === 'error' ? 'sync-badge--pulsing' : ''} ${className} spring-tactile`}
       role="status"
       aria-live="polite"
-      onClick={() => {
-        if (status === 'error' || status === 'offline') {
-          flush()
-        }
-      }}
-      title={t('bridge.flushNow')}
+      onClick={openInspector}
+      title={t('bridge.openInspector')}
     >
       <div className="sync-badge-indicator">
         {icon}
@@ -80,6 +77,6 @@ export const SyncStatusBadge: React.FC<SyncStatusBadgeProps> = ({
           <span className="sync-badge-savings-count">+{savedRequestsCount}</span>
         </div>
       )}
-    </div>
+    </button>
   )
 }
