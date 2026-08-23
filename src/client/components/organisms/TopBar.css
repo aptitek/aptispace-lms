@@ -92,14 +92,7 @@
     gap: 0.35rem;
   }
 
-  /* Compact Sync Badge on mobile: icon only */
-  .topbar-actions-section .sync-badge-text {
-    display: none;
-  }
 
-  .topbar-actions-section .sync-badge-container {
-    padding: 4px 6px;
-  }
 }
 
 @media (max-width: 420px) {

@@ -152,7 +152,7 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                     fontWeight: 800,
                     fontSize: '1.25rem',
                     margin: 0,
-                    color: 'var(--md-sys-color-on-surface)'
+                    color: 'var(--solarized-cyan)'
                   }}
                 >
                   {t('schools.manageTitle')}
@@ -161,7 +161,8 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                   style={{
                     margin: 'var(--space-1) 0 0',
                     fontSize: '0.75rem',
-                    color: 'var(--md-sys-color-on-surface-variant)'
+                    color: 'var(--solarized-cyan)',
+                    opacity: 0.85
                   }}
                 >
                   {t('schools.manageDescription')}
@@ -420,7 +421,16 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
           return (
             <div
               key={school.id}
+              tabIndex={0}
+              role="button"
+              aria-label={`${t('schools.editTooltip')}: ${school.shortName}`}
               onClick={() => setIsOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setIsOpen(true)
+                }
+              }}
               className="spring-tactile"
               title={t('schools.editTooltip')}
               style={{
@@ -434,7 +444,8 @@ export const SchoolCohortPill: React.FC<SchoolCohortPillProps> = ({
                 color: 'var(--md-sys-color-on-surface)',
                 cursor: 'pointer',
                 boxShadow: 'var(--caelestia-shadow)',
-                backdropFilter: 'var(--caelestia-blur)'
+                backdropFilter: 'var(--caelestia-blur)',
+                outline: 'none'
               }}
             >
               {/* School Logo with Fallback */}

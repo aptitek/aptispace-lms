@@ -41,4 +41,22 @@ describe('EditableAvatar Component', () => {
 
     expect(html).toContain('alt="Cadet Avatar"')
   })
+
+  it('renders with keyboard accessibility attributes (tabIndex 0, role="button", aria-label)', () => {
+    const handleSave = vi.fn()
+    const html = renderToString(
+      React.createElement(
+        I18nProvider,
+        null,
+        React.createElement(EditableAvatar, {
+          src: 'https://example.com/avatar.png',
+          onSave: handleSave
+        })
+      )
+    )
+
+    expect(html).toContain('tabindex="0"')
+    expect(html).toContain('role="button"')
+    expect(html).toContain('aria-label="Click to change profile picture"')
+  })
 })

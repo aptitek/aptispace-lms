@@ -1,6 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useImperativeHandle, forwardRef } from 'react'
 import { Pencil, Check, X } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
+
+export interface EditableFieldHandle {
+  startEditing: () => void
+  stopEditing: (commit?: boolean) => void
+  focus: () => void
+}
 
 export interface EditableFieldProps {
   value: string
@@ -12,9 +18,11 @@ export interface EditableFieldProps {
   className?: string
   style?: React.CSSProperties
   readOnly?: boolean
+  onTabForward?: () => void
+  onTabBackward?: () => void
 }
 
-export const EditableField: React.FC<EditableFieldProps> = ({
+export const EditableField = forwardRef<EditableFieldHandle, EditableFieldProps>(({
   value,
   onSave,
   label,
@@ -23,21 +31,47 @@ export const EditableField: React.FC<EditableFieldProps> = ({
   color,
   className = '',
   style,
-  readOnly = false
-}) => {
+  readOnly = false,
+  onTabForward,
+  onTabBackward
+}, ref) => {
   const { t } = useI18n()
   const defaultPlaceholder = placeholder || t('editable.placeholder')
   const [isEditing, setIsEditing] = useState(false)
   const [currentText, setCurrentText] = useState(value)
   const [isHovered, setIsHovered] = useState(false)
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   // Sync internal state when external value changes
   useEffect(() => {
     setCurrentText(value)
   }, [value])
 
-  // Auto-focus when entering edit mode
+  // Expose imperative handle for programmatic editing and focus control
+  useImperativeHandle(ref, () => ({
+    startEditing: () => {
+      if (readOnly) return
+      setIsEditing(true)
+    },
+    stopEditing: (commit = true) => {
+      if (commit) {
+        handleCommit()
+      } else {
+        handleCancel()
+      }
+    },
+    focus: () => {
+      if (isEditing && inputRef.current) {
+        inputRef.current.focus()
+        inputRef.current.select?.()
+      } else if (containerRef.current) {
+        containerRef.current.focus()
+      }
+    }
+  }))
+
+  // Auto-focus and select text when entering edit mode
   useEffect(() => {
     if (isEditing) {
       setTimeout(() => {
@@ -66,16 +100,45 @@ export const EditableField: React.FC<EditableFieldProps> = ({
     setIsEditing(false)
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleInputKeyDown = (e: React.KeyboardEvent) => {
     if (variant !== 'multiline' && e.key === 'Enter') {
       e.preventDefault()
       handleCommit()
+      setTimeout(() => containerRef.current?.focus(), 0)
     } else if (variant === 'multiline' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
       e.preventDefault()
       handleCommit()
+      setTimeout(() => containerRef.current?.focus(), 0)
     } else if (e.key === 'Escape') {
       e.preventDefault()
       handleCancel()
+      setTimeout(() => containerRef.current?.focus(), 0)
+    } else if (e.key === 'Tab') {
+      if (e.shiftKey) {
+        if (onTabBackward) {
+          e.preventDefault()
+          handleCommit()
+          onTabBackward()
+        } else {
+          handleCommit()
+        }
+      } else {
+        if (onTabForward) {
+          e.preventDefault()
+          handleCommit()
+          onTabForward()
+        } else {
+          handleCommit()
+        }
+      }
+    }
+  }
+
+  const handleDisplayKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (readOnly) return
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      setIsEditing(true)
     }
   }
 
@@ -132,6 +195,8 @@ export const EditableField: React.FC<EditableFieldProps> = ({
     }
   }
 
+  const editLabel = label || t('editable.defaultField')
+
   if (isEditing && !readOnly) {
     return (
       <div
@@ -149,8 +214,10 @@ export const EditableField: React.FC<EditableFieldProps> = ({
             ref={inputRef as React.RefObject<HTMLTextAreaElement>}
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
-            onKeyDown={handleKeyDown}
+            onKeyDown={handleInputKeyDown}
             onBlur={handleCommit}
+            aria-label={label || defaultPlaceholder}
+            placeholder={defaultPlaceholder}
             rows={3}
             style={{
               width: '100%',
@@ -173,8 +240,10 @@ export const EditableField: React.FC<EditableFieldProps> = ({
             type="text"
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
-            onKeyDown={handleKeyDown}
+            onKeyDown={handleInputKeyDown}
             onBlur={handleCommit}
+            aria-label={label || defaultPlaceholder}
+            placeholder={defaultPlaceholder}
             style={{
               width: '100%',
               padding: variant === 'badge' ? '0.2rem 0.5rem' : '0.3rem 0.55rem',
@@ -192,9 +261,12 @@ export const EditableField: React.FC<EditableFieldProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.35rem' }}>
           <button
             type="button"
+            tabIndex={-1}
+            aria-label={t('editable.saveTooltip')}
             onMouseDown={(e) => {
               e.preventDefault()
               handleCommit()
+              setTimeout(() => containerRef.current?.focus(), 0)
             }}
             title={t('editable.saveTooltip')}
             style={{
@@ -214,9 +286,12 @@ export const EditableField: React.FC<EditableFieldProps> = ({
           </button>
           <button
             type="button"
+            tabIndex={-1}
+            aria-label={t('editable.cancelTooltip')}
             onMouseDown={(e) => {
               e.preventDefault()
               handleCancel()
+              setTimeout(() => containerRef.current?.focus(), 0)
             }}
             title={t('editable.cancelTooltip')}
             style={{
@@ -239,15 +314,18 @@ export const EditableField: React.FC<EditableFieldProps> = ({
     )
   }
 
-  const editLabel = label || t('editable.defaultField')
-
   return (
     <div
+      ref={containerRef}
+      tabIndex={readOnly ? undefined : 0}
+      role={readOnly ? undefined : 'button'}
+      aria-label={label ? `${label}: ${currentText || defaultPlaceholder}` : editLabel}
+      title={readOnly ? undefined : t('editable.pressToEdit').replace('{field}', editLabel)}
       onClick={() => !readOnly && setIsEditing(true)}
+      onKeyDown={handleDisplayKeyDown}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`spring-tactile ${className}`}
-      title={readOnly ? undefined : t('editable.clickToEdit').replace('{field}', editLabel)}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -259,6 +337,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
         borderBottom: isHovered && !readOnly ? '1px dashed var(--md-sys-color-primary)' : '1px solid transparent',
         transition: 'background-color 0.15s ease, border-color 0.15s ease',
         maxWidth: '100%',
+        outline: 'none',
         ...style
       }}
     >
@@ -272,19 +351,25 @@ export const EditableField: React.FC<EditableFieldProps> = ({
         {currentText || defaultPlaceholder}
       </span>
 
-      {!readOnly && isHovered && (
+      {!readOnly && (
         <span
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             color: 'var(--md-sys-color-primary)',
-            opacity: 0.85,
+            opacity: isHovered ? 0.85 : 0.35,
+            transition: 'opacity 0.15s ease',
             flexShrink: 0
           }}
+          aria-hidden="true"
         >
           <Pencil size={12} />
         </span>
       )}
     </div>
   )
-}
+})
+
+EditableField.displayName = 'EditableField'
+
+

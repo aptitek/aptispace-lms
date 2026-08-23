@@ -241,12 +241,25 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
     <>
       {/* Avatar Display Badge with Hover Edit Action */}
       <div
+        tabIndex={0}
+        role="button"
+        aria-label={t('avatar.tooltip')}
         onClick={() => {
           setIsOpen(true)
           setCandidateSrc(src)
           setRawInput('')
           setUploadError(null)
           sessionUploadedUrls.current.clear()
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setIsOpen(true)
+            setCandidateSrc(src)
+            setRawInput('')
+            setUploadError(null)
+            sessionUploadedUrls.current.clear()
+          }
         }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -260,6 +273,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
           cursor: 'pointer',
           flexShrink: 0,
           boxShadow: '0 0 16px rgba(42, 161, 152, 0.35)',
+          outline: 'none',
           ...style
         }}
       >
@@ -381,7 +395,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                     fontWeight: 800,
                     fontSize: '1.15rem',
                     margin: 0,
-                    color: 'var(--md-sys-color-on-surface)',
+                    color: 'var(--solarized-cyan)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap'
@@ -596,7 +610,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                     style={{
                       fontSize: '0.8rem',
                       fontWeight: 700,
-                      color: 'var(--md-sys-color-on-surface)',
+                      color: 'var(--solarized-cyan)',
                       fontFamily: 'var(--font-casual)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
@@ -652,7 +666,7 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   borderRadius: 'var(--md-shape-md)',
                   backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
                   border: '1px solid var(--md-sys-color-outline-variant)',
-                  color: 'var(--md-sys-color-on-surface)',
+                  color: 'var(--solarized-cyan)',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.78rem',
                   resize: 'none',
@@ -668,7 +682,8 @@ export const EditableAvatar: React.FC<EditableAvatarProps> = ({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   fontSize: '0.68rem',
-                  color: 'var(--md-sys-color-on-surface-variant)'
+                  color: 'var(--solarized-cyan)',
+                  opacity: 0.8
                 }}
               >
                 <span>{t('avatar.supportedFormats')}</span>

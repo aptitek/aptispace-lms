@@ -29,6 +29,10 @@ export const OnboardingPage: React.FC = () => {
   const { mutate } = useBridgeMutation('UPDATE_PROFILE')
   const storageKey = `aptispace_onboarding_state_${user?.id || 'usr-aptitek'}`
 
+  // Field Handles for smooth keyboard Tab transitions
+  const firstNameRef = React.useRef<import('../atoms/EditableField').EditableFieldHandle>(null)
+  const familyNameRef = React.useRef<import('../atoms/EditableField').EditableFieldHandle>(null)
+
   // Load saved local state if present
   const getSavedLocalState = () => {
     try {
@@ -321,18 +325,22 @@ export const OnboardingPage: React.FC = () => {
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
-                color: 'var(--md-sys-color-on-surface-variant)'
+                color: 'var(--solarized-cyan)'
               }}
             >
               {t('onboarding.firstName')}
             </span>
             <EditableField
+              ref={firstNameRef}
               value={firstName}
               onSave={handleFirstNameChange}
               label={t('onboarding.firstName')}
               placeholder={t('onboarding.firstNamePlaceholder')}
               variant="title"
-              color="var(--md-sys-color-on-surface)"
+              color="var(--solarized-cyan)"
+              onTabForward={() => {
+                familyNameRef.current?.startEditing()
+              }}
             />
           </div>
 
@@ -354,18 +362,22 @@ export const OnboardingPage: React.FC = () => {
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
-                color: 'var(--md-sys-color-on-surface-variant)'
+                color: 'var(--solarized-green)'
               }}
             >
               {t('onboarding.familyName')}
             </span>
             <EditableField
+              ref={familyNameRef}
               value={familyName}
               onSave={handleFamilyNameChange}
               label={t('onboarding.familyName')}
               placeholder={t('onboarding.familyNamePlaceholder')}
               variant="title"
               color="var(--solarized-green)"
+              onTabBackward={() => {
+                firstNameRef.current?.startEditing()
+              }}
             />
           </div>
         </div>
@@ -416,9 +428,8 @@ export const OnboardingPage: React.FC = () => {
                     gap: 'var(--space-1)',
                     padding: 'var(--space-2) var(--space-3)',
                     borderRadius: 'var(--md-shape-md)',
-                    backgroundColor: 'var(--md-sys-color-surface-container)',
-                    border: '1px solid var(--md-sys-color-outline-variant)',
-                    boxShadow: 'var(--caelestia-shadow)'
+                    backgroundColor: 'var(--md-sys-color-surface-container-low)',
+                    border: '1px solid var(--md-sys-color-outline-variant)'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -426,8 +437,8 @@ export const OnboardingPage: React.FC = () => {
                       <Mail size={12} color="var(--solarized-cyan)" />
                       <span
                         style={{
-                          fontSize: '0.68rem',
-                          fontWeight: 800,
+                          fontSize: '0.65rem',
+                          fontWeight: 700,
                           textTransform: 'uppercase',
                           letterSpacing: '0.05em',
                           color: 'var(--solarized-cyan)'
@@ -453,10 +464,7 @@ export const OnboardingPage: React.FC = () => {
                       display: 'flex',
                       alignItems: 'center',
                       gap: 'var(--space-1)',
-                      backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
-                      padding: 'var(--space-1) var(--space-2)',
-                      borderRadius: 'var(--md-shape-sm)',
-                      border: '1px solid var(--md-sys-color-outline-variant)',
+                      backgroundColor: 'transparent',
                       overflow: 'hidden'
                     }}
                   >
@@ -466,7 +474,7 @@ export const OnboardingPage: React.FC = () => {
                       label={t('onboarding.usernamePlaceholder')}
                       placeholder={t('onboarding.usernamePlaceholder')}
                       variant="mono"
-                      color="var(--md-sys-color-on-surface)"
+                      color="var(--solarized-blue)"
                       style={{ flexShrink: 1, minWidth: '80px' }}
                     />
 
@@ -474,6 +482,7 @@ export const OnboardingPage: React.FC = () => {
                     <span
                       style={{
                         fontFamily: 'var(--font-mono)',
+                        fontVariationSettings: 'var(--font-style-mono)',
                         fontSize: '0.85rem',
                         fontWeight: 700,
                         color: 'var(--solarized-blue)',
@@ -499,12 +508,13 @@ export const OnboardingPage: React.FC = () => {
               borderRadius: 'var(--md-shape-md)',
               backgroundColor: 'var(--md-sys-color-surface-container-low)',
               border: '1px dashed var(--md-sys-color-outline-variant)',
-              color: 'var(--md-sys-color-on-surface-variant)',
+              color: 'var(--solarized-cyan)',
+              opacity: 0.85,
               fontSize: '0.75rem',
               fontFamily: 'var(--font-casual)'
             }}
           >
-            <ArrowUpCircle size={16} color="var(--solarized-cyan)" style={{ opacity: 0.8, flexShrink: 0 }} />
+            <ArrowUpCircle size={16} color="var(--solarized-cyan)" style={{ flexShrink: 0 }} />
             <span>{t('onboarding.emptySchoolPrompt')}</span>
           </div>
         )}
@@ -524,7 +534,7 @@ export const OnboardingPage: React.FC = () => {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
           <User size={14} color="var(--solarized-cyan)" />
-          <span style={{ fontSize: '0.825rem', color: 'var(--md-sys-color-on-surface-variant)', fontFamily: 'var(--font-casual)' }}>
+          <span style={{ fontSize: '0.825rem', color: 'var(--solarized-cyan)', fontWeight: 600, fontFamily: 'var(--font-casual)' }}>
             @{user?.githubId || 'aptitek'}
           </span>
         </div>

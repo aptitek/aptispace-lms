@@ -88,21 +88,24 @@ export const NanoPassportCard: React.FC<NanoPassportCardProps> = ({
           gap: '0.45rem'
         }}
       >
-        <span
+        <div
           style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.25rem',
             fontFamily: 'var(--font-casual)',
             fontSize: '0.8125rem',
             fontWeight: 700,
             letterSpacing: '0.02em',
-            color: 'var(--md-sys-color-on-surface)',
             whiteSpace: 'nowrap',
             maxWidth: '140px',
             overflow: 'hidden',
             textOverflow: 'ellipsis'
           }}
         >
-          {displayName}
-        </span>
+          <span style={{ color: 'var(--solarized-cyan)' }}>{firstName || 'Cadet'}</span>
+          {familyName && <span style={{ color: 'var(--solarized-green)' }}>{familyName}</span>}
+        </div>
 
         {/* Primary School Badge */}
         {selectedSchools.length > 0 ? (

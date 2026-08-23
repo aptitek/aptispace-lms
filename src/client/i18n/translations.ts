@@ -107,6 +107,7 @@ export const en = {
   },
   editable: {
     clickToEdit: 'Click to edit {field}',
+    pressToEdit: 'Click or press Enter to edit {field}',
     defaultField: 'field',
     placeholder: 'Click to edit...',
     saveTooltip: 'Save changes (Enter)',
@@ -300,6 +301,7 @@ export const fr: TranslationSchema = {
   },
   editable: {
     clickToEdit: 'Cliquer pour modifier {field}',
+    pressToEdit: 'Cliquer ou appuyer sur Entrée pour modifier {field}',
     defaultField: 'champ',
     placeholder: 'Cliquer pour modifier...',
     saveTooltip: 'Enregistrer (Entrée)',

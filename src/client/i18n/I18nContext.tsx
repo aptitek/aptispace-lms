@@ -9,10 +9,12 @@ type NestedKeyOf<ObjectType extends object> = {
 
 export type TranslationKey = NestedKeyOf<TranslationSchema>
 
+export type TranslationParams = Record<string, string | number | boolean | undefined | null>
+
 interface I18nContextType {
   locale: Locale
   setLocale: (locale: Locale) => void
-  t: (key: TranslationKey, fallback?: string) => string
+  t: (key: TranslationKey, paramsOrFallback?: TranslationParams | string, fallback?: string) => string
   toggleLocale: () => void
 }
 
@@ -47,7 +49,6 @@ export interface I18nProviderProps {
 export const I18nProvider: React.FC<I18nProviderProps> = ({ children, initialLocale }) => {
   const [locale, setLocaleState] = useState<Locale>(() => initialLocale || guessUserLanguage())
 
-
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale)
     localStorage.setItem('aptispace_locale', newLocale)
@@ -62,7 +63,18 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({ children, initialLoc
     document.documentElement.lang = locale
   }, [locale])
 
-  const t = (key: TranslationKey, fallback?: string): string => {
+  const t = (
+    key: TranslationKey,
+    paramsOrFallback?: TranslationParams | string,
+    fallback?: string
+  ): string => {
+    const params =
+      typeof paramsOrFallback === 'object' && paramsOrFallback !== null
+        ? paramsOrFallback
+        : undefined
+    const explicitFallback =
+      typeof paramsOrFallback === 'string' ? paramsOrFallback : fallback
+
     const dict = dictionaries[locale] || en
     const parts = (key as string).split('.')
     let current: unknown = dict
@@ -77,14 +89,26 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({ children, initialLoc
           if (fallbackVal && typeof fallbackVal === 'object' && fbPart in fallbackVal) {
             fallbackVal = (fallbackVal as Record<string, unknown>)[fbPart]
           } else {
-            return fallback || key
+            fallbackVal = undefined
+            break
           }
         }
-        return typeof fallbackVal === 'string' ? fallbackVal : fallback || key
+        current = typeof fallbackVal === 'string' ? fallbackVal : explicitFallback || key
+        break
       }
     }
 
-    return typeof current === 'string' ? current : fallback || key
+    let result = typeof current === 'string' ? current : explicitFallback || key
+
+    if (params && typeof result === 'string') {
+      for (const [pKey, pVal] of Object.entries(params)) {
+        if (pVal !== undefined && pVal !== null) {
+          result = result.replaceAll(`{${pKey}}`, String(pVal))
+        }
+      }
+    }
+
+    return result
   }
 
   return (

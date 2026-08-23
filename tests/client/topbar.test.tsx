@@ -2,9 +2,12 @@ import { describe, it, expect, vi } from 'vitest'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { I18nProvider } from '../../src/client/i18n/I18nContext'
+import { ToastProvider } from '../../src/client/context/ToastContext'
+import { BridgeProvider } from '../../src/client/context/BridgeContext'
 import { LanguageToggle } from '../../src/client/components/molecules/LanguageToggle'
 import { ThemeToggle } from '../../src/client/components/molecules/ThemeToggle'
 import { NanoPassportCard } from '../../src/client/components/molecules/NanoPassportCard'
+import { SyncStatusBadge } from '../../src/client/components/atoms/SyncStatusBadge'
 import { TopBar } from '../../src/client/components/organisms/TopBar'
 
 describe('LanguageToggle Component', () => {
@@ -45,6 +48,28 @@ describe('ThemeToggle Component', () => {
     // Contains svg icon and accessible tooltip
     expect(html).toContain('<svg')
     expect(html).toContain('title="')
+  })
+})
+
+describe('SyncStatusBadge Component', () => {
+  it('renders bridge status badge with consistent structure, tooltip title, and no text label', () => {
+    const html = renderToString(
+      <I18nProvider initialLocale="en">
+        <ToastProvider>
+          <BridgeProvider>
+            <SyncStatusBadge />
+          </BridgeProvider>
+        </ToastProvider>
+      </I18nProvider>
+    )
+
+    expect(html).toContain('sync-badge-container')
+    expect(html).toContain('spring-tactile')
+    expect(html).toContain('sync-badge-indicator')
+    expect(html).toContain('role="status"')
+    expect(html).toContain('title="All changes synced')
+    expect(html).toContain('aria-label="All changes synced')
+    expect(html).not.toContain('sync-badge-text')
   })
 })
 
@@ -97,40 +122,49 @@ describe('TopBar Organism', () => {
     const onExpand = vi.fn()
     const html = renderToString(
       <I18nProvider initialLocale="en">
-        <TopBar
-          isDocked={true}
-          onExpandPassport={onExpand}
-          passportData={{
-            firstName: 'Alex',
-            familyName: 'DUPONT',
-            avatarUrl: 'https://example.com/avatar.jpg',
-            selectedSchools: [],
-            isFormComplete: true
-          }}
-          showSyncBadge={false}
-        />
+        <ToastProvider>
+          <BridgeProvider>
+            <TopBar
+              isDocked={true}
+              onExpandPassport={onExpand}
+              passportData={{
+                firstName: 'Alex',
+                familyName: 'DUPONT',
+                avatarUrl: 'https://example.com/avatar.jpg',
+                selectedSchools: [],
+                isFormComplete: true
+              }}
+              showSyncBadge={true}
+            />
+          </BridgeProvider>
+        </ToastProvider>
       </I18nProvider>
     )
 
     expect(html).toContain('topbar-container')
     expect(html).toContain('Alex')
     expect(html).toContain('uk-circle')
+    expect(html).toContain('sync-badge-container')
   })
 
   it('renders clean minimal top bar without docked card when undocked', () => {
     const html = renderToString(
       <I18nProvider initialLocale="en">
-        <TopBar
-          isDocked={false}
-          passportData={{
-            firstName: 'Alex',
-            familyName: 'DUPONT',
-            avatarUrl: 'https://example.com/avatar.jpg',
-            selectedSchools: [],
-            isFormComplete: true
-          }}
-          showSyncBadge={false}
-        />
+        <ToastProvider>
+          <BridgeProvider>
+            <TopBar
+              isDocked={false}
+              passportData={{
+                firstName: 'Alex',
+                familyName: 'DUPONT',
+                avatarUrl: 'https://example.com/avatar.jpg',
+                selectedSchools: [],
+                isFormComplete: true
+              }}
+              showSyncBadge={false}
+            />
+          </BridgeProvider>
+        </ToastProvider>
       </I18nProvider>
     )
 
@@ -138,4 +172,5 @@ describe('TopBar Organism', () => {
     expect(html).not.toContain('topbar-dock-slot')
   })
 })
+
 

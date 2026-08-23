@@ -105,7 +105,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       fontSize: '0.55rem',
                       fontFamily: 'var(--font-casual)',
                       fontWeight: 800,
-                      color: 'var(--md-sys-color-on-surface)',
+                      color: 'var(--solarized-cyan)',
                       whiteSpace: 'nowrap',
                       maxWidth: '42px',
                       overflow: 'hidden',
