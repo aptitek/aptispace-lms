@@ -1,8 +1,5 @@
 import React, {
   type ReactNode,
-  useRef,
-  useState,
-  useCallback,
 } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -14,6 +11,10 @@ import {
   type Id1Orientation,
   type Id1Size,
 } from "~/components/atoms/Id1Ratio/Id1Ratio";
+import {
+  CardMaterial,
+  type CardMaterialVariant,
+} from "~/components/atoms/CardMaterial";
 import {
   SecurityChip,
   type SecurityChipFinish,
@@ -29,15 +30,7 @@ import {
 import { HoloOverlay, type HoloPatternProps } from "~/components/atoms/HoloOverlay";
 import { type Td1MrzData } from "~/lib/icao9303";
 
-export type GenericIdCardVariant =
-  | "blank"
-  | "chip-slot"
-  | "blueprint"
-  | "embossed"
-  | "matte"
-  | "glossy"
-  | "glass"
-  | "transparent";
+export type GenericIdCardVariant = CardMaterialVariant;
 
 export type GenericIdCardFace = "recto" | "verso";
 export type GenericIdCardChipType = "empty-cavity" | "security-chip" | "blueprint";
@@ -47,11 +40,6 @@ export type GenericIdCardRotation = 0 | 180;
 const DEFAULT_PIN_COUNT: SecurityChipPinCount = 8;
 const DEFAULT_NFC_TURNS = 4;
 const ROTATION_180 = 180;
-const POINTER_DIVISOR = 2;
-const BOUND_MIN = -1;
-const BOUND_MAX = 1;
-const CENTER_OFFSET = 0.5;
-const COORDINATE_PRECISION = 3;
 
 const ISO_PINS = [
   { id: "C1", border: "border-b border-r" },
@@ -210,72 +198,6 @@ export interface GenericIdCardProps {
   "data-testid"?: string;
 }
 
-const variantStyles: Record<
-  GenericIdCardVariant,
-  {
-    container: string;
-    border: string;
-    shadow: string;
-  }
-> = {
-  blank: {
-    container:
-      "bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
-    border: "border border-neutral-200/90 dark:border-neutral-800",
-    shadow:
-      "shadow-[0_4px_20px_-2px_rgba(0,0,0,0.08),0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-2px_rgba(0,0,0,0.5)]",
-  },
-  "chip-slot": {
-    container:
-      "bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
-    border: "border border-neutral-200/90 dark:border-neutral-800",
-    shadow:
-      "shadow-[0_4px_20px_-2px_rgba(0,0,0,0.08),0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-2px_rgba(0,0,0,0.5)]",
-  },
-  blueprint: {
-    container:
-      "bg-blue-950 text-blue-100 dark:bg-slate-950 dark:text-cyan-200 font-mono",
-    border: "border-2 border-dashed border-cyan-400/80 dark:border-cyan-500/80",
-    shadow:
-      "shadow-[0_0_24px_-4px_rgba(6,182,212,0.25)] ring-1 ring-cyan-500/30",
-  },
-  embossed: {
-    container:
-      "bg-gradient-to-b from-neutral-50 to-neutral-100 dark:from-neutral-900 dark:to-neutral-950 text-neutral-900 dark:text-neutral-100",
-    border:
-      "border-2 border-neutral-300/80 dark:border-neutral-700/80 ring-1 ring-inset ring-white/60 dark:ring-white/10",
-    shadow:
-      "shadow-[0_6px_24px_-4px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] dark:shadow-[0_6px_24px_-4px_rgba(0,0,0,0.6)]",
-  },
-  matte: {
-    container:
-      "bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
-    border: "border border-neutral-300 dark:border-neutral-700",
-    shadow: "shadow-sm",
-  },
-  glossy: {
-    container:
-      "bg-gradient-to-br from-white via-neutral-50 to-neutral-200 dark:from-neutral-800 dark:via-neutral-900 dark:to-neutral-950 text-neutral-900 dark:text-neutral-100",
-    border: "border border-white/80 dark:border-neutral-700/80",
-    shadow:
-      "shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]",
-  },
-  glass: {
-    container:
-      "bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md text-neutral-900 dark:text-neutral-100",
-    border: "border border-white/60 dark:border-white/10",
-    shadow:
-      "shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]",
-  },
-  transparent: {
-    container:
-      "bg-white/15 dark:bg-black/30 backdrop-blur-xl text-neutral-900 dark:text-neutral-100",
-    border: "border border-white/50 dark:border-white/20",
-    shadow:
-      "shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.6)]",
-  },
-};
-
 function getChipSlotPositionClass(
   size: Id1Size,
   isLandscape: boolean,
@@ -337,47 +259,10 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   "data-testid": dataTestId = "generic-id-card",
 }) => {
   const { t } = useTranslation();
-  const theme = variantStyles[variant];
   const isLandscape = orientation === "landscape";
   const resolvedAlt = alt || t("card.genericCardAria");
   const resolvedChipSide: GenericIdCardChipSide =
     chipSide === "right" || rotation === ROTATION_180 ? "right" : "left";
-
-  const cardSurfaceRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    const card = cardSurfaceRef.current;
-    if (!card) return;
-
-    const bounds = card.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-
-    const posX = e.clientX - bounds.left;
-    const posY = e.clientY - bounds.top;
-
-    const ratioX = posX / bounds.width - CENTER_OFFSET;
-    const ratioY = posY / bounds.height - CENTER_OFFSET;
-
-    const pointerX = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioX * POINTER_DIVISOR));
-    const pointerY = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioY * POINTER_DIVISOR));
-
-    card.style.setProperty("--sticker-pointer-x", pointerX.toFixed(COORDINATE_PRECISION));
-    card.style.setProperty("--sticker-pointer-y", pointerY.toFixed(COORDINATE_PRECISION));
-  }, []);
-
-  const handlePointerEnter = useCallback(() => {
-    setIsHovered(true);
-  }, []);
-
-  const handlePointerLeave = useCallback(() => {
-    setIsHovered(false);
-    const card = cardSurfaceRef.current;
-    if (card) {
-      card.style.setProperty("--sticker-pointer-x", "0");
-      card.style.setProperty("--sticker-pointer-y", "0");
-    }
-  }, []);
 
   const widthDimension = isLandscape
     ? `${ISO_7810_ID1_WIDTH_MM.toFixed(2)} mm`
@@ -405,19 +290,15 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
       className={className}
       data-testid={dataTestId}
     >
-      <div
-        ref={cardSurfaceRef}
+      <CardMaterial
+        variant={variant}
         role="region"
         aria-label={resolvedAlt}
         data-variant={variant}
         data-face={face}
         data-chip-side={resolvedChipSide}
         data-rotation={rotation}
-        data-hovered={isHovered}
-        onPointerMove={handlePointerMove}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-        className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${theme.container} ${theme.border} ${theme.shadow} ${surfaceClassName}`.trim()}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${surfaceClassName}`.trim()}
       >
         {/* Holographic Security Overlay Layer (Strictly INSIDE the card substrate) */}
         {showHoloOverlay && (
@@ -633,7 +514,7 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
               </span>
             </div>
           )}
-      </div>
+      </CardMaterial>
     </Id1Ratio>
   );
 };
