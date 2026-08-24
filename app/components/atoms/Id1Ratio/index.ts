@@ -10,7 +10,8 @@ export {
   ISO_7816_CHIP_TOP_MM,
   ISO_7816_CHIP_WIDTH_MM,
   ISO_7816_CHIP_HEIGHT_MM,
-  type Id1RatioProps,
-  type Id1Orientation,
-  type Id1Size,
+  ICAO_9303_TD1_MRZ_HEIGHT_MM,
+  ICAO_9303_TD1_MRZ_LINES,
+  ICAO_9303_TD1_MRZ_CHARS_PER_LINE,
 } from "./Id1Ratio";
+export type { Id1RatioProps, Id1Orientation, Id1Size } from "./Id1Ratio";

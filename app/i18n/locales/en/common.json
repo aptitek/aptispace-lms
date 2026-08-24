@@ -66,10 +66,16 @@
     "chipCavity": "Milled IC Cavity (12.0 mm × 10.5 mm)",
     "chipLocation": "X: 10.25 mm • Y: 19.23 mm",
     "contactsIso": "ISO/IEC 7816 Contacts (C1-C8)",
+    "chipSide": "Chip Position (Left / Right 180°)",
+    "chipSideLeft": "Left (Standard ISO 7816-2)",
+    "chipSideRight": "Right (180° Inverted)",
     "nfcCircuit": "NFC / RFID Resonant Antenna Coil",
     "nfcAntenna": "13.56 MHz High-Frequency RFID Antenna",
     "nfcCoilTurns": "4-Turn Copper Induction Coil",
     "transparentCard": "Transparent Contactless ID-1 Card",
+    "td1Mrz": "ICAO 9303 TD1 (Type 1) Machine Readable Zone",
+    "td1Spec": "3 Lines × 30 Characters • OCR-B Font • 21.5 mm Zone",
+    "td1BlueprintZone": "MRZ Zone 7 (TD1): 21.50 mm × 85.60 mm (3×30 chars)",
     "emptyCardPlaceholder": "Empty Card Substrate • Ready for credential layers"
   }
 }

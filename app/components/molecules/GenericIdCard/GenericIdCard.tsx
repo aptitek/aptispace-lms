@@ -18,6 +18,10 @@ import {
   NfcCircuit,
   type NfcCircuitFinish,
 } from "~/components/atoms/NfcCircuit/NfcCircuit";
+import {
+  IcaoMrzZone,
+} from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
+import { type Td1MrzData } from "~/lib/icao9303";
 
 export type GenericIdCardVariant =
   | "blank"
@@ -31,9 +35,12 @@ export type GenericIdCardVariant =
 
 export type GenericIdCardFace = "recto" | "verso";
 export type GenericIdCardChipType = "empty-cavity" | "security-chip" | "blueprint";
+export type GenericIdCardChipSide = "left" | "right";
+export type GenericIdCardRotation = 0 | 180;
 
 const DEFAULT_PIN_COUNT: SecurityChipPinCount = 8;
 const DEFAULT_NFC_TURNS = 4;
+const ROTATION_180 = 180;
 
 const ISO_PINS = [
   { id: "C1", border: "border-b border-r" },
@@ -74,6 +81,18 @@ export interface GenericIdCardProps {
    */
   showChipSlot?: boolean;
   /**
+   * Placement of the chip slot and NFC inner coupling loop ("left" or "right").
+   * Supports 180° rotation / reverse orientation.
+   * @default "left"
+   */
+  chipSide?: GenericIdCardChipSide;
+  /**
+   * Rotation angle (0 or 180 degrees).
+   * Setting rotation to 180 automatically positions the chip and coupling coil on the right.
+   * @default 0
+   */
+  rotation?: GenericIdCardRotation;
+  /**
    * Render mode for the ISO/IEC 7816-2 chip slot:
    * - "empty-cavity": Milled physical substrate cavity with bonding pad indentation.
    * - "security-chip": Active EMV microchip contact plate.
@@ -108,7 +127,34 @@ export interface GenericIdCardProps {
    */
   nfcTurns?: number;
   /**
-   * Show technical ISO/IEC 7810 & ISO/IEC 7816-2 measurement guidelines.
+   * Whether to display the ICAO Doc 9303 Part 5 TD1 (Type 1) Machine Readable Zone slot.
+   * Standard 3 lines x 30 characters OCR-B at bottom of ID-1 card.
+   * @default false
+   */
+  showMrzSlot?: boolean;
+  /**
+   * Structured identity data to generate ICAO 9303 TD1 MRZ lines and checksums.
+   */
+  mrzData?: Td1MrzData;
+  /**
+   * Raw 3x30 MRZ text lines. Overrides `mrzData` if supplied.
+   */
+  mrzLines?: [string, string, string];
+  /**
+   * Whether to display validation pass/fail badges on the MRZ zone.
+   * @default false
+   */
+  showMrzValidation?: boolean;
+  /**
+   * Custom slot component to render inside the TD1 MRZ zone.
+   */
+  mrzSlot?: ReactNode;
+  /**
+   * Custom styling classes for the MRZ zone element.
+   */
+  mrzClassName?: string;
+  /**
+   * Show technical ISO/IEC 7810 & ISO/IEC 7816-2 & ICAO TD1 measurement guidelines.
    * @default false
    */
   showDimensionsGuide?: boolean;
@@ -126,7 +172,7 @@ export interface GenericIdCardProps {
    */
   surfaceClassName?: string;
   /**
-   * Custom child layers (e.g. photo, security chip, MRZ, badges, or custom design).
+   * Custom child layers (e.g. photo, badges, university details, or custom design).
    */
   children?: ReactNode;
   /**
@@ -205,14 +251,32 @@ const variantStyles: Record<
   },
 };
 
-function getChipSlotPositionClass(size: Id1Size, isLandscape: boolean): string {
+function getChipSlotPositionClass(
+  size: Id1Size,
+  isLandscape: boolean,
+  chipSide: GenericIdCardChipSide
+): string {
+  const isRight = chipSide === "right";
+
   if (size === "physical") {
-    return isLandscape
-      ? "left-[10.25mm] top-[19.23mm] w-[12.0mm] h-[10.5mm]"
+    if (isLandscape) {
+      return isRight
+        ? "right-[10.25mm] top-[19.23mm] w-[12.0mm] h-[10.5mm]"
+        : "left-[10.25mm] top-[19.23mm] w-[12.0mm] h-[10.5mm]";
+    }
+    return isRight
+      ? "right-[19.23mm] top-[10.25mm] w-[10.5mm] h-[12.0mm]"
       : "left-[19.23mm] top-[10.25mm] w-[10.5mm] h-[12.0mm]";
   }
-  return isLandscape
-    ? "left-[11.97%] top-[35.62%] w-[14.02%] h-[19.45%]"
+
+  if (isLandscape) {
+    return isRight
+      ? "right-[11.97%] top-[35.62%] w-[14.02%] h-[19.45%]"
+      : "left-[11.97%] top-[35.62%] w-[14.02%] h-[19.45%]";
+  }
+
+  return isRight
+    ? "right-[35.62%] top-[11.97%] w-[19.45%] h-[14.02%]"
     : "left-[35.62%] top-[11.97%] w-[19.45%] h-[14.02%]";
 }
 
@@ -222,12 +286,20 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   size = "md",
   face = "recto",
   showChipSlot = false,
+  chipSide = "left",
+  rotation = 0,
   chipType = "empty-cavity",
   chipFinish = "gold",
   chipPinCount = DEFAULT_PIN_COUNT,
   showNfcCircuit = false,
   nfcVariant = "copper",
   nfcTurns = DEFAULT_NFC_TURNS,
+  showMrzSlot = false,
+  mrzData,
+  mrzLines,
+  showMrzValidation = false,
+  mrzSlot,
+  mrzClassName = "",
   showDimensionsGuide = false,
   rounded = true,
   className = "",
@@ -240,6 +312,8 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   const theme = variantStyles[variant];
   const isLandscape = orientation === "landscape";
   const resolvedAlt = alt || t("card.genericCardAria");
+  const resolvedChipSide: GenericIdCardChipSide =
+    chipSide === "right" || rotation === ROTATION_180 ? "right" : "left";
 
   const widthDimension = isLandscape
     ? `${ISO_7810_ID1_WIDTH_MM.toFixed(2)} mm`
@@ -252,7 +326,12 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   const isBlueprintMode = variant === "blueprint" || showDimensionsGuide;
   const isChipSlotActive = variant === "chip-slot" || showChipSlot || isBlueprintMode;
   const isNfcActive = variant === "transparent" || showNfcCircuit;
-  const chipPositionClass = getChipSlotPositionClass(size, isLandscape);
+  const isMrzActive = showMrzSlot || Boolean(mrzData) || Boolean(mrzLines) || Boolean(mrzSlot);
+  const chipPositionClass = getChipSlotPositionClass(
+    size,
+    isLandscape,
+    resolvedChipSide
+  );
 
   return (
     <Id1Ratio
@@ -267,6 +346,8 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
         aria-label={resolvedAlt}
         data-variant={variant}
         data-face={face}
+        data-chip-side={resolvedChipSide}
+        data-rotation={rotation}
         className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${theme.container} ${theme.border} ${theme.shadow} ${surfaceClassName}`.trim()}
       >
         {/* NFC / RFID Antenna Coil Layer (Transparent Cards) */}
@@ -274,7 +355,7 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
           <NfcCircuit
             variant={nfcVariant}
             turns={nfcTurns}
-            chipSide="left"
+            chipSide={resolvedChipSide}
             hasChipDie={!isChipSlotActive}
             data-testid="card-nfc-circuit"
           />
@@ -340,6 +421,12 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
                 className="text-[7.5px] sm:text-[8.5px] font-mono tracking-tight text-cyan-300 dark:text-cyan-400 mt-0.5"
               >
                 {t("card.blueprintChipLocation")}
+              </span>
+              <span
+                data-testid="blueprint-mrz-coords"
+                className="text-[7px] sm:text-[8px] font-mono tracking-tight text-cyan-200 dark:text-cyan-300 mt-0.5"
+              >
+                {t("card.td1BlueprintZone")}
               </span>
             </div>
 
@@ -411,13 +498,37 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
           </div>
         )}
 
-        {/* Card Content or Empty Placeholder Slot */}
-        {children ? (
-          <div className="relative z-0 w-full h-full flex flex-col">{children}</div>
-        ) : (
+        {/* Card Body Content */}
+        {children && (
+          <div className="relative z-0 w-full h-full flex flex-col justify-between">
+            {children}
+          </div>
+        )}
+
+        {/* ICAO Doc 9303 Part 5 TD1 (Type 1) MRZ Slot */}
+        {isMrzActive && (
+          <div
+            data-testid="td1-mrz-slot-container"
+            aria-label={t("card.td1Mrz")}
+            className="relative z-20 w-full p-2 pt-0 mt-auto"
+          >
+            {mrzSlot || (
+              <IcaoMrzZone
+                data={mrzData}
+                lines={mrzLines}
+                showValidation={showMrzValidation}
+                className={mrzClassName}
+              />
+            )}
+          </div>
+        )}
+
+        {/* Empty Placeholder Slot (when no children, no blueprint, no chip, and no MRZ) */}
+        {!children &&
           !isBlueprintMode &&
           !isChipSlotActive &&
-          !isNfcActive && (
+          !isNfcActive &&
+          !isMrzActive && (
             <div
               data-testid="empty-card-placeholder"
               className="w-full h-full flex flex-col items-center justify-center p-4 text-center opacity-40 hover:opacity-75 transition-opacity"
@@ -443,8 +554,7 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
                 {t("card.emptyCardPlaceholder")}
               </span>
             </div>
-          )
-        )}
+          )}
       </div>
     </Id1Ratio>
   );

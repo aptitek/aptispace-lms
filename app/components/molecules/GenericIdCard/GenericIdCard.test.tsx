@@ -81,6 +81,34 @@ describe("GenericIdCard Component", () => {
     expect(chipSlot.className).toContain("h-[10.5mm]");
   });
 
+  it("renders chip on the right when chipSide is right or rotation is 180", () => {
+    const { rerender } = render(
+      <GenericIdCard variant="chip-slot" chipSide="right" />
+    );
+
+    let chipSlot = screen.getByTestId("chip-slot-container");
+    expect(chipSlot.className).toContain("right-[11.97%]");
+    expect(chipSlot.className).toContain("top-[35.62%]");
+
+    rerender(<GenericIdCard variant="chip-slot" rotation={180} />);
+    chipSlot = screen.getByTestId("chip-slot-container");
+    expect(chipSlot.className).toContain("right-[11.97%]");
+
+    rerender(
+      <GenericIdCard variant="chip-slot" size="physical" chipSide="right" />
+    );
+    chipSlot = screen.getByTestId("chip-slot-container");
+    expect(chipSlot.className).toContain("right-[10.25mm]");
+    expect(chipSlot.className).toContain("top-[19.23mm]");
+  });
+
+  it("passes chipSide right to NFC circuit when rotated 180", () => {
+    render(<GenericIdCard variant="transparent" rotation={180} />);
+
+    const nfcCircuit = screen.getByTestId("card-nfc-circuit");
+    expect(nfcCircuit).toHaveAttribute("data-chip-side", "right");
+  });
+
   it("renders showDimensionsGuide on blank variant", () => {
     render(<GenericIdCard variant="blank" showDimensionsGuide />);
 
@@ -144,6 +172,51 @@ describe("GenericIdCard Component", () => {
     const nfcCircuit = screen.getByTestId("card-nfc-circuit");
     expect(nfcCircuit).toBeInTheDocument();
     expect(nfcCircuit).toHaveAttribute("data-variant", "gold");
+  });
+
+  it("renders ICAO 9303 TD1 (Type 1) MRZ slot when showMrzSlot is true", () => {
+    render(<GenericIdCard showMrzSlot />);
+
+    const mrzSlot = screen.getByTestId("td1-mrz-slot-container");
+    expect(mrzSlot).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", {
+        name: /(Machine Readable Zone|Zone de lecture automatique)/i,
+      })
+    ).toBeInTheDocument();
+  });
+
+  it("renders custom 3x30 MRZ lines in TD1 slot", () => {
+    const customLines: [string, string, string] = [
+      "I<UTOSTU856053987<<<<<<<<<<<<<<<",
+      "9608246M2809014UTO<<<<<<<<<<<4",
+      "MARTIN<<ALEXANDRE<<<<<<<<<<<<<",
+    ];
+
+    render(<GenericIdCard mrzLines={customLines} showMrzValidation />);
+
+    expect(screen.getByTestId("td1-mrz-slot-container")).toBeInTheDocument();
+    expect(screen.getByText(/MARTIN<<ALEXANDRE/i)).toBeInTheDocument();
+  });
+
+  it("renders custom slotted component in mrzSlot", () => {
+    render(
+      <GenericIdCard
+        mrzSlot={<div data-testid="custom-mrz-element">Custom MRZ Barcode</div>}
+      />
+    );
+
+    expect(screen.getByTestId("td1-mrz-slot-container")).toBeInTheDocument();
+    expect(screen.getByTestId("custom-mrz-element")).toBeInTheDocument();
+  });
+
+  it("renders TD1 MRZ blueprint measurement guidelines in blueprint mode", () => {
+    render(<GenericIdCard variant="blueprint" />);
+
+    const mrzCoords = screen.getByTestId("blueprint-mrz-coords");
+    expect(mrzCoords).toBeInTheDocument();
+    expect(mrzCoords).toHaveTextContent(/21[,.]50\s*mm/i);
+    expect(mrzCoords).toHaveTextContent("3×30");
   });
 
   it("passes accessibility alt label", () => {

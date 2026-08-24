@@ -67,6 +67,17 @@ export const ISO_7816_CHIP_TOP_MM = 19.23;
 export const ISO_7816_CHIP_WIDTH_MM = 12.0;
 export const ISO_7816_CHIP_HEIGHT_MM = 10.5;
 
+/**
+ * ICAO Doc 9303 Part 5 TD1 (Type 1) Machine Readable Official Travel Document Standards:
+ * - Physical Document: ISO/IEC 7810 ID-1 standard (85.60 mm x 53.98 mm)
+ * - MRZ Nominal Height (Zone 7): 21.50 mm (approx. 39.83% of ID-1 card height)
+ * - MRZ Format: 3 lines x 30 characters each
+ * - Font: OCR-B at 10 cpi (characters per inch) and 6 lpi (lines per inch)
+ */
+export const ICAO_9303_TD1_MRZ_HEIGHT_MM = 21.5;
+export const ICAO_9303_TD1_MRZ_LINES = 3;
+export const ICAO_9303_TD1_MRZ_CHARS_PER_LINE = 30;
+
 
 const sizeClassesLandscape: Record<Id1Size, string> = {
   sm: "w-full max-w-[320px]",

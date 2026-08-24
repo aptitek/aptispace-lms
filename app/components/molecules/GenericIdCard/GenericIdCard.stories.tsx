@@ -55,9 +55,27 @@ Conforms to physical standards:
       control: { type: "range", min: 2, max: 6, step: 1 },
       description: "Number of concentric antenna coil loops",
     },
+    showMrzSlot: {
+      control: "boolean",
+      description: "Display ICAO 9303 Part 5 TD1 (Type 1) MRZ zone (3 lines x 30 characters)",
+    },
+    showMrzValidation: {
+      control: "boolean",
+      description: "Display live ICAO 9303 checksum validation badge",
+    },
     showChipSlot: {
       control: "boolean",
       description: "Display ISO/IEC 7816-2 chip slot on any variant",
+    },
+    chipSide: {
+      control: "radio",
+      options: ["left", "right"],
+      description: "Chip side placement (standard left vs 180° inverted right)",
+    },
+    rotation: {
+      control: "radio",
+      options: [0, 180],
+      description: "Rotation angle (0° standard vs 180° reversed with chip on right)",
     },
     chipType: {
       control: "radio",
@@ -160,6 +178,40 @@ export const TechnicalBlueprintWithChipSpec: Story = {
   },
 };
 
+export const ChipRotated180OnRight: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "security-chip",
+    chipFinish: "gold",
+    chipPinCount: 8,
+    rotation: 180,
+    orientation: "landscape",
+    size: "md",
+    face: "recto",
+    rounded: true,
+  },
+};
+
+export const TransparentWithNfcRotated180: Story = {
+  args: {
+    variant: "transparent",
+    nfcVariant: "copper",
+    nfcTurns: 4,
+    showChipSlot: true,
+    chipType: "security-chip",
+    chipFinish: "gold",
+    rotation: 180,
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="p-10 bg-gradient-to-tr from-slate-950 via-indigo-950 to-slate-900 rounded-3xl flex items-center justify-center">
+      <GenericIdCard {...args} />
+    </div>
+  ),
+};
+
 export const BlankWithDimensionsGuide: Story = {
   args: {
     variant: "blank",
@@ -260,6 +312,77 @@ export const TransparentWithGoldNfcAndChip: Story = {
   ),
 };
 
+export const Td1Type1MrzSlot: Story = {
+  args: {
+    variant: "blank",
+    showMrzSlot: true,
+    orientation: "landscape",
+    size: "md",
+    face: "verso",
+    rounded: true,
+  },
+};
+
+export const Td1MrzWithValidation: Story = {
+  args: {
+    variant: "blank",
+    showMrzSlot: true,
+    showMrzValidation: true,
+    mrzLines: [
+      "I<UTOSTU856053987<<<<<<<<<<<<<<<",
+      "9608246M2809014UTO<<<<<<<<<<<4",
+      "MARTIN<<ALEXANDRE<<<<<<<<<<<<<",
+    ],
+    orientation: "landscape",
+    size: "md",
+    face: "verso",
+    rounded: true,
+  },
+};
+
+export const Td1MrzWithChipAndNfc: Story = {
+  args: {
+    variant: "transparent",
+    nfcVariant: "copper",
+    nfcTurns: 4,
+    showChipSlot: true,
+    chipType: "security-chip",
+    chipFinish: "gold",
+    showMrzSlot: true,
+    showMrzValidation: true,
+    mrzLines: [
+      "I<UTOSTU856053987<<<<<<<<<<<<<<<",
+      "9608246M2809014UTO<<<<<<<<<<<4",
+      "MARTIN<<ALEXANDRE<<<<<<<<<<<<<",
+    ],
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="p-10 bg-gradient-to-tr from-slate-950 via-indigo-950 to-slate-900 rounded-3xl flex items-center justify-center">
+      <GenericIdCard {...args} />
+    </div>
+  ),
+};
+
+export const Td1MrzTechnicalBlueprint: Story = {
+  args: {
+    variant: "blueprint",
+    showChipSlot: true,
+    chipType: "blueprint",
+    showMrzSlot: true,
+    mrzLines: [
+      "I<UTOSTU856053987<<<<<<<<<<<<<<<",
+      "9608246M2809014UTO<<<<<<<<<<<4",
+      "MARTIN<<ALEXANDRE<<<<<<<<<<<<<",
+    ],
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+};
+
 export const PhysicalMillimeterScale: Story = {
   args: {
     variant: "chip-slot",
@@ -327,10 +450,11 @@ export const SlottedCredentialExample: Story = {
         {/* Footer MRZ Zone */}
         <div className="w-full">
           <IcaoMrzZone
-            line1="I<UTOSTU856053987<<<<<<<<<<<<<<<"
-            line2="9608246M2809014UTO<<<<<<<<<<<4"
-            line3="MARTIN<<ALEXANDRE<<<<<<<<<<<<<"
-            size="sm"
+            lines={[
+              "I<UTOSTU856053987<<<<<<<<<<<<<<<",
+              "9608246M2809014UTO<<<<<<<<<<<4",
+              "MARTIN<<ALEXANDRE<<<<<<<<<<<<<",
+            ]}
           />
         </div>
       </div>

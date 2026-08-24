@@ -66,10 +66,16 @@
     "chipCavity": "Cavité usinée module CI (12.0 mm × 10.5 mm)",
     "chipLocation": "X: 10.25 mm • Y: 19.23 mm",
     "contactsIso": "Contacts ISO/IEC 7816 (C1-C8)",
+    "chipSide": "Position de la puce (Gauche / Droite 180°)",
+    "chipSideLeft": "Gauche (Standard ISO 7816-2)",
+    "chipSideRight": "Droite (Inversé 180°)",
     "nfcCircuit": "Circuit d'antenne résonante NFC / RFID",
     "nfcAntenna": "Antenne RFID haute fréquence 13,56 MHz",
     "nfcCoilTurns": "Bobine d'induction en cuivre à 4 spires",
     "transparentCard": "Carte ID-1 transparente sans contact",
+    "td1Mrz": "Zone de lecture automatique ICAO 9303 TD1 (Type 1)",
+    "td1Spec": "3 lignes × 30 caractères • Police OCR-B • Zone de 21,5 mm",
+    "td1BlueprintZone": "Zone 7 ZLA (TD1) : 21,50 mm × 85,60 mm (3×30 car.)",
     "emptyCardPlaceholder": "Support de carte vierge • Prêt pour les couches d'identification"
   }
 }
