@@ -10,6 +10,7 @@ import globals from "globals";
 export default tseslint.config(
   {
     ignores: [
+      ".agents/**",
       "build/**",
       ".react-router/**",
       "node_modules/**",
