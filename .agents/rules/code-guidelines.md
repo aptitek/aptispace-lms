@@ -23,7 +23,7 @@ Identify the primary and secondary domains for the task from the 10 workspace sk
 | **03** | **React & State** | Component state, data fetching, async UI, optimistic UI | `code-showcase-react-ui-patterns`, `frontend-optimistic-mutations`, `frontend-data-contracts`, `fp-react` |
 | **04** | **TypeScript & ORM** | Type definitions, fp-ts, Drizzle ORM schemas & queries | `drizzle-orm-expert`, `vitest-skill`, `fp-ts-pragmatic`, `fp-refactor` |
 | **05** | **Web & Frontend** | Accessibility (a11y), SEO, metadata, motion, i18n | `frontend-dev-guidelines`, `frontend-ui-engineering`, `i18n-localization`, `accessibility-compliance-accessibility-audit`, `fixing-accessibility` |
-| **06** | **Cloudflare & Edge** | Workers, Hono APIs, KV, R2, Edge performance | `hono`, `cloudflare-workers-expert`, `cloudflare-security-audit` |
+| **06** | **Cloudflare & Edge** | Workers, React Router Loaders/Actions, KV, R2, Edge performance | `cloudflare-workers-expert`, `cloudflare-security-audit` |
 | **07** | **Testing** | Vitest unit/integration tests, E2E tests, coverage | `vitest-skill`, `testing-patterns`, `code-showcase-testing-patterns`, `brooks-test` |
 | **08** | **Architecture & DDD** | API design, module boundaries, data flows, ADRs | `architecture`, `architecture-patterns`, `api-and-interface-design`, `ddd-tactical-patterns` |
 | **09** | **Auth & Database** | D1 SQLite migrations, auth flows, permissions | `drizzle-orm-expert`, `drizzle-migration-conflict`, `auth-implementation-patterns` |
@@ -38,7 +38,7 @@ Every code or implementation response must begin with the **[Pre-Execution Check
 - **UI & Atomic Level:** [Atom / Molecule / Organism / Template / Page]
 - **Design Tokens & Styling:** [Confirm M3 CSS variables used; zero inline styles or hardcoded hex]
 - **i18n Localization:** [Confirm all user-visible strings use I18nContext / translation keys]
-- **Data & API Contracts:** [Confirm TypeScript / Drizzle / Hono typed interfaces]
+- **Data & API Contracts:** [Confirm TypeScript / Drizzle / React Router loaders typed interfaces] 
 
 ### Stage 3: Execution & Polish
 - Follow **TDD (Red → Green → Refactor)**: write or update unit tests with Vitest before or alongside feature implementation.
@@ -75,8 +75,8 @@ Follow strict Atomic Design layering in `src/client/components/`:
 - **Zero Hardcoded Strings**: All user-facing strings must be defined in `src/client/i18n/translations.ts` and consumed via the `useI18n()` hook.
 - **Key Hierarchy**: Structure translation keys logically by domain/feature (e.g., `nav.courses`, `quiz.submit`, `errors.notFound`).
 
-### Priority 6: Backend & Edge Database (Hono + Cloudflare D1 + Drizzle ORM)
-- **Typed Endpoints**: Use Hono with typed RPC/contracts for API routes (`src/server/routes/`).
+### Priority 6: Backend & Edge Database (Cloudflare D1 + Drizzle ORM + React Router)
+- **Edge Data Mutations**: Use React Router loaders and actions exclusively for server-side logic and data fetching, strictly avoiding external/intermediate API layers.
 - **D1 SQLite via Drizzle**: All database entities live in `src/server/db/schema.ts` using `drizzle-orm/sqlite-core`.
 - **Safe Migrations**: Schema alterations must be performed via Drizzle Kit migration files (`drizzle/`).
 
@@ -89,12 +89,14 @@ When approaching a specific task, consult these skill directives:
 | Task Type | Primary Skills to Invoke | Key Directives |
 |---|---|---|
 | **Create or Refactor a Component** | `design-system`<br>`anti-ui-slop`<br>`frontend-ui-engineering`<br>`i18n-localization` | 1. Choose correct atomic layer.<br>2. Use M3 CSS custom properties.<br>3. Extract all strings to `translations.ts`.<br>4. Implement loading, empty, and error states.<br>5. **Reuse existing UI primitives (e.g., Radix) before building custom elements.** |
-| **Write or Modify API Route** | `hono`<br>`cloudflare-workers-expert`<br>`frontend-data-contracts` | 1. Define typed route handlers in Hono.<br>2. Validate input and return standard JSON error envelopes.<br>3. Share types between server and client via `src/shared/`. |
+| **Write or Modify Data Fetching/Mutation** | `cloudflare-workers-expert`<br>`frontend-data-contracts` | 1. Define data loading and mutations inside React Router loaders and actions.<br>2. Inject Drizzle DB instances directly into loaders/actions without intermediate APIs.<br>3. Share types implicitly via `useLoaderData` and `useActionData`. |
 | **Schema or Database Query** | `drizzle-orm-expert`<br>`drizzle-migration-conflict` | 1. Update `src/server/db/schema.ts` with SQLite types.<br>2. Generate migrations with `npm run db:generate`.<br>3. Use relational queries and prepared statements. |
 | **Testing & Quality Assurance** | `vitest-skill`<br>`tdd`<br>`testing-patterns`<br>`clean-code-guard` | 1. Write tests in `tests/` matching `.test.ts(x)`.<br>2. Test edge cases, empty states, and error handling.<br>3. Run `npm run test` and `npm run lint`. |
 | **LMS Feature & Course Generation** | `lesson-generator`<br>`moodle-external-api-development` | 1. Follow structured lesson, quiz, and flashcard schemas.<br>2. Keep lesson metadata accessible and responsive. |
 
 ---
+
+
 
 ## 4. Verification Checklist Before Completion
 

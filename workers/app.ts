@@ -1,16 +1,20 @@
 import type { ExportedHandler } from "@cloudflare/workers-types";
 import { createRequestHandler } from "@react-router/cloudflare";
+import { getDb } from "~/db";
 
 import * as build from "virtual:react-router/server-build";
 
 const requestHandler = createRequestHandler({
   build,
   getLoadContext(args) {
+    const env = args.context.cloudflare.env as Env | undefined;
+    const db = env?.DB ? getDb(env.DB) : undefined;
     return {
       cloudflare: {
-        env: args.context.cloudflare.env,
+        env,
         ctx: args.context.cloudflare.ctx,
       },
+      db,
     } as any;
   },
 });

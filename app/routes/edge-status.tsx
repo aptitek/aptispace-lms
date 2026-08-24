@@ -1,20 +1,46 @@
 import type { Route } from "./+types/edge-status";
-import type { R2Object } from "@cloudflare/workers-types";
+import type { R2Bucket, R2Object } from "@cloudflare/workers-types";
 import { Form } from "react-router";
-import { getDb, users } from "~/db";
+import { getDb, users, type Database } from "~/db";
 import { uploadToR2, listFromR2 } from "~/storage/r2.server";
+
+async function handleSeedD1(db: Database) {
+  try {
+    const id = `user-${Date.now()}`;
+    await db.insert(users).values({
+      id,
+      email: `test-${Date.now()}@aptispace.com`,
+      name: `Test User ${new Date().toLocaleTimeString()}`,
+      role: "student",
+    });
+    return { success: true, message: `D1: Created user ${id}` };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+async function handleTestR2(storage: R2Bucket) {
+  try {
+    const key = `notes/test-${Date.now()}.txt`;
+    const content = `Hello Cloudflare R2! Written at ${new Date().toISOString()}`;
+    await uploadToR2(storage, key, content, { contentType: "text/plain" });
+    return { success: true, message: `R2: Uploaded ${key}` };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
 
 export async function loader({ context }: Route.LoaderArgs) {
   const env = (context as any).cloudflare?.env as Env | undefined;
+  const db = ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
   const isCloudflare = Boolean(env);
 
   let d1Status = "unavailable";
   let d1UserCount = 0;
   let d1Error: string | null = null;
 
-  if (env?.DB) {
+  if (db) {
     try {
-      const db = getDb(env.DB);
       const allUsers = await db.select().from(users);
       d1Status = "connected";
       d1UserCount = allUsers.length;
@@ -51,38 +77,21 @@ export async function loader({ context }: Route.LoaderArgs) {
 
 export async function action({ request, context }: Route.ActionArgs) {
   const env = (context as any).cloudflare?.env as Env | undefined;
-  if (!env) {
+  const db = ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
+
+  if (!env && !db) {
     return { success: false, error: "Cloudflare environment not available" };
   }
 
   const formData = await request.formData();
   const intent = formData.get("intent");
 
-  if (intent === "seed-d1" && env.DB) {
-    try {
-      const db = getDb(env.DB);
-      const id = `user-${Date.now()}`;
-      await db.insert(users).values({
-        id,
-        email: `test-${Date.now()}@aptispace.com`,
-        name: `Test User ${new Date().toLocaleTimeString()}`,
-        role: "student",
-      });
-      return { success: true, message: `D1: Created user ${id}` };
-    } catch (err) {
-      return { success: false, error: err instanceof Error ? err.message : String(err) };
-    }
+  if (intent === "seed-d1" && db) {
+    return handleSeedD1(db);
   }
 
-  if (intent === "test-r2" && env.STORAGE) {
-    try {
-      const key = `notes/test-${Date.now()}.txt`;
-      const content = `Hello Cloudflare R2! Written at ${new Date().toISOString()}`;
-      await uploadToR2(env.STORAGE, key, content, { contentType: "text/plain" });
-      return { success: true, message: `R2: Uploaded ${key}` };
-    } catch (err) {
-      return { success: false, error: err instanceof Error ? err.message : String(err) };
-    }
+  if (intent === "test-r2" && env?.STORAGE) {
+    return handleTestR2(env.STORAGE);
   }
 
   return { success: false, error: "Unknown intent" };
