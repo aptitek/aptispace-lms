@@ -13,6 +13,11 @@ styled-system-studio
 
 # Storybook
 /storybook-static/
+debug-storybook.log
 
 # Cloudflare
 /.wrangler/
+
+#PDF
+*.pdf
+

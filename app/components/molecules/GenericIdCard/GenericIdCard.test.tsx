@@ -1,0 +1,155 @@
+import React from "react";
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { GenericIdCard } from "./GenericIdCard";
+
+describe("GenericIdCard Component", () => {
+  it("renders standard blank ID-1 card substrate by default", () => {
+    render(<GenericIdCard />);
+
+    const card = screen.getByTestId("generic-id-card");
+    expect(card).toBeInTheDocument();
+    expect(card).toHaveAttribute("data-orientation", "landscape");
+
+    const placeholder = screen.getByTestId("empty-card-placeholder");
+    expect(placeholder).toBeInTheDocument();
+  });
+
+  it("renders blueprint mode with technical measurement indicators and chip coordinates", () => {
+    render(<GenericIdCard variant="blueprint" />);
+
+    const blueprintOverlay = screen.getByTestId("blueprint-overlay");
+    expect(blueprintOverlay).toBeInTheDocument();
+
+    const widthMarker = screen.getByTestId("blueprint-width-marker");
+    expect(widthMarker).toHaveTextContent("85.60 mm");
+
+    const heightMarker = screen.getByTestId("blueprint-height-marker");
+    expect(heightMarker).toHaveTextContent("53.98 mm");
+
+    const chipCoords = screen.getByTestId("blueprint-chip-coords");
+    expect(chipCoords).toHaveTextContent("10.25 mm");
+    expect(chipCoords).toHaveTextContent("19.23 mm");
+  });
+
+  it("renders chip-slot variant with empty substrate cavity", () => {
+    render(<GenericIdCard variant="chip-slot" />);
+
+    const chipSlot = screen.getByTestId("chip-slot-container");
+    expect(chipSlot).toBeInTheDocument();
+    expect(chipSlot.className).toContain("left-[11.97%]");
+    expect(chipSlot.className).toContain("top-[35.62%]");
+
+    const cavity = screen.getByTestId("chip-slot-cavity");
+    expect(cavity).toBeInTheDocument();
+    expect(screen.getByText("C1")).toBeInTheDocument();
+    expect(screen.getByText("C8")).toBeInTheDocument();
+  });
+
+  it("renders active security microchip in chip slot", () => {
+    render(
+      <GenericIdCard
+        variant="chip-slot"
+        chipType="security-chip"
+        chipFinish="gold"
+        chipPinCount={8}
+      />
+    );
+
+    const chipSlot = screen.getByTestId("chip-slot-container");
+    expect(chipSlot).toBeInTheDocument();
+
+    const securityChip = screen.getByTestId("chip-contacts-8");
+    expect(securityChip).toBeInTheDocument();
+  });
+
+  it("renders chip blueprint mode", () => {
+    render(<GenericIdCard showChipSlot chipType="blueprint" />);
+
+    const blueprintChip = screen.getByTestId("chip-slot-blueprint");
+    expect(blueprintChip).toBeInTheDocument();
+    expect(screen.getByText("7816-2")).toBeInTheDocument();
+  });
+
+  it("renders physical millimeter chip position when size is physical", () => {
+    render(<GenericIdCard variant="chip-slot" size="physical" />);
+
+    const chipSlot = screen.getByTestId("chip-slot-container");
+    expect(chipSlot.className).toContain("left-[10.25mm]");
+    expect(chipSlot.className).toContain("top-[19.23mm]");
+    expect(chipSlot.className).toContain("w-[12.0mm]");
+    expect(chipSlot.className).toContain("h-[10.5mm]");
+  });
+
+  it("renders showDimensionsGuide on blank variant", () => {
+    render(<GenericIdCard variant="blank" showDimensionsGuide />);
+
+    expect(screen.getByTestId("blueprint-overlay")).toBeInTheDocument();
+  });
+
+  it("renders custom children slotted into the card", () => {
+    render(
+      <GenericIdCard>
+        <div data-testid="custom-card-content">
+          <h1>Student ID</h1>
+          <p>John Doe</p>
+        </div>
+      </GenericIdCard>
+    );
+
+    expect(screen.getByTestId("custom-card-content")).toBeInTheDocument();
+    expect(screen.queryByTestId("empty-card-placeholder")).not.toBeInTheDocument();
+  });
+
+  it("supports orientation portrait and size variants", () => {
+    render(
+      <GenericIdCard
+        orientation="portrait"
+        size="lg"
+        variant="matte"
+        face="verso"
+      />
+    );
+
+    const card = screen.getByTestId("generic-id-card");
+    expect(card).toHaveAttribute("data-orientation", "portrait");
+    expect(card).toHaveAttribute("data-size", "lg");
+
+    const innerRegion = screen.getByRole("region");
+    expect(innerRegion).toHaveAttribute("data-variant", "matte");
+    expect(innerRegion).toHaveAttribute("data-face", "verso");
+
+    // In portrait, width is 53.98mm and height is 85.60mm
+    render(
+      <GenericIdCard
+        orientation="portrait"
+        variant="blueprint"
+        data-testid="portrait-blueprint"
+      />
+    );
+    expect(screen.getAllByTestId("blueprint-width-marker")[0]).toHaveTextContent("53.98 mm");
+    expect(screen.getAllByTestId("blueprint-height-marker")[0]).toHaveTextContent("85.60 mm");
+  });
+
+  it("renders NFC circuit when variant is transparent", () => {
+    render(<GenericIdCard variant="transparent" />);
+
+    const nfcCircuit = screen.getByTestId("card-nfc-circuit");
+    expect(nfcCircuit).toBeInTheDocument();
+  });
+
+  it("renders NFC circuit when showNfcCircuit is true with custom nfcVariant", () => {
+    render(<GenericIdCard showNfcCircuit nfcVariant="gold" nfcTurns={5} />);
+
+    const nfcCircuit = screen.getByTestId("card-nfc-circuit");
+    expect(nfcCircuit).toBeInTheDocument();
+    expect(nfcCircuit).toHaveAttribute("data-variant", "gold");
+  });
+
+  it("passes accessibility alt label", () => {
+    render(<GenericIdCard alt="Custom Student Badge" />);
+
+    const region = screen.getByRole("region", { name: "Custom Student Badge" });
+    expect(region).toBeInTheDocument();
+  });
+});

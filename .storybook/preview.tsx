@@ -1,4 +1,4 @@
-import type { Preview, StoryFn, StoryContext } from "@storybook/react";
+import type { Preview, StoryFn, StoryContext } from "@storybook/react-vite";
 import React, { useEffect } from "react";
 import i18n from "../app/i18n/i18n.config";
 import { I18nextProvider } from "react-i18next";

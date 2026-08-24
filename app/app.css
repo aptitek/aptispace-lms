@@ -9,6 +9,74 @@
   --font-mono: "Recursive", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+@keyframes glareSwipe {
+  0% {
+    transform: translateX(130%) skewX(-25deg);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-130%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+/* 3D Holographic Tilt & Physical Sheen */
+.holo-tilt-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.holo-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.12s ease-out;
+  transform: rotateX(calc(var(--sticker-pointer-y, 0) * var(--sticker-rotate-x, -14deg)))
+             rotateY(calc(var(--sticker-pointer-x, 0) * var(--sticker-rotate-y, 14deg)));
+}
+
+.holo-tilt-card.is-resetting {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+.holo-specular-spotlight {
+  background: radial-gradient(
+    circle at calc(50% + var(--sticker-pointer-x, 0) * 35%) calc(50% + var(--sticker-pointer-y, 0) * 35%),
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.18) 25%,
+    transparent 60%
+  );
+}
+
+.holo-refraction-rainbow {
+  background: linear-gradient(
+    calc(115deg + var(--sticker-pointer-x, 0) * 45deg),
+    rgba(255, 0, 128, 0.35) 0%,
+    rgba(255, 140, 0, 0.35) 15%,
+    rgba(255, 230, 0, 0.35) 30%,
+    rgba(0, 255, 128, 0.35) 45%,
+    rgba(0, 200, 255, 0.35) 60%,
+    rgba(128, 0, 255, 0.35) 75%,
+    rgba(255, 0, 128, 0.35) 100%
+  );
+  background-size: 200% 200%;
+  background-position: calc(50% + var(--sticker-pointer-x, 0) * 50%) calc(50% + var(--sticker-pointer-y, 0) * 50%);
+}
+
+.holo-prismatic-foil {
+  background: radial-gradient(
+    ellipse at calc(50% - var(--sticker-pointer-x, 0) * 30%) calc(50% - var(--sticker-pointer-y, 0) * 30%),
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(64, 224, 208, 0.35) 25%,
+    rgba(255, 105, 180, 0.35) 50%,
+    rgba(255, 215, 0, 0.35) 75%,
+    transparent 100%
+  );
+}
+
 html,
 body {
   font-family: "Recursive", "Inter", sans-serif;

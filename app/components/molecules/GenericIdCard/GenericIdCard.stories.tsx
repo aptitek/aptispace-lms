@@ -1,0 +1,339 @@
+import React from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { GenericIdCard } from "./GenericIdCard";
+import { CardAvatar } from "~/components/atoms/CardAvatar/CardAvatar";
+import { InstitutionBadge } from "~/components/atoms/InstitutionBadge/InstitutionBadge";
+import { IcaoMrzZone } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
+import { GuillocheBackground } from "~/components/molecules/GuillocheBackground/GuillocheBackground";
+
+const meta: Meta<typeof GenericIdCard> = {
+  title: "Molecules/GenericIdCard",
+  component: GenericIdCard,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+**ISO/IEC 7810 ID-1 & ISO/IEC 7816-2 Standard Generic Card Component**
+
+Conforms to physical standards:
+- **Card Substrate (ISO/IEC 7810 ID-1):** 85.60 mm × 53.98 mm, R 3.18 mm corner radius, 0.76 mm thickness
+- **Chip Slot & Contact Plate (ISO/IEC 7816-2):**
+  - **Left Offset ($X_{\\min}$):** 10.25 mm (boundary 9.62 mm – 19.87 mm)
+  - **Top Offset ($Y_{\\min}$):** 19.23 mm (contact zone 19.23 mm – 28.55 mm)
+  - **Nominal Milled Cavity:** 12.0 mm × 10.5 mm
+  - **Contacts (C1–C8):** C1 (VCC), C2 (RST), C3 (CLK), C4 (RFU), C5 (GND), C6 (VPP), C7 (I/O), C8 (RFU)
+        `,
+      },
+    },
+  },
+  argTypes: {
+    variant: {
+      control: "select",
+      options: [
+        "blank",
+        "chip-slot",
+        "blueprint",
+        "embossed",
+        "matte",
+        "glossy",
+        "glass",
+        "transparent",
+      ],
+      description: "Card finish or technical blueprint mode",
+    },
+    showNfcCircuit: {
+      control: "boolean",
+      description: "Display NFC / RFID continuous resonant coil antenna",
+    },
+    nfcVariant: {
+      control: "select",
+      options: ["copper", "gold", "silver", "cyan-laser"],
+      description: "Metallic trace finish of the NFC antenna",
+    },
+    nfcTurns: {
+      control: { type: "range", min: 2, max: 6, step: 1 },
+      description: "Number of concentric antenna coil loops",
+    },
+    showChipSlot: {
+      control: "boolean",
+      description: "Display ISO/IEC 7816-2 chip slot on any variant",
+    },
+    chipType: {
+      control: "radio",
+      options: ["empty-cavity", "security-chip", "blueprint"],
+      description: "Chip cavity or active chip contact plate",
+    },
+    chipFinish: {
+      control: "select",
+      options: ["gold", "silver", "bronze"],
+      description: "Chip metal finish when chipType is security-chip",
+    },
+    chipPinCount: {
+      control: "radio",
+      options: [6, 8],
+      description: "Pin count (6 or 8 contacts)",
+    },
+    orientation: {
+      control: "radio",
+      options: ["landscape", "portrait"],
+      description: "ISO/IEC 7810 orientation",
+    },
+    size: {
+      control: "select",
+      options: ["sm", "md", "lg", "full", "physical"],
+      description: "Sizing preset or 1:1 physical millimeter scale",
+    },
+    face: {
+      control: "radio",
+      options: ["recto", "verso"],
+      description: "Card side",
+    },
+    showDimensionsGuide: {
+      control: "boolean",
+      description: "Overlay ISO/IEC 7810 & 7816-2 measurement guidelines",
+    },
+    rounded: {
+      control: "boolean",
+      description: "Apply standard 3.18mm rounded corners",
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof GenericIdCard>;
+
+export const BlankEmptyCard: Story = {
+  args: {
+    variant: "blank",
+    orientation: "landscape",
+    size: "md",
+    face: "recto",
+    rounded: true,
+  },
+};
+
+export const ChipSlotEmptyCavity: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "empty-cavity",
+    orientation: "landscape",
+    size: "md",
+    face: "recto",
+    rounded: true,
+  },
+};
+
+export const ChipSlotWithGoldChip: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "security-chip",
+    chipFinish: "gold",
+    chipPinCount: 8,
+    orientation: "landscape",
+    size: "md",
+    face: "recto",
+    rounded: true,
+  },
+};
+
+export const ChipSlotWithSilverChip: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "security-chip",
+    chipFinish: "silver",
+    chipPinCount: 6,
+    orientation: "landscape",
+    size: "md",
+    face: "recto",
+    rounded: true,
+  },
+};
+
+export const TechnicalBlueprintWithChipSpec: Story = {
+  args: {
+    variant: "blueprint",
+    chipType: "blueprint",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+};
+
+export const BlankWithDimensionsGuide: Story = {
+  args: {
+    variant: "blank",
+    showDimensionsGuide: true,
+    showChipSlot: true,
+    chipType: "empty-cavity",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+};
+
+export const EmbossedWithChipSlot: Story = {
+  args: {
+    variant: "embossed",
+    showChipSlot: true,
+    chipType: "security-chip",
+    chipFinish: "gold",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+};
+
+export const MatteFinish: Story = {
+  args: {
+    variant: "matte",
+    showChipSlot: true,
+    chipType: "empty-cavity",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+};
+
+export const GlossyPolycarbonate: Story = {
+  args: {
+    variant: "glossy",
+    showChipSlot: true,
+    chipType: "security-chip",
+    chipFinish: "gold",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+};
+
+export const GlassmorphismSubstrate: Story = {
+  args: {
+    variant: "glass",
+    showChipSlot: true,
+    chipType: "security-chip",
+    chipFinish: "silver",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="p-8 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center">
+      <GenericIdCard {...args} />
+    </div>
+  ),
+};
+
+export const TransparentContactlessCard: Story = {
+  args: {
+    variant: "transparent",
+    nfcVariant: "copper",
+    nfcTurns: 4,
+    showChipSlot: false,
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="p-10 bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-900 rounded-3xl flex items-center justify-center">
+      <GenericIdCard {...args} />
+    </div>
+  ),
+};
+
+export const TransparentWithGoldNfcAndChip: Story = {
+  args: {
+    variant: "transparent",
+    nfcVariant: "gold",
+    nfcTurns: 4,
+    showChipSlot: true,
+    chipType: "security-chip",
+    chipFinish: "gold",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="p-10 bg-gradient-to-tr from-emerald-900 via-teal-900 to-slate-950 rounded-3xl flex items-center justify-center">
+      <GenericIdCard {...args} />
+    </div>
+  ),
+};
+
+export const PhysicalMillimeterScale: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "empty-cavity",
+    orientation: "landscape",
+    size: "physical",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="flex flex-col gap-2">
+      <span className="text-xs text-neutral-500 dark:text-neutral-400">
+        1:1 physical millimeter scale (Card: 85.60 mm × 53.98 mm • Chip: 10.25 mm from left, 19.23 mm from top):
+      </span>
+      <GenericIdCard {...args} />
+    </div>
+  ),
+};
+
+export const SlottedCredentialExample: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "security-chip",
+    chipFinish: "gold",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <GenericIdCard {...args}>
+      <GuillocheBackground variant="blue-gold" opacityClassName="opacity-60" />
+      <div className="relative z-10 w-full h-full p-4 flex flex-col justify-between">
+        {/* Top Header */}
+        <div className="flex items-center justify-between">
+          <InstitutionBadge
+            institutionName="AptiSpace Institute"
+            subTitle="ISO/IEC 7810 ID-1 • ISO/IEC 7816"
+          />
+          <span className="text-[10px] font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
+            2026-2027
+          </span>
+        </div>
+
+        {/* Body with Photo and alignment next to standardized chip position */}
+        <div className="flex items-center justify-between my-1">
+          <div className="w-[30%]" />
+          <div className="flex flex-col flex-1 pl-2">
+            <span className="text-xs font-bold text-neutral-900 dark:text-neutral-50 uppercase">
+              Alexandre Martin
+            </span>
+            <span className="text-[10px] font-mono text-neutral-600 dark:text-neutral-400">
+              ID: STU-85605398
+            </span>
+            <span className="text-[9px] text-neutral-500">
+              Computer Science & AI
+            </span>
+          </div>
+          <CardAvatar
+            size="sm"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop"
+            alt="Student portrait"
+            hasFramingGuides
+          />
+        </div>
+
+        {/* Footer MRZ Zone */}
+        <div className="w-full">
+          <IcaoMrzZone
+            line1="I<UTOSTU856053987<<<<<<<<<<<<<<<"
+            line2="9608246M2809014UTO<<<<<<<<<<<4"
+            line3="MARTIN<<ALEXANDRE<<<<<<<<<<<<<"
+            size="sm"
+          />
+        </div>
+      </div>
+    </GenericIdCard>
+  ),
+};
