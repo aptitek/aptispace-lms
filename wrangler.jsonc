@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aptispace-lms",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-08-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./build/client",
+    "binding": "ASSETS"
+  },
+  "alias": {
+    "virtual:react-router/server-build": "./build/server/index.js"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aptispace-lms-db",
+      "database_id": "local-d1-id",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STORAGE",
+      "bucket_name": "aptispace-lms-storage"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

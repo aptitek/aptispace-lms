@@ -1,0 +1,8 @@
+# 1. Lint and format staged files
+pnpm exec lint-staged
+
+# 2. Strict TypeScript typechecking across the entire repository
+pnpm typecheck
+
+# 3. Unit and integration tests
+pnpm test

@@ -1,0 +1,19 @@
+allowBuilds:
+  esbuild: false
+  workerd: false
+
+peerDependencyRules:
+  ignoreMissing:
+    - react
+    - react-dom
+    - eslint
+    - vite
+    - esbuild
+    - "@storybook/test"
+  allowAny:
+    - react
+    - react-dom
+    - eslint
+    - vite
+    - esbuild
+    - "@storybook/test"

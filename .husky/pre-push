@@ -1,0 +1,5 @@
+# 1. Full production application build
+pnpm build
+
+# 2. Storybook static build verification
+pnpm run build-storybook

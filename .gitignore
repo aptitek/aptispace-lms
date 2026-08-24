@@ -5,3 +5,14 @@
 # React Router
 /.react-router/
 /build/
+/.wireit/
+
+## Panda
+styled-system
+styled-system-studio
+
+# Storybook
+/storybook-static/
+
+# Cloudflare
+/.wrangler/
