@@ -1,4 +1,9 @@
-import React, { type ReactNode } from "react";
+import React, {
+  type ReactNode,
+  useRef,
+  useState,
+  useCallback,
+} from "react";
 import { useTranslation } from "react-i18next";
 import {
   Id1Ratio,
@@ -21,6 +26,7 @@ import {
 import {
   IcaoMrzZone,
 } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
+import { HoloOverlay, type HoloPatternProps } from "~/components/atoms/HoloOverlay";
 import { type Td1MrzData } from "~/lib/icao9303";
 
 export type GenericIdCardVariant =
@@ -41,6 +47,11 @@ export type GenericIdCardRotation = 0 | 180;
 const DEFAULT_PIN_COUNT: SecurityChipPinCount = 8;
 const DEFAULT_NFC_TURNS = 4;
 const ROTATION_180 = 180;
+const POINTER_DIVISOR = 2;
+const BOUND_MIN = -1;
+const BOUND_MAX = 1;
+const CENTER_OFFSET = 0.5;
+const COORDINATE_PRECISION = 3;
 
 const ISO_PINS = [
   { id: "C1", border: "border-b border-r" },
@@ -158,6 +169,20 @@ export interface GenericIdCardProps {
    * @default false
    */
   showDimensionsGuide?: boolean;
+  /**
+   * Whether to display the holographic optical sheen overlay strictly inside the card.
+   * @default false
+   */
+  showHoloOverlay?: boolean;
+  /**
+   * Strength multiplier for holographic iridescent refraction (e.g. 0.5, 1, 1.5, 2).
+   * @default 1
+   */
+  holoStrength?: number;
+  /**
+   * Custom holographic pattern configuration (texture URL, mask URL, mix blend mode, opacity).
+   */
+  holoPattern?: Omit<HoloPatternProps, "children">;
   /**
    * Whether to apply the nominal 3.18mm rounded corners.
    * @default true
@@ -301,6 +326,9 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   mrzSlot,
   mrzClassName = "",
   showDimensionsGuide = false,
+  showHoloOverlay = false,
+  holoStrength = 1,
+  holoPattern,
   rounded = true,
   className = "",
   surfaceClassName = "",
@@ -314,6 +342,42 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   const resolvedAlt = alt || t("card.genericCardAria");
   const resolvedChipSide: GenericIdCardChipSide =
     chipSide === "right" || rotation === ROTATION_180 ? "right" : "left";
+
+  const cardSurfaceRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const card = cardSurfaceRef.current;
+    if (!card) return;
+
+    const bounds = card.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    const posX = e.clientX - bounds.left;
+    const posY = e.clientY - bounds.top;
+
+    const ratioX = posX / bounds.width - CENTER_OFFSET;
+    const ratioY = posY / bounds.height - CENTER_OFFSET;
+
+    const pointerX = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioX * POINTER_DIVISOR));
+    const pointerY = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioY * POINTER_DIVISOR));
+
+    card.style.setProperty("--sticker-pointer-x", pointerX.toFixed(COORDINATE_PRECISION));
+    card.style.setProperty("--sticker-pointer-y", pointerY.toFixed(COORDINATE_PRECISION));
+  }, []);
+
+  const handlePointerEnter = useCallback(() => {
+    setIsHovered(true);
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    setIsHovered(false);
+    const card = cardSurfaceRef.current;
+    if (card) {
+      card.style.setProperty("--sticker-pointer-x", "0");
+      card.style.setProperty("--sticker-pointer-y", "0");
+    }
+  }, []);
 
   const widthDimension = isLandscape
     ? `${ISO_7810_ID1_WIDTH_MM.toFixed(2)} mm`
@@ -342,14 +406,28 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
       data-testid={dataTestId}
     >
       <div
+        ref={cardSurfaceRef}
         role="region"
         aria-label={resolvedAlt}
         data-variant={variant}
         data-face={face}
         data-chip-side={resolvedChipSide}
         data-rotation={rotation}
+        data-hovered={isHovered}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
         className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${theme.container} ${theme.border} ${theme.shadow} ${surfaceClassName}`.trim()}
       >
+        {/* Holographic Security Overlay Layer (Strictly INSIDE the card substrate) */}
+        {showHoloOverlay && (
+          <HoloOverlay
+            holoStrength={holoStrength}
+            pattern={holoPattern}
+            data-testid="card-holo-overlay"
+          />
+        )}
+
         {/* NFC / RFID Antenna Coil Layer (Transparent Cards) */}
         {isNfcActive && (
           <NfcCircuit

@@ -12,5 +12,8 @@ export default defineConfig(({ command }) => ({
   ].filter(Boolean),
   resolve: {
     tsconfigPaths: true,
+    alias: {
+      "holographic-sticker": "holographic-sticker/dist/index.esm.js",
+    },
   },
 }));

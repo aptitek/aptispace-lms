@@ -26,15 +26,21 @@
 /* 3D Holographic Tilt & Physical Sheen */
 .holo-tilt-container {
   perspective: 1200px;
+  -webkit-perspective: 1200px;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .holo-tilt-card {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.12s ease-out;
-  transform: rotateX(calc(var(--sticker-pointer-y, 0) * var(--sticker-rotate-x, -14deg)))
-             rotateY(calc(var(--sticker-pointer-x, 0) * var(--sticker-rotate-y, 14deg)));
+}
+
+.holo-tilt-card.is-tilting {
+  transition: transform 0.08s ease-out;
+  transform: rotateX(calc(var(--sticker-pointer-y, 0) * var(--sticker-rotate-x, -10deg)))
+             rotateY(calc(var(--sticker-pointer-x, 0) * var(--sticker-rotate-y, 12deg)));
 }
 
 .holo-tilt-card.is-resetting {
@@ -44,26 +50,56 @@
 
 .holo-specular-spotlight {
   background: radial-gradient(
-    circle at calc(50% + var(--sticker-pointer-x, 0) * 35%) calc(50% + var(--sticker-pointer-y, 0) * 35%),
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.18) 25%,
-    transparent 60%
+    circle at calc(50% + var(--sticker-pointer-x, 0) * 45%) calc(50% + var(--sticker-pointer-y, 0) * 45%),
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.25) 20%,
+    transparent 55%
   );
 }
 
 .holo-refraction-rainbow {
+  filter: saturate(calc(var(--holo-strength, 1) * 1.5)) brightness(calc(0.9 + var(--holo-strength, 1) * 0.15));
   background: linear-gradient(
-    calc(115deg + var(--sticker-pointer-x, 0) * 45deg),
-    rgba(255, 0, 128, 0.35) 0%,
-    rgba(255, 140, 0, 0.35) 15%,
-    rgba(255, 230, 0, 0.35) 30%,
-    rgba(0, 255, 128, 0.35) 45%,
-    rgba(0, 200, 255, 0.35) 60%,
-    rgba(128, 0, 255, 0.35) 75%,
-    rgba(255, 0, 128, 0.35) 100%
+    calc(115deg + var(--sticker-pointer-x, 0) * 60deg),
+    rgba(255, 0, 128, calc(0.45 * var(--holo-strength, 1))) 0%,
+    rgba(255, 140, 0, calc(0.45 * var(--holo-strength, 1))) 15%,
+    rgba(255, 230, 0, calc(0.45 * var(--holo-strength, 1))) 30%,
+    rgba(0, 255, 128, calc(0.45 * var(--holo-strength, 1))) 45%,
+    rgba(0, 200, 255, calc(0.45 * var(--holo-strength, 1))) 60%,
+    rgba(128, 0, 255, calc(0.45 * var(--holo-strength, 1))) 75%,
+    rgba(255, 0, 128, calc(0.45 * var(--holo-strength, 1))) 100%
   );
-  background-size: 200% 200%;
-  background-position: calc(50% + var(--sticker-pointer-x, 0) * 50%) calc(50% + var(--sticker-pointer-y, 0) * 50%);
+  background-size: 220% 220%;
+  background-position: calc(50% + var(--sticker-pointer-x, 0) * 48%) calc(50% + var(--sticker-pointer-y, 0) * 48%);
+}
+
+.holo-pattern {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  filter: saturate(0.85) contrast(1.1) brightness(1.05);
+  mix-blend-mode: var(--pattern-mix-blend-mode, hard-light);
+  opacity: var(--pattern-opacity, 0.5);
+  mask: var(--pattern-url, none) 50% 50% / var(--pattern-texture-size, 4cqi) var(--pattern-texture-size, 4cqi) repeat;
+  -webkit-mask: var(--pattern-url, none) 50% 50% / var(--pattern-texture-size, 4cqi) var(--pattern-texture-size, 4cqi) repeat;
+}
+
+.holo-pattern--mask {
+  mask: var(--pattern-mask-url) center / var(--pattern-mask-size, contain) no-repeat,
+        var(--pattern-url) 50% 50% / var(--pattern-texture-size, 4cqi) var(--pattern-texture-size, 4cqi);
+  -webkit-mask: var(--pattern-mask-url) center / var(--pattern-mask-size, contain) no-repeat,
+                var(--pattern-url) 50% 50% / var(--pattern-texture-size, 4cqi) var(--pattern-texture-size, 4cqi);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.holo-image-parallax {
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+  transform: translate(
+    calc(var(--sticker-pointer-x, 0) * var(--sticker-parallax-x, 6%)),
+    calc(var(--sticker-pointer-y, 0) * var(--sticker-parallax-y, 6%))
+  );
 }
 
 .holo-prismatic-foil {

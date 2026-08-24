@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "~": fileURLToPath(new URL("../app", import.meta.url)),
+      "holographic-sticker": "holographic-sticker/dist/index.esm.js",
     },
   },
 });

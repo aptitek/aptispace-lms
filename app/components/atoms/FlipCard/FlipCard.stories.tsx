@@ -151,16 +151,16 @@ export const InteractiveStudentIdCard: Story = {
               chipType="security-chip"
               chipFinish="gold"
             >
-              <GuillocheBackground pattern="waves" opacity={0.12} />
+              <GuillocheBackground variant="blue-gold" opacityClassName="opacity-20" />
               <div className="p-3.5 flex flex-col justify-between h-full relative z-10">
                 <div className="flex items-center justify-between">
-                  <InstitutionBadge name="APTISPACE INSTITUTE OF TECH" />
+                  <InstitutionBadge institutionName="APTISPACE INSTITUTE OF TECH" />
                   <span className="text-[9px] font-mono font-bold text-neutral-400">
                     2026-2027
                   </span>
                 </div>
                 <div className="flex items-center gap-3 my-auto ml-[22%]">
-                  <CardAvatar initials="JD" variant="ring" size="md" />
+                  <CardAvatar size="md" hasFramingGuides={true} />
                   <div>
                     <div className="text-xs font-bold text-neutral-900 dark:text-white">
                       Jean Dupont
@@ -199,7 +199,7 @@ export const InteractiveStudentIdCard: Story = {
                 />
               }
             >
-              <GuillocheBackground pattern="rosette" opacity={0.1} />
+              <GuillocheBackground variant="emerald" opacityClassName="opacity-20" />
               <div className="p-3.5 flex flex-col justify-between h-full relative z-10">
                 <div className="flex justify-between items-start">
                   <span className="text-[8px] font-mono text-neutral-400">
