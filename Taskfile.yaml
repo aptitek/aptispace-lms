@@ -1,0 +1,84 @@
+version: '3'
+
+tasks:
+  # --- 1. DÉMARRAGE ET DÉVELOPPEMENT ---
+  setup:
+    desc: "Initialise le projet (dépendances, typage Panda, base D1 locale)"
+    cmds:
+      - pnpm install
+      - pnpm panda codegen
+      - task: db:migrate
+
+  dev:
+    desc: "Lance le serveur React Router et le watcher Panda CSS en parallèle"
+    deps: [panda:watch, router:dev]
+
+  router:dev:
+    cmds:
+      - pnpm react-router dev
+
+  panda:watch:
+    cmds:
+      - pnpm panda --watch
+
+  # --- 2. BASE DE DONNÉES (DRIZZLE & CLOUDFLARE D1) ---
+  db:generate:
+    desc: "Génère les migrations SQL depuis le schéma TypeScript"
+    cmds:
+      - pnpm drizzle-kit generate
+
+  db:migrate:
+    desc: "Applique les migrations sur l'émulateur local Cloudflare D1"
+    cmds:
+      - pnpm wrangler d1 migrations apply DB --local
+
+  db:studio:
+    desc: "Lance Drizzle Studio pour explorer la base de données locale"
+    cmds:
+      - pnpm drizzle-kit studio
+
+  # --- 3. INTERFACE ET TDD (STORYBOOK) ---
+  ui:dev:
+    desc: "Lance Storybook pour le développement isolé des composants atomiques"
+    cmds:
+      - pnpm storybook dev -p 6006
+
+  ui:build:
+    desc: "Compile Storybook en site statique pour la documentation de l'équipe"
+    cmds:
+      - pnpm storybook build
+
+  # --- 4. ASSURANCE QUALITÉ ET VERROUILLAGE ---
+  test:
+    desc: "Exécute la suite de tests Vitest (logique métier et RTL)"
+    cmds:
+      - pnpm vitest run
+
+  lint:
+    desc: "Vérifie les règles d'architecture atomique, les tokens et l'i18n"
+    cmds:
+      - pnpm eslint . --max-warnings 0
+
+  typecheck:
+    desc: "Vérifie les contrats de types de bout en bout sans compiler"
+    cmds:
+      - pnpm tsc --noEmit
+
+  # --- 5. COMPILATION & PRÉVISUALISATION ---
+  build:
+    desc: "Séquence de build complet pour le déploiement sur Cloudflare"
+    cmds:
+      - pnpm panda codegen
+      - pnpm react-router build
+
+  preview:
+    desc: "Prévisualise le build de production localement"
+    cmds:
+      - pnpm react-router-serve ./build/server/index.js
+
+  # --- 6. HUSKY PRE-COMMIT HOOK ---
+  hook:pre-commit:
+    desc: "Vérifications de sécurité déclenchées par Husky avant un commit"
+    cmds:
+      - pnpm lint-staged
+      - pnpm tsc --noEmit 

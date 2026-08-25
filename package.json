@@ -21,8 +21,9 @@
     "prepare": "husky && panda codegen"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "eslint --fix"
+    "*.{ts,tsx}": [
+      "eslint --max-warnings=0",
+      "vitest related --run"
     ]
   },
   "wireit": {

@@ -1,8 +1,5 @@
-# 1. Lint and format staged files
-pnpm exec lint-staged
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
 
-# 2. Strict TypeScript typechecking across the entire repository
-pnpm typecheck
-
-# 3. Unit and integration tests
-pnpm test
+# Exécute la séquence de vérification stricte
+task hook:pre-commit
