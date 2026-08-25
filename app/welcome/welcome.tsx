@@ -8,7 +8,6 @@ import { OctocatIcon } from "~/components/atoms/OctocatIcon/OctocatIcon";
 import { ZenithThemeToggle } from "~/components/atoms/ZenithThemeToggle/ZenithThemeToggle";
 import { LanguageToggle } from "~/components/molecules/LanguageToggle/LanguageToggle";
 import { Footer } from "~/components/molecules/Footer/Footer";
-import { MOCK_ADMIN_PERSONA, MOCK_STUDENT_PERSONA } from "~/types/personas";
 import type { AuthSession } from "~/lib/auth.server";
 
 const ICON_SIZE_OCTOCAT = 20;
@@ -18,26 +17,31 @@ const ICON_SIZE_PERSONA = 18;
 const PARTICLE_COUNT = 70;
 const PARTICLE_SPEED = 1.1;
 
+export interface DevPersonaInfo {
+  key: string;
+  name: string;
+  description: string;
+  role: string;
+  iconType?: "admin" | "student";
+}
+
 export interface WelcomeProps {
   session?: AuthSession | null;
   error?: string | null;
   isDev?: boolean;
+  devPersonas?: DevPersonaInfo[];
 }
 
-export function Welcome({ session, error, isDev = true }: WelcomeProps) {
+export function Welcome({
+  session,
+  error,
+  isDev = false,
+  devPersonas = [],
+}: WelcomeProps) {
   const { t } = useTranslation(["auth", "common"]);
-  const [isAuthenticating, setIsAuthenticating] = useState<boolean>(false);
-  const [activePersona, setActivePersona] = useState<string | null>(null);
+  const [isGithubAuthenticating, setIsGithubAuthenticating] = useState<boolean>(false);
 
-  const handleGithubClick = () => {
-    setIsAuthenticating(true);
-    setActivePersona("github");
-  };
-
-  const handlePersonaClick = (key: string) => {
-    setIsAuthenticating(true);
-    setActivePersona(key);
-  };
+  const hasDevPersonas = isDev && devPersonas.length > 0;
 
   return (
     <div className="login-page-container">
@@ -115,32 +119,6 @@ export function Welcome({ session, error, isDev = true }: WelcomeProps) {
                 </div>
               </div>
 
-              {/* Admin Quick Impersonation Panel */}
-              {session.role === "admin" && !session.isImpersonating && (
-                <div className="p-3 bg-[var(--md-sys-color-surface-container)] rounded-xl border border-[var(--md-sys-color-outline-variant)] space-y-2 text-left">
-                  <span className="text-xs font-semibold text-[var(--md-sys-color-on-surface-variant)] flex items-center gap-1.5">
-                    <UserCheck size={14} />
-                    {t("auth:impersonateUser", "Admin Impersonation")}
-                  </span>
-                  <form method="post" action="/auth/impersonate" className="flex gap-2">
-                    <input
-                      type="text"
-                      name="targetUserId"
-                      placeholder="User ID (e.g. usr-student-elena)"
-                      defaultValue={MOCK_STUDENT_PERSONA.id}
-                      className="flex-1 px-3 py-1.5 text-xs rounded-lg bg-[var(--md-sys-color-surface)] border border-[var(--md-sys-color-outline-variant)] text-[var(--md-sys-color-on-surface)]"
-                      required
-                    />
-                    <button
-                      type="submit"
-                      className="px-3 py-1.5 text-xs font-medium bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
-                    >
-                      {t("auth:impersonateUser", "Switch")}
-                    </button>
-                  </form>
-                </div>
-              )}
-
               {/* Sign Out Button */}
               <form method="post" action="/auth/logout">
                 <button
@@ -162,19 +140,19 @@ export function Welcome({ session, error, isDev = true }: WelcomeProps) {
               {/* Primary GitHub SSO Button */}
               <a
                 href="/auth/github"
-                onClick={handleGithubClick}
+                onClick={() => setIsGithubAuthenticating(true)}
                 className="spring-tactile login-sso-button"
               >
                 <OctocatIcon size={ICON_SIZE_OCTOCAT} />
                 <span>
-                  {isAuthenticating && activePersona === "github"
+                  {isGithubAuthenticating
                     ? t("auth:authenticating", "Signing in...")
                     : t("auth:signInWithGithub", "Sign in with GitHub")}
                 </span>
               </a>
 
-              {/* Instant Dev Personas Panel */}
-              {isDev && (
+              {/* Instant Dev Personas Panel (Only rendered when sent in dev mode) */}
+              {hasDevPersonas && (
                 <>
                   <div className="login-divider">
                     <div className="login-divider-line" />
@@ -186,63 +164,45 @@ export function Welcome({ session, error, isDev = true }: WelcomeProps) {
                   </div>
 
                   <div className="login-personas-container">
-                    {/* Admin Persona Form */}
-                    <form method="post" action="/auth/dev-login">
-                      <input type="hidden" name="personaKey" value="admin" />
-                      <button
-                        type="submit"
-                        disabled={isAuthenticating}
-                        onClick={() => handlePersonaClick("admin")}
-                        className="spring-tactile login-persona-btn w-full"
-                        aria-label={t("auth:loginAsAdmin", "Log in as Admin (Aptitek)")}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="login-persona-avatar-admin">
-                            <Shield size={ICON_SIZE_PERSONA} />
-                          </div>
-                          <div>
-                            <div className="text-sm font-bold font-[var(--font-casual)]">
-                              {MOCK_ADMIN_PERSONA.name}
-                            </div>
-                            <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                              {MOCK_ADMIN_PERSONA.description}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="login-persona-badge-admin">
-                          {t("auth:adminRoleBadge", "ADMIN")}
-                        </span>
-                      </button>
-                    </form>
+                    {devPersonas.map((persona) => {
+                      const Icon = persona.iconType === "admin" ? Shield : GraduationCap;
+                      const avatarClass =
+                        persona.iconType === "admin"
+                          ? "login-persona-avatar-admin"
+                          : "login-persona-avatar-student";
+                      const badgeClass =
+                        persona.iconType === "admin"
+                          ? "login-persona-badge-admin"
+                          : "login-persona-badge-student";
 
-                    {/* Student Persona Form */}
-                    <form method="post" action="/auth/dev-login">
-                      <input type="hidden" name="personaKey" value="student" />
-                      <button
-                        type="submit"
-                        disabled={isAuthenticating}
-                        onClick={() => handlePersonaClick("student")}
-                        className="spring-tactile login-persona-btn w-full"
-                        aria-label={t("auth:loginAsStudent", "Log in as Student (Elena Rostova)")}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="login-persona-avatar-student">
-                            <GraduationCap size={ICON_SIZE_PERSONA} />
-                          </div>
-                          <div>
-                            <div className="text-sm font-bold font-[var(--font-casual)]">
-                              {MOCK_STUDENT_PERSONA.name}
+                      return (
+                        <form key={persona.key} method="post" action="/auth/dev-login">
+                          <input type="hidden" name="personaKey" value={persona.key} />
+                          <button
+                            type="submit"
+                            className="spring-tactile login-persona-btn w-full cursor-pointer"
+                            aria-label={t(`auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`, `Log in as ${persona.name}`)}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className={avatarClass}>
+                                <Icon size={ICON_SIZE_PERSONA} />
+                              </div>
+                              <div className="text-left">
+                                <div className="text-sm font-bold font-[var(--font-casual)]">
+                                  {persona.name}
+                                </div>
+                                <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
+                                  {persona.description}
+                                </div>
+                              </div>
                             </div>
-                            <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                              {MOCK_STUDENT_PERSONA.description}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="login-persona-badge-student">
-                          {t("auth:studentRoleBadge", "STUDENT")}
-                        </span>
-                      </button>
-                    </form>
+                            <span className={badgeClass}>
+                              {persona.role}
+                            </span>
+                          </button>
+                        </form>
+                      );
+                    })}
                   </div>
                 </>
               )}

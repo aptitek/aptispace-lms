@@ -14,6 +14,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 const HTTP_NOT_FOUND = 404;
+const HTTP_FORBIDDEN = 403;
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -86,14 +87,16 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    title =
-      error.status === HTTP_NOT_FOUND
-        ? t("errors.pageNotFound")
-        : `${t("errors.generic")} ${error.status}`;
-    message =
-      error.status === HTTP_NOT_FOUND
-        ? t("errors.notFound")
-        : error.statusText || message;
+    if (error.status === HTTP_NOT_FOUND) {
+      title = t("errors.pageNotFound");
+      message = t("errors.notFound");
+    } else if (error.status === HTTP_FORBIDDEN) {
+      title = t("errors.forbiddenTitle", "403 - Forbidden");
+      message = error.data || error.statusText || t("errors.forbidden", "Access forbidden. Authentication is required.");
+    } else {
+      title = `${t("errors.generic")} ${error.status}`;
+      message = error.statusText || message;
+    }
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     title = t("errors.generic");
     message = error.message;

@@ -121,8 +121,11 @@
     "oops": "Oups !",
     "unexpected": "Une erreur inattendue est survenue.",
     "notFound": "La page demandée est introuvable.",
-    "pageNotFound": "404 - Page non trouvée"
+    "pageNotFound": "404 - Page non trouvée",
+    "forbidden": "Accès interdit. Authentification requise.",
+    "forbiddenTitle": "403 - Accès interdit"
   },
+
   "edgeStatus": {
     "title": "Diagnostic Cloudflare Edge & Liaisons",
     "description": "Vérification en direct du runtime Edge, de Cloudflare D1 et du stockage R2",

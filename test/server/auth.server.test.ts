@@ -187,10 +187,17 @@ describe("Edge Auth & Session Security Suite", () => {
       expect(session.userId).toBe("usr-student-1");
     });
 
-    it("requireUser should throw 401 when session is missing", async () => {
+    it("requireUser should throw 403 when session is missing", async () => {
       const request = new Request("https://aptispace.edu/courses");
-      await expect(requireUser(request, testSecret)).rejects.toThrow();
+      try {
+        await requireUser(request, testSecret);
+        expect.unreachable("should have thrown 403 Response");
+      } catch (err) {
+        expect(err).toBeInstanceOf(Response);
+        expect((err as Response).status).toBe(403);
+      }
     });
+
 
     it("requireAdmin should succeed for admin role", async () => {
       const adminData: Omit<AuthSession, "expiresAt"> = {

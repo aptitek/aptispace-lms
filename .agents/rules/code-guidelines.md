@@ -80,6 +80,12 @@ Follow strict Atomic Design layering in `src/client/components/`:
 - **D1 SQLite via Drizzle**: All database entities live in `src/server/db/schema.ts` using `drizzle-orm/sqlite-core`.
 - **Safe Migrations**: Schema alterations must be performed via Drizzle Kit migration files (`drizzle/`).
 
+### Priority 7: Use and update Taskfile
+- **Task instead of npm**: When using commands, start with tasks instead of npm and such
+- **Prefer pnpm and modern tools**
+- **Keep all plugins uptodate**: Always fix deprecation notices and keep using the latest version of all libraries.
+- **Improve the Taskfile**: Update and add tools to the taskfile whenever needed.
+
 ---
 
 ## 3. Skill Activation Matrix & Quick Reference

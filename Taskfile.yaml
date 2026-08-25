@@ -56,12 +56,13 @@ tasks:
   ui:dev:
     desc: "Lance Storybook pour le développement isolé des composants atomiques avec HMR"
     cmds:
-      - pnpm storybook dev -p 6006
+      - pnpm exec storybook dev -p 6006
 
   ui:build:
     desc: "Compile Storybook en site statique pour la documentation de l'équipe"
     cmds:
-      - pnpm storybook build
+      - pnpm exec storybook build
+
 
   # --- 4. ASSURANCE QUALITÉ ET VERROUILLAGE ---
   test:
@@ -104,14 +105,15 @@ tasks:
       - pnpm react-router build
 
   build:watch:
-    desc: "Surveille les modifications et reconstruit le bundle de production automatiquement"
+    desc: "Surveille les modifications et reconstruit le bundle de production automatiquement (débouncé)"
     cmds:
-      - task --watch build
+      - task --watch -I 500ms build
 
   wrangler:dev:
-    desc: "Émulateur local Cloudflare Workers (D1, R2, Assets)"
+    desc: "Émulateur local Cloudflare Workers (D1, R2, Assets) avec rechargement automatique du navigateur"
     cmds:
-      - pnpm wrangler dev
+      - pnpm wrangler dev --live-reload
+
 
   preview:
     desc: "Prévisualise le build Cloudflare localement avec reconstruction et rechargement automatique aux modifications"

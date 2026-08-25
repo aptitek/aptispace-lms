@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Database as DatabaseIcon, HardDrive, FileText, Activity, Server, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { getDb, users, type Database } from "~/db";
 import { uploadToR2, listFromR2 } from "~/storage/r2.server";
+import { requireUser, getAppContext } from "~/lib/auth.server";
 
 async function handleSeedD1(db: Database) {
   try {
@@ -33,10 +34,17 @@ async function handleTestR2(storage: R2Bucket) {
   }
 }
 
-export async function loader({ context }: Route.LoaderArgs) {
-  const env = (context as any).cloudflare?.env as Env | undefined;
-  const db = ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
+export async function loader({ request, context }: Route.LoaderArgs) {
+  const appContext = getAppContext(context);
+  const env = appContext.cloudflare?.env || (context as any).cloudflare?.env;
+  const sessionSecret = env?.SESSION_SECRET || process.env.SESSION_SECRET || "";
+  
+  // Enforce authentication: returns 403 when logged out
+  await requireUser(request, sessionSecret);
+
+  const db = appContext.db ?? ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
   const isCloudflare = Boolean(env);
+
 
   let d1Status = "unavailable";
   let d1UserCount = 0;
@@ -79,12 +87,19 @@ export async function loader({ context }: Route.LoaderArgs) {
 }
 
 export async function action({ request, context }: Route.ActionArgs) {
-  const env = (context as any).cloudflare?.env as Env | undefined;
-  const db = ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
+  const appContext = getAppContext(context);
+  const env = appContext.cloudflare?.env || (context as any).cloudflare?.env;
+  const sessionSecret = env?.SESSION_SECRET || process.env.SESSION_SECRET || "";
+  
+  // Enforce authentication: returns 403 when logged out
+  await requireUser(request, sessionSecret);
+
+  const db = appContext.db ?? ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
 
   if (!env && !db) {
     return { success: false, error: "Cloudflare environment not available" };
   }
+
 
   const formData = await request.formData();
   const intent = formData.get("intent");

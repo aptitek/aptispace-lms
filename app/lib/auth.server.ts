@@ -210,6 +210,8 @@ export function destroySessionCookie(): string {
   return `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Secure`;
 }
 
+
+
 /**
  * Creates signed OAuth state cookie header value.
  */
@@ -258,7 +260,7 @@ export async function getAuthSession(
 }
 
 /**
- * Guard that requires an authenticated user or throws/redirects with 401 response.
+ * Guard that requires an authenticated user or throws with 403 Forbidden response.
  */
 export async function requireUser(
   request: Request,
@@ -266,10 +268,11 @@ export async function requireUser(
 ): Promise<AuthSession> {
   const session = await getAuthSession(request, secret);
   if (!session) {
-    throw new Response("Unauthorized", { status: 401 });
+    throw new Response("Forbidden: Authentication required", { status: 403 });
   }
   return session;
 }
+
 
 /**
  * Guard that requires an admin role or throws with 403 Forbidden response.

@@ -121,8 +121,11 @@
     "oops": "Oops!",
     "unexpected": "An unexpected error occurred.",
     "notFound": "The requested page could not be found.",
-    "pageNotFound": "404 - Page Not Found"
+    "pageNotFound": "404 - Page Not Found",
+    "forbidden": "Access forbidden. Authentication is required.",
+    "forbiddenTitle": "403 - Forbidden"
   },
+
   "edgeStatus": {
     "title": "Cloudflare Edge & Bindings Diagnostic",
     "description": "Live verification of Edge runtime, Cloudflare D1 and R2 storage",
