@@ -15,6 +15,14 @@
     "loading": "Chargement...",
     "confirm": "Confirmer"
   },
+  "theme": {
+    "toggleAria": "Basculer le thème de couleur (Clair / Sombre)",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "switchToLight": "Passer en mode clair",
+    "switchToDark": "Passer en mode sombre",
+    "zenithTransit": "Transit céleste : commutateur de thème Solarized"
+  },
   "status": {
     "success": "Succès",
     "error": "Erreur",

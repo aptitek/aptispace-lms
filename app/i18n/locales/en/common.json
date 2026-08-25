@@ -15,6 +15,14 @@
     "loading": "Loading...",
     "confirm": "Confirm"
   },
+  "theme": {
+    "toggleAria": "Toggle color theme (Light / Dark)",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "zenithTransit": "Celestial transit: Solarized theme switcher"
+  },
   "status": {
     "success": "Success",
     "error": "Error",

@@ -8,6 +8,7 @@ import {
 } from "react-router";
 import { useTranslation } from "react-i18next";
 import { I18nProvider } from "~/i18n/I18nProvider";
+import { ThemeProvider } from "~/context/ThemeContext";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -42,10 +43,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 antialiased font-sans">
-        <I18nProvider initialLanguage={i18n.language}>
-          {children}
-        </I18nProvider>
+      <body className="antialiased font-sans">
+        <ThemeProvider>
+          <I18nProvider initialLanguage={i18n.language}>
+            {children}
+          </I18nProvider>
+        </ThemeProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

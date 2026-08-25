@@ -9,6 +9,7 @@ import { AcademicYearBadge } from "~/components/atoms/AcademicYearBadge/Academic
 import { CardAvatar } from "~/components/atoms/CardAvatar/CardAvatar";
 import { Badge } from "~/components/atoms/Badge/Badge";
 import { Button } from "~/components/atoms/Button/Button";
+import { ZenithThemeToggle } from "~/components/atoms/ZenithThemeToggle";
 
 export function Welcome() {
   const { t, i18n } = useTranslation();
@@ -19,22 +20,24 @@ export function Welcome() {
   };
 
   return (
-    <main className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 flex flex-col items-center justify-between p-6 sm:p-12 font-sans selection:bg-cyan-500 selection:text-white">
-      {/* Header with Navigation & Language Toggle */}
-      <header className="w-full max-w-5xl flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-6">
+    <main className="min-h-screen bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] flex flex-col items-center justify-between p-6 sm:p-12 font-sans selection:bg-[var(--md-sys-color-primary)] selection:text-white transition-colors duration-300">
+      {/* Header with Navigation, Zenith Theme Switcher & Language Toggle */}
+      <header className="w-full max-w-5xl flex items-center justify-between border-b border-[var(--md-sys-color-outline-variant)] pb-6">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-cyan-500/20">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[var(--solarized-cyan)] to-[var(--solarized-blue)] flex items-center justify-center text-white font-bold text-lg shadow-md shadow-cyan-500/20">
             A
           </div>
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight">{t("appName")}</h1>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <h1 className="text-xl font-extrabold tracking-tight text-[var(--md-sys-color-on-surface)]">{t("appName")}</h1>
+            <p className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
               {t("homeSubtitle")}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
+          <ZenithThemeToggle size="sm" />
+
           <Button
             variant="outline"
             size="sm"
@@ -162,7 +165,7 @@ export function Welcome() {
       </section>
 
       {/* Footer */}
-      <footer className="w-full max-w-5xl border-t border-neutral-200 dark:border-neutral-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+      <footer className="w-full max-w-5xl border-t border-[var(--md-sys-color-outline-variant)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--md-sys-color-on-surface-variant)]">
         <p>{t("poweredBy")}</p>
         <p className="font-mono">{t("card.standardNotice")}</p>
       </footer>
