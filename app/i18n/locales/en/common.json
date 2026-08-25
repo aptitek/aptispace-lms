@@ -17,6 +17,13 @@
     "featureEdge": "Sub-millisecond Latency",
     "featureEdgeDesc": "Distributed globally across Cloudflare's network."
   },
+  "onboarding": {
+    "title": "Welcome aboard",
+    "subtitle": "Your digital student identity card is ready.",
+    "studentCredential": "Official Digital Student ID",
+    "activeStatus": "ACTIVE CREDENTIAL",
+    "academicTrack": "Edge Architect Track"
+  },
   "whatsNext": "Modules & Diagnostics",
   "viewEdgeStatus": "Edge & Bindings Diagnostic",
   "viewStudentCard": "ID-1 Student Card Components",

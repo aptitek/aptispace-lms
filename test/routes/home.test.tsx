@@ -89,7 +89,7 @@ describe("Home Route & Landing Page Behavior", () => {
     expect(screen.queryByText(/OR INSTANT PERSONAS/i)).not.toBeInTheDocument();
   });
 
-  it("renders MainLayout with TopBar and empty middle when logged in", () => {
+  it("renders MainLayout with TopBar and centered OnboardingCard when logged in", () => {
     const mockSession: AuthSession = {
       userId: "usr-student-1",
       displayName: "Elena Rostova",
@@ -113,9 +113,10 @@ describe("Home Route & Landing Page Behavior", () => {
     expect(screen.getByTestId("topbar-user-section")).toBeInTheDocument();
     expect(screen.getByTestId("topbar-logout-btn")).toBeInTheDocument();
     
-    // Main area should be empty
-    const mainArea = screen.getByRole("main");
-    expect(mainArea).toBeEmptyDOMElement();
+    // Main area should display the Onboarding ID-1 card
+    expect(screen.getByTestId("onboarding-card-section")).toBeInTheDocument();
+    expect(screen.getByTestId("onboarding-id1-card")).toBeInTheDocument();
+    expect(screen.getAllByText("Elena Rostova").length).toBeGreaterThanOrEqual(1);
 
     // Login prompt should not be displayed
     expect(screen.queryByText(/Sign in with GitHub/i)).not.toBeInTheDocument();

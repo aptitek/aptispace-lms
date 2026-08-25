@@ -1,6 +1,8 @@
+import { css } from "styled-system/css";
 import type { Route } from "./+types/home";
 import { getAuthSession, getAppContext } from "~/lib/auth.server";
 import { MainLayout } from "~/components/templates/MainLayout";
+import { OnboardingCard } from "~/components/organisms/OnboardingCard";
 import { Welcome } from "~/welcome/welcome";
 
 export function meta() {
@@ -48,6 +50,19 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   };
 }
 
+const middleWrapperStyle = css({
+  flex: "1",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "full",
+  minHeight: "calc(100vh - 4rem)",
+  p: "4",
+  sm: { p: "6" },
+  md: { p: "8" },
+});
+
 export default function Home({ loaderData }: Route.ComponentProps) {
   // Landing page is the Login/Welcome page whenever logged out
   if (!loaderData.session) {
@@ -61,10 +76,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     );
   }
 
-  // When logged in, render the main page with upper bar and empty middle for now
+  // When logged in, render the onboarding ID-1 card centered in the middle
   return (
     <MainLayout session={loaderData.session}>
-      {/* Middle is intentionally empty */}
+      <div className={middleWrapperStyle}>
+        <OnboardingCard session={loaderData.session} />
+      </div>
     </MainLayout>
   );
 }

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
 import { css, cx } from "styled-system/css";
 
-export type CardAvatarSize = "sm" | "md" | "lg";
+export type CardAvatarSize = "sm" | "md" | "lg" | "cnie" | "full";
 
 export interface CardAvatarProps {
   src?: string;
@@ -18,6 +18,8 @@ const sizeMap: Record<CardAvatarSize, string> = {
   sm: css({ width: "16", height: "20" }),
   md: css({ width: "24", height: "32" }),
   lg: css({ width: "32", height: "40" }),
+  cnie: css({ width: "20", sm: { width: "24" }, aspectRatio: "3 / 4", height: "auto" }),
+  full: css({ width: "full", height: "full", aspectRatio: "3 / 4" }),
 };
 
 const avatarContainerStyle = css({

@@ -17,6 +17,13 @@
     "featureEdge": "Latence Ultra-Faible",
     "featureEdgeDesc": "Distribué mondialement sur le réseau Cloudflare."
   },
+  "onboarding": {
+    "title": "Bienvenue à bord",
+    "subtitle": "Votre carte d'identité étudiante numérique est prête.",
+    "studentCredential": "Carte Étudiante Numérique Officielle",
+    "activeStatus": "IDENTIFIANT ACTIF",
+    "academicTrack": "Filière Architecte Edge"
+  },
   "whatsNext": "Modules & Diagnostics",
   "viewEdgeStatus": "Diagnostic Edge & Liaisons",
   "viewStudentCard": "Composants Carte Étudiante ID-1",
