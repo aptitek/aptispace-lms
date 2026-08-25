@@ -2,6 +2,21 @@
   "appName": "Aptispace LMS",
   "welcome": "Bienvenue sur Aptispace LMS",
   "homeSubtitle": "Plateforme d'apprentissage moderne sur Cloudflare Edge",
+  "alpha": "ALPHA",
+  "footer": {
+    "madeBy": "Créé par"
+  },
+  "landing": {
+    "title": "L'Apprentissage Moderne à l'Edge",
+    "subtitle": "Un système de gestion de l'apprentissage épuré, rapide et conçu pour la clarté.",
+    "edgeBadge": "Runtime Edge",
+    "featureInteractive": "Modules de Cours Interactifs",
+    "featureInteractiveDesc": "Parcours d'apprentissage modulaires avec retour instantané.",
+    "featureSecure": "Certifications Sécurisées",
+    "featureSecureDesc": "Identifiants étudiants cryptographiques et décentralisés.",
+    "featureEdge": "Latence Ultra-Faible",
+    "featureEdgeDesc": "Distribué mondialement sur le réseau Cloudflare."
+  },
   "whatsNext": "Modules & Diagnostics",
   "viewEdgeStatus": "Diagnostic Edge & Liaisons",
   "viewStudentCard": "Composants Carte Étudiante ID-1",
@@ -21,6 +36,9 @@
     "darkMode": "Mode sombre",
     "switchToLight": "Passer en mode clair",
     "switchToDark": "Passer en mode sombre",
+    "switchToEnglish": "Switch to English",
+    "switchToFrench": "Passer en français",
+    "languageAria": "Changer de langue",
     "zenithTransit": "Transit céleste : commutateur de thème Solarized"
   },
   "status": {

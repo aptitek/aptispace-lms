@@ -19,4 +19,13 @@ declare module "react-router" {
   }
 }
 
+declare module "virtual:react-router/server-build" {
+  import type { ServerBuild } from "react-router";
+  export const routes: ServerBuild["routes"];
+  export const assets: ServerBuild["assets"];
+  export const entry: ServerBuild["entry"];
+  export const future: ServerBuild["future"];
+  export const isSpaMode: boolean;
+}
+
 export {};

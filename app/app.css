@@ -27,21 +27,21 @@
   /* Material Design 3 Semantic Light Tokens (Solarized Light Default) */
   --md-sys-color-primary: var(--solarized-blue);
   --md-sys-color-on-primary: var(--solarized-base3);
-  --md-sys-color-primary-container: #d6e8f4;
-  --md-sys-color-on-primary-container: var(--solarized-base02);
+  --md-sys-color-primary-container: var(--solarized-base2);
+  --md-sys-color-on-primary-container: var(--solarized-base03);
 
   --md-sys-color-secondary: var(--solarized-cyan);
   --md-sys-color-on-secondary: var(--solarized-base3);
-  --md-sys-color-secondary-container: #d6ede8;
-  --md-sys-color-on-secondary-container: var(--solarized-base02);
+  --md-sys-color-secondary-container: var(--solarized-base2);
+  --md-sys-color-on-secondary-container: var(--solarized-base03);
 
   --md-sys-color-tertiary: var(--solarized-violet);
   --md-sys-color-on-tertiary: var(--solarized-base3);
-  --md-sys-color-tertiary-container: #e6e3f5;
-  --md-sys-color-on-tertiary-container: var(--solarized-base02);
+  --md-sys-color-tertiary-container: var(--solarized-base2);
+  --md-sys-color-on-tertiary-container: var(--solarized-base03);
 
   --md-sys-color-surface: var(--solarized-base3);
-  --md-sys-color-on-surface: var(--solarized-base00);
+  --md-sys-color-on-surface: var(--solarized-base03);
   --md-sys-color-surface-variant: var(--solarized-base2);
   --md-sys-color-on-surface-variant: var(--solarized-base01);
 
@@ -49,13 +49,33 @@
   --md-sys-color-outline-variant: var(--solarized-base2);
 
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f6f0dd;
+  --md-sys-color-surface-container-low: #f8f2df;
   --md-sys-color-surface-container: var(--solarized-base2);
-  --md-sys-color-surface-container-high: #e4dec9;
-  --md-sys-color-surface-container-highest: #dad3bc;
+  --md-sys-color-surface-container-high: #e3dcbf;
+  --md-sys-color-surface-container-highest: #d8cfad;
 
   --md-sys-color-error: var(--solarized-red);
   --md-sys-color-on-error: var(--solarized-base3);
+
+  /* Caelestia Acrylic Glass (Default Light) */
+  --caelestia-glass-bg: rgba(253, 246, 227, 0.75);
+  --caelestia-glass-hover: rgba(238, 232, 213, 0.9);
+  --caelestia-glass-border: rgba(88, 110, 117, 0.2);
+  --caelestia-modal-backdrop: rgba(7, 54, 66, 0.75);
+  --caelestia-blur: blur(20px) saturate(180%);
+  --caelestia-glow: 0 0 24px rgba(38, 139, 210, 0.25);
+  --caelestia-shadow: 0 16px 36px -8px rgba(88, 110, 117, 0.25);
+
+  --activity-atom-bg: rgba(42, 161, 152, 0.08);
+  --activity-lab-bg: rgba(38, 139, 210, 0.08);
+
+  /* Material 3 Shapes */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
 
   /* Material 3 Motion & Timing Tokens */
   --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -64,9 +84,49 @@
   --md-duration-short: 150ms;
   --md-duration-medium: 300ms;
   --md-duration-long: 500ms;
+  --md-duration-spring: 450ms;
+  --md-motion-spring-default: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --md-motion-spring-fast: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-medium2: 300ms;
 
   /* Recursive Typography Tokens */
   --font-casual: "Recursive", sans-serif;
+}
+
+.light,
+[data-theme="light"] {
+  --md-sys-color-primary: var(--solarized-blue);
+  --md-sys-color-on-primary: var(--solarized-base3);
+  --md-sys-color-primary-container: var(--solarized-base2);
+  --md-sys-color-on-primary-container: var(--solarized-base03);
+
+  --md-sys-color-secondary: var(--solarized-cyan);
+  --md-sys-color-on-secondary: var(--solarized-base3);
+  --md-sys-color-secondary-container: var(--solarized-base2);
+  --md-sys-color-on-secondary-container: var(--solarized-base03);
+
+  --md-sys-color-tertiary: var(--solarized-violet);
+  --md-sys-color-on-tertiary: var(--solarized-base3);
+  --md-sys-color-tertiary-container: var(--solarized-base2);
+  --md-sys-color-on-tertiary-container: var(--solarized-base03);
+
+  --md-sys-color-surface: var(--solarized-base3);
+  --md-sys-color-on-surface: var(--solarized-base03);
+  --md-sys-color-surface-variant: var(--solarized-base2);
+  --md-sys-color-on-surface-variant: var(--solarized-base01);
+
+  --md-sys-color-outline: var(--solarized-base1);
+  --md-sys-color-outline-variant: var(--solarized-base2);
+
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f8f2df;
+  --md-sys-color-surface-container: var(--solarized-base2);
+  --md-sys-color-surface-container-high: #e3dcbf;
+  --md-sys-color-surface-container-highest: #d8cfad;
+
+  --md-sys-color-error: var(--solarized-red);
+  --md-sys-color-on-error: var(--solarized-base3);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -75,20 +135,20 @@
     --md-sys-color-primary: var(--solarized-blue);
     --md-sys-color-on-primary: var(--solarized-base03);
     --md-sys-color-primary-container: var(--solarized-base02);
-    --md-sys-color-on-primary-container: var(--solarized-base1);
+    --md-sys-color-on-primary-container: var(--solarized-base2);
 
     --md-sys-color-secondary: var(--solarized-cyan);
     --md-sys-color-on-secondary: var(--solarized-base03);
     --md-sys-color-secondary-container: var(--solarized-base02);
-    --md-sys-color-on-secondary-container: var(--solarized-base1);
+    --md-sys-color-on-secondary-container: var(--solarized-base2);
 
     --md-sys-color-tertiary: var(--solarized-magenta);
     --md-sys-color-on-tertiary: var(--solarized-base03);
     --md-sys-color-tertiary-container: var(--solarized-base02);
-    --md-sys-color-on-tertiary-container: var(--solarized-base1);
+    --md-sys-color-on-tertiary-container: var(--solarized-base2);
 
     --md-sys-color-surface: var(--solarized-base03);
-    --md-sys-color-on-surface: var(--solarized-base0);
+    --md-sys-color-on-surface: var(--solarized-base3);
     --md-sys-color-surface-variant: var(--solarized-base02);
     --md-sys-color-on-surface-variant: var(--solarized-base1);
 
@@ -103,6 +163,18 @@
 
     --md-sys-color-error: var(--solarized-red);
     --md-sys-color-on-error: var(--solarized-base03);
+
+    /* Caelestia Acrylic Glass (Dark) */
+    --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
+    --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
+    --caelestia-glass-border: rgba(147, 161, 161, 0.18);
+    --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
+    --caelestia-blur: blur(20px) saturate(180%);
+    --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
+    --caelestia-shadow: 0 16px 36px -8px rgba(0, 20, 26, 0.7);
+
+    --activity-atom-bg: rgba(42, 161, 152, 0.12);
+    --activity-lab-bg: rgba(38, 139, 210, 0.12);
   }
 }
 
@@ -111,20 +183,20 @@
   --md-sys-color-primary: var(--solarized-blue);
   --md-sys-color-on-primary: var(--solarized-base03);
   --md-sys-color-primary-container: var(--solarized-base02);
-  --md-sys-color-on-primary-container: var(--solarized-base1);
+  --md-sys-color-on-primary-container: var(--solarized-base2);
 
   --md-sys-color-secondary: var(--solarized-cyan);
   --md-sys-color-on-secondary: var(--solarized-base03);
   --md-sys-color-secondary-container: var(--solarized-base02);
-  --md-sys-color-on-secondary-container: var(--solarized-base1);
+  --md-sys-color-on-secondary-container: var(--solarized-base2);
 
   --md-sys-color-tertiary: var(--solarized-magenta);
   --md-sys-color-on-tertiary: var(--solarized-base03);
   --md-sys-color-tertiary-container: var(--solarized-base02);
-  --md-sys-color-on-tertiary-container: var(--solarized-base1);
+  --md-sys-color-on-tertiary-container: var(--solarized-base2);
 
   --md-sys-color-surface: var(--solarized-base03);
-  --md-sys-color-on-surface: var(--solarized-base0);
+  --md-sys-color-on-surface: var(--solarized-base3);
   --md-sys-color-surface-variant: var(--solarized-base02);
   --md-sys-color-on-surface-variant: var(--solarized-base1);
 
@@ -139,6 +211,536 @@
 
   --md-sys-color-error: var(--solarized-red);
   --md-sys-color-on-error: var(--solarized-base03);
+
+  /* Caelestia Acrylic Glass (Dark) */
+  --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
+  --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
+  --caelestia-glass-border: rgba(147, 161, 161, 0.18);
+  --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
+  --caelestia-blur: blur(20px) saturate(180%);
+  --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
+  --caelestia-shadow: 0 16px 36px -8px rgba(0, 20, 26, 0.7);
+
+  --activity-atom-bg: rgba(42, 161, 152, 0.12);
+  --activity-lab-bg: rgba(38, 139, 210, 0.12);
+}
+
+/* =========================================================================
+ * Caelestia Hyprland Acrylic & Glass Utilities
+ * ========================================================================= */
+
+.caelestia-acrylic {
+  background: var(--caelestia-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  border: 1px solid var(--caelestia-glass-border);
+  box-shadow: var(--caelestia-shadow);
+}
+
+.caelestia-acrylic-interactive {
+  background: var(--caelestia-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  border: 1px solid var(--caelestia-glass-border);
+  box-shadow: var(--caelestia-shadow);
+  transition: transform var(--md-duration-medium) var(--md-motion-spring-default),
+              background var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-duration-medium) var(--md-motion-spring-default);
+}
+
+.caelestia-acrylic-interactive:hover {
+  transform: translateY(-4px) scale(1.015);
+  background: var(--caelestia-glass-hover);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--caelestia-shadow), var(--caelestia-glow);
+}
+
+/* =========================================================================
+ * M3 Motion Transition Patterns & Tactile Feedback
+ * ========================================================================= */
+
+@keyframes m3-container-transform-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.90) translateY(24px);
+    border-radius: var(--md-shape-xl);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-radius: var(--md-shape-xl);
+  }
+}
+
+.m3-container-transform {
+  animation: m3-container-transform-enter var(--md-duration-spring) var(--md-motion-spring-default) forwards;
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+}
+
+@keyframes m3-fade-through {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.m3-fade-through {
+  animation: m3-fade-through var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+.spring-tactile {
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast),
+              box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
+              background-color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.spring-tactile:hover {
+  transform: translateY(-2px);
+}
+
+.spring-tactile:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+/* =========================================================================
+ * Login Screen & Component Theme Classes
+ * ========================================================================= */
+
+.login-page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--md-sys-color-surface);
+  background-image: radial-gradient(circle at 20% 20%, var(--activity-atom-bg) 0%, transparent 45%),
+                    radial-gradient(circle at 80% 80%, var(--activity-lab-bg) 0%, transparent 45%);
+  background-attachment: fixed;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.login-floating-controls {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.login-card-wrapper {
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+}
+
+.login-card-surface {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border: 1px solid var(--caelestia-glass-border);
+  box-shadow: var(--caelestia-shadow), var(--caelestia-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-brand-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.login-brand-logo-img {
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(42, 161, 152, 0.25));
+}
+
+.login-subtitle {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.75rem;
+}
+
+.login-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(220, 50, 47, 0.15);
+  color: var(--solarized-red);
+  border: 1px solid var(--solarized-red);
+  border-radius: var(--md-shape-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.login-sso-button {
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-casual);
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-shape-full);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(38, 139, 210, 0.35);
+  cursor: pointer;
+}
+
+.login-sso-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.75rem 0 1.25rem;
+  gap: 0.75rem;
+}
+
+.login-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--md-sys-color-outline-variant);
+  opacity: 0.6;
+}
+
+.login-divider-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--md-sys-color-on-surface-variant);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.login-personas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-persona-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: var(--md-shape-lg);
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--caelestia-glass-border);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition: all var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  text-align: left;
+}
+
+.login-persona-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.login-persona-avatar-admin {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--md-shape-full);
+  background-color: rgba(181, 137, 0, 0.18);
+  color: var(--solarized-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(181, 137, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.login-persona-avatar-student {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--md-shape-full);
+  background-color: rgba(42, 161, 152, 0.18);
+  color: var(--solarized-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(42, 161, 152, 0.35);
+  flex-shrink: 0;
+}
+
+.login-persona-badge-admin {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--md-shape-sm);
+  background-color: rgba(181, 137, 0, 0.2);
+  color: var(--solarized-yellow);
+  border: 1px solid rgba(181, 137, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.login-persona-badge-student {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--md-shape-sm);
+  background-color: rgba(42, 161, 152, 0.2);
+  color: var(--solarized-cyan);
+  border: 1px solid rgba(42, 161, 152, 0.4);
+  flex-shrink: 0;
+}
+
+.login-ribbon-wrapper-tr-md {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  border-top-right-radius: inherit;
+}
+
+.login-ribbon-wrapper-tl-md {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  border-top-left-radius: inherit;
+}
+
+.login-ribbon-wrapper-tr-sm {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  border-top-right-radius: inherit;
+}
+
+.login-ribbon-wrapper-tl-sm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  border-top-left-radius: inherit;
+}
+
+.login-ribbon-banner-tr-md {
+  position: absolute;
+  top: 18px;
+  right: -32px;
+  width: 130px;
+  transform: rotate(45deg);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: var(--font-casual);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0;
+  border-top: 1px solid rgba(253, 246, 227, 0.35);
+  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.login-ribbon-banner-tl-md {
+  position: absolute;
+  top: 18px;
+  left: -32px;
+  width: 130px;
+  transform: rotate(-45deg);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: var(--font-casual);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0;
+  border-top: 1px solid rgba(253, 246, 227, 0.35);
+  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.login-ribbon-banner-tr-sm {
+  position: absolute;
+  top: 14px;
+  right: -30px;
+  width: 110px;
+  transform: rotate(45deg);
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  font-family: var(--font-casual);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0;
+  border-top: 1px solid rgba(253, 246, 227, 0.35);
+  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.login-ribbon-banner-tl-sm {
+  position: absolute;
+  top: 14px;
+  left: -30px;
+  width: 110px;
+  transform: rotate(-45deg);
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  font-family: var(--font-casual);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0;
+  border-top: 1px solid rgba(253, 246, 227, 0.35);
+  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.login-ribbon--pink {
+  background: linear-gradient(135deg, rgba(225, 48, 133, 0.92), rgba(211, 54, 130, 0.95));
+  color: var(--solarized-base3);
+  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 16px rgba(211, 54, 130, 0.6);
+}
+
+.login-ribbon--cyan {
+  background: linear-gradient(135deg, rgba(42, 161, 152, 0.95), rgba(38, 139, 210, 0.95));
+  color: var(--solarized-base03);
+  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(42, 161, 152, 0.5);
+}
+
+.login-ribbon--blue {
+  background: linear-gradient(135deg, rgba(38, 139, 210, 0.95), rgba(108, 113, 196, 0.95));
+  color: var(--solarized-base3);
+  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(38, 139, 210, 0.5);
+}
+
+.login-ribbon--yellow {
+  background: linear-gradient(135deg, rgba(181, 137, 0, 0.95), rgba(203, 75, 22, 0.95));
+  color: var(--solarized-base03);
+  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(181, 137, 0, 0.5);
+}
+
+.login-ribbon--violet {
+  background: linear-gradient(135deg, rgba(108, 113, 196, 0.95), rgba(211, 54, 130, 0.95));
+  color: var(--solarized-base3);
+  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(108, 113, 196, 0.5);
+}
+
+.login-footer-container {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+  margin-top: 2.5rem;
+}
+
+.login-footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--md-sys-color-on-surface-variant);
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--md-shape-full);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.login-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: var(--md-shape-full);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--caelestia-glass-border);
+  cursor: pointer;
+  box-shadow: var(--caelestia-shadow);
+  position: relative;
+}
+
+.login-lang-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 3px rgba(0, 20, 26, 0.3));
+}
+
+.login-card-acrylic {
+  background-color: var(--caelestia-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  border: 1px solid var(--caelestia-glass-border);
+  box-shadow: var(--caelestia-shadow);
+}
+
+.login-card-filled {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.login-card-outlined {
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline);
+}
+
+.login-card-elevated {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--caelestia-shadow);
 }
 
 @theme {
@@ -276,7 +878,9 @@
 }
 
 /* Zenith Arc Celestial Theme Switcher */
-.zenith-toggle-track {
+.zenith-toggle-track,
+.light .zenith-toggle-track,
+[data-theme="light"] .zenith-toggle-track {
   background-color: var(--solarized-base2);
   border: 1.5px solid var(--solarized-base1);
   box-shadow: inset 0 2px 4px rgba(101, 123, 131, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -284,7 +888,7 @@
 
 .dark .zenith-toggle-track,
 [data-theme="dark"] .zenith-toggle-track {
-  background-color: var(--solarized-base03);
+  background-color: var(--solarized-base02);
   border: 1.5px solid var(--solarized-base01);
   box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
 }
@@ -390,6 +994,217 @@
   left: 52px;
   transform: scale(0.4) rotate(60deg);
   opacity: 0;
+}
+
+/* =========================================================================
+ * Meridian Polyglot Language Switcher (Equatorial Transit)
+ * ========================================================================= */
+
+.meridian-toggle-track,
+.light .meridian-toggle-track,
+[data-theme="light"] .meridian-toggle-track {
+  background-color: var(--solarized-base2);
+  border: 1.5px solid var(--solarized-base1);
+  box-shadow: inset 0 2px 4px rgba(101, 123, 131, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .meridian-toggle-track,
+[data-theme="dark"] .meridian-toggle-track {
+  background-color: var(--solarized-base02);
+  border: 1.5px solid var(--solarized-base01);
+  box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.meridian-toggle-track:hover {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), inset 0 2px 4px rgba(0, 43, 54, 0.3);
+}
+
+.meridian-puck {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 20, 26, 0.4), 0 0 8px rgba(42, 161, 152, 0.35);
+  transition: left var(--md-duration-medium) var(--md-motion-spring-default),
+              transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  will-change: left, transform;
+}
+
+/* Horizontal hover animations toward the middle of the pill */
+.meridian-toggle-track:hover .meridian-puck--left {
+  transform: translateY(-50%) translateX(3px) scale(1.05);
+}
+
+.meridian-toggle-track:hover .meridian-puck--right {
+  transform: translateY(-50%) translateX(-3px) scale(1.05);
+}
+
+.meridian-toggle-track:hover .meridian-zone--right {
+  transform: translateX(-2px);
+  transition: transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.meridian-toggle-track:hover .meridian-zone--left {
+  transform: translateX(2px);
+  transition: transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+@keyframes meridian-horizontal-flip {
+  0% {
+    transform: perspective(300px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(300px) rotateY(180deg) scale(0.92);
+  }
+  100% {
+    transform: perspective(300px) rotateY(360deg);
+  }
+}
+
+.meridian-flag-spin {
+  animation: meridian-horizontal-flip var(--md-duration-medium) var(--md-motion-spring-default) forwards;
+  transform-origin: center center;
+}
+
+@keyframes meridian-map-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.meridian-map-enter {
+  animation: meridian-map-slide-in var(--md-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+.meridian-code-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  transition: color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              opacity var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  z-index: 1;
+}
+
+/* Sm size meridian positions */
+.meridian-toggle--sm {
+  width: 4.5rem; /* 72px */
+  height: 1.75rem; /* 28px */
+}
+
+.meridian-toggle--sm .meridian-puck {
+  width: 20px;
+  height: 20px;
+}
+
+.meridian-toggle--sm .meridian-puck--left {
+  left: 3px;
+}
+
+.meridian-toggle--sm .meridian-puck--right {
+  left: 47px;
+}
+
+.meridian-toggle--sm .meridian-zone--left {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+}
+
+.meridian-toggle--sm .meridian-zone--right {
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Md size meridian positions */
+.meridian-toggle--md {
+  width: 5.5rem; /* 88px */
+  height: 2.25rem; /* 36px */
+}
+
+.meridian-toggle--md .meridian-puck {
+  width: 26px;
+  height: 26px;
+}
+
+.meridian-toggle--md .meridian-puck--left {
+  left: 4px;
+}
+
+.meridian-toggle--md .meridian-puck--right {
+  left: 56px;
+}
+
+.meridian-toggle--md .meridian-zone--left {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 30px;
+  height: 28px;
+}
+
+.meridian-toggle--md .meridian-zone--right {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 30px;
+  height: 28px;
+}
+
+/* Lg size meridian positions */
+.meridian-toggle--lg {
+  width: 6.5rem; /* 104px */
+  height: 2.75rem; /* 44px */
+}
+
+.meridian-toggle--lg .meridian-puck {
+  width: 32px;
+  height: 32px;
+}
+
+.meridian-toggle--lg .meridian-puck--left {
+  left: 5px;
+}
+
+.meridian-toggle--lg .meridian-puck--right {
+  left: 65px;
+}
+
+.meridian-toggle--lg .meridian-zone--left {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 36px;
+  height: 34px;
+}
+
+.meridian-toggle--lg .meridian-zone--right {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 36px;
+  height: 34px;
 }
 
 /* 3D Flip Card System (Hardware Accelerated, WebKit/Blink/Gecko) */

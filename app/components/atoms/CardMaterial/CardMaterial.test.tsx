@@ -15,7 +15,7 @@ describe("CardMaterial Component", () => {
     expect(element).toBeInTheDocument();
     expect(element).toHaveAttribute("data-variant", "blank");
     expect(element).toHaveTextContent("Card Content");
-    expect(element.className).toContain("bg-white");
+    expect(element.className).toContain("bg-[var(--solarized-base3)]");
   });
 
   const variants: CardMaterialVariant[] = [

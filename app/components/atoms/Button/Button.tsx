@@ -14,13 +14,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500 shadow-sm active:bg-blue-800",
+    "bg-[var(--solarized-blue)] text-[var(--solarized-base3)] hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--solarized-blue)] shadow-sm",
   secondary:
-    "bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-400 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700",
+    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] hover:bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] dark:hover:bg-[var(--solarized-base03)] border border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/60",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500 shadow-sm active:bg-red-800",
+    "bg-[var(--solarized-red)] text-[var(--solarized-base3)] hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--solarized-red)] shadow-sm",
   outline:
-    "border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-50 focus-visible:ring-blue-500 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800",
+    "border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/60 bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] hover:bg-[var(--solarized-base2)] dark:hover:bg-[var(--solarized-base02)] focus-visible:ring-[var(--solarized-cyan)]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

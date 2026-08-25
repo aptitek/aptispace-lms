@@ -28,57 +28,57 @@ export interface CardMaterialTheme {
 export const cardMaterialStyles: Record<CardMaterialVariant, CardMaterialTheme> = {
   blank: {
     container:
-      "bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
-    border: "border border-neutral-200/90 dark:border-neutral-800",
+      "bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base03)] text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
+    border: "border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/70",
     shadow:
       "shadow-[0_4px_20px_-2px_rgba(0,0,0,0.08),0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-2px_rgba(0,0,0,0.5)]",
   },
   "chip-slot": {
     container:
-      "bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
-    border: "border border-neutral-200/90 dark:border-neutral-800",
+      "bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base03)] text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
+    border: "border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/70",
     shadow:
       "shadow-[0_4px_20px_-2px_rgba(0,0,0,0.08),0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-2px_rgba(0,0,0,0.5)]",
   },
   blueprint: {
     container:
-      "bg-blue-950 text-blue-100 dark:bg-slate-950 dark:text-cyan-200 font-mono",
-    border: "border-2 border-dashed border-cyan-400/80 dark:border-cyan-500/80",
+      "bg-[var(--solarized-base03)] text-[var(--solarized-cyan)] font-mono",
+    border: "border-2 border-dashed border-[var(--solarized-cyan)]/80",
     shadow:
-      "shadow-[0_0_24px_-4px_rgba(6,182,212,0.25)] ring-1 ring-cyan-500/30",
+      "shadow-[0_0_24px_-4px_rgba(42,161,152,0.25)] ring-1 ring-[var(--solarized-cyan)]/30",
   },
   embossed: {
     container:
-      "bg-gradient-to-b from-neutral-50 to-neutral-100 dark:from-neutral-900 dark:to-neutral-950 text-neutral-900 dark:text-neutral-100",
+      "bg-gradient-to-b from-[var(--solarized-base3)] to-[var(--solarized-base2)] dark:from-[var(--solarized-base03)] dark:to-[var(--solarized-base02)] text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
     border:
-      "border-2 border-neutral-300/80 dark:border-neutral-700/80 ring-1 ring-inset ring-white/60 dark:ring-white/10",
+      "border-2 border-[var(--solarized-base1)]/70 dark:border-[var(--solarized-base01)]/80 ring-1 ring-inset ring-white/60 dark:ring-white/10",
     shadow:
       "shadow-[0_6px_24px_-4px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.8)] dark:shadow-[0_6px_24px_-4px_rgba(0,0,0,0.6)]",
   },
   matte: {
     container:
-      "bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100",
-    border: "border border-neutral-300 dark:border-neutral-700",
+      "bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base03)] text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
+    border: "border border-[var(--solarized-base1)]/70 dark:border-[var(--solarized-base01)]/80",
     shadow: "shadow-sm",
   },
   glossy: {
     container:
-      "bg-gradient-to-br from-white via-neutral-50 to-neutral-200 dark:from-neutral-800 dark:via-neutral-900 dark:to-neutral-950 text-neutral-900 dark:text-neutral-100",
-    border: "border border-white/80 dark:border-neutral-700/80",
+      "bg-gradient-to-br from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base2)] dark:from-[var(--solarized-base02)] dark:via-[var(--solarized-base03)] dark:to-[var(--solarized-base03)] text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
+    border: "border border-[var(--solarized-base1)]/80 dark:border-[var(--solarized-base01)]/80",
     shadow:
       "shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]",
   },
   glass: {
     container:
-      "bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md text-neutral-900 dark:text-neutral-100",
-    border: "border border-white/60 dark:border-white/10",
+      "bg-[var(--solarized-base3)]/75 dark:bg-[var(--solarized-base03)]/75 backdrop-blur-md text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
+    border: "border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/60",
     shadow:
-      "shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]",
+      "shadow-[0_8px_32px_0_rgba(38,139,210,0.15)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]",
   },
   transparent: {
     container:
-      "bg-white/15 dark:bg-black/30 backdrop-blur-xl text-neutral-900 dark:text-neutral-100",
-    border: "border border-white/50 dark:border-white/20",
+      "bg-[var(--solarized-base3)]/30 dark:bg-[var(--solarized-base03)]/40 backdrop-blur-xl text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]",
+    border: "border border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/50",
     shadow:
       "shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.6)]",
   },

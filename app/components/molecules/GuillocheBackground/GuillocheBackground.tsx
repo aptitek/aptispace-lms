@@ -18,28 +18,32 @@ const variantStyles: Record<
   }
 > = {
   "blue-gold": {
-    bgGradient: "from-sky-50 via-indigo-50/50 to-amber-50/40 dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-950",
-    primaryStroke: "rgba(37, 99, 235, 0.16)",
-    secondaryStroke: "rgba(217, 119, 6, 0.14)",
-    accentStroke: "rgba(79, 70, 229, 0.12)",
+    bgGradient:
+      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
+    primaryStroke: "rgba(38, 139, 210, 0.2)",
+    secondaryStroke: "rgba(181, 137, 0, 0.18)",
+    accentStroke: "rgba(42, 161, 152, 0.15)",
   },
   emerald: {
-    bgGradient: "from-emerald-50 via-teal-50/50 to-neutral-50 dark:from-slate-900 dark:via-emerald-950/40 dark:to-slate-950",
-    primaryStroke: "rgba(16, 185, 129, 0.18)",
-    secondaryStroke: "rgba(13, 148, 136, 0.15)",
-    accentStroke: "rgba(234, 179, 8, 0.12)",
+    bgGradient:
+      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
+    primaryStroke: "rgba(133, 153, 0, 0.2)",
+    secondaryStroke: "rgba(42, 161, 152, 0.18)",
+    accentStroke: "rgba(181, 137, 0, 0.15)",
   },
   violet: {
-    bgGradient: "from-purple-50 via-fuchsia-50/40 to-indigo-50 dark:from-slate-900 dark:via-purple-950/40 dark:to-slate-950",
-    primaryStroke: "rgba(147, 51, 234, 0.16)",
-    secondaryStroke: "rgba(219, 39, 119, 0.14)",
-    accentStroke: "rgba(99, 102, 241, 0.12)",
+    bgGradient:
+      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
+    primaryStroke: "rgba(108, 113, 196, 0.2)",
+    secondaryStroke: "rgba(211, 54, 130, 0.18)",
+    accentStroke: "rgba(38, 139, 210, 0.15)",
   },
   slate: {
-    bgGradient: "from-slate-100 via-neutral-50 to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-black",
-    primaryStroke: "rgba(100, 116, 139, 0.16)",
-    secondaryStroke: "rgba(71, 85, 105, 0.14)",
-    accentStroke: "rgba(148, 163, 184, 0.12)",
+    bgGradient:
+      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
+    primaryStroke: "rgba(88, 110, 117, 0.2)",
+    secondaryStroke: "rgba(101, 123, 131, 0.18)",
+    accentStroke: "rgba(131, 148, 150, 0.15)",
   },
 };
 

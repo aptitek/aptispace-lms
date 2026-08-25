@@ -62,6 +62,7 @@ tasks:
   typecheck:
     desc: "Vérifie les contrats de types de bout en bout sans compiler"
     cmds:
+      - pnpm react-router typegen
       - pnpm tsc --noEmit
 
   # --- 5. COMPILATION & PRÉVISUALISATION ---
@@ -72,13 +73,15 @@ tasks:
       - pnpm react-router build
 
   preview:
-    desc: "Prévisualise le build de production localement"
+    desc: "Prévisualise le build de production localement via l'émulateur Cloudflare"
     cmds:
-      - pnpm react-router-serve ./build/server/index.js
+      - task: build
+      - pnpm wrangler dev
 
   # --- 6. HUSKY PRE-COMMIT HOOK ---
   hook:pre-commit:
     desc: "Vérifications de sécurité déclenchées par Husky avant un commit"
     cmds:
       - pnpm lint-staged
-      - pnpm tsc --noEmit 
+      - pnpm react-router typegen
+      - pnpm tsc --noEmit

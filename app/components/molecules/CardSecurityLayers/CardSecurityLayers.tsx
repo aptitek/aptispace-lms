@@ -199,7 +199,7 @@ export const CardSecurityLayers: React.FC<CardSecurityLayersProps> = ({
         <div
           data-testid={`${dataTestId}-microtext`}
           aria-hidden="true"
-          className="absolute inset-x-2 top-1.5 flex justify-between overflow-hidden opacity-60 text-[5px] sm:text-[6px] font-mono tracking-widest uppercase text-neutral-600 dark:text-neutral-300 pointer-events-none"
+          className="absolute inset-x-2 top-1.5 flex justify-between overflow-hidden opacity-60 text-[5px] sm:text-[6px] font-mono tracking-widest uppercase text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] pointer-events-none"
         >
           <span className="truncate">{microtextContent.repeat(MICROTEXT_REPEAT_COUNT)}</span>
         </div>

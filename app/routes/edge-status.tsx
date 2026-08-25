@@ -2,6 +2,7 @@ import type { Route } from "./+types/edge-status";
 import type { R2Bucket, R2Object } from "@cloudflare/workers-types";
 import { Form } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Database as DatabaseIcon, HardDrive, FileText, Activity, Server, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { getDb, users, type Database } from "~/db";
 import { uploadToR2, listFromR2 } from "~/storage/r2.server";
 
@@ -149,12 +150,13 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
               </p>
             </div>
             <span
-              className={`px-3 py-1 text-xs font-semibold rounded-full ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full ${
                 isCloudflare
                   ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800"
                   : "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-400 border border-amber-300 dark:border-amber-800"
               }`}
             >
+              {isCloudflare ? <Activity size={14} /> : <Server size={14} />}
               {isCloudflare ? t("edgeStatus.edgeActive") : t("edgeStatus.standardMode")}
             </span>
           </div>
@@ -165,13 +167,14 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
 
         {actionFeedback && (
           <div
-            className={`p-4 rounded-xl text-sm font-medium border ${
+            className={`p-4 rounded-xl text-sm font-medium border flex items-center gap-2 ${
               actionData?.success
                 ? "bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
                 : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300"
             }`}
           >
-            {actionFeedback}
+            {actionData?.success ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}
+            <span>{actionFeedback}</span>
           </div>
         )}
 
@@ -179,8 +182,8 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
           {/* D1 Section */}
           <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-amber-500" />
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-amber-600 dark:text-amber-400">
+                <DatabaseIcon size={20} />
                 {t("edgeStatus.d1Title")}
               </h2>
               <span
@@ -217,8 +220,8 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
           {/* R2 Section */}
           <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-cyan-500" />
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
+                <HardDrive size={20} />
                 {t("edgeStatus.r2Title")}
               </h2>
               <span
@@ -239,9 +242,10 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
               </p>
               {r2.files.length > 0 && (
                 <ul className="text-xs font-mono space-y-1 bg-neutral-50 dark:bg-neutral-950 p-2 rounded border border-neutral-200 dark:border-neutral-800">
-                  {r2.files.map((file) => (
-                    <li key={file} className="truncate">
-                      📄 {file}
+                  {r2.files.map((file: string) => (
+                    <li key={file} className="truncate flex items-center gap-1.5">
+                      <FileText size={12} className="shrink-0 text-cyan-500" />
+                      <span>{file}</span>
                     </li>
                   ))}
                 </ul>

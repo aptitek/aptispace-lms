@@ -36,14 +36,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { i18n } = useTranslation();
 
   return (
-    <html lang={i18n.language || "fr"}>
+    <html lang={i18n.language || "fr"} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem('aptispace-theme');
+                  var isDark = stored === 'dark' || ((!stored || stored === 'system') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  if (isDark) {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.setAttribute('data-theme', 'light');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
-      <body className="antialiased font-sans">
+      <body className="antialiased font-sans bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] min-h-screen transition-colors duration-200">
         <ThemeProvider>
           <I18nProvider initialLanguage={i18n.language}>
             {children}
@@ -82,12 +101,12 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
-      <div className="max-w-md w-full p-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm space-y-4">
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">{message}</p>
+    <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] font-sans">
+      <div className="max-w-md w-full p-8 rounded-2xl border border-[var(--solarized-base1)]/30 dark:border-[var(--solarized-base01)]/40 bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base03)] shadow-sm space-y-4">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]">{title}</h1>
+        <p className="text-sm text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)]">{message}</p>
         {stack && (
-          <pre className="text-left text-xs font-mono p-4 rounded-lg bg-neutral-100 dark:bg-neutral-950 overflow-x-auto text-neutral-700 dark:text-neutral-300">
+          <pre className="text-left text-xs font-mono p-4 rounded-lg bg-[var(--solarized-base2)] dark:bg-[var(--solarized-base02)] overflow-x-auto text-[var(--solarized-base00)] dark:text-[var(--solarized-base1)]">
             <code>{stack}</code>
           </pre>
         )}

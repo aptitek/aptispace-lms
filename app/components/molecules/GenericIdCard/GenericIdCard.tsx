@@ -2,6 +2,7 @@ import React, {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { CreditCard } from "lucide-react";
 import {
   Id1Ratio,
   ISO_7810_ID1_WIDTH_MM,
@@ -548,13 +549,13 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
             {chipType === "empty-cavity" && (
               <div
                 data-testid="chip-slot-cavity"
-                className="w-full h-full rounded-[3px] border border-neutral-300/90 dark:border-neutral-700/90 bg-neutral-100/90 dark:bg-neutral-800/80 shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.25)] flex items-center justify-center p-0.5 overflow-hidden"
+                className="w-full h-full rounded-[3px] border border-[var(--solarized-base1)]/40 dark:border-[var(--solarized-base01)]/50 bg-[var(--solarized-base2)]/70 dark:bg-[var(--solarized-base02)]/70 shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.25)] flex items-center justify-center p-0.5 overflow-hidden"
               >
-                <div className="w-full h-full border border-dashed border-neutral-400/60 dark:border-neutral-600/60 rounded-[2px] grid grid-cols-2 gap-0 p-0.5 opacity-70">
+                <div className="w-full h-full border border-dashed border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/50 rounded-[2px] grid grid-cols-2 gap-0 p-0.5 opacity-70">
                   {ISO_PINS.map((pin) => (
                     <span
                       key={pin.id}
-                      className={`text-[5.5px] font-mono text-neutral-500 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700 flex items-center justify-center ${pin.border}`.trim()}
+                      className={`text-[5.5px] font-mono text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] border-[var(--solarized-base1)]/30 dark:border-[var(--solarized-base01)]/40 flex items-center justify-center ${pin.border}`.trim()}
                     >
                       {pin.id}
                     </span>
@@ -566,12 +567,12 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
             {chipType === "blueprint" && (
               <div
                 data-testid="chip-slot-blueprint"
-                className="w-full h-full rounded-[3px] border border-dashed border-cyan-400 bg-cyan-950/40 flex flex-col items-center justify-center p-0.5"
+                className="w-full h-full rounded-[3px] border border-dashed border-[var(--solarized-cyan)] bg-[var(--solarized-base03)]/60 flex flex-col items-center justify-center p-0.5"
               >
-                <span className="text-[6px] font-mono font-bold text-cyan-300 leading-tight">
+                <span className="text-[6px] font-mono font-bold text-[var(--solarized-cyan)] leading-tight">
                   7816-2
                 </span>
-                <span className="text-[5px] font-mono text-cyan-400 leading-none mt-0.5">
+                <span className="text-[5px] font-mono text-[var(--solarized-blue)] leading-none mt-0.5">
                   {ISO_7816_CHIP_WIDTH_MM}×{ISO_7816_CHIP_HEIGHT_MM}
                 </span>
               </div>
@@ -614,24 +615,16 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
               data-testid="empty-card-placeholder"
               className="w-full h-full flex flex-col items-center justify-center p-4 text-center opacity-40 hover:opacity-75 transition-opacity"
             >
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-2 border-dashed border-neutral-400 dark:border-neutral-600 flex items-center justify-center mb-2">
-                <svg
-                  className="w-5 h-5 text-neutral-400 dark:text-neutral-500"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg border-2 border-dashed border-[var(--solarized-base1)]/40 dark:border-[var(--solarized-base01)]/50 flex items-center justify-center mb-2">
+                <CreditCard
+                  className="w-5 h-5 text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)]"
                   aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                  <line x1="7" y1="15" x2="11" y2="15" />
-                </svg>
+                />
               </div>
-              <span className="text-[11px] sm:text-xs font-mono font-medium tracking-wide text-neutral-600 dark:text-neutral-400">
+              <span className="text-[11px] sm:text-xs font-mono font-medium tracking-wide text-[var(--solarized-base00)] dark:text-[var(--solarized-base0)]">
                 {t("card.id1Format")}
               </span>
-              <span className="text-[9px] sm:text-[10px] text-neutral-400 dark:text-neutral-500 mt-0.5">
+              <span className="text-[9px] sm:text-[10px] text-[var(--solarized-base01)] dark:text-[var(--solarized-base01)] mt-0.5">
                 {t("card.emptyCardPlaceholder")}
               </span>
             </div>
