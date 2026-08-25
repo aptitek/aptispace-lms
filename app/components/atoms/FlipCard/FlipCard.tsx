@@ -97,16 +97,16 @@ function resolveFaces(
 
 function getFlipperClass(direction: FlipDirection, isFlipped: boolean): string {
   if (direction === "vertical") {
-    return isFlipped ? "flip-card-flipper is-flipped-v" : "flip-card-flipper is-unflipped-v";
+    return isFlipped ? "flip-card__flipper flip-card__flipper--flipped-v" : "flip-card__flipper flip-card__flipper--unflipped-v";
   }
-  return isFlipped ? "flip-card-flipper is-flipped-h" : "flip-card-flipper is-unflipped-h";
+  return isFlipped ? "flip-card__flipper flip-card__flipper--flipped-h" : "flip-card__flipper flip-card__flipper--unflipped-h";
 }
 
 function getBackFaceClass(direction: FlipDirection): string {
   if (direction === "vertical") {
-    return "flip-card-face-back-v";
+    return "flip-card__face--back-v";
   }
-  return "flip-card-face-back-h";
+  return "flip-card__face--back-h";
 }
 
 export const FlipCard: React.FC<FlipCardProps> = ({
@@ -182,7 +182,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
       tabIndex={isInteractive ? 0 : undefined}
       onClick={isInteractive ? handleToggle : undefined}
       onKeyDown={isInteractive ? handleKeyDown : undefined}
-      className={`flip-card-root relative select-none ${interactiveClasses} ${className}`.trim()}
+      className={`flip-card relative select-none ${interactiveClasses} ${className}`.trim()}
     >
       <div
         data-testid={`${dataTestId}-flipper`}
@@ -192,7 +192,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
         <div
           data-testid={`${dataTestId}-front`}
           data-face="recto"
-          className={`flip-card-face-front ${frontPointerEventsClass} ${frontClassName}`.trim()}
+          className={`flip-card__face--front ${frontPointerEventsClass} ${frontClassName}`.trim()}
         >
           {frontFace}
         </div>

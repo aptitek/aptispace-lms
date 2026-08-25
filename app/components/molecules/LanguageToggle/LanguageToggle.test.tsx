@@ -52,21 +52,21 @@ describe("LanguageToggle Molecule", () => {
         <LanguageToggle size="sm" />
       </I18nextProvider>
     );
-    expect(screen.getByRole("button")).toHaveClass("meridian-toggle--sm");
+    expect(screen.getByRole("button")).toHaveClass("meridian-toggle__track--sm");
 
     rerender(
       <I18nextProvider i18n={i18n}>
         <LanguageToggle size="md" />
       </I18nextProvider>
     );
-    expect(screen.getByRole("button")).toHaveClass("meridian-toggle--md");
+    expect(screen.getByRole("button")).toHaveClass("meridian-toggle__track--md");
 
     rerender(
       <I18nextProvider i18n={i18n}>
         <LanguageToggle size="lg" />
       </I18nextProvider>
     );
-    expect(screen.getByRole("button")).toHaveClass("meridian-toggle--lg");
+    expect(screen.getByRole("button")).toHaveClass("meridian-toggle__track--lg");
   });
 
   it("supports multi-language cycling when custom languages list is provided", async () => {

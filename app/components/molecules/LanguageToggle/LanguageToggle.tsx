@@ -175,15 +175,15 @@ const sizeConfig: Record<
   }
 > = {
   sm: {
-    trackClass: "meridian-toggle--sm",
+    trackClass: "meridian-toggle__track--sm",
     flagSize: FLAG_SIZE_SM,
   },
   md: {
-    trackClass: "meridian-toggle--md",
+    trackClass: "meridian-toggle__track--md",
     flagSize: FLAG_SIZE_MD,
   },
   lg: {
-    trackClass: "meridian-toggle--lg",
+    trackClass: "meridian-toggle__track--lg",
     flagSize: FLAG_SIZE_LG,
   },
 };
@@ -233,8 +233,8 @@ export const LanguageToggle = forwardRef<HTMLButtonElement, LanguageToggleProps>
     };
 
     const isFirstHalf = activeIndex === 0;
-    const puckPosClass = isFirstHalf ? "meridian-puck--left" : "meridian-puck--right";
-    const openZoneClass = isFirstHalf ? "meridian-zone--right" : "meridian-zone--left";
+    const puckPosClass = isFirstHalf ? "meridian-toggle__puck--left" : "meridian-toggle__puck--right";
+    const openZoneClass = isFirstHalf ? "meridian-toggle__zone--right" : "meridian-toggle__zone--left";
     const currentCode = currentLang.code.toUpperCase();
 
     const tooltipText = t("theme.switchToLanguage", {
@@ -253,15 +253,16 @@ export const LanguageToggle = forwardRef<HTMLButtonElement, LanguageToggleProps>
         title={tooltipText}
         disabled={disabled}
         onClick={handleToggle}
-        className={cx("group meridian-toggle-track spring-tactile", config.trackClass, className)}
+        className={cx("group meridian-toggle__track motion-tactile", config.trackClass, className)}
         {...buttonProps}
       >
         {/* Unobscured Geographic Country Outline in Open Zone */}
         <div
-          className={cx("meridian-map-enter", openZoneClass)}
+          className={cx("meridian-toggle__map-enter", openZoneClass)}
           key={`map-${currentLang.code}`}
         >
           <svg
+            className="w-full h-full"
             viewBox={`0 0 ${MAP_BOX_W} ${MAP_BOX_H}`}
             fill="none"
             aria-hidden="true"
@@ -269,32 +270,27 @@ export const LanguageToggle = forwardRef<HTMLButtonElement, LanguageToggleProps>
             {/* Ambient Translucent Country Silhouette Fill */}
             <path
               d={currentLang.outlinePath}
-              className="fill-[var(--solarized-cyan)] opacity-20 dark:opacity-35"
+              className="meridian-toggle__map-silhouette"
             />
             {/* Sharp Vector Country Outline Stroke */}
             <path
               d={currentLang.outlinePath}
-              className="stroke-[var(--solarized-cyan)] dark:stroke-[var(--solarized-blue)] opacity-70 dark:opacity-90"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              className="meridian-toggle__map-stroke"
             />
           </svg>
         </div>
 
         {/* Centered Active Language Code in the Middle (FR for French, EN for English) */}
-        <span
-          className="meridian-code-center text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] group-hover:text-[var(--solarized-cyan)]"
-        >
+        <span className="meridian-toggle__code-center">
           {currentCode}
         </span>
 
         {/* Traveling Linguistic Flag Orb Puck */}
         <div
-          className={cx("meridian-puck spring-tactile", puckPosClass)}
+          className={cx("meridian-toggle__puck motion-tactile", puckPosClass)}
           key={`puck-${currentLang.code}`}
         >
-          <div className="meridian-flag-spin">
+          <div className="meridian-toggle__flag-spin">
             <FlagComponent size={config.flagSize} />
           </div>
         </div>

@@ -45,34 +45,34 @@ export function Welcome({
   const hasDevPersonas = isDev && devPersonas.length > 0;
 
   return (
-    <div className="login-page-container">
+    <div className="auth-page">
       {/* 4-Point Star Antigravity Physics Background */}
       <AntigravityBackground particleCount={PARTICLE_COUNT} speed={PARTICLE_SPEED} />
 
       {/* Top Floating Controls */}
-      <div className="login-floating-controls">
+      <div className="auth-page__controls">
         <LanguageToggle />
         <ZenithThemeToggle size="sm" />
       </div>
 
       {/* Simplified Clean Login Card with Pink Alpha Ribbon */}
-      <div className="login-card-wrapper">
-        <Card variant="acrylic" className="login-card-surface">
+      <div className="auth-page__card-wrapper">
+        <Card variant="acrylic" className="auth-page__card-surface">
           {/* Pink Alpha Ribbon in Corner */}
           <Ribbon text={t("common:alpha", "ALPHA")} variant="pink" position="top-right" />
 
           {/* AptiSpace Brand Logo */}
-          <div className="login-brand-logo-container">
+          <div className="auth-page__brand-logo">
             <img
               src="/aptispace-logo.svg"
               alt={t("auth:signInTitle", "AptiSpace")}
-              className="login-brand-logo-img"
+              className="auth-page__brand-img"
             />
           </div>
 
           {/* Error feedback if any */}
           {error && (
-            <div className="login-error-banner m3-fade-through">
+            <div className="auth-page__error-banner motion-fade-through">
               <AlertCircle size={ICON_SIZE_ALERT} />
               <span>{decodeURIComponent(error)}</span>
             </div>
@@ -111,7 +111,7 @@ export function Welcome({
                     <button
                       type="submit"
                       className={cx(
-                        "spring-tactile",
+                        "motion-tactile",
                         css({
                           px: "2.5",
                           py: "1",
@@ -212,7 +212,7 @@ export function Welcome({
                 <button
                   type="submit"
                   className={cx(
-                    "group spring-tactile",
+                    "group motion-tactile",
                     css({
                       width: "full",
                       py: "2.5",
@@ -247,7 +247,7 @@ export function Welcome({
           ) : (
             /* Unauthenticated state */
             <>
-              <p className="login-subtitle">
+              <p className="auth-page__subtitle">
                 {t("auth:signInSubtitle", "Sign in with your GitHub account to continue.")}
               </p>
 
@@ -255,9 +255,9 @@ export function Welcome({
               <a
                 href="/auth/github"
                 onClick={() => setIsGithubAuthenticating(true)}
-                className="group spring-tactile login-sso-button"
+                className="group motion-tactile auth-page__sso-button"
               >
-                <span className="inline-flex shrink-0 icon-nudge">
+                <span className="inline-flex shrink-0 motion-tactile__icon-nudge">
                   <OctocatIcon size={ICON_SIZE_OCTOCAT} />
                 </span>
                 <span>
@@ -270,26 +270,26 @@ export function Welcome({
               {/* Instant Dev Personas Panel (Only rendered when sent in dev mode) */}
               {hasDevPersonas && (
                 <>
-                  <div className="login-divider">
-                    <div className="login-divider-line" />
-                    <span className="login-divider-text">
+                  <div className="auth-page__divider">
+                    <div className="auth-page__divider-line" />
+                    <span className="auth-page__divider-text">
                       <Sparkles size={ICON_SIZE_SPARKLES} className="text-[var(--solarized-yellow)]" />
                       {t("auth:orDivider", "OR INSTANT PERSONAS")}
                     </span>
-                    <div className="login-divider-line" />
+                    <div className="auth-page__divider-line" />
                   </div>
 
-                  <div className="login-personas-container">
+                  <div className="auth-page__personas">
                     {devPersonas.map((persona) => {
                       const Icon = persona.iconType === "admin" ? Shield : GraduationCap;
                       const avatarClass =
                         persona.iconType === "admin"
-                          ? "login-persona-avatar-admin"
-                          : "login-persona-avatar-student";
+                          ? "auth-page__persona-avatar--admin"
+                          : "auth-page__persona-avatar--student";
                       const badgeClass =
                         persona.iconType === "admin"
-                          ? "login-persona-badge-admin"
-                          : "login-persona-badge-student";
+                          ? "auth-page__persona-badge--admin"
+                          : "auth-page__persona-badge--student";
 
                       return (
                         <form
@@ -300,15 +300,15 @@ export function Welcome({
                           <input type="hidden" name="personaKey" value={persona.key} />
                           <button
                             type="submit"
-                            className="group spring-tactile login-persona-btn w-full cursor-pointer"
+                            className="group motion-tactile auth-page__persona-btn w-full cursor-pointer"
                             aria-label={t(`auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`, `Log in as ${persona.name}`)}
                           >
                             <div className="flex items-center gap-3">
-                              <div className={`${avatarClass} icon-nudge`}>
+                              <div className={`${avatarClass} motion-tactile__icon-nudge`}>
                                 <Icon size={ICON_SIZE_PERSONA} />
                               </div>
                               <div className="text-left">
-                                <div className="text-sm font-bold font-[var(--font-casual)] text-glow">
+                                <div className="text-sm font-bold font-[var(--font-casual)] motion-tactile__text-glow">
                                   {persona.name}
                                 </div>
                                 <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
@@ -316,7 +316,7 @@ export function Welcome({
                                 </div>
                               </div>
                             </div>
-                            <span className={`${badgeClass} badge-nudge`}>
+                            <span className={`${badgeClass} motion-tactile__badge-nudge`}>
                               {persona.role}
                             </span>
                           </button>

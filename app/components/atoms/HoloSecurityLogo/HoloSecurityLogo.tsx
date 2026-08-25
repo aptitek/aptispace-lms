@@ -139,7 +139,7 @@ export const HoloSecurityLogo: React.FC<HoloSecurityLogoProps> = ({
         <div
           data-testid={`${dataTestId}-refraction`}
           aria-hidden="true"
-          className="holo-seal-rainbow absolute inset-0 pointer-events-none opacity-40 mix-blend-color-dodge transition-opacity duration-300"
+          className="holo-seal absolute inset-0 pointer-events-none opacity-40 mix-blend-color-dodge transition-opacity duration-300"
         />
       )}
 
@@ -148,7 +148,7 @@ export const HoloSecurityLogo: React.FC<HoloSecurityLogoProps> = ({
         <div
           data-testid={`${dataTestId}-spotlight`}
           aria-hidden="true"
-          className="holo-ovd-sheen absolute inset-0 pointer-events-none opacity-80 mix-blend-overlay"
+          className="holo-sheen absolute inset-0 pointer-events-none opacity-80 mix-blend-overlay"
         />
       )}
 

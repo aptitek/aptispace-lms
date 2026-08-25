@@ -66,7 +66,7 @@ export const HoloOverlay: React.FC<HoloOverlayProps> = ({
   const refractionElement = showRefraction ? (
     <div
       data-testid={`${dataTestId}-refraction`}
-      className="holo-refraction-rainbow absolute inset-0 pointer-events-none mix-blend-color-dodge opacity-80"
+      className="holo-rainbow absolute inset-0 pointer-events-none mix-blend-color-dodge opacity-80"
     />
   ) : null;
 
@@ -90,7 +90,7 @@ export const HoloOverlay: React.FC<HoloOverlayProps> = ({
       {showSpotlight && (
         <div
           data-testid={`${dataTestId}-spotlight`}
-          className="holo-specular-spotlight absolute inset-0 pointer-events-none mix-blend-overlay opacity-100"
+          className="holo-specular absolute inset-0 pointer-events-none mix-blend-overlay opacity-100"
         />
       )}
 

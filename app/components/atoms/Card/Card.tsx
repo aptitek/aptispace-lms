@@ -12,7 +12,7 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "s
 
 const variantStyles: Record<CardVariant, string> = {
   acrylic: cx(
-    "login-card-acrylic",
+    "auth-card--acrylic",
     css({
       bg: "caelestia.glassBg",
       backdropFilter: "blur(20px)",
@@ -23,7 +23,7 @@ const variantStyles: Record<CardVariant, string> = {
     }),
   ),
   filled: cx(
-    "login-card-filled",
+    "auth-card--filled",
     css({
       bg: "solarized.bgHighlight",
       borderWidth: "1px",
@@ -32,7 +32,7 @@ const variantStyles: Record<CardVariant, string> = {
     }),
   ),
   outlined: cx(
-    "login-card-outlined",
+    "auth-card--outlined",
     css({
       bg: "solarized.bg",
       borderWidth: "1px",
@@ -41,7 +41,7 @@ const variantStyles: Record<CardVariant, string> = {
     }),
   ),
   elevated: cx(
-    "login-card-elevated",
+    "auth-card--elevated",
     css({
       bg: "solarized.bgHighlight",
       boxShadow: "caelestiaShadow",
@@ -78,14 +78,14 @@ export const Card: React.FC<CardProps> = ({
       {...props}
       className={cx(
         cardSlots.root,
-        "m3-container-transform",
+        "motion-container-transform",
         css({
           borderRadius: "xl",
           p: "6",
           position: "relative",
         }),
         variantStyles[variant],
-        interactive && cx("spring-tactile", interactiveStyle),
+        interactive && cx("motion-tactile", interactiveStyle),
         className,
       )}
     >

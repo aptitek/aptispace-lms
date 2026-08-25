@@ -52,13 +52,13 @@ describe("HoloCard Component", () => {
     const root = screen.getByTestId("holo-card");
     const tiltWrapper = screen.getByTestId("holo-card-tilt");
 
-    expect(tiltWrapper.className).toContain("is-resetting");
+    expect(tiltWrapper.className).toContain("holo-tilt__card--resetting");
 
     fireEvent.pointerEnter(root);
-    expect(tiltWrapper.className).toContain("is-tilting");
+    expect(tiltWrapper.className).toContain("holo-tilt__card--tilting");
 
     fireEvent.pointerLeave(root);
-    expect(tiltWrapper.className).toContain("is-resetting");
+    expect(tiltWrapper.className).toContain("holo-tilt__card--resetting");
   });
 
   it("applies custom class names and aria label", () => {

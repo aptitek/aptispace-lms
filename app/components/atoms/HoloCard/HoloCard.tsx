@@ -137,13 +137,13 @@ export const HoloCard: React.FC<HoloCardProps> = ({
     }
   }, []);
 
-  const tiltClass = tilt && isHovered ? "is-tilting" : "is-resetting";
+  const tiltClass = tilt && isHovered ? "holo-tilt__card--tilting" : "holo-tilt__card--resetting";
 
   const refractionElement = showRefraction ? (
     <div
       data-testid={`${dataTestId}-refraction`}
       aria-hidden="true"
-      className={`holo-refraction-rainbow absolute inset-0 pointer-events-none ${roundedClassName} mix-blend-color-dodge transition-opacity duration-300 ${
+      className={`holo-rainbow absolute inset-0 pointer-events-none ${roundedClassName} mix-blend-color-dodge transition-opacity duration-300 ${
         isHovered ? "opacity-90" : "opacity-25"
       }`}
     />
@@ -159,12 +159,12 @@ export const HoloCard: React.FC<HoloCardProps> = ({
       onPointerMove={handlePointerMove}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      className={`holo-tilt-container relative select-none ${roundedClassName} ${className}`.trim()}
+      className={`holo-tilt relative select-none ${roundedClassName} ${className}`.trim()}
     >
       {/* 3D Tilt Wrapper */}
       <div
         data-testid={`${dataTestId}-tilt`}
-        className={`holo-tilt-card relative w-full h-full ${roundedClassName} ${tiltClass}`.trim()}
+        className={`holo-tilt__card relative w-full h-full ${roundedClassName} ${tiltClass}`.trim()}
       >
         {/* Strictly Clipped Container to ensure no sheen overflows rounded corners */}
         <div
@@ -190,7 +190,7 @@ export const HoloCard: React.FC<HoloCardProps> = ({
             <div
               data-testid={`${dataTestId}-spotlight`}
               aria-hidden="true"
-              className={`holo-specular-spotlight absolute inset-0 pointer-events-none ${roundedClassName} mix-blend-overlay transition-opacity duration-200 ${
+              className={`holo-specular absolute inset-0 pointer-events-none ${roundedClassName} mix-blend-overlay transition-opacity duration-200 ${
                 isHovered ? "opacity-100" : "opacity-0"
               }`}
             />

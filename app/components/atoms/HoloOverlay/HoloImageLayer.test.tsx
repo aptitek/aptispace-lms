@@ -26,6 +26,6 @@ describe("HoloImageLayer Component", () => {
     );
 
     const root = screen.getByTestId("holo-image-layer");
-    expect(root.className).toContain("holo-image-parallax");
+    expect(root.className).toContain("holo-parallax");
   });
 });

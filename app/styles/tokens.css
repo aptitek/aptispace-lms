@@ -1,0 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap");
+
+@layer reset, base, tokens, recipes, utilities;
+
+/**
+ * ============================================================================
+ * DESIGN SYSTEM TOKENS — SOLARIZED & MATERIAL DESIGN 3
+ * ============================================================================
+ */
+
+:root {
+  /* --------------------------------------------------------------------------
+   * Solarized Primitives (Ethan Schoonover Specification)
+   * -------------------------------------------------------------------------- */
+  --solarized-base03: #002b36;
+  --solarized-base02: #073642;
+  --solarized-base01: #586e75;
+  --solarized-base00: #657b83;
+  --solarized-base0: #839496;
+  --solarized-base1: #93a1a1;
+  --solarized-base2: #eee8d5;
+  --solarized-base3: #fdf6e3;
+
+  /* Solarized Accent Spectrum */
+  --solarized-yellow: #b58900;
+  --solarized-orange: #cb4b16;
+  --solarized-red: #dc322f;
+  --solarized-magenta: #d33682;
+  --solarized-violet: #6c71c4;
+  --solarized-blue: #268bd2;
+  --solarized-cyan: #2aa198;
+  --solarized-green: #859900;
+
+  /* --------------------------------------------------------------------------
+   * Material Design 3 Semantic Light Tokens (Default)
+   * -------------------------------------------------------------------------- */
+  --md-sys-color-primary: var(--solarized-blue);
+  --md-sys-color-on-primary: var(--solarized-base3);
+  --md-sys-color-primary-container: var(--solarized-base2);
+  --md-sys-color-on-primary-container: var(--solarized-base03);
+
+  --md-sys-color-secondary: var(--solarized-cyan);
+  --md-sys-color-on-secondary: var(--solarized-base3);
+  --md-sys-color-secondary-container: var(--solarized-base2);
+  --md-sys-color-on-secondary-container: var(--solarized-base03);
+
+  --md-sys-color-tertiary: var(--solarized-violet);
+  --md-sys-color-on-tertiary: var(--solarized-base3);
+  --md-sys-color-tertiary-container: var(--solarized-base2);
+  --md-sys-color-on-tertiary-container: var(--solarized-base03);
+
+  --md-sys-color-surface: var(--solarized-base3);
+  --md-sys-color-on-surface: var(--solarized-base03);
+  --md-sys-color-surface-variant: var(--solarized-base2);
+  --md-sys-color-on-surface-variant: var(--solarized-base01);
+
+  --md-sys-color-outline: var(--solarized-base1);
+  --md-sys-color-outline-variant: var(--solarized-base2);
+
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f8f2df;
+  --md-sys-color-surface-container: var(--solarized-base2);
+  --md-sys-color-surface-container-high: #e3dcbf;
+  --md-sys-color-surface-container-highest: #d8cfad;
+
+  --md-sys-color-error: var(--solarized-red);
+  --md-sys-color-on-error: var(--solarized-base3);
+
+  /* --------------------------------------------------------------------------
+   * Caelestia Hyprland Acrylic Glass Tokens (Light Mode)
+   * -------------------------------------------------------------------------- */
+  --caelestia-glass-bg: rgba(253, 246, 227, 0.75);
+  --caelestia-glass-hover: rgba(238, 232, 213, 0.9);
+  --caelestia-glass-border: rgba(88, 110, 117, 0.2);
+  --caelestia-modal-backdrop: rgba(7, 54, 66, 0.75);
+  --caelestia-blur: blur(20px) saturate(180%);
+  --caelestia-glow: 0 0 24px rgba(38, 139, 210, 0.25);
+  --caelestia-shadow: 0 16px 36px -8px rgba(88, 110, 117, 0.25);
+
+  --activity-atom-bg: rgba(42, 161, 152, 0.08);
+  --activity-lab-bg: rgba(38, 139, 210, 0.08);
+
+  /* --------------------------------------------------------------------------
+   * Material 3 Corner Shapes
+   * -------------------------------------------------------------------------- */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+
+  /* --------------------------------------------------------------------------
+   * Motion & Timing Constants
+   * -------------------------------------------------------------------------- */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-duration-short: 150ms;
+  --md-duration-medium: 300ms;
+  --md-duration-long: 500ms;
+  --md-duration-spring: 450ms;
+  --md-motion-spring-default: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --md-motion-spring-fast: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-medium2: 300ms;
+
+  /* --------------------------------------------------------------------------
+   * Typography Font Stacks
+   * -------------------------------------------------------------------------- */
+  --font-casual: "Recursive", sans-serif;
+  --font-sans: "Recursive", "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "Recursive", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+/* ----------------------------------------------------------------------------
+ * Light Theme Overrides
+ * ---------------------------------------------------------------------------- */
+.light,
+[data-theme="light"] {
+  --md-sys-color-primary: var(--solarized-blue);
+  --md-sys-color-on-primary: var(--solarized-base3);
+  --md-sys-color-primary-container: var(--solarized-base2);
+  --md-sys-color-on-primary-container: var(--solarized-base03);
+
+  --md-sys-color-secondary: var(--solarized-cyan);
+  --md-sys-color-on-secondary: var(--solarized-base3);
+  --md-sys-color-secondary-container: var(--solarized-base2);
+  --md-sys-color-on-secondary-container: var(--solarized-base03);
+
+  --md-sys-color-tertiary: var(--solarized-violet);
+  --md-sys-color-on-tertiary: var(--solarized-base3);
+  --md-sys-color-tertiary-container: var(--solarized-base2);
+  --md-sys-color-on-tertiary-container: var(--solarized-base03);
+
+  --md-sys-color-surface: var(--solarized-base3);
+  --md-sys-color-on-surface: var(--solarized-base03);
+  --md-sys-color-surface-variant: var(--solarized-base2);
+  --md-sys-color-on-surface-variant: var(--solarized-base01);
+
+  --md-sys-color-outline: var(--solarized-base1);
+  --md-sys-color-outline-variant: var(--solarized-base2);
+
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f8f2df;
+  --md-sys-color-surface-container: var(--solarized-base2);
+  --md-sys-color-surface-container-high: #e3dcbf;
+  --md-sys-color-surface-container-highest: #d8cfad;
+
+  --md-sys-color-error: var(--solarized-red);
+  --md-sys-color-on-error: var(--solarized-base3);
+
+  color-scheme: light;
+}
+
+/* ----------------------------------------------------------------------------
+ * Dark Theme Variables (System Preference + Explicit Overrides)
+ * ---------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: var(--solarized-blue);
+    --md-sys-color-on-primary: var(--solarized-base03);
+    --md-sys-color-primary-container: var(--solarized-base02);
+    --md-sys-color-on-primary-container: var(--solarized-base2);
+
+    --md-sys-color-secondary: var(--solarized-cyan);
+    --md-sys-color-on-secondary: var(--solarized-base03);
+    --md-sys-color-secondary-container: var(--solarized-base02);
+    --md-sys-color-on-secondary-container: var(--solarized-base2);
+
+    --md-sys-color-tertiary: var(--solarized-magenta);
+    --md-sys-color-on-tertiary: var(--solarized-base03);
+    --md-sys-color-tertiary-container: var(--solarized-base02);
+    --md-sys-color-on-tertiary-container: var(--solarized-base2);
+
+    --md-sys-color-surface: var(--solarized-base03);
+    --md-sys-color-on-surface: var(--solarized-base3);
+    --md-sys-color-surface-variant: var(--solarized-base02);
+    --md-sys-color-on-surface-variant: var(--solarized-base1);
+
+    --md-sys-color-outline: var(--solarized-base01);
+    --md-sys-color-outline-variant: var(--solarized-base02);
+
+    --md-sys-color-surface-container-lowest: #001f27;
+    --md-sys-color-surface-container-low: #042b34;
+    --md-sys-color-surface-container: var(--solarized-base02);
+    --md-sys-color-surface-container-high: #0d4351;
+    --md-sys-color-surface-container-highest: #144f5f;
+
+    --md-sys-color-error: var(--solarized-red);
+    --md-sys-color-on-error: var(--solarized-base03);
+
+    --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
+    --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
+    --caelestia-glass-border: rgba(147, 161, 161, 0.18);
+    --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
+    --caelestia-blur: blur(20px) saturate(180%);
+    --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
+    --caelestia-shadow: 0 16px 36px -8px rgba(0, 20, 26, 0.7);
+
+    --activity-atom-bg: rgba(42, 161, 152, 0.12);
+    --activity-lab-bg: rgba(38, 139, 210, 0.12);
+
+    color-scheme: dark;
+  }
+}
+
+.dark,
+[data-theme="dark"] {
+  --md-sys-color-primary: var(--solarized-blue);
+  --md-sys-color-on-primary: var(--solarized-base03);
+  --md-sys-color-primary-container: var(--solarized-base02);
+  --md-sys-color-on-primary-container: var(--solarized-base2);
+
+  --md-sys-color-secondary: var(--solarized-cyan);
+  --md-sys-color-on-secondary: var(--solarized-base03);
+  --md-sys-color-secondary-container: var(--solarized-base02);
+  --md-sys-color-on-secondary-container: var(--solarized-base2);
+
+  --md-sys-color-tertiary: var(--solarized-magenta);
+  --md-sys-color-on-tertiary: var(--solarized-base03);
+  --md-sys-color-tertiary-container: var(--solarized-base02);
+  --md-sys-color-on-tertiary-container: var(--solarized-base2);
+
+  --md-sys-color-surface: var(--solarized-base03);
+  --md-sys-color-on-surface: var(--solarized-base3);
+  --md-sys-color-surface-variant: var(--solarized-base02);
+  --md-sys-color-on-surface-variant: var(--solarized-base1);
+
+  --md-sys-color-outline: var(--solarized-base01);
+  --md-sys-color-outline-variant: var(--solarized-base02);
+
+  --md-sys-color-surface-container-lowest: #001f27;
+  --md-sys-color-surface-container-low: #042b34;
+  --md-sys-color-surface-container: var(--solarized-base02);
+  --md-sys-color-surface-container-high: #0d4351;
+  --md-sys-color-surface-container-highest: #144f5f;
+
+  --md-sys-color-error: var(--solarized-red);
+  --md-sys-color-on-error: var(--solarized-base03);
+
+  --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
+  --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
+  --caelestia-glass-border: rgba(147, 161, 161, 0.18);
+  --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
+  --caelestia-blur: blur(20px) saturate(180%);
+  --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
+  --caelestia-shadow: 0 16px 36px -8px rgba(0, 20, 26, 0.7);
+
+  --activity-atom-bg: rgba(42, 161, 152, 0.12);
+  --activity-lab-bg: rgba(38, 139, 210, 0.12);
+
+  color-scheme: dark;
+}

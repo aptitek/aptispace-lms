@@ -46,7 +46,7 @@ const sizeConfig: Record<
   }
 > = {
   sm: {
-    trackClass: "zenith-toggle--sm",
+    trackClass: "zenith-toggle__track--sm",
     iconSize: ICON_SIZE_SM,
     svgWidth: SVG_W_SM,
     svgHeight: SVG_H_SM,
@@ -62,7 +62,7 @@ const sizeConfig: Record<
     sunRayCY2: 16,
   },
   md: {
-    trackClass: "zenith-toggle--md",
+    trackClass: "zenith-toggle__track--md",
     iconSize: ICON_SIZE_MD,
     svgWidth: SVG_W_MD,
     svgHeight: SVG_H_MD,
@@ -78,7 +78,7 @@ const sizeConfig: Record<
     sunRayCY2: 20,
   },
   lg: {
-    trackClass: "zenith-toggle--lg",
+    trackClass: "zenith-toggle__track--lg",
     iconSize: ICON_SIZE_LG,
     svgWidth: SVG_W_LG,
     svgHeight: SVG_H_LG,
@@ -133,8 +133,8 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
 
     const label = isDarkMode ? t("theme.switchToLight") : t("theme.switchToDark");
 
-    const sunClass = isDarkMode ? "zenith-sun--submerged" : "zenith-sun--at-zenith";
-    const moonClass = isDarkMode ? "zenith-moon--at-zenith" : "zenith-moon--submerged";
+    const sunClass = isDarkMode ? "zenith-toggle__sun--submerged" : "zenith-toggle__sun--at-zenith";
+    const moonClass = isDarkMode ? "zenith-toggle__moon--at-zenith" : "zenith-toggle__moon--submerged";
 
     const halfW = config.svgWidth / 2;
     const arcEndY = config.svgHeight - ARC_INSET;
@@ -151,12 +151,12 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
         title={label}
         disabled={disabled}
         onClick={handleClick}
-        className={cx("group zenith-toggle-track spring-tactile", config.trackClass, className)}
+        className={cx("group zenith-toggle__track motion-tactile", config.trackClass, className)}
         {...buttonProps}
       >
         {/* SVG Orbital Track Guide Arc & Celestial Atmosphere */}
         <svg
-          className="zenith-svg-overlay"
+          className="zenith-toggle__overlay"
           viewBox={`0 0 ${config.svgWidth} ${config.svgHeight}`}
           fill="none"
           aria-hidden="true"
@@ -171,8 +171,8 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
 
           {/* Night-time Star Dust in Dark Mode & Hover Glimpse in Light Mode */}
           <g
-            className={`zenith-stardust ${
-              isDarkMode ? "zenith-stardust--active" : "zenith-stardust--glimpse"
+            className={`zenith-toggle__stardust ${
+              isDarkMode ? "zenith-toggle__stardust--active" : "zenith-toggle__stardust--glimpse"
             }`}
           >
             <circle cx={config.starCX1} cy={config.starCY1} r="0.9" fill="var(--solarized-cyan)" />
@@ -182,8 +182,8 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
 
           {/* Daytime Solar Rays in Light Mode & Hover Glimpse in Dark Mode */}
           <g
-            className={`zenith-solarrays ${
-              !isDarkMode ? "zenith-solarrays--active" : "zenith-solarrays--glimpse"
+            className={`zenith-toggle__solarrays ${
+              !isDarkMode ? "zenith-toggle__solarrays--active" : "zenith-toggle__solarrays--glimpse"
             }`}
           >
             <circle cx={config.sunRayCX1} cy={config.sunRayCY1} r="1" fill="var(--solarized-yellow)" />
@@ -193,7 +193,7 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
 
         {/* Celestial Sun in Solarized Orange */}
         <div
-          className={cx("zenith-sun", sunClass)}
+          className={cx("zenith-toggle__sun", sunClass)}
           aria-hidden="true"
         >
           <Sun size={config.iconSize} />
@@ -201,7 +201,7 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
 
         {/* Celestial Moon in Solarized Blue */}
         <div
-          className={cx("zenith-moon", moonClass)}
+          className={cx("zenith-toggle__moon", moonClass)}
           aria-hidden="true"
         >
           <Moon size={config.iconSize} />

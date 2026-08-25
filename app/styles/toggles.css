@@ -1,0 +1,569 @@
+/**
+ * ============================================================================
+ * PILL-SHAPED COMPONENT TOGGLES (BEM STANDARDIZED)
+ * ============================================================================
+ */
+
+/* ----------------------------------------------------------------------------
+ * Zenith Celestial Theme Switcher (Orbital Arc Mechanism)
+ * ---------------------------------------------------------------------------- */
+
+.zenith-toggle__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+  flex-shrink: 0;
+  outline: none;
+  box-sizing: border-box;
+  transition: all var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.zenith-toggle__track--sm {
+  width: 56px;
+  height: 28px;
+}
+
+.zenith-toggle__track--md {
+  width: 72px;
+  height: 36px;
+}
+
+.zenith-toggle__track--lg {
+  width: 88px;
+  height: 44px;
+}
+
+.zenith-toggle__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.zenith-toggle__track,
+.light .zenith-toggle__track,
+[data-theme="light"] .zenith-toggle__track {
+  background-color: var(--solarized-base2);
+  border: 1.5px solid var(--solarized-base1);
+  box-shadow: inset 0 2px 4px rgba(101, 123, 131, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .zenith-toggle__track,
+[data-theme="dark"] .zenith-toggle__track {
+  background-color: var(--solarized-base02);
+  border: 1.5px solid var(--solarized-base01);
+  box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.zenith-toggle__track:hover {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), inset 0 2px 4px rgba(0, 43, 54, 0.3);
+}
+
+/* Sky Atmosphere (Stardust & Solar Rays) */
+.zenith-toggle__stardust,
+.zenith-toggle__solarrays {
+  transition: opacity var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.zenith-toggle__stardust--active {
+  opacity: 0.9;
+}
+
+.zenith-toggle__stardust--glimpse {
+  opacity: 0;
+}
+
+.zenith-toggle__solarrays--active {
+  opacity: 0.75;
+}
+
+.zenith-toggle__solarrays--glimpse {
+  opacity: 0;
+}
+
+.zenith-toggle__track:hover .zenith-toggle__stardust--glimpse {
+  opacity: 0.5;
+}
+
+.zenith-toggle__track:hover .zenith-toggle__solarrays--glimpse {
+  opacity: 0.45;
+}
+
+/* Celestial Bodies (Sun & Moon) */
+.zenith-toggle__sun {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--solarized-orange);
+  filter: drop-shadow(0 0 6px rgba(203, 75, 22, 0.5));
+  transition:
+    transform var(--md-duration-medium) var(--md-motion-spring-default),
+    opacity var(--md-duration-medium) var(--md-sys-motion-easing-emphasized),
+    top var(--md-duration-medium) var(--md-motion-spring-default),
+    left var(--md-duration-medium) var(--md-motion-spring-default);
+  will-change: transform, opacity;
+}
+
+.zenith-toggle__moon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--solarized-blue);
+  filter: drop-shadow(0 0 6px rgba(38, 139, 210, 0.5));
+  transition:
+    transform var(--md-duration-medium) var(--md-motion-spring-default),
+    opacity var(--md-duration-medium) var(--md-sys-motion-easing-emphasized),
+    top var(--md-duration-medium) var(--md-motion-spring-default),
+    left var(--md-duration-medium) var(--md-motion-spring-default);
+  will-change: transform, opacity;
+}
+
+/* Sm size zenith positions (w: 56px, h: 28px, icon: 14px) */
+.zenith-toggle__track--sm .zenith-toggle__sun--at-zenith {
+  top: 3px;
+  left: 21px;
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.zenith-toggle__track--sm .zenith-toggle__sun--submerged {
+  top: 14px;
+  left: 5px;
+  transform: scale(0.4) rotate(-60deg);
+  opacity: 0;
+}
+
+.zenith-toggle__track--sm .zenith-toggle__moon--at-zenith {
+  top: 3px;
+  left: 21px;
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.zenith-toggle__track--sm .zenith-toggle__moon--submerged {
+  top: 14px;
+  left: 37px;
+  transform: scale(0.4) rotate(60deg);
+  opacity: 0;
+}
+
+/* Sm Hover Glimpse */
+.zenith-toggle__track--sm:hover .zenith-toggle__sun--at-zenith {
+  transform: translateX(-4px) translateY(2px) scale(0.95) rotate(-15deg);
+}
+
+.zenith-toggle__track--sm:hover .zenith-toggle__moon--submerged {
+  transform: translateX(-4px) translateY(-5px) scale(0.75) rotate(20deg);
+  opacity: 0.55;
+}
+
+.zenith-toggle__track--sm:hover .zenith-toggle__moon--at-zenith {
+  transform: translateX(4px) translateY(2px) scale(0.95) rotate(15deg);
+}
+
+.zenith-toggle__track--sm:hover .zenith-toggle__sun--submerged {
+  transform: translateX(4px) translateY(-5px) scale(0.75) rotate(-20deg);
+  opacity: 0.6;
+}
+
+/* Md size zenith positions (w: 72px, h: 36px, icon: 18px) */
+.zenith-toggle__track--md .zenith-toggle__sun--at-zenith {
+  top: 4px;
+  left: 27px;
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.zenith-toggle__track--md .zenith-toggle__sun--submerged {
+  top: 18px;
+  left: 7px;
+  transform: scale(0.4) rotate(-60deg);
+  opacity: 0;
+}
+
+.zenith-toggle__track--md .zenith-toggle__moon--at-zenith {
+  top: 4px;
+  left: 27px;
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.zenith-toggle__track--md .zenith-toggle__moon--submerged {
+  top: 18px;
+  left: 47px;
+  transform: scale(0.4) rotate(60deg);
+  opacity: 0;
+}
+
+/* Md Hover Glimpse */
+.zenith-toggle__track--md:hover .zenith-toggle__sun--at-zenith {
+  transform: translateX(-5px) translateY(3px) scale(0.95) rotate(-15deg);
+}
+
+.zenith-toggle__track--md:hover .zenith-toggle__moon--submerged {
+  transform: translateX(-5px) translateY(-7px) scale(0.75) rotate(20deg);
+  opacity: 0.55;
+}
+
+.zenith-toggle__track--md:hover .zenith-toggle__moon--at-zenith {
+  transform: translateX(5px) translateY(3px) scale(0.95) rotate(15deg);
+}
+
+.zenith-toggle__track--md:hover .zenith-toggle__sun--submerged {
+  transform: translateX(5px) translateY(-7px) scale(0.75) rotate(-20deg);
+  opacity: 0.6;
+}
+
+/* Lg size zenith positions (w: 88px, h: 44px, icon: 22px) */
+.zenith-toggle__track--lg .zenith-toggle__sun--at-zenith {
+  top: 5px;
+  left: 33px;
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.zenith-toggle__track--lg .zenith-toggle__sun--submerged {
+  top: 22px;
+  left: 9px;
+  transform: scale(0.4) rotate(-60deg);
+  opacity: 0;
+}
+
+.zenith-toggle__track--lg .zenith-toggle__moon--at-zenith {
+  top: 5px;
+  left: 33px;
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+.zenith-toggle__track--lg .zenith-toggle__moon--submerged {
+  top: 22px;
+  left: 57px;
+  transform: scale(0.4) rotate(60deg);
+  opacity: 0;
+}
+
+/* Lg Hover Glimpse */
+.zenith-toggle__track--lg:hover .zenith-toggle__sun--at-zenith {
+  transform: translateX(-6px) translateY(4px) scale(0.95) rotate(-15deg);
+}
+
+.zenith-toggle__track--lg:hover .zenith-toggle__moon--submerged {
+  transform: translateX(-6px) translateY(-9px) scale(0.75) rotate(20deg);
+  opacity: 0.55;
+}
+
+.zenith-toggle__track--lg:hover .zenith-toggle__moon--at-zenith {
+  transform: translateX(6px) translateY(4px) scale(0.95) rotate(15deg);
+}
+
+.zenith-toggle__track--lg:hover .zenith-toggle__sun--submerged {
+  transform: translateX(6px) translateY(-9px) scale(0.75) rotate(-20deg);
+  opacity: 0.6;
+}
+
+/* ----------------------------------------------------------------------------
+ * Meridian Polyglot Language Switcher (Equatorial Transit)
+ * ---------------------------------------------------------------------------- */
+
+.meridian-toggle__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+  flex-shrink: 0;
+  outline: none;
+  box-sizing: border-box;
+  transition: all var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.meridian-toggle__zone--left,
+.meridian-toggle__zone--right {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.meridian-toggle__zone--left svg,
+.meridian-toggle__zone--right svg {
+  width: 100%;
+  height: 100%;
+}
+
+.meridian-toggle__track,
+.light .meridian-toggle__track,
+[data-theme="light"] .meridian-toggle__track {
+  background-color: var(--solarized-base2);
+  border: 1.5px solid var(--solarized-base1);
+  box-shadow: inset 0 2px 4px rgba(101, 123, 131, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .meridian-toggle__track,
+[data-theme="dark"] .meridian-toggle__track {
+  background-color: var(--solarized-base02);
+  border: 1.5px solid var(--solarized-base01);
+  box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.meridian-toggle__track:hover {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), inset 0 2px 4px rgba(0, 43, 54, 0.3);
+}
+
+.meridian-toggle__puck {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 20, 26, 0.4), 0 0 8px rgba(42, 161, 152, 0.35);
+  transition:
+    left var(--md-duration-medium) var(--md-motion-spring-default),
+    transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  will-change: left, transform;
+}
+
+/* Horizontal hover animations toward the middle of the pill */
+.meridian-toggle__track:hover .meridian-toggle__puck--left {
+  transform: translateY(-50%) translateX(3px) scale(1.05);
+}
+
+.meridian-toggle__track:hover .meridian-toggle__puck--right {
+  transform: translateY(-50%) translateX(-3px) scale(1.05);
+}
+
+.meridian-toggle__track:hover .meridian-toggle__zone--right {
+  transform: translateX(-2px);
+  transition: transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.meridian-toggle__track:hover .meridian-toggle__zone--left {
+  transform: translateX(2px);
+  transition: transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+@keyframes meridian-flag-flip {
+  0% {
+    transform: perspective(300px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(300px) rotateY(180deg) scale(0.92);
+  }
+  100% {
+    transform: perspective(300px) rotateY(360deg);
+  }
+}
+
+.meridian-toggle__flag-spin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: meridian-flag-flip var(--md-duration-medium) var(--md-motion-spring-default) forwards;
+  transform-origin: center center;
+}
+
+@keyframes meridian-map-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.meridian-toggle__map-enter {
+  animation: meridian-map-slide var(--md-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+.meridian-toggle__map-silhouette {
+  fill: var(--solarized-cyan);
+  opacity: 0.25;
+  transition: opacity var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.dark .meridian-toggle__map-silhouette,
+[data-theme="dark"] .meridian-toggle__map-silhouette {
+  opacity: 0.4;
+}
+
+.meridian-toggle__map-stroke {
+  stroke: var(--solarized-cyan);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+  transition: opacity var(--md-duration-short) var(--md-sys-motion-easing-standard), stroke var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.dark .meridian-toggle__map-stroke,
+[data-theme="dark"] .meridian-toggle__map-stroke {
+  stroke: var(--solarized-blue);
+  opacity: 0.95;
+}
+
+.meridian-toggle__track:hover .meridian-toggle__map-stroke {
+  opacity: 1;
+  stroke: var(--solarized-cyan);
+}
+
+.meridian-toggle__track:hover .meridian-toggle__map-silhouette {
+  opacity: 0.45;
+}
+
+.meridian-toggle__code-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  color: var(--solarized-base01);
+  transition:
+    color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    opacity var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  z-index: 1;
+}
+
+.dark .meridian-toggle__code-center,
+[data-theme="dark"] .meridian-toggle__code-center {
+  color: var(--solarized-base1);
+}
+
+.meridian-toggle__track:hover .meridian-toggle__code-center {
+  color: var(--solarized-cyan);
+}
+
+/* Sm size meridian positions */
+.meridian-toggle__track--sm {
+  width: 4.5rem; /* 72px */
+  height: 1.75rem; /* 28px */
+}
+
+.meridian-toggle__track--sm .meridian-toggle__puck {
+  width: 20px;
+  height: 20px;
+}
+
+.meridian-toggle__track--sm .meridian-toggle__puck--left {
+  left: 3px;
+}
+
+.meridian-toggle__track--sm .meridian-toggle__puck--right {
+  left: 47px;
+}
+
+.meridian-toggle__track--sm .meridian-toggle__zone--left {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+}
+
+.meridian-toggle__track--sm .meridian-toggle__zone--right {
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Md size meridian positions */
+.meridian-toggle__track--md {
+  width: 5.5rem; /* 88px */
+  height: 2.25rem; /* 36px */
+}
+
+.meridian-toggle__track--md .meridian-toggle__puck {
+  width: 26px;
+  height: 26px;
+}
+
+.meridian-toggle__track--md .meridian-toggle__puck--left {
+  left: 4px;
+}
+
+.meridian-toggle__track--md .meridian-toggle__puck--right {
+  left: 56px;
+}
+
+.meridian-toggle__track--md .meridian-toggle__zone--left {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 30px;
+  height: 28px;
+}
+
+.meridian-toggle__track--md .meridian-toggle__zone--right {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 30px;
+  height: 28px;
+}
+
+/* Lg size meridian positions */
+.meridian-toggle__track--lg {
+  width: 6.5rem; /* 104px */
+  height: 2.75rem; /* 44px */
+}
+
+.meridian-toggle__track--lg .meridian-toggle__puck {
+  width: 32px;
+  height: 32px;
+}
+
+.meridian-toggle__track--lg .meridian-toggle__puck--left {
+  left: 5px;
+}
+
+.meridian-toggle__track--lg .meridian-toggle__puck--right {
+  left: 65px;
+}
+
+.meridian-toggle__track--lg .meridian-toggle__zone--left {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 36px;
+  height: 34px;
+}
+
+.meridian-toggle__track--lg .meridian-toggle__zone--right {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 36px;
+  height: 34px;
+}

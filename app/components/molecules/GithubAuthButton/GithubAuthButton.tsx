@@ -102,7 +102,7 @@ export const GithubAuthButton = React.forwardRef<
         data-testid={testId}
         className={cx(
           parkButton,
-          "group spring-tactile",
+          "group motion-tactile",
           css({
             fontFamily: "var(--font-sans)",
             fontWeight: "semibold",

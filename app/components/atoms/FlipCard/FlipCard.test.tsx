@@ -63,7 +63,7 @@ describe("FlipCard Component (React 19 Native)", () => {
     );
 
     const flipper = screen.getByTestId("flip-card-flipper");
-    expect(flipper.className).toContain("is-unflipped-h");
+    expect(flipper.className).toContain("flip-card__flipper--unflipped-h");
 
     rerender(
       <FlipCard
@@ -74,7 +74,7 @@ describe("FlipCard Component (React 19 Native)", () => {
       />
     );
 
-    expect(flipper.className).toContain("is-flipped-h");
+    expect(flipper.className).toContain("flip-card__flipper--flipped-h");
   });
 
   it("applies vertical rotation transform classes when direction is vertical", () => {
@@ -88,7 +88,7 @@ describe("FlipCard Component (React 19 Native)", () => {
     );
 
     const flipper = screen.getByTestId("flip-card-flipper");
-    expect(flipper.className).toContain("is-unflipped-v");
+    expect(flipper.className).toContain("flip-card__flipper--unflipped-v");
 
     rerender(
       <FlipCard
@@ -99,7 +99,7 @@ describe("FlipCard Component (React 19 Native)", () => {
       />
     );
 
-    expect(flipper.className).toContain("is-flipped-v");
+    expect(flipper.className).toContain("flip-card__flipper--flipped-v");
   });
 
   it("handles interactive click trigger and fires onFlip callback", async () => {
@@ -166,7 +166,7 @@ describe("FlipCard Component (React 19 Native)", () => {
 
     const root = screen.getByTestId("flip-card");
     expect(root.className).toContain("custom-flip-container");
-    expect(root.className).toContain("flip-card-root");
+    expect(root.className).toContain("flip-card");
 
     const flipper = screen.getByTestId("flip-card-flipper");
     expect(flipper.className).toContain("custom-flipper");

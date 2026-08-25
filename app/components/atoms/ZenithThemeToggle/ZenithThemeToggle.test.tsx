@@ -70,12 +70,12 @@ describe("ZenithThemeToggle", () => {
 
   it("renders different sizes (sm, md, lg)", () => {
     const { rerender } = render(<ZenithThemeToggle size="sm" />);
-    expect(screen.getByRole("switch")).toHaveClass("zenith-toggle--sm");
+    expect(screen.getByRole("switch")).toHaveClass("zenith-toggle__track--sm");
 
     rerender(<ZenithThemeToggle size="md" />);
-    expect(screen.getByRole("switch")).toHaveClass("zenith-toggle--md");
+    expect(screen.getByRole("switch")).toHaveClass("zenith-toggle__track--md");
 
     rerender(<ZenithThemeToggle size="lg" />);
-    expect(screen.getByRole("switch")).toHaveClass("zenith-toggle--lg");
+    expect(screen.getByRole("switch")).toHaveClass("zenith-toggle__track--lg");
   });
 });

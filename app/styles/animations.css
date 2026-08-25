@@ -1,0 +1,209 @@
+/**
+ * ============================================================================
+ * MOTION & TACTILE ANIMATION SYSTEMS (BEM STANDARDIZED)
+ * ============================================================================
+ */
+
+/* ----------------------------------------------------------------------------
+ * Material 3 Container Transform & Fade Transitions
+ * ---------------------------------------------------------------------------- */
+@keyframes motion-container-transform-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(24px);
+    border-radius: var(--md-shape-xl);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-radius: var(--md-shape-xl);
+  }
+}
+
+.motion-container-transform {
+  animation: motion-container-transform-enter var(--md-duration-spring) var(--md-motion-spring-default) forwards;
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+}
+
+@keyframes motion-fade-through-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.motion-fade-through {
+  animation: motion-fade-through-enter var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+}
+
+/* ----------------------------------------------------------------------------
+ * Spring Tactile Interactive System (Unified Hover, Glow & Micro-motion)
+ * ---------------------------------------------------------------------------- */
+.motion-tactile {
+  transition:
+    transform var(--md-duration-short) var(--md-motion-spring-fast),
+    box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
+    border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    background-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  will-change: transform;
+}
+
+.motion-tactile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dark .motion-tactile:hover,
+[data-theme="dark"] .motion-tactile:hover {
+  box-shadow: 0 0 16px rgba(42, 161, 152, 0.35), 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.motion-tactile:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Micro-movement helpers for compound clickable elements */
+.motion-tactile .motion-tactile__icon-nudge,
+.group:hover .motion-tactile__icon-nudge {
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.motion-tactile:hover .motion-tactile__icon-nudge,
+.group:hover .motion-tactile__icon-nudge {
+  transform: translateX(2px) scale(1.08);
+}
+
+.motion-tactile .motion-tactile__badge-nudge,
+.group:hover .motion-tactile__badge-nudge {
+  transition:
+    transform var(--md-duration-short) var(--md-motion-spring-fast),
+    box-shadow var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.motion-tactile:hover .motion-tactile__badge-nudge,
+.group:hover .motion-tactile__badge-nudge {
+  transform: translateX(-2px) scale(1.04);
+  box-shadow: 0 0 8px rgba(42, 161, 152, 0.3);
+}
+
+.motion-tactile .motion-tactile__text-glow,
+.group:hover .motion-tactile__text-glow {
+  transition:
+    color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    text-shadow var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.motion-tactile:hover .motion-tactile__text-glow,
+.group:hover .motion-tactile__text-glow {
+  color: var(--solarized-cyan);
+}
+
+/* ----------------------------------------------------------------------------
+ * Glare Swipe Animation
+ * ---------------------------------------------------------------------------- */
+@keyframes glareSwipe {
+  0% {
+    transform: translateX(130%) skewX(-25deg);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-130%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 3D Flip Card System (BEM Structure)
+ * ---------------------------------------------------------------------------- */
+.flip-card {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+.flip-card__flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__flipper {
+    transition: none !important;
+  }
+}
+
+.flip-card__flipper--flipped-h {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.flip-card__flipper--unflipped-h {
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+}
+
+.flip-card__flipper--flipped-v {
+  transform: rotateX(180deg);
+  -webkit-transform: rotateX(180deg);
+}
+
+.flip-card__flipper--unflipped-v {
+  transform: rotateX(0deg);
+  -webkit-transform: rotateX(0deg);
+}
+
+.flip-card__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.flip-card__face--front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+}
+
+.flip-card__face--back-h {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.flip-card__face--back-v {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+  -webkit-transform: rotateX(180deg);
+}

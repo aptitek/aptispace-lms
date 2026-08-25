@@ -92,7 +92,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className={hstack({ gap: "4" })}>
         <Link
           to="/"
-          className={cx("group spring-tactile", linkBrandStyle)}
+          className={cx("group motion-tactile", linkBrandStyle)}
           aria-label={t("common:appName", "Aptispace LMS")}
         >
           <img
@@ -166,7 +166,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <form method="post" action="/auth/logout">
               <button
                 type="submit"
-                className={cx("group spring-tactile", logoutBtnStyle)}
+                className={cx("group motion-tactile", logoutBtnStyle)}
                 title={t("auth:signOut", "Sign Out")}
                 aria-label={t("auth:signOut", "Sign Out")}
                 data-testid="topbar-logout-btn"

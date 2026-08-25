@@ -75,7 +75,7 @@ export const HoloImageLayer: React.FC<HoloImageLayerProps> = ({
       ref={setParallaxRef}
       data-testid={dataTestId}
       className={`absolute inset-0 rounded-[inherit] overflow-hidden pointer-events-none ${
-        parallax ? "holo-image-parallax" : ""
+        parallax ? "holo-parallax" : ""
       } ${className}`.trim()}
     >
       <img

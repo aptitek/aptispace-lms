@@ -13,25 +13,25 @@ export interface RibbonProps {
 }
 
 const variantClassMap: Record<RibbonVariant, string> = {
-  pink: "login-ribbon--pink",
-  cyan: "login-ribbon--cyan",
-  blue: "login-ribbon--blue",
-  yellow: "login-ribbon--yellow",
-  violet: "login-ribbon--violet",
+  pink: "auth-ribbon--pink",
+  cyan: "auth-ribbon--cyan",
+  blue: "auth-ribbon--blue",
+  yellow: "auth-ribbon--yellow",
+  violet: "auth-ribbon--violet",
 };
 
 const wrapperClassMap: Record<string, string> = {
-  "top-right-md": "login-ribbon-wrapper-tr-md",
-  "top-left-md": "login-ribbon-wrapper-tl-md",
-  "top-right-sm": "login-ribbon-wrapper-tr-sm",
-  "top-left-sm": "login-ribbon-wrapper-tl-sm",
+  "top-right-md": "auth-ribbon__wrapper--tr-md",
+  "top-left-md": "auth-ribbon__wrapper--tl-md",
+  "top-right-sm": "auth-ribbon__wrapper--tr-sm",
+  "top-left-sm": "auth-ribbon__wrapper--tl-sm",
 };
 
 const bannerClassMap: Record<string, string> = {
-  "top-right-md": "login-ribbon-banner-tr-md",
-  "top-left-md": "login-ribbon-banner-tl-md",
-  "top-right-sm": "login-ribbon-banner-tr-sm",
-  "top-left-sm": "login-ribbon-banner-tl-sm",
+  "top-right-md": "auth-ribbon__banner--tr-md",
+  "top-left-md": "auth-ribbon__banner--tl-md",
+  "top-right-sm": "auth-ribbon__banner--tr-sm",
+  "top-left-sm": "auth-ribbon__banner--tl-sm",
 };
 
 export const Ribbon: React.FC<RibbonProps> = ({
@@ -42,9 +42,9 @@ export const Ribbon: React.FC<RibbonProps> = ({
   size = "md",
 }) => {
   const key = `${position}-${size}`;
-  const wrapperClass = wrapperClassMap[key] || "login-ribbon-wrapper-tr-md";
-  const bannerClass = bannerClassMap[key] || "login-ribbon-banner-tr-md";
-  const variantClass = variantClassMap[variant] || "login-ribbon--pink";
+  const wrapperClass = wrapperClassMap[key] || "auth-ribbon__wrapper--tr-md";
+  const bannerClass = bannerClassMap[key] || "auth-ribbon__banner--tr-md";
+  const variantClass = variantClassMap[variant] || "auth-ribbon--pink";
 
   return (
     <div
