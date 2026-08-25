@@ -169,20 +169,26 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
             strokeDasharray="2 3"
           />
 
-          {/* Night-time Star Dust in Dark Mode */}
-          {isDarkMode ? (
-            <g className="transition-opacity duration-500 ease-out opacity-90">
-              <circle cx={config.starCX1} cy={config.starCY1} r="0.9" fill="#2aa198" />
-              <circle cx={config.starCX2} cy={config.starCY2} r="0.7" fill="#93a1a1" />
-              <circle cx={config.starCX3} cy={config.starCY3} r="0.8" fill="#268bd2" />
-            </g>
-          ) : (
-            /* Daytime Solar Rays in Light Mode */
-            <g className="transition-opacity duration-500 ease-out opacity-75">
-              <circle cx={config.sunRayCX1} cy={config.sunRayCY1} r="1" fill="#b58900" opacity="0.4" />
-              <circle cx={config.sunRayCX2} cy={config.sunRayCY2} r="0.8" fill="#cb4b16" opacity="0.3" />
-            </g>
-          )}
+          {/* Night-time Star Dust in Dark Mode & Hover Glimpse in Light Mode */}
+          <g
+            className={`zenith-stardust ${
+              isDarkMode ? "zenith-stardust--active" : "zenith-stardust--glimpse"
+            }`}
+          >
+            <circle cx={config.starCX1} cy={config.starCY1} r="0.9" fill="#2aa198" />
+            <circle cx={config.starCX2} cy={config.starCY2} r="0.7" fill="#93a1a1" />
+            <circle cx={config.starCX3} cy={config.starCY3} r="0.8" fill="#268bd2" />
+          </g>
+
+          {/* Daytime Solar Rays in Light Mode & Hover Glimpse in Dark Mode */}
+          <g
+            className={`zenith-solarrays ${
+              !isDarkMode ? "zenith-solarrays--active" : "zenith-solarrays--glimpse"
+            }`}
+          >
+            <circle cx={config.sunRayCX1} cy={config.sunRayCY1} r="1" fill="#b58900" />
+            <circle cx={config.sunRayCX2} cy={config.sunRayCY2} r="0.8" fill="#cb4b16" />
+          </g>
         </svg>
 
         {/* Celestial Sun in Solarized Orange */}

@@ -14,13 +14,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--solarized-blue)] text-[var(--solarized-base3)] hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--solarized-blue)] shadow-sm",
+    "bg-[var(--solarized-blue)] text-[var(--solarized-base3)] border border-transparent hover:border-[var(--solarized-cyan)]/60 shadow-sm focus-visible:ring-[var(--solarized-blue)]",
   secondary:
-    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] hover:bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] dark:hover:bg-[var(--solarized-base03)] border border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/60",
+    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] hover:bg-[var(--solarized-base3)] hover:border-[var(--solarized-cyan)]/70 dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] dark:hover:bg-[var(--solarized-base03)] dark:hover:border-[var(--solarized-cyan)]/70 border border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/60 shadow-sm",
   danger:
-    "bg-[var(--solarized-red)] text-[var(--solarized-base3)] hover:opacity-90 active:scale-[0.98] focus-visible:ring-[var(--solarized-red)] shadow-sm",
+    "bg-[var(--solarized-red)] text-[var(--solarized-base3)] border border-transparent hover:border-[var(--solarized-orange)]/80 shadow-sm focus-visible:ring-[var(--solarized-red)]",
   outline:
-    "border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/60 bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] hover:bg-[var(--solarized-base2)] dark:hover:bg-[var(--solarized-base02)] focus-visible:ring-[var(--solarized-cyan)]",
+    "border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/60 bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] hover:bg-[var(--solarized-base2)] dark:hover:bg-[var(--solarized-base02)] hover:border-[var(--solarized-cyan)] dark:hover:border-[var(--solarized-cyan)] focus-visible:ring-[var(--solarized-cyan)]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -45,9 +45,28 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const baseStyle =
-      "inline-flex items-center justify-center font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none select-none cursor-pointer";
+      "group spring-tactile inline-flex items-center justify-center font-medium font-[var(--font-casual)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none select-none cursor-pointer";
     const variantStyle = variantStyles[variant];
     const sizeStyle = sizeStyles[size];
+
+    const renderLeftIcon = () => {
+      if (isLoading) {
+        return (
+          <span className="inline-block animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full shrink-0" />
+        );
+      }
+      if (leftIcon) {
+        return <span className="inline-flex shrink-0 icon-nudge">{leftIcon}</span>;
+      }
+      return null;
+    };
+
+    const renderRightIcon = () => {
+      if (!isLoading && rightIcon) {
+        return <span className="inline-flex shrink-0 icon-nudge">{rightIcon}</span>;
+      }
+      return null;
+    };
 
     return (
       <button
@@ -56,13 +75,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={`${baseStyle} ${variantStyle} ${sizeStyle} ${className}`.trim()}
         {...props}
       >
-        {isLoading ? (
-          <span className="inline-block animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full" />
-        ) : (
-          leftIcon
-        )}
+        {renderLeftIcon()}
         <span>{children}</span>
-        {!isLoading && rightIcon}
+        {renderRightIcon()}
       </button>
     );
   },

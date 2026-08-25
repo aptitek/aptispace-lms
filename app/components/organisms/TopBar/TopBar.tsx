@@ -28,13 +28,13 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className="flex items-center gap-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-primary)] rounded-lg p-1 transition-opacity hover:opacity-90"
+          className="group spring-tactile inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-primary)] rounded-lg p-1"
           aria-label={t("common:appName", "Aptispace LMS")}
         >
           <img
             src="/aptispace-logo.svg"
             alt={t("common:appName", "Aptispace LMS")}
-            className="h-8 w-auto object-contain"
+            className="h-8 w-auto object-contain icon-nudge"
           />
         </Link>
       </div>
@@ -72,12 +72,14 @@ export const TopBar: React.FC<TopBarProps> = ({
             <form method="post" action="/auth/logout">
               <button
                 type="submit"
-                className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                className="group spring-tactile p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 hover:shadow-[0_0_8px_rgba(244,63,94,0.3)] transition-colors cursor-pointer"
                 title={t("auth:signOut", "Sign Out")}
                 aria-label={t("auth:signOut", "Sign Out")}
                 data-testid="topbar-logout-btn"
               >
-                <LogOut size={16} />
+                <span className="inline-flex shrink-0 icon-nudge">
+                  <LogOut size={16} />
+                </span>
               </button>
             </form>
           </div>

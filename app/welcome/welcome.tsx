@@ -94,7 +94,7 @@ export function Welcome({
                   <form method="post" action="/auth/stop-impersonating">
                     <button
                       type="submit"
-                      className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="spring-tactile px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 hover:shadow-[0_0_8px_rgba(245,158,11,0.3)] font-semibold rounded-lg transition-colors cursor-pointer"
                     >
                       {t("auth:stopImpersonating", "Stop")}
                     </button>
@@ -123,9 +123,11 @@ export function Welcome({
               <form method="post" action="/auth/logout">
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="group spring-tactile w-full py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:border-rose-500/50 hover:shadow-[0_0_12px_rgba(244,63,94,0.25)] font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <LogOut size={16} />
+                  <span className="inline-flex shrink-0 icon-nudge">
+                    <LogOut size={16} />
+                  </span>
                   <span>{t("auth:signOut", "Sign Out")}</span>
                 </button>
               </form>
@@ -141,9 +143,11 @@ export function Welcome({
               <a
                 href="/auth/github"
                 onClick={() => setIsGithubAuthenticating(true)}
-                className="spring-tactile login-sso-button"
+                className="group spring-tactile login-sso-button"
               >
-                <OctocatIcon size={ICON_SIZE_OCTOCAT} />
+                <span className="inline-flex shrink-0 icon-nudge">
+                  <OctocatIcon size={ICON_SIZE_OCTOCAT} />
+                </span>
                 <span>
                   {isGithubAuthenticating
                     ? t("auth:authenticating", "Signing in...")
@@ -184,15 +188,15 @@ export function Welcome({
                           <input type="hidden" name="personaKey" value={persona.key} />
                           <button
                             type="submit"
-                            className="spring-tactile login-persona-btn w-full cursor-pointer"
+                            className="group spring-tactile login-persona-btn w-full cursor-pointer"
                             aria-label={t(`auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`, `Log in as ${persona.name}`)}
                           >
                             <div className="flex items-center gap-3">
-                              <div className={avatarClass}>
+                              <div className={`${avatarClass} icon-nudge`}>
                                 <Icon size={ICON_SIZE_PERSONA} />
                               </div>
                               <div className="text-left">
-                                <div className="text-sm font-bold font-[var(--font-casual)]">
+                                <div className="text-sm font-bold font-[var(--font-casual)] text-glow">
                                   {persona.name}
                                 </div>
                                 <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
@@ -200,7 +204,7 @@ export function Welcome({
                                 </div>
                               </div>
                             </div>
-                            <span className={badgeClass}>
+                            <span className={`${badgeClass} badge-nudge`}>
                               {persona.role}
                             </span>
                           </button>

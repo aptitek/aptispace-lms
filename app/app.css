@@ -298,18 +298,75 @@
   animation: m3-fade-through var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
 }
 
+/* =========================================================================
+ * Spring Tactile Interactive System (Unified Hover, Glow & Micro-motion)
+ * ========================================================================= */
+
 .spring-tactile {
   transition: transform var(--md-duration-short) var(--md-motion-spring-fast),
               box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
-              background-color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+              border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              background-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  will-change: transform;
 }
 
 .spring-tactile:hover {
   transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dark .spring-tactile:hover,
+[data-theme="dark"] .spring-tactile:hover {
+  box-shadow: 0 0 16px rgba(42, 161, 152, 0.35), 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .spring-tactile:active {
-  transform: translateY(1px) scale(0.95);
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Micro-movement helpers for compound clickable elements */
+.spring-tactile .icon-nudge,
+.group:hover .icon-nudge {
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.spring-tactile:hover .icon-nudge,
+.group:hover .icon-nudge {
+  transform: translateX(2px) scale(1.08);
+}
+
+.spring-tactile .icon-nudge-left,
+.group:hover .icon-nudge-left {
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.spring-tactile:hover .icon-nudge-left,
+.group:hover .icon-nudge-left {
+  transform: translateX(-2px) scale(1.08);
+}
+
+.spring-tactile .badge-nudge,
+.group:hover .badge-nudge {
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast),
+              box-shadow var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.spring-tactile:hover .badge-nudge,
+.group:hover .badge-nudge {
+  transform: translateX(-2px) scale(1.04);
+  box-shadow: 0 0 8px rgba(42, 161, 152, 0.3);
+}
+
+.spring-tactile .text-glow,
+.group:hover .text-glow {
+  transition: color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+              text-shadow var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.spring-tactile:hover .text-glow,
+.group:hover .text-glow {
+  color: var(--solarized-cyan);
 }
 
 /* =========================================================================
@@ -398,13 +455,19 @@
   color: var(--md-sys-color-on-primary);
   border-radius: var(--md-shape-full);
   padding: 0.75rem 1.5rem;
-  border: none;
+  border: 1.5px solid transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   box-shadow: 0 4px 14px rgba(38, 139, 210, 0.35);
   cursor: pointer;
+  position: relative;
+}
+
+.login-sso-button:hover {
+  border-color: rgba(253, 246, 227, 0.6);
+  box-shadow: 0 0 16px rgba(38, 139, 210, 0.5), 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 .login-sso-button:disabled {
@@ -450,11 +513,16 @@
   padding: 0.75rem 1rem;
   border-radius: var(--md-shape-lg);
   background-color: var(--md-sys-color-surface-container-high);
-  border: 1px solid var(--caelestia-glass-border);
+  border: 1.5px solid var(--caelestia-glass-border);
   color: var(--md-sys-color-on-surface);
   cursor: pointer;
-  transition: all var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
   text-align: left;
+}
+
+.login-persona-btn:hover {
+  border-color: var(--solarized-cyan);
+  background-color: var(--md-sys-color-surface-container-highest);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .login-persona-btn:disabled {
@@ -694,7 +762,13 @@
   padding: 0.4rem 0.85rem;
   border-radius: var(--md-shape-full);
   background-color: var(--md-sys-color-surface-container-low);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+}
+
+.login-footer-badge:hover {
+  border-color: var(--solarized-cyan);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .login-lang-btn {
@@ -877,7 +951,10 @@
   );
 }
 
-/* Zenith Arc Celestial Theme Switcher */
+/* =========================================================================
+ * Zenith Celestial Theme Switcher (Orbital Arc Clock Mechanism)
+ * ========================================================================= */
+
 .zenith-toggle-track,
 .light .zenith-toggle-track,
 [data-theme="light"] .zenith-toggle-track {
@@ -893,107 +970,204 @@
   box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
+.zenith-toggle-track:hover {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), inset 0 2px 4px rgba(0, 43, 54, 0.3);
+}
+
+/* Sky Atmosphere (Stardust & Solar Rays) */
+.zenith-stardust,
+.zenith-solarrays {
+  transition: opacity var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.zenith-stardust--active {
+  opacity: 0.9;
+}
+
+.zenith-stardust--glimpse {
+  opacity: 0;
+}
+
+.zenith-solarrays--active {
+  opacity: 0.75;
+}
+
+.zenith-solarrays--glimpse {
+  opacity: 0;
+}
+
+.zenith-toggle-track:hover .zenith-stardust--glimpse {
+  opacity: 0.5;
+}
+
+.zenith-toggle-track:hover .zenith-solarrays--glimpse {
+  opacity: 0.45;
+}
+
+/* Celestial Bodies (Sun & Moon) */
 .zenith-sun {
   color: var(--solarized-orange);
   filter: drop-shadow(0 0 6px rgba(203, 75, 22, 0.5));
-  transition-property: transform, opacity, top, left, right, bottom;
-  transition-duration: var(--md-duration-medium);
-  transition-timing-function: var(--md-sys-motion-easing-emphasized);
+  transition: transform var(--md-duration-medium) var(--md-motion-spring-default),
+              opacity var(--md-duration-medium) var(--md-sys-motion-easing-emphasized),
+              top var(--md-duration-medium) var(--md-motion-spring-default),
+              left var(--md-duration-medium) var(--md-motion-spring-default);
+  will-change: transform, opacity;
 }
 
 .zenith-moon {
   color: var(--solarized-blue);
   filter: drop-shadow(0 0 6px rgba(38, 139, 210, 0.5));
-  transition-property: transform, opacity, top, left, right, bottom;
-  transition-duration: var(--md-duration-medium);
-  transition-timing-function: var(--md-sys-motion-easing-emphasized);
+  transition: transform var(--md-duration-medium) var(--md-motion-spring-default),
+              opacity var(--md-duration-medium) var(--md-sys-motion-easing-emphasized),
+              top var(--md-duration-medium) var(--md-motion-spring-default),
+              left var(--md-duration-medium) var(--md-motion-spring-default);
+  will-change: transform, opacity;
 }
 
-/* Sm size zenith positions */
+/* Sm size zenith positions (w: 56px, h: 28px, icon: 14px) */
 .zenith-toggle--sm .zenith-sun--at-zenith {
   top: 3px;
-  left: 17px;
+  left: 21px;
   transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
 .zenith-toggle--sm .zenith-sun--submerged {
   top: 14px;
-  left: 4px;
+  left: 5px;
   transform: scale(0.4) rotate(-60deg);
   opacity: 0;
 }
 
 .zenith-toggle--sm .zenith-moon--at-zenith {
   top: 3px;
-  left: 17px;
+  left: 21px;
   transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
 .zenith-toggle--sm .zenith-moon--submerged {
   top: 14px;
-  left: 32px;
+  left: 37px;
   transform: scale(0.4) rotate(60deg);
   opacity: 0;
 }
 
-/* Md size zenith positions */
+/* Sm Hover Glimpse (Previewing the next celestial transit) */
+.zenith-toggle--sm:hover .zenith-sun--at-zenith {
+  transform: translateX(-4px) translateY(2px) scale(0.95) rotate(-15deg);
+}
+
+.zenith-toggle--sm:hover .zenith-moon--submerged {
+  transform: translateX(-4px) translateY(-5px) scale(0.75) rotate(20deg);
+  opacity: 0.55;
+}
+
+.zenith-toggle--sm:hover .zenith-moon--at-zenith {
+  transform: translateX(4px) translateY(2px) scale(0.95) rotate(15deg);
+}
+
+.zenith-toggle--sm:hover .zenith-sun--submerged {
+  transform: translateX(4px) translateY(-5px) scale(0.75) rotate(-20deg);
+  opacity: 0.6;
+}
+
+/* Md size zenith positions (w: 72px, h: 36px, icon: 18px) */
 .zenith-toggle--md .zenith-sun--at-zenith {
   top: 4px;
-  left: 23px;
+  left: 27px;
   transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
 .zenith-toggle--md .zenith-sun--submerged {
   top: 18px;
-  left: 5px;
+  left: 7px;
   transform: scale(0.4) rotate(-60deg);
   opacity: 0;
 }
 
 .zenith-toggle--md .zenith-moon--at-zenith {
   top: 4px;
-  left: 23px;
+  left: 27px;
   transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
 .zenith-toggle--md .zenith-moon--submerged {
   top: 18px;
-  left: 42px;
+  left: 47px;
   transform: scale(0.4) rotate(60deg);
   opacity: 0;
 }
 
-/* Lg size zenith positions */
+/* Md Hover Glimpse */
+.zenith-toggle--md:hover .zenith-sun--at-zenith {
+  transform: translateX(-5px) translateY(3px) scale(0.95) rotate(-15deg);
+}
+
+.zenith-toggle--md:hover .zenith-moon--submerged {
+  transform: translateX(-5px) translateY(-7px) scale(0.75) rotate(20deg);
+  opacity: 0.55;
+}
+
+.zenith-toggle--md:hover .zenith-moon--at-zenith {
+  transform: translateX(5px) translateY(3px) scale(0.95) rotate(15deg);
+}
+
+.zenith-toggle--md:hover .zenith-sun--submerged {
+  transform: translateX(5px) translateY(-7px) scale(0.75) rotate(-20deg);
+  opacity: 0.6;
+}
+
+/* Lg size zenith positions (w: 88px, h: 44px, icon: 22px) */
 .zenith-toggle--lg .zenith-sun--at-zenith {
   top: 5px;
-  left: 29px;
+  left: 33px;
   transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
 .zenith-toggle--lg .zenith-sun--submerged {
-  top: 24px;
-  left: 6px;
+  top: 22px;
+  left: 9px;
   transform: scale(0.4) rotate(-60deg);
   opacity: 0;
 }
 
 .zenith-toggle--lg .zenith-moon--at-zenith {
   top: 5px;
-  left: 29px;
+  left: 33px;
   transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
 .zenith-toggle--lg .zenith-moon--submerged {
-  top: 24px;
-  left: 52px;
+  top: 22px;
+  left: 57px;
   transform: scale(0.4) rotate(60deg);
   opacity: 0;
+}
+
+/* Lg Hover Glimpse */
+.zenith-toggle--lg:hover .zenith-sun--at-zenith {
+  transform: translateX(-6px) translateY(4px) scale(0.95) rotate(-15deg);
+}
+
+.zenith-toggle--lg:hover .zenith-moon--submerged {
+  transform: translateX(-6px) translateY(-9px) scale(0.75) rotate(20deg);
+  opacity: 0.55;
+}
+
+.zenith-toggle--lg:hover .zenith-moon--at-zenith {
+  transform: translateX(6px) translateY(4px) scale(0.95) rotate(15deg);
+}
+
+.zenith-toggle--lg:hover .zenith-sun--submerged {
+  transform: translateX(6px) translateY(-9px) scale(0.75) rotate(-20deg);
+  opacity: 0.6;
 }
 
 /* =========================================================================

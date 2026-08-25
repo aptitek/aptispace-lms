@@ -18,11 +18,11 @@ export interface GithubAuthButtonProps
 
 const variantStyles: Record<GithubAuthButtonVariant, string> = {
   primary:
-    "bg-[var(--solarized-base03)] text-[var(--solarized-base3)] hover:bg-[var(--solarized-base02)] dark:bg-[var(--solarized-base2)] dark:text-[var(--solarized-base03)] dark:hover:bg-[var(--solarized-base3)] border border-[var(--solarized-base01)]/40 dark:border-[var(--solarized-base1)]/60 shadow-sm",
+    "bg-[var(--solarized-base03)] text-[var(--solarized-base3)] hover:bg-[var(--solarized-base02)] hover:border-[var(--solarized-cyan)]/70 dark:bg-[var(--solarized-base2)] dark:text-[var(--solarized-base03)] dark:hover:bg-[var(--solarized-base3)] dark:hover:border-[var(--solarized-cyan)]/70 border border-[var(--solarized-base01)]/40 dark:border-[var(--solarized-base1)]/60 shadow-sm",
   secondary:
-    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] hover:bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] dark:hover:bg-[var(--solarized-base03)] border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/50 shadow-sm",
+    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] hover:bg-[var(--solarized-base3)] hover:border-[var(--solarized-cyan)]/70 dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] dark:hover:bg-[var(--solarized-base03)] dark:hover:border-[var(--solarized-cyan)]/70 border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/50 shadow-sm",
   outline:
-    "bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] border border-[var(--solarized-base1)] dark:border-[var(--solarized-base01)] hover:bg-[var(--solarized-base2)] dark:hover:bg-[var(--solarized-base02)]",
+    "bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] border border-[var(--solarized-base1)] dark:border-[var(--solarized-base01)] hover:bg-[var(--solarized-base2)] dark:hover:bg-[var(--solarized-base02)] hover:border-[var(--solarized-cyan)] dark:hover:border-[var(--solarized-cyan)]",
 };
 
 const sizeStyles: Record<
@@ -78,7 +78,7 @@ export const GithubAuthButton = React.forwardRef<
         ref={ref}
         disabled={disabled || isLoading}
         data-testid={testId}
-        className={`inline-flex items-center justify-center font-sans font-semibold tracking-normal transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--solarized-cyan)] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none cursor-pointer active:scale-[0.99] ${currentVariant} ${currentSize.button} ${className}`.trim()}
+        className={`group spring-tactile inline-flex items-center justify-center font-sans font-semibold tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--solarized-cyan)] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none cursor-pointer ${currentVariant} ${currentSize.button} ${className}`.trim()}
         {...props}
       >
         {isLoading ? (
@@ -88,10 +88,12 @@ export const GithubAuthButton = React.forwardRef<
             aria-hidden="true"
           />
         ) : (
-          <OctocatIcon
-            size={currentSize.iconSize}
-            className="shrink-0 text-current"
-          />
+          <span className="inline-flex shrink-0 icon-nudge">
+            <OctocatIcon
+              size={currentSize.iconSize}
+              className="shrink-0 text-current"
+            />
+          </span>
         )}
         <span>{isLoading ? loadingText : labelText}</span>
       </button>
