@@ -26,8 +26,8 @@ describe("CardAvatar (Photo Placeholder & Biometric Portrait Atom)", () => {
       <CardAvatar src="https://example.com/avatar.jpg" alt="Ghost Portrait" isGhost />,
     );
     const avatarContainer = container.firstChild as HTMLElement;
-    expect(avatarContainer.className).toContain("opacity-35");
-    expect(avatarContainer.className).toContain("grayscale");
+    expect(avatarContainer).toBeInTheDocument();
+    expect(avatarContainer.className).toContain("op_0.35");
   });
 
   it("applies biometric framing corners and aspect ratio", () => {

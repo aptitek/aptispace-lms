@@ -9,11 +9,11 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "danger", "outline"],
+      options: ["solid", "outline", "ghost", "link", "subtle"],
     },
     size: {
       control: "select",
-      options: ["sm", "md", "lg"],
+      options: ["xs", "sm", "md", "lg", "xl", "2xl"],
     },
     isLoading: {
       control: "boolean",
@@ -27,29 +27,29 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
-export const Primary: Story = {
+export const Solid: Story = {
   render: (args: ButtonProps) => {
     const { t } = useTranslation();
     return <Button {...args}>{t("actions.submit")}</Button>;
   },
 };
 
-export const Secondary: Story = {
+export const Subtle: Story = {
   render: (args: ButtonProps) => {
     const { t } = useTranslation();
     return (
-      <Button {...args} variant="secondary">
+      <Button {...args} variant="subtle">
         {t("actions.cancel")}
       </Button>
     );
   },
 };
 
-export const Danger: Story = {
+export const Ghost: Story = {
   render: (args: ButtonProps) => {
     const { t } = useTranslation();
     return (
-      <Button {...args} variant="danger">
+      <Button {...args} variant="ghost">
         {t("actions.delete")}
       </Button>
     );

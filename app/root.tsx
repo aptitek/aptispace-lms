@@ -12,6 +12,7 @@ import { I18nProvider } from "~/i18n/I18nProvider";
 import { ThemeProvider, type Theme } from "~/context/ThemeContext";
 
 import type { Route } from "./+types/root";
+import { css } from "styled-system/css";
 import "./app.css";
 
 const HTTP_NOT_FOUND = 404;
@@ -92,7 +93,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <Links />
       </head>
-      <body className="antialiased font-sans bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] min-h-screen">
+      <body
+        className={css({
+          fontFamily: "var(--font-sans)",
+          backgroundColor: "solarized.bg",
+          color: "solarized.text",
+          minHeight: "100vh",
+          margin: "0",
+          fontSmoothing: "antialiased",
+        })}
+      >
         <ThemeProvider defaultTheme={theme}>
           <I18nProvider initialLanguage={i18n.language}>
             {children}
@@ -121,7 +131,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
       message = t("errors.notFound");
     } else if (error.status === HTTP_FORBIDDEN) {
       title = t("errors.forbiddenTitle", "403 - Forbidden");
-      message = error.data || error.statusText || t("errors.forbidden", "Access forbidden. Authentication is required.");
+      message =
+        error.data ||
+        error.statusText ||
+        t("errors.forbidden", "Access forbidden. Authentication is required.");
     } else {
       title = `${t("errors.generic")} ${error.status}`;
       message = error.statusText || message;
@@ -133,12 +146,60 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] font-sans">
-      <div className="max-w-md w-full p-8 rounded-2xl border border-[var(--solarized-base1)]/30 dark:border-[var(--solarized-base01)]/40 bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base03)] shadow-sm space-y-4">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)]">{title}</h1>
-        <p className="text-sm text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)]">{message}</p>
+    <main
+      className={css({
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        p: "6",
+        textAlign: "center",
+        backgroundColor: "solarized.bg",
+        color: "solarized.text",
+        fontFamily: "var(--font-sans)",
+      })}
+    >
+      <div
+        className={css({
+          maxWidth: "md",
+          width: "full",
+          p: "8",
+          borderRadius: "2xl",
+          borderWidth: "1px",
+          borderStyle: "solid",
+          borderColor: "solarized.border",
+          backgroundColor: "solarized.bgHighlight",
+          boxShadow: "sm",
+          display: "flex",
+          flexDirection: "column",
+          gap: "4",
+        })}
+      >
+        <h1
+          className={css({
+            fontSize: "2xl",
+            fontWeight: "bold",
+            letterSpacing: "tight",
+            color: "solarized.textEmphasized",
+          })}
+        >
+          {title}
+        </h1>
+        <p className={css({ fontSize: "sm", color: "solarized.text" })}>{message}</p>
         {stack && (
-          <pre className="text-left text-xs font-mono p-4 rounded-lg bg-[var(--solarized-base2)] dark:bg-[var(--solarized-base02)] overflow-x-auto text-[var(--solarized-base00)] dark:text-[var(--solarized-base1)]">
+          <pre
+            className={css({
+              textAlign: "left",
+              fontSize: "xs",
+              fontFamily: "var(--font-mono)",
+              p: "4",
+              borderRadius: "lg",
+              backgroundColor: "solarized.bg",
+              overflowX: "auto",
+              color: "solarized.text",
+            })}
+          >
             <code>{stack}</code>
           </pre>
         )}

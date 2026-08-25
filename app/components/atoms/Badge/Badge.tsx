@@ -1,4 +1,6 @@
 import React, { type ReactNode } from "react";
+import { css, cx } from "styled-system/css";
+import { badge } from "styled-system/recipes";
 
 export type BadgeVariant = "default" | "gold" | "success" | "outline" | "cyan";
 export type BadgeSize = "sm" | "md";
@@ -11,22 +13,47 @@ export interface BadgeProps {
   className?: string;
 }
 
-const variantStyles: Record<BadgeVariant, string> = {
-  default:
-    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/60",
-  gold:
-    "bg-[var(--solarized-yellow)]/15 text-[var(--solarized-yellow)] border-[var(--solarized-yellow)]/40",
-  success:
-    "bg-[var(--solarized-green)]/15 text-[var(--solarized-green)] border-[var(--solarized-green)]/40",
-  outline:
-    "bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/60",
-  cyan:
-    "bg-[var(--solarized-cyan)]/15 text-[var(--solarized-cyan)] border-[var(--solarized-cyan)]/40",
+const customVariantStyles: Record<BadgeVariant, string> = {
+  default: css({
+    bg: "solarized.bgHighlight",
+    color: "solarized.text",
+    borderColor: "solarized.border",
+  }),
+  gold: css({
+    bg: "activity.adminBg",
+    color: "solarized.yellow",
+    borderColor: "activity.adminBorder",
+  }),
+  success: css({
+    bg: "activity.successBg",
+    color: "solarized.green",
+    borderColor: "activity.successBorder",
+  }),
+  outline: css({
+    bg: "transparent",
+    color: "solarized.text",
+    borderColor: "solarized.border",
+  }),
+  cyan: css({
+    bg: "activity.studentBg",
+    color: "solarized.cyan",
+    borderColor: "activity.studentBorder",
+  }),
 };
 
-const sizeStyles: Record<BadgeSize, string> = {
-  sm: "px-1.5 py-0.5 text-[10px] gap-1",
-  md: "px-2.5 py-1 text-xs gap-1.5",
+const customSizeStyles: Record<BadgeSize, string> = {
+  sm: css({
+    px: "1.5",
+    py: "0.5",
+    fontSize: "10px",
+    gap: "1",
+  }),
+  md: css({
+    px: "2.5",
+    py: "1",
+    fontSize: "xs",
+    gap: "1.5",
+  }),
 };
 
 export const Badge: React.FC<BadgeProps> = ({
@@ -34,13 +61,30 @@ export const Badge: React.FC<BadgeProps> = ({
   size = "sm",
   icon,
   children,
-  className = "",
+  className,
 }) => {
+  const baseBadge = badge({ size: size === "sm" ? "sm" : "md", variant: "subtle" });
+
   return (
     <span
-      className={`inline-flex items-center font-medium rounded border uppercase tracking-wider select-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim()}
+      className={cx(
+        baseBadge,
+        css({
+          display: "inline-flex",
+          alignItems: "center",
+          fontWeight: "medium",
+          textTransform: "uppercase",
+          letterSpacing: "wider",
+          userSelect: "none",
+          borderWidth: "1px",
+          borderStyle: "solid",
+        }),
+        customVariantStyles[variant],
+        customSizeStyles[size],
+        className,
+      )}
     >
-      {icon && <span className="inline-flex shrink-0">{icon}</span>}
+      {icon && <span className={css({ display: "inline-flex", flexShrink: 0 })}>{icon}</span>}
       <span>{children}</span>
     </span>
   );

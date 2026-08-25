@@ -15,6 +15,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "~": resolve(__dirname, "./app"),
+      "styled-system": resolve(__dirname, "./styled-system"),
       "holographic-sticker": "holographic-sticker/dist/index.esm.js",
     },
   },

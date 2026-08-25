@@ -1,5 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { css, cx } from "styled-system/css";
+import { vstack } from "styled-system/patterns";
 
 export interface UsernameBadgeProps {
   surname: string;
@@ -14,32 +16,67 @@ export const UsernameBadge: React.FC<UsernameBadgeProps> = ({
   givenNames,
   studentId,
   program,
-  className = "",
+  className,
 }) => {
   const { t } = useTranslation();
 
   return (
-    <div className={`flex flex-col select-none leading-tight ${className}`.trim()}>
-      <div className="flex items-baseline gap-1.5 flex-wrap">
-        <span className="text-sm sm:text-base font-black tracking-wider uppercase text-neutral-900 dark:text-neutral-50">
+    <div className={cx(vstack({ gap: "0.5", alignItems: "flex-start" }), css({ userSelect: "none", lineHeight: "tight" }), className)}>
+      <div className={css({ display: "flex", alignItems: "baseline", gap: "1.5", flexWrap: "wrap" })}>
+        <span
+          className={css({
+            fontSize: "sm",
+            fontWeight: "black",
+            letterSpacing: "wider",
+            textTransform: "uppercase",
+            color: "solarized.textEmphasized",
+          })}
+        >
           {surname}
         </span>
-        <span className="text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300">
+        <span
+          className={css({
+            fontSize: "xs",
+            fontWeight: "medium",
+            color: "solarized.text",
+          })}
+        >
           {givenNames}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 mt-0.5 text-[10px] font-mono text-neutral-500 dark:text-neutral-400">
-        <span className="font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
+      <div
+        className={css({
+          display: "flex",
+          alignItems: "center",
+          gap: "2",
+          fontSize: "10px",
+          fontFamily: "var(--font-mono)",
+          color: "solarized.text",
+          opacity: "0.8",
+        })}
+      >
+        <span className={css({ fontWeight: "semibold", textTransform: "uppercase", letterSpacing: "wider" })}>
           {t("card.studentId")}:
         </span>
-        <span className="tracking-widest font-bold text-neutral-900 dark:text-neutral-100">
+        <span className={css({ letterSpacing: "widest", fontWeight: "bold", color: "solarized.textEmphasized" })}>
           {studentId}
         </span>
       </div>
 
       {program && (
-        <span className="text-[10px] font-medium text-indigo-700 dark:text-indigo-300 mt-0.5 truncate max-w-[200px]">
+        <span
+          className={css({
+            fontSize: "10px",
+            fontWeight: "medium",
+            color: "solarized.cyan",
+            mt: "0.5",
+            maxWidth: "200px",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          })}
+        >
           {program}
         </span>
       )}

@@ -1,8 +1,21 @@
 import { defineConfig } from "@pandacss/dev";
+import { createPreset } from "@park-ui/panda-preset";
+import cyan from "@park-ui/panda-preset/colors/cyan";
+import slate from "@park-ui/panda-preset/colors/slate";
 
 export default defineConfig({
   // Whether to use css reset
   preflight: true,
+
+  // Base presets: Panda Base + Park UI Recipes & Tokens
+  presets: [
+    "@pandacss/preset-base",
+    createPreset({
+      accentColor: cyan,
+      grayColor: slate,
+      radius: "md",
+    }),
+  ],
 
   // JSX integration for React
   jsxFramework: "react",
@@ -29,9 +42,37 @@ export default defineConfig({
             value: "'Recursive', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
           },
         },
+        radii: {
+          xs: { value: "4px" },
+          sm: { value: "8px" },
+          md: { value: "12px" },
+          lg: { value: "16px" },
+          xl: { value: "28px" },
+          full: { value: "9999px" },
+        },
+        durations: {
+          short: { value: "150ms" },
+          medium: { value: "300ms" },
+          long: { value: "500ms" },
+          spring: { value: "450ms" },
+        },
+        easings: {
+          standard: { value: "cubic-bezier(0.2, 0, 0, 1)" },
+          emphasized: { value: "cubic-bezier(0.2, 0, 0, 1)" },
+          emphasizedDecelerate: { value: "cubic-bezier(0.05, 0.7, 0.1, 1)" },
+          springDefault: { value: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+          springFast: { value: "cubic-bezier(0.175, 0.885, 0.32, 1.275)" },
+        },
+        shadows: {
+          caelestiaGlow: { value: "0 0 24px rgba(38, 139, 210, 0.25)" },
+          caelestiaShadow: { value: "0 16px 36px -8px rgba(88, 110, 117, 0.25)" },
+        },
+        blurs: {
+          caelestia: { value: "20px" },
+        },
         colors: {
           // ----------------------------------------------------
-          // SOLARIZED COLOR PALETTE (Ethan Schoonover)
+          // SOLARIZED COLOR PALETTE (Ethan Schoonover Spec)
           // ----------------------------------------------------
           solarized: {
             // Background & Content base tones
@@ -197,181 +238,263 @@ export default defineConfig({
           },
 
           // ----------------------------------------------------
+          // CAELESTIA ACRYLIC GLASS TOKENS
+          // ----------------------------------------------------
+          caelestia: {
+            glassBg: {
+              value: {
+                _light: "rgba(253, 246, 227, 0.75)",
+                _dark: "rgba(7, 54, 66, 0.65)",
+              },
+            },
+            glassHover: {
+              value: {
+                _light: "rgba(238, 232, 213, 0.9)",
+                _dark: "rgba(11, 65, 80, 0.85)",
+              },
+            },
+            glassBorder: {
+              value: {
+                _light: "rgba(88, 110, 117, 0.2)",
+                _dark: "rgba(147, 161, 161, 0.18)",
+              },
+            },
+            modalBackdrop: {
+              value: {
+                _light: "rgba(7, 54, 66, 0.75)",
+                _dark: "rgba(0, 20, 26, 0.82)",
+              },
+            },
+            glow: {
+              value: {
+                _light: "0 0 24px rgba(38, 139, 210, 0.25)",
+                _dark: "0 0 24px rgba(42, 161, 152, 0.3)",
+              },
+            },
+            shadow: {
+              value: {
+                _light: "0 16px 36px -8px rgba(88, 110, 117, 0.25)",
+                _dark: "0 16px 36px -8px rgba(0, 20, 26, 0.7)",
+              },
+            },
+          },
+
+          // Activity badges, roles & backgrounds
+          activity: {
+            atomBg: {
+              value: {
+                _light: "rgba(42, 161, 152, 0.08)",
+                _dark: "rgba(42, 161, 152, 0.12)",
+              },
+            },
+            labBg: {
+              value: {
+                _light: "rgba(38, 139, 210, 0.08)",
+                _dark: "rgba(38, 139, 210, 0.12)",
+              },
+            },
+            adminBg: {
+              value: {
+                _light: "rgba(181, 137, 0, 0.15)",
+                _dark: "rgba(181, 137, 0, 0.2)",
+              },
+            },
+            adminBorder: {
+              value: {
+                _light: "rgba(181, 137, 0, 0.4)",
+                _dark: "rgba(181, 137, 0, 0.5)",
+              },
+            },
+            studentBg: {
+              value: {
+                _light: "rgba(42, 161, 152, 0.15)",
+                _dark: "rgba(42, 161, 152, 0.2)",
+              },
+            },
+            studentBorder: {
+              value: {
+                _light: "rgba(42, 161, 152, 0.4)",
+                _dark: "rgba(42, 161, 152, 0.5)",
+              },
+            },
+            successBg: {
+              value: {
+                _light: "rgba(133, 153, 0, 0.15)",
+                _dark: "rgba(133, 153, 0, 0.2)",
+              },
+            },
+            successBorder: {
+              value: {
+                _light: "rgba(133, 153, 0, 0.4)",
+                _dark: "rgba(133, 153, 0, 0.5)",
+              },
+            },
+            dangerBg: {
+              value: {
+                _light: "rgba(220, 50, 47, 0.12)",
+                _dark: "rgba(220, 50, 47, 0.2)",
+              },
+            },
+            dangerBorder: {
+              value: {
+                _light: "rgba(220, 50, 47, 0.3)",
+                _dark: "rgba(220, 50, 47, 0.5)",
+              },
+            },
+          },
+
+          // ----------------------------------------------------
           // MATERIAL DESIGN 3 (MD3) SEMANTIC TOKENS
           // ----------------------------------------------------
           md3: {
             primary: {
               value: {
-                _light: "{colors.md3.primary.40}",
-                _dark: "{colors.md3.primary.80}",
+                _light: "{colors.solarized.blue}",
+                _dark: "{colors.solarized.blue}",
               },
             },
             onPrimary: {
               value: {
-                _light: "{colors.md3.primary.100}",
-                _dark: "{colors.md3.primary.20}",
+                _light: "{colors.solarized.base3}",
+                _dark: "{colors.solarized.base03}",
               },
             },
             primaryContainer: {
               value: {
-                _light: "{colors.md3.primary.90}",
-                _dark: "{colors.md3.primary.30}",
+                _light: "{colors.solarized.base2}",
+                _dark: "{colors.solarized.base02}",
               },
             },
             onPrimaryContainer: {
               value: {
-                _light: "{colors.md3.primary.10}",
-                _dark: "{colors.md3.primary.90}",
+                _light: "{colors.solarized.base03}",
+                _dark: "{colors.solarized.base2}",
               },
             },
             secondary: {
               value: {
-                _light: "{colors.md3.secondary.40}",
-                _dark: "{colors.md3.secondary.80}",
+                _light: "{colors.solarized.cyan}",
+                _dark: "{colors.solarized.cyan}",
               },
             },
             onSecondary: {
               value: {
-                _light: "{colors.md3.secondary.100}",
-                _dark: "{colors.md3.secondary.20}",
+                _light: "{colors.solarized.base3}",
+                _dark: "{colors.solarized.base03}",
               },
             },
             secondaryContainer: {
               value: {
-                _light: "{colors.md3.secondary.90}",
-                _dark: "{colors.md3.secondary.30}",
+                _light: "{colors.solarized.base2}",
+                _dark: "{colors.solarized.base02}",
               },
             },
             onSecondaryContainer: {
               value: {
-                _light: "{colors.md3.secondary.10}",
-                _dark: "{colors.md3.secondary.90}",
+                _light: "{colors.solarized.base03}",
+                _dark: "{colors.solarized.base2}",
               },
             },
             tertiary: {
               value: {
-                _light: "{colors.md3.tertiary.40}",
-                _dark: "{colors.md3.tertiary.80}",
+                _light: "{colors.solarized.violet}",
+                _dark: "{colors.solarized.magenta}",
               },
             },
             onTertiary: {
               value: {
-                _light: "{colors.md3.tertiary.100}",
-                _dark: "{colors.md3.tertiary.20}",
+                _light: "{colors.solarized.base3}",
+                _dark: "{colors.solarized.base03}",
               },
             },
             tertiaryContainer: {
               value: {
-                _light: "{colors.md3.tertiary.90}",
-                _dark: "{colors.md3.tertiary.30}",
+                _light: "{colors.solarized.base2}",
+                _dark: "{colors.solarized.base02}",
               },
             },
             onTertiaryContainer: {
               value: {
-                _light: "{colors.md3.tertiary.10}",
-                _dark: "{colors.md3.tertiary.90}",
+                _light: "{colors.solarized.base03}",
+                _dark: "{colors.solarized.base2}",
               },
             },
             error: {
               value: {
-                _light: "{colors.md3.error.40}",
-                _dark: "{colors.md3.error.80}",
+                _light: "{colors.solarized.red}",
+                _dark: "{colors.solarized.red}",
               },
             },
             onError: {
               value: {
-                _light: "{colors.md3.error.100}",
-                _dark: "{colors.md3.error.20}",
-              },
-            },
-            errorContainer: {
-              value: {
-                _light: "{colors.md3.error.90}",
-                _dark: "{colors.md3.error.30}",
-              },
-            },
-            onErrorContainer: {
-              value: {
-                _light: "{colors.md3.error.10}",
-                _dark: "{colors.md3.error.90}",
-              },
-            },
-            background: {
-              value: {
-                _light: "{colors.md3.neutral.98}",
-                _dark: "{colors.md3.neutral.6}",
-              },
-            },
-            onBackground: {
-              value: {
-                _light: "{colors.md3.neutral.10}",
-                _dark: "{colors.md3.neutral.90}",
+                _light: "{colors.solarized.base3}",
+                _dark: "{colors.solarized.base03}",
               },
             },
             surface: {
               value: {
-                _light: "{colors.md3.neutral.98}",
-                _dark: "{colors.md3.neutral.6}",
+                _light: "{colors.solarized.base3}",
+                _dark: "{colors.solarized.base03}",
               },
             },
             onSurface: {
               value: {
-                _light: "{colors.md3.neutral.10}",
-                _dark: "{colors.md3.neutral.90}",
+                _light: "{colors.solarized.base03}",
+                _dark: "{colors.solarized.base3}",
               },
             },
             surfaceVariant: {
               value: {
-                _light: "{colors.md3.neutralVariant.90}",
-                _dark: "{colors.md3.neutralVariant.30}",
+                _light: "{colors.solarized.base2}",
+                _dark: "{colors.solarized.base02}",
               },
             },
             onSurfaceVariant: {
               value: {
-                _light: "{colors.md3.neutralVariant.30}",
-                _dark: "{colors.md3.neutralVariant.80}",
+                _light: "{colors.solarized.base01}",
+                _dark: "{colors.solarized.base1}",
               },
             },
             outline: {
               value: {
-                _light: "{colors.md3.neutralVariant.50}",
-                _dark: "{colors.md3.neutralVariant.60}",
+                _light: "{colors.solarized.base1}",
+                _dark: "{colors.solarized.base01}",
               },
             },
             outlineVariant: {
               value: {
-                _light: "{colors.md3.neutralVariant.80}",
-                _dark: "{colors.md3.neutralVariant.30}",
+                _light: "{colors.solarized.base2}",
+                _dark: "{colors.solarized.base02}",
               },
             },
             surfaceContainerLowest: {
               value: {
-                _light: "{colors.md3.neutral.100}",
-                _dark: "{colors.md3.neutral.4}",
+                _light: "#ffffff",
+                _dark: "#001f27",
               },
             },
             surfaceContainerLow: {
               value: {
-                _light: "{colors.md3.neutral.96}",
-                _dark: "{colors.md3.neutral.10}",
+                _light: "#f8f2df",
+                _dark: "#042b34",
               },
             },
             surfaceContainer: {
               value: {
-                _light: "{colors.md3.neutral.94}",
-                _dark: "{colors.md3.neutral.12}",
+                _light: "{colors.solarized.base2}",
+                _dark: "{colors.solarized.base02}",
               },
             },
             surfaceContainerHigh: {
               value: {
-                _light: "{colors.md3.neutral.92}",
-                _dark: "{colors.md3.neutral.17}",
+                _light: "#e3dcbf",
+                _dark: "#0d4351",
               },
             },
             surfaceContainerHighest: {
               value: {
-                _light: "{colors.md3.neutral.90}",
-                _dark: "{colors.md3.neutral.22}",
+                _light: "#d8cfad",
+                _dark: "#144f5f",
               },
             },
           },

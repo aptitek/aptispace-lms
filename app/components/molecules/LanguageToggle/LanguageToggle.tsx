@@ -1,5 +1,6 @@
 import React, { forwardRef, type ButtonHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
+import { cx } from "styled-system/css";
 
 export type LanguageToggleSize = "sm" | "md" | "lg";
 
@@ -252,16 +253,15 @@ export const LanguageToggle = forwardRef<HTMLButtonElement, LanguageToggleProps>
         title={tooltipText}
         disabled={disabled}
         onClick={handleToggle}
-        className={`group relative inline-flex items-center select-none cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-primary)] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed meridian-toggle-track ${config.trackClass} ${className}`.trim()}
+        className={cx("group meridian-toggle-track spring-tactile", config.trackClass, className)}
         {...buttonProps}
       >
         {/* Unobscured Geographic Country Outline in Open Zone */}
         <div
-          className={`meridian-map-enter pointer-events-none flex items-center justify-center ${openZoneClass}`}
+          className={cx("meridian-map-enter", openZoneClass)}
           key={`map-${currentLang.code}`}
         >
           <svg
-            className="w-full h-full"
             viewBox={`0 0 ${MAP_BOX_W} ${MAP_BOX_H}`}
             fill="none"
             aria-hidden="true"
@@ -291,16 +291,16 @@ export const LanguageToggle = forwardRef<HTMLButtonElement, LanguageToggleProps>
 
         {/* Traveling Linguistic Flag Orb Puck */}
         <div
-          className={`meridian-puck ${puckPosClass} spring-tactile`}
+          className={cx("meridian-puck spring-tactile", puckPosClass)}
           key={`puck-${currentLang.code}`}
         >
-          <div className="meridian-flag-spin flex items-center justify-center">
+          <div className="meridian-flag-spin">
             <FlagComponent size={config.flagSize} />
           </div>
         </div>
       </button>
     );
-  }
+  },
 );
 
 LanguageToggle.displayName = "LanguageToggle";

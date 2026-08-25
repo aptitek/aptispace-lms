@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { css, cx } from "styled-system/css";
 
 export interface AntigravityBackgroundProps {
   particleCount?: number;
@@ -103,7 +104,7 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
   particleCount = DEFAULT_PARTICLE_COUNT,
   speed = DEFAULT_SPEED,
   enableMouseInteraction = true,
-  className = "",
+  className,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const focalOffsetRef = useRef<{
@@ -187,15 +188,15 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
 
     const drawConcaveStar = (
       context: CanvasRenderingContext2D,
-      cx: number,
-      cy: number,
+      cxCoord: number,
+      cyCoord: number,
       r: number,
       angle: number,
       color: string,
       alpha: number
     ) => {
       context.save();
-      context.translate(cx, cy);
+      context.translate(cxCoord, cyCoord);
       context.rotate(angle);
       context.globalAlpha = Math.min(1, Math.max(0, alpha));
 
@@ -313,7 +314,17 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`fixed inset-0 w-full h-full pointer-events-none z-0 ${className}`.trim()}
+      className={cx(
+        css({
+          position: "fixed",
+          inset: "0",
+          width: "100vw",
+          height: "100vh",
+          pointerEvents: "none",
+          zIndex: "0",
+        }),
+        className,
+      )}
     />
   );
 };

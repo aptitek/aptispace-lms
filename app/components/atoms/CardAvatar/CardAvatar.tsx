@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
+import { css, cx } from "styled-system/css";
 
 export type CardAvatarSize = "sm" | "md" | "lg";
 
@@ -13,11 +14,35 @@ export interface CardAvatarProps {
   className?: string;
 }
 
-const sizeDimensions: Record<CardAvatarSize, string> = {
-  sm: "w-16 h-20", // 64px x 80px (approx 4:5 / 3:4 portrait)
-  md: "w-24 h-32", // 96px x 128px (approx 3:4 portrait)
-  lg: "w-32 h-42", // 128px x 168px
+const sizeMap: Record<CardAvatarSize, string> = {
+  sm: css({ width: "16", height: "20" }),
+  md: css({ width: "24", height: "32" }),
+  lg: css({ width: "32", height: "40" }),
 };
+
+const avatarContainerStyle = css({
+  position: "relative",
+  overflow: "hidden",
+  borderRadius: "md",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "solarized.border",
+  backgroundColor: "solarized.bgHighlight",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  userSelect: "none",
+  boxShadow: "inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)",
+});
+
+const ghostStyle = css({
+  opacity: "0.35",
+  filter: "grayscale(100%) contrast(125%)",
+  mixBlendMode: "multiply",
+  _dark: {
+    mixBlendMode: "screen",
+  },
+});
 
 export const CardAvatar: React.FC<CardAvatarProps> = ({
   src,
@@ -25,37 +50,60 @@ export const CardAvatar: React.FC<CardAvatarProps> = ({
   size = "md",
   isGhost = false,
   hasFramingGuides = false,
-  className = "",
+  className,
 }) => {
   const { t } = useTranslation();
   const resolvedAlt = alt || t("card.photoPlaceholder");
-  const dimensionClass = sizeDimensions[size];
-
-  const containerClasses = [
-    "relative overflow-hidden rounded-md border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center select-none shadow-inner",
-    dimensionClass,
-    isGhost ? "opacity-35 grayscale contrast-125 mix-blend-multiply dark:mix-blend-screen" : "opacity-100",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   return (
     <div
-      className={containerClasses}
+      className={cx(
+        avatarContainerStyle,
+        sizeMap[size],
+        isGhost && ghostStyle,
+        className,
+      )}
       {...(!src ? { role: "img", "aria-label": resolvedAlt } : {})}
     >
       {src ? (
         <img
           src={src}
           alt={resolvedAlt}
-          className="w-full h-full object-cover object-center"
+          className={css({
+            width: "full",
+            height: "full",
+            objectFit: "cover",
+            objectPosition: "center",
+          })}
           loading="eager"
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-2 text-neutral-400 dark:text-neutral-500">
-          <User className="w-1/2 h-1/2" aria-hidden="true" />
-          <span className="text-[9px] font-mono tracking-tighter uppercase mt-1 opacity-70 text-center leading-none">
+        <div
+          className={css({
+            width: "full",
+            height: "full",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            p: "2",
+            color: "solarized.text",
+            opacity: "0.7",
+          })}
+        >
+          <User className={css({ width: "50%", height: "50%" })} aria-hidden="true" />
+          <span
+            className={css({
+              fontSize: "9px",
+              fontFamily: "var(--font-mono)",
+              letterSpacing: "tighter",
+              textTransform: "uppercase",
+              mt: "1",
+              opacity: "0.7",
+              textAlign: "center",
+              lineHeight: "1",
+            })}
+          >
             {t("card.icaoStandardBadge")}
           </span>
         </div>
@@ -64,15 +112,58 @@ export const CardAvatar: React.FC<CardAvatarProps> = ({
       {hasFramingGuides && (
         <div
           data-testid="biometric-guides"
-          className="absolute inset-0 pointer-events-none border border-dashed border-cyan-500/40 p-1 flex flex-col justify-between"
+          className={css({
+            position: "absolute",
+            inset: "0",
+            pointerEvents: "none",
+            borderWidth: "1px",
+            borderStyle: "dashed",
+            borderColor: "activity.studentBorder",
+            p: "1",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+          })}
         >
-          <div className="flex justify-between w-full">
-            <span className="w-1.5 h-1.5 border-t border-l border-cyan-500" />
-            <span className="w-1.5 h-1.5 border-t border-r border-cyan-500" />
+          <div className={css({ display: "flex", justifyContent: "space-between", width: "full" })}>
+            <span
+              className={css({
+                width: "1.5",
+                height: "1.5",
+                borderTopWidth: "1px",
+                borderLeftWidth: "1px",
+                borderColor: "solarized.cyan",
+              })}
+            />
+            <span
+              className={css({
+                width: "1.5",
+                height: "1.5",
+                borderTopWidth: "1px",
+                borderRightWidth: "1px",
+                borderColor: "solarized.cyan",
+              })}
+            />
           </div>
-          <div className="flex justify-between w-full">
-            <span className="w-1.5 h-1.5 border-b border-l border-cyan-500" />
-            <span className="w-1.5 h-1.5 border-b border-r border-cyan-500" />
+          <div className={css({ display: "flex", justifyContent: "space-between", width: "full" })}>
+            <span
+              className={css({
+                width: "1.5",
+                height: "1.5",
+                borderBottomWidth: "1px",
+                borderLeftWidth: "1px",
+                borderColor: "solarized.cyan",
+              })}
+            />
+            <span
+              className={css({
+                width: "1.5",
+                height: "1.5",
+                borderBottomWidth: "1px",
+                borderRightWidth: "1px",
+                borderColor: "solarized.cyan",
+              })}
+            />
           </div>
         </div>
       )}

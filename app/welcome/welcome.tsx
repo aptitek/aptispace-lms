@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertCircle, Shield, GraduationCap, Sparkles, LogOut, UserCheck } from "lucide-react";
+import { css, cx } from "styled-system/css";
 import { Card } from "~/components/atoms/Card/Card";
 import { Ribbon } from "~/components/atoms/Ribbon/Ribbon";
 import { AntigravityBackground } from "~/components/atoms/AntigravityBackground/AntigravityBackground";
@@ -81,8 +82,23 @@ export function Welcome({
             /* Logged in state */
             <div className="space-y-6 pt-2">
               {session.isImpersonating && (
-                <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between gap-3 text-amber-600 dark:text-amber-400 text-xs">
-                  <div className="flex items-center gap-2">
+                <div
+                  className={css({
+                    p: "3",
+                    backgroundColor: "activity.adminBg",
+                    borderWidth: "1px",
+                    borderStyle: "solid",
+                    borderColor: "activity.adminBorder",
+                    borderRadius: "xl",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "3",
+                    color: "solarized.yellow",
+                    fontSize: "xs",
+                  })}
+                >
+                  <div className={css({ display: "flex", alignItems: "center", gap: "2" })}>
                     <UserCheck size={16} />
                     <span>
                       {t("auth:impersonatingBanner", {
@@ -94,7 +110,21 @@ export function Welcome({
                   <form method="post" action="/auth/stop-impersonating">
                     <button
                       type="submit"
-                      className="spring-tactile px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 hover:shadow-[0_0_8px_rgba(245,158,11,0.3)] font-semibold rounded-lg transition-colors cursor-pointer"
+                      className={cx(
+                        "spring-tactile",
+                        css({
+                          px: "2.5",
+                          py: "1",
+                          backgroundColor: "activity.adminBg",
+                          fontWeight: "semibold",
+                          borderRadius: "lg",
+                          cursor: "pointer",
+                          transition: "all 150ms ease",
+                          _hover: {
+                            backgroundColor: "activity.adminBorder",
+                          },
+                        }),
+                      )}
                     >
                       {t("auth:stopImpersonating", "Stop")}
                     </button>
@@ -102,18 +132,76 @@ export function Welcome({
                 </div>
               )}
 
-              <div className="p-4 bg-[var(--md-sys-color-surface-container-high)]/60 border border-[var(--md-sys-color-outline-variant)] rounded-2xl flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--solarized-cyan)] to-[var(--solarized-blue)] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+              <div
+                className={css({
+                  p: "4",
+                  backgroundColor: "solarized.bgHighlight",
+                  borderWidth: "1px",
+                  borderStyle: "solid",
+                  borderColor: "solarized.border",
+                  borderRadius: "2xl",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "4",
+                })}
+              >
+                <div
+                  className={css({
+                    width: "12",
+                    height: "12",
+                    borderRadius: "xl",
+                    backgroundColor: "solarized.cyan",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "solarized.base3",
+                    fontWeight: "bold",
+                    fontSize: "lg",
+                    boxShadow: "sm",
+                  })}
+                >
                   {session.displayName.charAt(0).toUpperCase()}
                 </div>
-                <div className="flex-1 min-w-0 text-left">
-                  <div className="font-bold text-[var(--md-sys-color-on-surface)] truncate">
+                <div className={css({ flex: "1", minWidth: "0", textAlign: "left" })}>
+                  <div
+                    className={css({
+                      fontWeight: "bold",
+                      color: "solarized.textEmphasized",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    })}
+                  >
                     {session.displayName}
                   </div>
-                  <div className="text-xs text-[var(--md-sys-color-on-surface-variant)] truncate">
+                  <div
+                    className={css({
+                      fontSize: "xs",
+                      color: "solarized.text",
+                      opacity: "0.8",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    })}
+                  >
                     {session.email}
                   </div>
-                  <div className="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)]">
+                  <div
+                    className={css({
+                      mt: "1",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "1.5",
+                      px: "2",
+                      py: "0.5",
+                      borderRadius: "full",
+                      fontSize: "10px",
+                      fontWeight: "semibold",
+                      textTransform: "uppercase",
+                      backgroundColor: "activity.studentBg",
+                      color: "solarized.cyan",
+                    })}
+                  >
                     {session.role}
                   </div>
                 </div>
@@ -123,9 +211,33 @@ export function Welcome({
               <form method="post" action="/auth/logout">
                 <button
                   type="submit"
-                  className="group spring-tactile w-full py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:border-rose-500/50 hover:shadow-[0_0_12px_rgba(244,63,94,0.25)] font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className={cx(
+                    "group spring-tactile",
+                    css({
+                      width: "full",
+                      py: "2.5",
+                      px: "4",
+                      borderRadius: "xl",
+                      backgroundColor: "activity.dangerBg",
+                      color: "solarized.red",
+                      borderWidth: "1px",
+                      borderStyle: "solid",
+                      borderColor: "activity.dangerBorder",
+                      fontWeight: "medium",
+                      fontSize: "sm",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "2",
+                      cursor: "pointer",
+                      transition: "all 150ms ease",
+                      _hover: {
+                        borderColor: "solarized.red",
+                      },
+                    }),
+                  )}
                 >
-                  <span className="inline-flex shrink-0 icon-nudge">
+                  <span className={css({ display: "inline-flex", flexShrink: 0 })}>
                     <LogOut size={16} />
                   </span>
                   <span>{t("auth:signOut", "Sign Out")}</span>

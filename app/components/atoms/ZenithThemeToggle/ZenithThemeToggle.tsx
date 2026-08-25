@@ -1,5 +1,7 @@
 import React, { forwardRef, type ButtonHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
+import { Sun, Moon } from "lucide-react";
+import { cx } from "styled-system/css";
 import { useTheme } from "~/context/ThemeContext";
 
 export type ZenithToggleSize = "sm" | "md" | "lg";
@@ -44,7 +46,7 @@ const sizeConfig: Record<
   }
 > = {
   sm: {
-    trackClass: "w-14 h-7 p-0.5 zenith-toggle--sm",
+    trackClass: "zenith-toggle--sm",
     iconSize: ICON_SIZE_SM,
     svgWidth: SVG_W_SM,
     svgHeight: SVG_H_SM,
@@ -60,7 +62,7 @@ const sizeConfig: Record<
     sunRayCY2: 16,
   },
   md: {
-    trackClass: "w-18 h-9 p-1 zenith-toggle--md",
+    trackClass: "zenith-toggle--md",
     iconSize: ICON_SIZE_MD,
     svgWidth: SVG_W_MD,
     svgHeight: SVG_H_MD,
@@ -76,7 +78,7 @@ const sizeConfig: Record<
     sunRayCY2: 20,
   },
   lg: {
-    trackClass: "w-22 h-11 p-1.5 zenith-toggle--lg",
+    trackClass: "zenith-toggle--lg",
     iconSize: ICON_SIZE_LG,
     svgWidth: SVG_W_LG,
     svgHeight: SVG_H_LG,
@@ -93,8 +95,6 @@ const sizeConfig: Record<
   },
 };
 
-import { Sun, Moon } from "lucide-react";
-
 const ARC_INSET = 6;
 const ARC_CONTROL_Y = 3;
 
@@ -105,7 +105,7 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
       isDark: controlledIsDark,
       onToggle,
       showLabels = false,
-      className = "",
+      className,
       disabled = false,
       ...buttonProps
     },
@@ -151,12 +151,12 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
         title={label}
         disabled={disabled}
         onClick={handleClick}
-        className={`group relative inline-flex items-center justify-between select-none cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-primary)] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed zenith-toggle-track ${config.trackClass} ${className}`.trim()}
+        className={cx("group zenith-toggle-track spring-tactile", config.trackClass, className)}
         {...buttonProps}
       >
         {/* SVG Orbital Track Guide Arc & Celestial Atmosphere */}
         <svg
-          className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+          className="zenith-svg-overlay"
           viewBox={`0 0 ${config.svgWidth} ${config.svgHeight}`}
           fill="none"
           aria-hidden="true"
@@ -175,9 +175,9 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
               isDarkMode ? "zenith-stardust--active" : "zenith-stardust--glimpse"
             }`}
           >
-            <circle cx={config.starCX1} cy={config.starCY1} r="0.9" fill="#2aa198" />
-            <circle cx={config.starCX2} cy={config.starCY2} r="0.7" fill="#93a1a1" />
-            <circle cx={config.starCX3} cy={config.starCY3} r="0.8" fill="#268bd2" />
+            <circle cx={config.starCX1} cy={config.starCY1} r="0.9" fill="var(--solarized-cyan)" />
+            <circle cx={config.starCX2} cy={config.starCY2} r="0.7" fill="var(--solarized-base1)" />
+            <circle cx={config.starCX3} cy={config.starCY3} r="0.8" fill="var(--solarized-blue)" />
           </g>
 
           {/* Daytime Solar Rays in Light Mode & Hover Glimpse in Dark Mode */}
@@ -186,14 +186,14 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
               !isDarkMode ? "zenith-solarrays--active" : "zenith-solarrays--glimpse"
             }`}
           >
-            <circle cx={config.sunRayCX1} cy={config.sunRayCY1} r="1" fill="#b58900" />
-            <circle cx={config.sunRayCX2} cy={config.sunRayCY2} r="0.8" fill="#cb4b16" />
+            <circle cx={config.sunRayCX1} cy={config.sunRayCY1} r="1" fill="var(--solarized-yellow)" />
+            <circle cx={config.sunRayCX2} cy={config.sunRayCY2} r="0.8" fill="var(--solarized-orange)" />
           </g>
         </svg>
 
         {/* Celestial Sun in Solarized Orange */}
         <div
-          className={`absolute flex items-center justify-center pointer-events-none zenith-sun ${sunClass}`}
+          className={cx("zenith-sun", sunClass)}
           aria-hidden="true"
         >
           <Sun size={config.iconSize} />
@@ -201,7 +201,7 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
 
         {/* Celestial Moon in Solarized Blue */}
         <div
-          className={`absolute flex items-center justify-center pointer-events-none zenith-moon ${moonClass}`}
+          className={cx("zenith-moon", moonClass)}
           aria-hidden="true"
         >
           <Moon size={config.iconSize} />
@@ -210,9 +210,7 @@ export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithThemeToggle
         {/* Optional accessible text indicator */}
         {showLabels && (
           <span
-            className={`sr-only sm:not-sr-only text-[10px] font-mono uppercase tracking-wider font-semibold ${
-              isDarkMode ? "text-[var(--solarized-base1)]" : "text-[var(--solarized-base00)]"
-            }`}
+            className="sr-only"
           >
             {isDarkMode ? t("theme.darkMode") : t("theme.lightMode")}
           </span>

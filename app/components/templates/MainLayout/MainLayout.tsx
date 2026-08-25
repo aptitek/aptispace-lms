@@ -1,4 +1,5 @@
 import React, { type ReactNode } from "react";
+import { css, cx } from "styled-system/css";
 import { TopBar } from "~/components/organisms/TopBar";
 import type { AuthSession } from "~/lib/auth.server";
 
@@ -9,19 +10,33 @@ export interface MainLayoutProps {
   "data-testid"?: string;
 }
 
+const layoutContainerStyle = css({
+  minHeight: "100vh",
+  display: "flex",
+  flexDirection: "column",
+  backgroundColor: "solarized.bg",
+  color: "solarized.text",
+});
+
+const mainContentStyle = css({
+  flex: "1",
+  display: "flex",
+  flexDirection: "column",
+});
+
 export const MainLayout: React.FC<MainLayoutProps> = ({
   session,
   children,
-  className = "",
+  className,
   "data-testid": dataTestId = "main-layout",
 }) => {
   return (
     <div
       data-testid={dataTestId}
-      className={`min-h-screen flex flex-col bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] ${className}`.trim()}
+      className={cx(layoutContainerStyle, className)}
     >
       <TopBar session={session} />
-      <main id="main-content" className="flex-1 flex flex-col">
+      <main id="main-content" className={mainContentStyle}>
         {children}
       </main>
     </div>

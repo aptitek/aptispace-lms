@@ -1,6 +1,6 @@
+import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { reactRouter } from "@react-router/dev/vite";
-import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -10,7 +10,6 @@ export default defineConfig({
         name: "ssr",
       },
     }),
-    tailwindcss(),
     reactRouter(),
   ],
   server: {
@@ -33,6 +32,7 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias: {
+      "styled-system": fileURLToPath(new URL("./styled-system", import.meta.url)),
       "holographic-sticker": "holographic-sticker/dist/index.esm.js",
     },
   },

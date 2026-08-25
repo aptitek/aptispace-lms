@@ -1,9 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import tailwindcss from "@tailwindcss/vite";
-
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [],
   server: {
     port: 6006,
     host: true,
@@ -24,6 +22,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "~": fileURLToPath(new URL("../app", import.meta.url)),
+      "styled-system": fileURLToPath(new URL("../styled-system", import.meta.url)),
       "holographic-sticker": "holographic-sticker/dist/index.esm.js",
     },
   },

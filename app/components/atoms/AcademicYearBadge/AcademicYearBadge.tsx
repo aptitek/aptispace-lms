@@ -1,4 +1,5 @@
 import React from "react";
+import { css } from "styled-system/css";
 import { Badge } from "../Badge/Badge";
 
 export interface AcademicYearBadgeProps {
@@ -21,7 +22,14 @@ export const AcademicYearBadge: React.FC<AcademicYearBadgeProps> = ({
         isActive ? (
           <span
             data-testid="active-dot"
-            className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse mr-0.5"
+            className={css({
+              width: "1.5",
+              height: "1.5",
+              borderRadius: "full",
+              backgroundColor: "solarized.yellow",
+              animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              mr: "0.5",
+            })}
           />
         ) : undefined
       }

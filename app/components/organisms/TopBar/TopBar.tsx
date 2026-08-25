@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { LogOut, UserCheck } from "lucide-react";
+import { css, cx } from "styled-system/css";
+import { hstack, vstack } from "styled-system/patterns";
 import { LanguageToggle } from "~/components/molecules/LanguageToggle/LanguageToggle";
 import { ZenithThemeToggle } from "~/components/atoms/ZenithThemeToggle/ZenithThemeToggle";
 import type { AuthSession } from "~/lib/auth.server";
@@ -12,56 +14,148 @@ export interface TopBarProps {
   "data-testid"?: string;
 }
 
+const headerStyle = css({
+  position: "sticky",
+  top: "0",
+  zIndex: "50",
+  width: "full",
+  height: "16",
+  px: "4",
+  sm: { px: "6" },
+  lg: { px: "8" },
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "caelestia.glassBorder",
+  backgroundColor: "caelestia.glassBg",
+  backdropFilter: "blur(20px)",
+  transition: "colors 200ms ease",
+});
+
+const linkBrandStyle = css({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "2",
+  borderRadius: "lg",
+  p: "1",
+  transition: "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+  _focusVisible: {
+    outline: "none",
+    ringWidth: "2px",
+    ringColor: "solarized.blue",
+  },
+  _hover: {
+    transform: "translateY(-1px)",
+  },
+});
+
+const avatarCircleStyle = css({
+  width: "7",
+  height: "7",
+  borderRadius: "full",
+  backgroundColor: "activity.studentBg",
+  color: "solarized.cyan",
+  fontWeight: "bold",
+  fontSize: "xs",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "activity.studentBorder",
+});
+
+const logoutBtnStyle = css({
+  p: "1.5",
+  borderRadius: "lg",
+  color: "solarized.red",
+  cursor: "pointer",
+  transition: "all 150ms ease",
+  _hover: {
+    backgroundColor: "activity.dangerBg",
+    transform: "translateY(-1px)",
+  },
+});
+
 export const TopBar: React.FC<TopBarProps> = ({
   session,
-  className = "",
+  className,
   "data-testid": dataTestId = "top-bar",
 }) => {
   const { t } = useTranslation(["common", "auth"]);
 
   return (
-    <header
-      data-testid={dataTestId}
-      className={`sticky top-0 z-50 w-full h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between border-b border-[var(--md-sys-color-outline-variant)] bg-[var(--caelestia-glass-bg)] backdrop-blur-md transition-colors duration-200 ${className}`.trim()}
-    >
+    <header data-testid={dataTestId} className={cx(headerStyle, className)}>
       {/* Left: Brand Logo */}
-      <div className="flex items-center gap-4">
+      <div className={hstack({ gap: "4" })}>
         <Link
           to="/"
-          className="group spring-tactile inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-sys-color-primary)] rounded-lg p-1"
+          className={cx("group spring-tactile", linkBrandStyle)}
           aria-label={t("common:appName", "Aptispace LMS")}
         >
           <img
             src="/aptispace-logo.svg"
             alt={t("common:appName", "Aptispace LMS")}
-            className="h-8 w-auto object-contain icon-nudge"
+            className={css({
+              height: "8",
+              width: "auto",
+              objectFit: "contain",
+              transition: "transform 150ms ease",
+              _groupHover: { transform: "scale(1.05)" },
+            })}
           />
         </Link>
       </div>
 
       {/* Right: Language + Solarized Theme Toggles + Optional User Session Chip */}
-      <div className="flex items-center gap-3">
+      <div className={hstack({ gap: "3" })}>
         <LanguageToggle size="sm" data-testid="topbar-language-toggle" />
         <ZenithThemeToggle size="sm" data-testid="topbar-theme-toggle" />
 
         {session && (
           <div
             data-testid="topbar-user-section"
-            className="flex items-center gap-2 pl-2 border-l border-[var(--md-sys-color-outline-variant)]"
+            className={cx(
+              hstack({ gap: "2" }),
+              css({
+                pl: "2",
+                borderLeftWidth: "1px",
+                borderLeftStyle: "solid",
+                borderLeftColor: "solarized.border",
+              }),
+            )}
           >
-            <div className="flex items-center gap-2">
-              <div
-                data-testid="topbar-user-avatar"
-                className="w-7 h-7 rounded-full bg-[var(--solarized-cyan)]/20 text-[var(--solarized-cyan)] font-bold text-xs flex items-center justify-center border border-[var(--solarized-cyan)]/40"
-              >
+            <div className={hstack({ gap: "2" })}>
+              <div data-testid="topbar-user-avatar" className={avatarCircleStyle}>
                 {session.displayName.charAt(0).toUpperCase()}
               </div>
-              <div className="hidden sm:flex flex-col text-left">
-                <span className="text-xs font-semibold text-[var(--md-sys-color-on-surface)] truncate max-w-[120px]">
+              <div className={cx(vstack({ gap: "0", alignItems: "flex-start" }), css({ display: { base: "none", sm: "flex" } }))}>
+                <span
+                  className={css({
+                    fontSize: "xs",
+                    fontWeight: "semibold",
+                    color: "solarized.textEmphasized",
+                    maxWidth: "120px",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  })}
+                >
                   {session.displayName}
                 </span>
                 {session.isImpersonating && (
-                  <span className="text-[9px] text-amber-500 font-mono flex items-center gap-0.5">
+                  <span
+                    className={css({
+                      fontSize: "9px",
+                      color: "solarized.yellow",
+                      fontFamily: "var(--font-mono)",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.5",
+                    })}
+                  >
                     <UserCheck size={9} />
                     {t("auth:adminRoleBadge", "IMPERSONATING")}
                   </span>
@@ -72,12 +166,12 @@ export const TopBar: React.FC<TopBarProps> = ({
             <form method="post" action="/auth/logout">
               <button
                 type="submit"
-                className="group spring-tactile p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 hover:shadow-[0_0_8px_rgba(244,63,94,0.3)] transition-colors cursor-pointer"
+                className={cx("group spring-tactile", logoutBtnStyle)}
                 title={t("auth:signOut", "Sign Out")}
                 aria-label={t("auth:signOut", "Sign Out")}
                 data-testid="topbar-logout-btn"
               >
-                <span className="inline-flex shrink-0 icon-nudge">
+                <span className={css({ display: "inline-flex", flexShrink: 0 })}>
                   <LogOut size={16} />
                 </span>
               </button>

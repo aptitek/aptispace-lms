@@ -1,6 +1,8 @@
 import React, { type ButtonHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
+import { css, cx } from "styled-system/css";
+import { button } from "styled-system/recipes";
 import { OctocatIcon } from "~/components/atoms/OctocatIcon";
 
 export type GithubAuthButtonVariant = "primary" | "secondary" | "outline";
@@ -16,34 +18,47 @@ export interface GithubAuthButtonProps
   "data-testid"?: string;
 }
 
-const variantStyles: Record<GithubAuthButtonVariant, string> = {
-  primary:
-    "bg-[var(--solarized-base03)] text-[var(--solarized-base3)] hover:bg-[var(--solarized-base02)] hover:border-[var(--solarized-cyan)]/70 dark:bg-[var(--solarized-base2)] dark:text-[var(--solarized-base03)] dark:hover:bg-[var(--solarized-base3)] dark:hover:border-[var(--solarized-cyan)]/70 border border-[var(--solarized-base01)]/40 dark:border-[var(--solarized-base1)]/60 shadow-sm",
-  secondary:
-    "bg-[var(--solarized-base2)] text-[var(--solarized-base03)] hover:bg-[var(--solarized-base3)] hover:border-[var(--solarized-cyan)]/70 dark:bg-[var(--solarized-base02)] dark:text-[var(--solarized-base3)] dark:hover:bg-[var(--solarized-base03)] dark:hover:border-[var(--solarized-cyan)]/70 border border-[var(--solarized-base1)]/60 dark:border-[var(--solarized-base01)]/50 shadow-sm",
-  outline:
-    "bg-transparent text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] border border-[var(--solarized-base1)] dark:border-[var(--solarized-base01)] hover:bg-[var(--solarized-base2)] dark:hover:bg-[var(--solarized-base02)] hover:border-[var(--solarized-cyan)] dark:hover:border-[var(--solarized-cyan)]",
+const customVariantStyles: Record<GithubAuthButtonVariant, string> = {
+  primary: css({
+    backgroundColor: "solarized.base03",
+    color: "solarized.base3",
+    borderColor: "solarized.border",
+    _hover: {
+      backgroundColor: "solarized.base02",
+      borderColor: "solarized.cyan",
+    },
+    _dark: {
+      backgroundColor: "solarized.base2",
+      color: "solarized.base03",
+      _hover: {
+        backgroundColor: "solarized.base3",
+        borderColor: "solarized.cyan",
+      },
+    },
+  }),
+  secondary: css({
+    backgroundColor: "solarized.bgHighlight",
+    color: "solarized.text",
+    borderColor: "solarized.border",
+    _hover: {
+      borderColor: "solarized.cyan",
+    },
+  }),
+  outline: css({
+    backgroundColor: "transparent",
+    color: "solarized.text",
+    borderColor: "solarized.border",
+    _hover: {
+      backgroundColor: "solarized.bgHighlight",
+      borderColor: "solarized.cyan",
+    },
+  }),
 };
 
-const sizeStyles: Record<
-  GithubAuthButtonSize,
-  {
-    button: string;
-    iconSize: "sm" | "md" | "lg";
-  }
-> = {
-  sm: {
-    button: "px-3.5 py-2 text-xs rounded-lg gap-2",
-    iconSize: "sm",
-  },
-  md: {
-    button: "px-4 py-2.5 text-sm rounded-xl gap-2.5",
-    iconSize: "md",
-  },
-  lg: {
-    button: "px-5 py-3 text-base rounded-xl gap-3",
-    iconSize: "lg",
-  },
+const iconSizes: Record<GithubAuthButtonSize, "sm" | "md" | "lg"> = {
+  sm: "sm",
+  md: "md",
+  lg: "lg",
 };
 
 export const GithubAuthButton = React.forwardRef<
@@ -56,17 +71,24 @@ export const GithubAuthButton = React.forwardRef<
       size = "md",
       isLoading = false,
       loadingLabel,
-      className = "",
+      className,
       children,
       disabled,
       "data-testid": testId = "github-auth-button",
       ...props
     },
-    ref
+    ref,
   ) => {
     const { t } = useTranslation("auth");
-    const currentSize = sizeStyles[size];
-    const currentVariant = variantStyles[variant];
+    const sizeMap: Record<GithubAuthButtonSize, "sm" | "md" | "lg"> = {
+      sm: "sm",
+      md: "md",
+      lg: "lg",
+    };
+    const parkButton = button({
+      size: sizeMap[size],
+      variant: "solid",
+    });
 
     const labelText =
       children || t("githubCard.continueWithGithub", "Continue with GitHub");
@@ -78,27 +100,45 @@ export const GithubAuthButton = React.forwardRef<
         ref={ref}
         disabled={disabled || isLoading}
         data-testid={testId}
-        className={`group spring-tactile inline-flex items-center justify-center font-sans font-semibold tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--solarized-cyan)] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none cursor-pointer ${currentVariant} ${currentSize.button} ${className}`.trim()}
+        className={cx(
+          parkButton,
+          "group spring-tactile",
+          css({
+            fontFamily: "var(--font-sans)",
+            fontWeight: "semibold",
+            cursor: "pointer",
+            borderWidth: "1px",
+            borderStyle: "solid",
+            transition: "all 150ms ease",
+          }),
+          customVariantStyles[variant],
+          className,
+        )}
         {...props}
       >
         {isLoading ? (
           <Loader2
             data-testid="github-auth-spinner"
-            className="animate-spin h-4 w-4 shrink-0"
+            className={css({
+              animation: "spin 1s linear infinite",
+              width: "4",
+              height: "4",
+              flexShrink: 0,
+            })}
             aria-hidden="true"
           />
         ) : (
-          <span className="inline-flex shrink-0 icon-nudge">
+          <span className={css({ display: "inline-flex", flexShrink: 0 })}>
             <OctocatIcon
-              size={currentSize.iconSize}
-              className="shrink-0 text-current"
+              size={iconSizes[size]}
+              className={css({ flexShrink: 0 })}
             />
           </span>
         )}
         <span>{isLoading ? loadingText : labelText}</span>
       </button>
     );
-  }
+  },
 );
 
 GithubAuthButton.displayName = "GithubAuthButton";
