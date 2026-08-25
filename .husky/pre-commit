@@ -1,5 +1,1 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
-# Exécute la séquence de vérification stricte
 task hook:pre-commit
