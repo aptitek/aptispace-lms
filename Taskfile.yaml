@@ -10,16 +10,31 @@ tasks:
       - task: db:migrate
 
   dev:
-    desc: "Lance le serveur React Router et le watcher Panda CSS en parallèle"
+    desc: "Lance le site web (React Router), Storybook et le watcher Panda CSS en parallèle avec HMR instantané"
+    deps: [panda:watch, router:dev, ui:dev]
+
+  dev:all:
+    desc: "Alias pour lancer le site web et Storybook en parallèle avec rechargement automatique"
+    deps: [dev]
+
+  dev:web:
+    desc: "Lance uniquement le site web (React Router) et le watcher CSS avec HMR"
     deps: [panda:watch, router:dev]
 
+  dev:ui:
+    desc: "Lance uniquement Storybook et le watcher CSS avec HMR"
+    deps: [panda:watch, ui:dev]
+
   router:dev:
+    desc: "Serveur de développement React Router avec Hot Module Replacement (HMR)"
     cmds:
       - pnpm react-router dev
 
   panda:watch:
+    desc: "Watcher Panda CSS pour régénérer le styled-system en continu"
     cmds:
       - pnpm panda --watch
+
 
   # --- 2. BASE DE DONNÉES (DRIZZLE & CLOUDFLARE D1) ---
   db:generate:
@@ -39,7 +54,7 @@ tasks:
 
   # --- 3. INTERFACE ET TDD (STORYBOOK) ---
   ui:dev:
-    desc: "Lance Storybook pour le développement isolé des composants atomiques"
+    desc: "Lance Storybook pour le développement isolé des composants atomiques avec HMR"
     cmds:
       - pnpm storybook dev -p 6006
 
@@ -53,6 +68,11 @@ tasks:
     desc: "Exécute la suite de tests Vitest (logique métier et RTL)"
     cmds:
       - pnpm vitest run
+
+  test:watch:
+    desc: "Exécute Vitest en mode interactif avec rechargement automatique aux modifications"
+    cmds:
+      - pnpm vitest
 
   lint:
     desc: "Vérifie les règles d'architecture atomique, les tokens et l'i18n"
@@ -68,15 +88,42 @@ tasks:
   # --- 5. COMPILATION & PRÉVISUALISATION ---
   build:
     desc: "Séquence de build complet pour le déploiement sur Cloudflare"
+    sources:
+      - 'app/**/*'
+      - 'public/**/*'
+      - 'panda.config.ts'
+      - 'react-router.config.ts'
+      - 'vite.config.ts'
+      - 'wrangler.jsonc'
+    generates:
+      - 'build/server/index.js'
+      - 'build/server/wrangler.json'
+      - 'build/client/**/*'
     cmds:
       - pnpm panda codegen
       - pnpm react-router build
 
+  build:watch:
+    desc: "Surveille les modifications et reconstruit le bundle de production automatiquement"
+    cmds:
+      - task --watch build
+
+  wrangler:dev:
+    desc: "Émulateur local Cloudflare Workers (D1, R2, Assets)"
+    cmds:
+      - pnpm wrangler dev
+
   preview:
-    desc: "Prévisualise le build de production localement via l'émulateur Cloudflare"
+    desc: "Prévisualise le build Cloudflare localement avec reconstruction et rechargement automatique aux modifications"
     cmds:
       - task: build
-      - pnpm wrangler dev
+      - task: preview:watch
+
+  preview:watch:
+    internal: true
+    deps: [build:watch, wrangler:dev]
+
+
 
   # --- 6. HUSKY PRE-COMMIT HOOK ---
   hook:pre-commit:

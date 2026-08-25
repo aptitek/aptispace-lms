@@ -1,8 +1,10 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { MemoryRouter } from "react-router";
 import { Welcome } from "./welcome";
 import i18n from "~/i18n/i18n.config";
 import { I18nextProvider } from "react-i18next";
+import type { AuthSession } from "~/lib/auth.server";
 
 describe("Welcome Screen Component", () => {
   beforeEach(async () => {
@@ -25,9 +27,11 @@ describe("Welcome Screen Component", () => {
 
   it("renders AptiSpace brand logo and Alpha ribbon", () => {
     render(
-      <I18nextProvider i18n={i18n}>
-        <Welcome />
-      </I18nextProvider>
+      <MemoryRouter>
+        <I18nextProvider i18n={i18n}>
+          <Welcome />
+        </I18nextProvider>
+      </MemoryRouter>
     );
 
     expect(screen.getByAltText(/AptiSpace/i)).toBeInTheDocument();
@@ -36,9 +40,11 @@ describe("Welcome Screen Component", () => {
 
   it("renders GitHub sign in button and instant personas in English", () => {
     render(
-      <I18nextProvider i18n={i18n}>
-        <Welcome />
-      </I18nextProvider>
+      <MemoryRouter>
+        <I18nextProvider i18n={i18n}>
+          <Welcome />
+        </I18nextProvider>
+      </MemoryRouter>
     );
 
     expect(screen.getByText(/Sign in with GitHub/i)).toBeInTheDocument();
@@ -50,9 +56,11 @@ describe("Welcome Screen Component", () => {
 
   it("triggers authentication feedback on persona click", async () => {
     render(
-      <I18nextProvider i18n={i18n}>
-        <Welcome />
-      </I18nextProvider>
+      <MemoryRouter>
+        <I18nextProvider i18n={i18n}>
+          <Welcome />
+        </I18nextProvider>
+      </MemoryRouter>
     );
 
     const adminBtn = screen.getByLabelText(/Log in as Admin/i);
@@ -63,12 +71,37 @@ describe("Welcome Screen Component", () => {
   it("renders properly in French when language is switched", async () => {
     await i18n.changeLanguage("fr");
     render(
-      <I18nextProvider i18n={i18n}>
-        <Welcome />
-      </I18nextProvider>
+      <MemoryRouter>
+        <I18nextProvider i18n={i18n}>
+          <Welcome />
+        </I18nextProvider>
+      </MemoryRouter>
     );
 
     expect(screen.getByText(/Se connecter avec GitHub/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Connexion Admin/i)).toBeInTheDocument();
+  });
+
+  it("renders authenticated session view with sign out button", () => {
+    const mockSession: AuthSession = {
+      userId: "usr-admin-1",
+      displayName: "Commander Shepard",
+      email: "shepard@aptispace.edu",
+      role: "admin",
+      isImpersonating: false,
+      expiresAt: Date.now() + 100000,
+    };
+
+    render(
+      <MemoryRouter>
+        <I18nextProvider i18n={i18n}>
+          <Welcome session={mockSession} />
+        </I18nextProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText("Commander Shepard")).toBeInTheDocument();
+    expect(screen.getByText("shepard@aptispace.edu")).toBeInTheDocument();
+    expect(screen.getByText(/Sign Out/i)).toBeInTheDocument();
   });
 });

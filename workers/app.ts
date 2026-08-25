@@ -25,8 +25,21 @@ const requestHandler = createRequestHandler({
 export default {
   async fetch(request, env, ctx) {
     if (env.ASSETS) {
+      const url = new URL(request.url);
+      const isStaticAsset =
+        url.pathname.startsWith("/assets/") ||
+        /\.(js|css|svg|png|jpg|jpeg|gif|webp|woff|woff2|ttf|eot|ico|json|map|txt)$/i.test(
+          url.pathname
+        );
+
       const assetResponse = await env.ASSETS.fetch(request);
       if (assetResponse.status !== 404) {
+        return assetResponse;
+      }
+
+      // If it is a static asset that was not found, return 404 directly
+      // rather than attempting React Router document SSR
+      if (isStaticAsset && !url.pathname.startsWith("/api/")) {
         return assetResponse;
       }
     }
@@ -46,3 +59,4 @@ export default {
     });
   },
 } satisfies ExportedHandler<Env>;
+

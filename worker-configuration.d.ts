@@ -6,6 +6,10 @@ declare global {
     DB: D1Database;
     STORAGE: R2Bucket;
     ASSETS?: Fetcher;
+    GITHUB_CLIENT_ID?: string;
+    GITHUB_CLIENT_SECRET?: string;
+    SESSION_SECRET?: string;
+    ENVIRONMENT?: "development" | "staging" | "production";
   }
 }
 

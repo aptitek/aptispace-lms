@@ -11,9 +11,10 @@ async function handleSeedD1(db: Database) {
     const id = `user-${Date.now()}`;
     await db.insert(users).values({
       id,
-      email: `test-${Date.now()}@aptispace.com`,
-      name: `Test User ${new Date().toLocaleTimeString()}`,
-      role: "student",
+      firstName: "Test",
+      lastName: `User ${Date.now()}`,
+      displayName: `Test User ${new Date().toLocaleTimeString()}`,
+      githubId: `gh-${Date.now()}`,
     });
     return { success: true, message: id };
   } catch (err) {
