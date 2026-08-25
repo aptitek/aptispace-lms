@@ -98,8 +98,9 @@ describe("Welcome Screen Component", () => {
     expect(adminBtn).toBeInTheDocument();
     expect(adminBtn).toHaveAttribute("type", "submit");
     const form = adminBtn.closest("form");
-    expect(form).toHaveAttribute("action", "/auth/dev-login");
+    expect(form?.getAttribute("action")).toContain("/auth/dev-login?personaKey=admin");
   });
+
 
 
   it("renders properly in French when language is switched", async () => {

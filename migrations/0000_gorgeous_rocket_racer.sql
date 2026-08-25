@@ -1,4 +1,4 @@
-CREATE TABLE `affiliations` (
+CREATE TABLE IF NOT EXISTS `affiliations` (
 	`id` text PRIMARY KEY NOT NULL,
 	`user_id` text NOT NULL,
 	`institution_id` text NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE `affiliations` (
 	FOREIGN KEY (`cohort_id`) REFERENCES `cohorts`(`id`) ON UPDATE no action ON DELETE set null
 );
 --> statement-breakpoint
-CREATE TABLE `audit_logs` (
+CREATE TABLE IF NOT EXISTS `audit_logs` (
 	`id` text PRIMARY KEY NOT NULL,
 	`table_name` text NOT NULL,
 	`record_id` text NOT NULL,
@@ -25,7 +25,7 @@ CREATE TABLE `audit_logs` (
 	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE set null
 );
 --> statement-breakpoint
-CREATE TABLE `cohorts` (
+CREATE TABLE IF NOT EXISTS `cohorts` (
 	`id` text PRIMARY KEY NOT NULL,
 	`institution_id` text NOT NULL,
 	`name` text NOT NULL,
@@ -37,7 +37,7 @@ CREATE TABLE `cohorts` (
 	FOREIGN KEY (`institution_id`) REFERENCES `institutions`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `courses` (
+CREATE TABLE IF NOT EXISTS `courses` (
 	`id` text PRIMARY KEY NOT NULL,
 	`title` text NOT NULL,
 	`description` text,
@@ -45,7 +45,7 @@ CREATE TABLE `courses` (
 	`updated_at` integer NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE `criteria` (
+CREATE TABLE IF NOT EXISTS `criteria` (
 	`id` text PRIMARY KEY NOT NULL,
 	`module_id` text NOT NULL,
 	`name` text NOT NULL,
@@ -55,7 +55,7 @@ CREATE TABLE `criteria` (
 	FOREIGN KEY (`module_id`) REFERENCES `modules`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `grades` (
+CREATE TABLE IF NOT EXISTS `grades` (
 	`id` text PRIMARY KEY NOT NULL,
 	`criteria_id` text NOT NULL,
 	`submission_id` text NOT NULL,
@@ -67,7 +67,7 @@ CREATE TABLE `grades` (
 	FOREIGN KEY (`submission_id`) REFERENCES `submissions`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `group_members` (
+CREATE TABLE IF NOT EXISTS `group_members` (
 	`group_id` text NOT NULL,
 	`user_id` text NOT NULL,
 	`joined_at` integer NOT NULL,
@@ -76,7 +76,7 @@ CREATE TABLE `group_members` (
 	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `groups` (
+CREATE TABLE IF NOT EXISTS `groups` (
 	`id` text PRIMARY KEY NOT NULL,
 	`session_id` text NOT NULL,
 	`name` text NOT NULL,
@@ -85,7 +85,7 @@ CREATE TABLE `groups` (
 	FOREIGN KEY (`session_id`) REFERENCES `sessions`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `institutions` (
+CREATE TABLE IF NOT EXISTS `institutions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
 	`slug` text NOT NULL,
@@ -95,8 +95,8 @@ CREATE TABLE `institutions` (
 	`updated_at` integer NOT NULL
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `institutions_slug_unique` ON `institutions` (`slug`);--> statement-breakpoint
-CREATE TABLE `module_tags` (
+CREATE UNIQUE INDEX IF NOT EXISTS `institutions_slug_unique` ON `institutions` (`slug`);--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `module_tags` (
 	`module_id` text NOT NULL,
 	`tag_id` text NOT NULL,
 	PRIMARY KEY(`module_id`, `tag_id`),
@@ -104,7 +104,7 @@ CREATE TABLE `module_tags` (
 	FOREIGN KEY (`tag_id`) REFERENCES `tags`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `modules` (
+CREATE TABLE IF NOT EXISTS `modules` (
 	`id` text PRIMARY KEY NOT NULL,
 	`course_id` text NOT NULL,
 	`title` text NOT NULL,
@@ -115,7 +115,7 @@ CREATE TABLE `modules` (
 	FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `seances` (
+CREATE TABLE IF NOT EXISTS `seances` (
 	`id` text PRIMARY KEY NOT NULL,
 	`session_id` text NOT NULL,
 	`start_time` integer NOT NULL,
@@ -126,7 +126,7 @@ CREATE TABLE `seances` (
 	FOREIGN KEY (`session_id`) REFERENCES `sessions`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `sessions` (
+CREATE TABLE IF NOT EXISTS `sessions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`course_id` text NOT NULL,
 	`cohort_id` text NOT NULL,
@@ -136,7 +136,7 @@ CREATE TABLE `sessions` (
 	FOREIGN KEY (`cohort_id`) REFERENCES `cohorts`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE TABLE `submissions` (
+CREATE TABLE IF NOT EXISTS `submissions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`module_id` text NOT NULL,
 	`user_id` text,
@@ -150,14 +150,14 @@ CREATE TABLE `submissions` (
 	FOREIGN KEY (`group_id`) REFERENCES `groups`(`id`) ON UPDATE no action ON DELETE set null
 );
 --> statement-breakpoint
-CREATE TABLE `tags` (
+CREATE TABLE IF NOT EXISTS `tags` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
 	`created_at` integer NOT NULL
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `tags_name_unique` ON `tags` (`name`);--> statement-breakpoint
-CREATE TABLE `users` (
+CREATE UNIQUE INDEX IF NOT EXISTS `tags_name_unique` ON `tags` (`name`);--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `users` (
 	`id` text PRIMARY KEY NOT NULL,
 	`display_name` text,
 	`first_name` text NOT NULL,
@@ -167,4 +167,4 @@ CREATE TABLE `users` (
 	`updated_at` integer NOT NULL
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `users_github_id_unique` ON `users` (`github_id`);
+CREATE UNIQUE INDEX IF NOT EXISTS `users_github_id_unique` ON `users` (`github_id`);

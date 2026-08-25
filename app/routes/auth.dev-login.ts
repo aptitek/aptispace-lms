@@ -148,25 +148,19 @@ async function extractPersonaKey(request: Request): Promise<string> {
     return queryKey;
   }
 
-  if (request.method === "POST") {
+  if (request.method === "POST" && !request.bodyUsed) {
     try {
-      const cloned = request.clone();
-      const formData = await cloned.formData();
+      const formData = await request.formData();
       const formKey = formData.get("personaKey");
       if (formKey) return String(formKey);
     } catch {
-      try {
-        const formData = await request.formData();
-        const formKey = formData.get("personaKey");
-        if (formKey) return String(formKey);
-      } catch (err) {
-        console.warn("Could not parse dev login formData:", err);
-      }
+      // Ignore body parse errors if stream already locked
     }
   }
 
   return "student";
 }
+
 
 async function handleDevLogin(request: Request, context: unknown) {
   const appContext = getAppContext(context);

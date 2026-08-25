@@ -42,6 +42,30 @@ function safeSetStorage(key: string, value: string): void {
   }
 }
 
+function safeSetCookie(key: string, value: string): void {
+  try {
+    if (typeof document !== "undefined") {
+      document.cookie = `${key}=${value}; path=/; max-age=31536000; SameSite=Lax`;
+    }
+  } catch {
+    // Ignore cookie errors
+  }
+}
+
+function safeGetCookie(key: string): string | null {
+  try {
+    if (typeof document !== "undefined") {
+      const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${key}=(light|dark|system)(?:;|$)`));
+      if (match) {
+        return match[1];
+      }
+    }
+  } catch {
+    // Ignore cookie errors
+  }
+  return null;
+}
+
 function getSystemTheme(): ResolvedTheme {
   try {
     if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
@@ -61,6 +85,10 @@ export function ThemeProvider({
   defaultTheme?: Theme;
 }) {
   const [theme, setThemeState] = useState<Theme>(() => {
+    const cookieVal = safeGetCookie(STORAGE_KEY) as Theme | null;
+    if (cookieVal && ["light", "dark", "system"].includes(cookieVal)) {
+      return cookieVal;
+    }
     const stored = safeGetStorage(STORAGE_KEY) as Theme | null;
     if (stored && ["light", "dark", "system"].includes(stored)) {
       return stored;
@@ -88,12 +116,15 @@ export function ThemeProvider({
     if (computedResolved === "dark") {
       root.classList.add("dark");
       root.setAttribute("data-theme", "dark");
+      root.style.colorScheme = "dark";
     } else {
       root.classList.remove("dark");
       root.setAttribute("data-theme", "light");
+      root.style.colorScheme = "light";
     }
 
     safeSetStorage(STORAGE_KEY, theme);
+    safeSetCookie(STORAGE_KEY, theme);
   }, [theme]);
 
   // Listen to OS system color-scheme changes if theme === 'system'
@@ -112,9 +143,11 @@ export function ThemeProvider({
           if (newResolved === "dark") {
             root.classList.add("dark");
             root.setAttribute("data-theme", "dark");
+            root.style.colorScheme = "dark";
           } else {
             root.classList.remove("dark");
             root.setAttribute("data-theme", "light");
+            root.style.colorScheme = "light";
           }
         }
       };

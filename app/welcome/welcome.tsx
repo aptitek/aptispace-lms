@@ -176,7 +176,11 @@ export function Welcome({
                           : "login-persona-badge-student";
 
                       return (
-                        <form key={persona.key} method="post" action="/auth/dev-login">
+                        <form
+                          key={persona.key}
+                          method="post"
+                          action={`/auth/dev-login?personaKey=${persona.key}`}
+                        >
                           <input type="hidden" name="personaKey" value={persona.key} />
                           <button
                             type="submit"

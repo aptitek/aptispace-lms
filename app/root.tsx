@@ -5,16 +5,24 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useRouteLoaderData,
 } from "react-router";
 import { useTranslation } from "react-i18next";
 import { I18nProvider } from "~/i18n/I18nProvider";
-import { ThemeProvider } from "~/context/ThemeContext";
+import { ThemeProvider, type Theme } from "~/context/ThemeContext";
 
 import type { Route } from "./+types/root";
 import "./app.css";
 
 const HTTP_NOT_FOUND = 404;
 const HTTP_FORBIDDEN = 403;
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const cookieHeader = request.headers.get("Cookie") || "";
+  const match = cookieHeader.match(/(?:^|;\s*)aptispace-theme=(light|dark|system)(?:;|$)/);
+  const theme = (match ? match[1] : "system") as Theme;
+  return { theme };
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -35,36 +43,57 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { i18n } = useTranslation();
+  const loaderData = useRouteLoaderData<typeof loader>("root");
+  const theme = loaderData?.theme ?? "system";
+
+  let htmlDataTheme: string | undefined;
+  if (theme === "dark") {
+    htmlDataTheme = "dark";
+  } else if (theme === "light") {
+    htmlDataTheme = "light";
+  }
+
+  const htmlClassName = theme === "dark" ? "dark" : undefined;
 
   return (
-    <html lang={i18n.language || "fr"} suppressHydrationWarning>
+    <html
+      lang={i18n.language || "fr"}
+      className={htmlClassName}
+      data-theme={htmlDataTheme}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
         <Meta />
-        <Links />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  var stored = localStorage.getItem('aptispace-theme');
+                  var match = document.cookie.match(/(?:^|;\\s*)aptispace-theme=(light|dark|system)(?:;|$)/);
+                  var stored = match ? match[1] : localStorage.getItem('aptispace-theme');
                   var isDark = stored === 'dark' || ((!stored || stored === 'system') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  var root = document.documentElement;
                   if (isDark) {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.setAttribute('data-theme', 'dark');
+                    root.classList.add('dark');
+                    root.setAttribute('data-theme', 'dark');
+                    root.style.colorScheme = 'dark';
                   } else {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.setAttribute('data-theme', 'light');
+                    root.classList.remove('dark');
+                    root.setAttribute('data-theme', 'light');
+                    root.style.colorScheme = 'light';
                   }
                 } catch (e) {}
               })();
             `,
           }}
         />
+        <Links />
       </head>
-      <body className="antialiased font-sans bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] min-h-screen transition-colors duration-200">
-        <ThemeProvider>
+      <body className="antialiased font-sans bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] min-h-screen">
+        <ThemeProvider defaultTheme={theme}>
           <I18nProvider initialLanguage={i18n.language}>
             {children}
           </I18nProvider>

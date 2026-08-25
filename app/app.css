@@ -1294,12 +1294,21 @@ body {
   font-optical-sizing: auto;
   background-color: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
-  transition: background-color var(--md-duration-medium) var(--md-sys-motion-easing-standard),
-              color var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+}
 
-  @media (prefers-color-scheme: dark) {
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
     color-scheme: dark;
   }
+}
+
+.light,
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 .dark,

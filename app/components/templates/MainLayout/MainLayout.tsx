@@ -18,7 +18,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   return (
     <div
       data-testid={dataTestId}
-      className={`min-h-screen flex flex-col bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] transition-colors duration-200 ${className}`.trim()}
+      className={`min-h-screen flex flex-col bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] ${className}`.trim()}
     >
       <TopBar session={session} />
       <main id="main-content" className="flex-1 flex flex-col">
