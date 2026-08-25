@@ -253,4 +253,35 @@ describe("GenericIdCard Component", () => {
     expect(screen.getByTestId("card-security-layers-watermark")).toBeInTheDocument();
     expect(screen.getByTestId("card-security-layers-holo-overlay")).toBeInTheDocument();
   });
+
+  it("applies rounded corners to card substrate when rounded is true and removes them when false", () => {
+    const { rerender } = render(<GenericIdCard rounded={true} />);
+    const cardRegion = screen.getByRole("region");
+    const container = screen.getByTestId("generic-id-card");
+
+    expect(cardRegion.className).toContain("rounded-");
+    expect(container.className).toContain("rounded-");
+
+    rerender(<GenericIdCard rounded={false} />);
+    expect(cardRegion.className).not.toContain("rounded-");
+    expect(container.className).not.toContain("rounded-");
+  });
+
+  it("applies physical 3.18mm rounded corners in physical size mode", () => {
+    render(<GenericIdCard size="physical" rounded={true} />);
+    const cardRegion = screen.getByRole("region");
+    const container = screen.getByTestId("generic-id-card");
+
+    expect(cardRegion.className).toContain("rounded-[3.18mm]");
+    expect(container.className).toContain("rounded-[3.18mm]");
+  });
+
+  it("supports custom roundedClassName", () => {
+    render(<GenericIdCard roundedClassName="rounded-3xl" />);
+    const cardRegion = screen.getByRole("region");
+    const container = screen.getByTestId("generic-id-card");
+
+    expect(cardRegion.className).toContain("rounded-3xl");
+    expect(container.className).toContain("rounded-3xl");
+  });
 });

@@ -56,7 +56,7 @@ export const DefaultLandscape: Story = {
   },
   render: (args) => (
     <Id1Ratio {...args}>
-      <div className="w-full h-full bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-indigo-400 dark:border-indigo-500 flex flex-col items-center justify-center p-4 text-center">
+      <div className="w-full h-full rounded-[inherit] bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-indigo-400 dark:border-indigo-500 flex flex-col items-center justify-center p-4 text-center">
         <span className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300">
           ISO/IEC 7810 ID-1
         </span>
@@ -79,7 +79,7 @@ export const PortraitOrientation: Story = {
   },
   render: (args) => (
     <Id1Ratio {...args}>
-      <div className="w-full h-full bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-emerald-500 flex flex-col items-center justify-center p-4 text-center">
+      <div className="w-full h-full rounded-[inherit] bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-emerald-500 flex flex-col items-center justify-center p-4 text-center">
         <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
           ID-1 Portrait
         </span>
@@ -106,7 +106,7 @@ export const PhysicalScale1To1: Story = {
         Actual physical dimensions on calibrated screens (85.60 mm × 53.98 mm):
       </span>
       <Id1Ratio {...args}>
-        <div className="w-full h-full bg-white dark:bg-neutral-900 border border-neutral-400 shadow-sm flex flex-col items-center justify-center p-2 text-center">
+        <div className="w-full h-full rounded-[inherit] bg-white dark:bg-neutral-900 border border-neutral-400 shadow-sm flex flex-col items-center justify-center p-2 text-center">
           <span className="text-[10px] font-bold tracking-tight">1:1 Physical Millimetre Scale</span>
           <span className="text-[8px] font-mono text-neutral-500">85.60 mm × 53.98 mm</span>
         </div>
@@ -123,7 +123,7 @@ export const SquareCornersUnrounded: Story = {
   },
   render: (args) => (
     <Id1Ratio {...args}>
-      <div className="w-full h-full bg-amber-50 dark:bg-amber-950/40 border-2 border-dashed border-amber-500 flex flex-col items-center justify-center p-4 text-center">
+      <div className="w-full h-full rounded-[inherit] bg-amber-50 dark:bg-amber-950/40 border-2 border-dashed border-amber-500 flex flex-col items-center justify-center p-4 text-center">
         <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300">
           Unrounded Substrate
         </span>

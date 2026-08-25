@@ -21,6 +21,10 @@ export interface Id1RatioProps {
    */
   rounded?: boolean;
   /**
+   * Optional custom rounded corner class override.
+   */
+  roundedClassName?: string;
+  /**
    * Optional custom class names for outer container.
    */
   className?: string;
@@ -102,10 +106,28 @@ function getAspectClass(size: Id1Size, isLandscape: boolean): string {
   return isLandscape ? "aspect-[85.60/53.98]" : "aspect-[53.98/85.60]";
 }
 
+function getRoundedClass(
+  rounded: boolean,
+  size: Id1Size,
+  roundedClassName?: string
+): string {
+  if (roundedClassName) {
+    return roundedClassName;
+  }
+  if (!rounded) {
+    return "";
+  }
+  if (size === "physical") {
+    return "rounded-[3.18mm]";
+  }
+  return "rounded-[3.7%] sm:rounded-[14px] md:rounded-[16px]";
+}
+
 export const Id1Ratio: React.FC<Id1RatioProps> = ({
   orientation = "landscape",
   size = "md",
   rounded = true,
+  roundedClassName,
   className = "",
   children,
   "aria-label": ariaLabel,
@@ -114,9 +136,7 @@ export const Id1Ratio: React.FC<Id1RatioProps> = ({
   const isLandscape = orientation === "landscape";
   const sizeClass = isLandscape ? sizeClassesLandscape[size] : sizeClassesPortrait[size];
   const aspectClass = getAspectClass(size, isLandscape);
-
-  // Proportional corner radius conforming to standard 3.18mm / 53.98mm ≈ 5.89% of height
-  const roundedClass = rounded ? "rounded-[3.7%] sm:rounded-[14px] md:rounded-[16px]" : "";
+  const roundedClass = getRoundedClass(rounded, size, roundedClassName);
 
   return (
     <div
@@ -124,7 +144,7 @@ export const Id1Ratio: React.FC<Id1RatioProps> = ({
       data-orientation={orientation}
       data-size={size}
       aria-label={ariaLabel}
-      className={`relative box-border overflow-hidden select-none isolate ${aspectClass} ${sizeClass} ${roundedClass} ${className}`.trim()}
+      className={`relative box-border select-none isolate ${aspectClass} ${sizeClass} ${roundedClass} ${className}`.trim()}
     >
       {children}
     </div>

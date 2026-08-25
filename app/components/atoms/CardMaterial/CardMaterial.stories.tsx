@@ -55,12 +55,21 @@ Encapsulates visual substrate aesthetics, borders, backdrop blur, specular light
 export default meta;
 type Story = StoryObj<typeof CardMaterial>;
 
-const CardWrapper: React.FC<CardMaterialProps> = (args) => (
-  <Id1Ratio size="md" orientation="landscape" rounded={true}>
-    <CardMaterial
-      {...args}
-      className="w-full h-full p-4 flex flex-col justify-between"
+const CardWrapper: React.FC<CardMaterialProps> = (args) => {
+  const isRounded = args.rounded !== false;
+  return (
+    <Id1Ratio
+      size="md"
+      orientation="landscape"
+      rounded={isRounded}
+      roundedClassName={args.roundedClassName}
     >
+      <CardMaterial
+        rounded={isRounded}
+        roundedClassName={args.roundedClassName || "rounded-[3.7%] sm:rounded-[14px] md:rounded-[16px]"}
+        {...args}
+        className="w-full h-full p-4 flex flex-col justify-between"
+      >
       <div className="flex items-center justify-between">
         <span className="text-xs font-mono font-bold tracking-wider uppercase opacity-80">
           AptiSpace Substrate
@@ -79,6 +88,7 @@ const CardWrapper: React.FC<CardMaterialProps> = (args) => (
     </CardMaterial>
   </Id1Ratio>
 );
+};
 
 export const Blank: Story = {
   render: (args) => <CardWrapper {...args} />,

@@ -231,6 +231,10 @@ export interface GenericIdCardProps {
    */
   rounded?: boolean;
   /**
+   * Optional custom rounded corner class override.
+   */
+  roundedClassName?: string;
+  /**
    * Optional custom classes for the outer wrapper.
    */
   className?: string;
@@ -281,6 +285,23 @@ function getChipSlotPositionClass(
     : "left-[35.62%] top-[11.97%] w-[19.45%] h-[14.02%]";
 }
 
+function resolveRoundingClass(
+  rounded: boolean,
+  size: Id1Size,
+  roundedClassName?: string
+): string {
+  if (roundedClassName) {
+    return roundedClassName;
+  }
+  if (!rounded) {
+    return "";
+  }
+  if (size === "physical") {
+    return "rounded-[3.18mm]";
+  }
+  return "rounded-[3.7%] sm:rounded-[14px] md:rounded-[16px]";
+}
+
 export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   variant = "blank",
   orientation = "landscape",
@@ -316,6 +337,7 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   holoStrength = 1,
   holoPattern,
   rounded = true,
+  roundedClassName,
   className = "",
   surfaceClassName = "",
   children,
@@ -354,11 +376,18 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
     resolvedChipSide
   );
 
+  const resolvedRoundingClass = resolveRoundingClass(
+    rounded,
+    size,
+    roundedClassName
+  );
+
   return (
     <Id1Ratio
       orientation={orientation}
       size={size}
       rounded={rounded}
+      roundedClassName={resolvedRoundingClass}
       className={className}
       data-testid={dataTestId}
     >
@@ -370,6 +399,8 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
         data-face={face}
         data-chip-side={resolvedChipSide}
         data-rotation={rotation}
+        rounded={rounded}
+        roundedClassName={resolvedRoundingClass}
         className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${surfaceClassName}`.trim()}
       >
         {/* Multi-Layer Modular Security Features Layer (Guilloche, Microtext, Holo Logo, Watermark) */}
