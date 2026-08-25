@@ -1,6 +1,11 @@
 {
   "appName": "Aptispace LMS",
   "welcome": "Welcome to Aptispace LMS",
+  "homeSubtitle": "Modern learning platform powered by Cloudflare Edge",
+  "whatsNext": "Modules & Diagnostics",
+  "viewEdgeStatus": "Edge & Bindings Diagnostic",
+  "viewStudentCard": "ID-1 Student Card Components",
+  "poweredBy": "Powered by Cloudflare Workers, React Router & Panda CSS",
   "actions": {
     "submit": "Submit",
     "cancel": "Cancel",
@@ -76,6 +81,41 @@
     "td1Mrz": "ICAO 9303 TD1 (Type 1) Machine Readable Zone",
     "td1Spec": "3 Lines × 30 Characters • OCR-B Font • 21.5 mm Zone",
     "td1BlueprintZone": "MRZ Zone 7 (TD1): 21.50 mm × 85.60 mm (3×30 chars)",
-    "emptyCardPlaceholder": "Empty Card Substrate • Ready for credential layers"
+    "emptyCardPlaceholder": "Empty Card Substrate • Ready for credential layers",
+    "holoSecurityLogo": "Holographic Security Seal / OVD",
+    "holoSealAlt": "Authentic Holographic Security Seal",
+    "securityLayers": "Multi-layer Optical Security Features",
+    "guillochePattern": "Anti-Counterfeit Guilloche Security Pattern",
+    "microtextSecurity": "Microtext Continuous Security Printing",
+    "securityWatermark": "Latent Security Watermark",
+    "highSecurityBadge": "High Security ID-1"
+  },
+  "errors": {
+    "generic": "Error",
+    "oops": "Oops!",
+    "unexpected": "An unexpected error occurred.",
+    "notFound": "The requested page could not be found.",
+    "pageNotFound": "404 - Page Not Found"
+  },
+  "edgeStatus": {
+    "title": "Cloudflare Edge & Bindings Diagnostic",
+    "description": "Live verification of Edge runtime, Cloudflare D1 and R2 storage",
+    "edgeActive": "Cloudflare Edge Active",
+    "standardMode": "Node / Standard Mode",
+    "lastCheck": "Last checked:",
+    "d1Title": "Cloudflare D1 (SQLite)",
+    "d1Users": "Users in database:",
+    "d1SeedBtn": "Add test user to D1",
+    "r2Title": "Cloudflare R2 (Object Storage)",
+    "r2Files": "Files in bucket:",
+    "r2UploadBtn": "Upload test file to R2",
+    "connected": "connected",
+    "unavailable": "unavailable",
+    "errorStatus": "error",
+    "d1Created": "D1: Created user {{id}}",
+    "r2Uploaded": "R2: Uploaded {{key}}",
+    "envUnavailable": "Cloudflare environment not available",
+    "unknownIntent": "Unknown intent",
+    "errorPrefix": "Error:"
   }
 }

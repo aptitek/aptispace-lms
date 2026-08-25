@@ -28,6 +28,16 @@ import {
   IcaoMrzZone,
 } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
 import { HoloOverlay, type HoloPatternProps } from "~/components/atoms/HoloOverlay";
+import {
+  CardSecurityLayers,
+  type CardSecurityLayersProps,
+  type SecurityPreset,
+  type HoloLogoPosition,
+} from "~/components/molecules/CardSecurityLayers";
+import {
+  type HoloSecurityLogoProps,
+} from "~/components/atoms/HoloSecurityLogo";
+import { type GuillocheVariant } from "~/components/molecules/GuillocheBackground";
 import { type Td1MrzData } from "~/lib/icao9303";
 
 export type GenericIdCardVariant = CardMaterialVariant;
@@ -158,6 +168,50 @@ export interface GenericIdCardProps {
    */
   showDimensionsGuide?: boolean;
   /**
+   * Whether to display the modular multi-layer security features container.
+   * Automatically enabled if showHoloLogo, showGuilloche, or securityPreset is defined.
+   * @default false
+   */
+  showSecurityLayers?: boolean;
+  /**
+   * Security level preset configuration ("standard" | "enhanced" | "high-security" | "kinegram" | "custom").
+   */
+  securityPreset?: SecurityPreset;
+  /**
+   * Custom properties forwarded to CardSecurityLayers.
+   */
+  securityLayersProps?: Partial<CardSecurityLayersProps>;
+  /**
+   * Whether to display the Holographic Security Logo (OVD) seal.
+   */
+  showHoloLogo?: boolean;
+  /**
+   * Custom properties for the Holographic Security Logo.
+   */
+  holoLogoProps?: Partial<HoloSecurityLogoProps>;
+  /**
+   * Placement position of the Holographic Security Logo.
+   * @default "top-right"
+   */
+  holoLogoPosition?: HoloLogoPosition;
+  /**
+   * Whether to display the anti-counterfeit Guilloche background pattern.
+   */
+  showGuilloche?: boolean;
+  /**
+   * Color theme variant for the Guilloche background pattern.
+   * @default "blue-gold"
+   */
+  guillocheVariant?: GuillocheVariant;
+  /**
+   * Whether to display continuous microtext security printing bands.
+   */
+  showMicrotext?: boolean;
+  /**
+   * Custom microtext authentication string.
+   */
+  microtextContent?: string;
+  /**
    * Whether to display the holographic optical sheen overlay strictly inside the card.
    * @default false
    */
@@ -248,7 +302,17 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   mrzSlot,
   mrzClassName = "",
   showDimensionsGuide = false,
-  showHoloOverlay = false,
+  showSecurityLayers = false,
+  securityPreset,
+  securityLayersProps,
+  showHoloLogo = false,
+  holoLogoProps,
+  holoLogoPosition = "top-right",
+  showGuilloche,
+  guillocheVariant = "blue-gold",
+  showMicrotext,
+  microtextContent,
+  showHoloOverlay,
   holoStrength = 1,
   holoPattern,
   rounded = true,
@@ -276,6 +340,14 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   const isChipSlotActive = variant === "chip-slot" || showChipSlot || isBlueprintMode;
   const isNfcActive = variant === "transparent" || showNfcCircuit;
   const isMrzActive = showMrzSlot || Boolean(mrzData) || Boolean(mrzLines) || Boolean(mrzSlot);
+  const isSecurityLayersActive =
+    showSecurityLayers ||
+    showHoloLogo ||
+    Boolean(securityPreset) ||
+    showGuilloche !== undefined ||
+    showMicrotext !== undefined ||
+    Boolean(securityLayersProps);
+
   const chipPositionClass = getChipSlotPositionClass(
     size,
     isLandscape,
@@ -300,8 +372,27 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
         data-rotation={rotation}
         className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${surfaceClassName}`.trim()}
       >
-        {/* Holographic Security Overlay Layer (Strictly INSIDE the card substrate) */}
-        {showHoloOverlay && (
+        {/* Multi-Layer Modular Security Features Layer (Guilloche, Microtext, Holo Logo, Watermark) */}
+        {isSecurityLayersActive && (
+          <CardSecurityLayers
+            preset={securityPreset}
+            showGuilloche={showGuilloche}
+            guillocheVariant={guillocheVariant}
+            showMicrotext={showMicrotext}
+            microtextContent={microtextContent}
+            showHoloLogo={showHoloLogo || securityPreset !== undefined}
+            holoLogoPosition={holoLogoPosition}
+            holoLogoProps={holoLogoProps}
+            showHoloOverlay={showHoloOverlay}
+            holoStrength={holoStrength}
+            holoPattern={holoPattern}
+            {...securityLayersProps}
+            data-testid="card-security-layers"
+          />
+        )}
+
+        {/* Direct Holographic Security Overlay Layer (When standalone without full security layers) */}
+        {!isSecurityLayersActive && showHoloOverlay && (
           <HoloOverlay
             holoStrength={holoStrength}
             pattern={holoPattern}

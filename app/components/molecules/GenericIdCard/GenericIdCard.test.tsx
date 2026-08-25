@@ -225,4 +225,32 @@ describe("GenericIdCard Component", () => {
     const region = screen.getByRole("region", { name: "Custom Student Badge" });
     expect(region).toBeInTheDocument();
   });
+
+  it("renders multi-layer security features with holographic logo", () => {
+    render(
+      <GenericIdCard
+        showSecurityLayers
+        securityPreset="enhanced"
+        showHoloLogo
+        holoLogoPosition="top-right"
+      />
+    );
+
+    expect(screen.getByTestId("card-security-layers")).toBeInTheDocument();
+    expect(screen.getByTestId("card-security-layers-holo-logo")).toBeInTheDocument();
+    expect(screen.getByTestId("card-security-layers-microtext")).toBeInTheDocument();
+  });
+
+  it("renders high-security preset with optical refraction overlay", () => {
+    render(
+      <GenericIdCard
+        securityPreset="high-security"
+        holoStrength={1.5}
+      />
+    );
+
+    expect(screen.getByTestId("card-security-layers")).toBeInTheDocument();
+    expect(screen.getByTestId("card-security-layers-watermark")).toBeInTheDocument();
+    expect(screen.getByTestId("card-security-layers-holo-overlay")).toBeInTheDocument();
+  });
 });

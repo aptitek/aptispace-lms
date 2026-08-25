@@ -41,13 +41,15 @@
       "command": "storybook dev -p 6006 --ci",
       "service": true,
       "env": {
-        "STORYBOOK_DISABLE_TELEMETRY": "1"
+        "STORYBOOK_DISABLE_TELEMETRY": "1",
+        "NODE_OPTIONS": "--no-deprecation"
       }
     },
     "build-storybook": {
       "command": "storybook build --test",
       "env": {
-        "STORYBOOK_DISABLE_TELEMETRY": "1"
+        "STORYBOOK_DISABLE_TELEMETRY": "1",
+        "NODE_OPTIONS": "--no-deprecation"
       },
       "files": [
         ".storybook/**/*",
@@ -132,17 +134,15 @@
     "@pandacss/eslint-plugin": "^0.3.2",
     "@react-router/dev": "^8",
     "@storybook/addon-docs": "^10.5.10",
-    "@storybook/blocks": "^8.6.18",
     "@storybook/react": "^10.5.10",
     "@storybook/react-vite": "^10.5.10",
-    "@storybook/test": "^8.6.18",
     "@tailwindcss/vite": "^4.2.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.6",
-    "@types/node": "^22",
+    "@types/node": "^26.3.0",
     "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/react-dom": "^19.2.5",
     "@typescript-eslint/eslint-plugin": "^8.67.0",
     "@typescript-eslint/parser": "^8.67.0",
     "drizzle-kit": "^0.31.10",

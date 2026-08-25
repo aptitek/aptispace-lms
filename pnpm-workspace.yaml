@@ -2,6 +2,9 @@ allowBuilds:
   esbuild: false
   workerd: false
 
+minimumReleaseAgeExclude:
+  - '@types/node@26.3.0'
+
 peerDependencyRules:
   ignoreMissing:
     - react
@@ -9,11 +12,9 @@ peerDependencyRules:
     - eslint
     - vite
     - esbuild
-    - "@storybook/test"
   allowAny:
     - react
     - react-dom
     - eslint
     - vite
     - esbuild
-    - "@storybook/test"

@@ -1,6 +1,11 @@
 {
   "appName": "Aptispace LMS",
   "welcome": "Bienvenue sur Aptispace LMS",
+  "homeSubtitle": "Plateforme d'apprentissage moderne sur Cloudflare Edge",
+  "whatsNext": "Modules & Diagnostics",
+  "viewEdgeStatus": "Diagnostic Edge & Liaisons",
+  "viewStudentCard": "Composants Carte Étudiante ID-1",
+  "poweredBy": "Propulsé par Cloudflare Workers, React Router & Panda CSS",
   "actions": {
     "submit": "Soumettre",
     "cancel": "Annuler",
@@ -76,6 +81,41 @@
     "td1Mrz": "Zone de lecture automatique ICAO 9303 TD1 (Type 1)",
     "td1Spec": "3 lignes × 30 caractères • Police OCR-B • Zone de 21,5 mm",
     "td1BlueprintZone": "Zone 7 ZLA (TD1) : 21,50 mm × 85,60 mm (3×30 car.)",
-    "emptyCardPlaceholder": "Support de carte vierge • Prêt pour les couches d'identification"
+    "emptyCardPlaceholder": "Support de carte vierge • Prêt pour les couches d'identification",
+    "holoSecurityLogo": "Sceau de sécurité holographique / DOV",
+    "holoSealAlt": "Sceau de sécurité holographique authentique",
+    "securityLayers": "Éléments de sécurité optique multicouches",
+    "guillochePattern": "Motif de sécurité guilloché anti-contrefaçon",
+    "microtextSecurity": "Impression de sécurité microtexte continue",
+    "securityWatermark": "Filigrane de sécurité latent",
+    "highSecurityBadge": "ID-1 Haute Sécurité"
+  },
+  "errors": {
+    "generic": "Erreur",
+    "oops": "Oups !",
+    "unexpected": "Une erreur inattendue est survenue.",
+    "notFound": "La page demandée est introuvable.",
+    "pageNotFound": "404 - Page non trouvée"
+  },
+  "edgeStatus": {
+    "title": "Diagnostic Cloudflare Edge & Liaisons",
+    "description": "Vérification en direct du runtime Edge, de Cloudflare D1 et du stockage R2",
+    "edgeActive": "Cloudflare Edge Actif",
+    "standardMode": "Mode Node / Standard",
+    "lastCheck": "Dernière vérification :",
+    "d1Title": "Cloudflare D1 (SQLite)",
+    "d1Users": "Utilisateurs en base :",
+    "d1SeedBtn": "Ajouter un utilisateur test D1",
+    "r2Title": "Cloudflare R2 (Stockage Objets)",
+    "r2Files": "Fichiers dans le bucket :",
+    "r2UploadBtn": "Téléverser un fichier test R2",
+    "connected": "connecté",
+    "unavailable": "indisponible",
+    "errorStatus": "erreur",
+    "d1Created": "D1 : Utilisateur créé {{id}}",
+    "r2Uploaded": "R2 : Téléversé {{key}}",
+    "envUnavailable": "Environnement Cloudflare non disponible",
+    "unknownIntent": "Intention inconnue",
+    "errorPrefix": "Erreur :"
   }
 }

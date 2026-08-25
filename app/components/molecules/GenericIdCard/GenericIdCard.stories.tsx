@@ -461,3 +461,99 @@ export const SlottedCredentialExample: Story = {
     </GenericIdCard>
   ),
 };
+
+export const HighSecurityWithHoloLogoAndGuilloche: Story = {
+  args: {
+    variant: "chip-slot",
+    chipType: "security-chip",
+    chipFinish: "gold",
+    showSecurityLayers: true,
+    securityPreset: "high-security",
+    guillocheVariant: "blue-gold",
+    showHoloLogo: true,
+    holoLogoPosition: "top-right",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <GenericIdCard {...args}>
+      <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
+        <div className="flex items-center justify-between">
+          <InstitutionBadge
+            institutionName="AptiSpace Institute"
+            subTitle="Paris Campus • Official ID"
+          />
+        </div>
+        <div className="flex items-center gap-3">
+          <CardAvatar
+            size="sm"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop"
+            alt="Student portrait"
+            hasFramingGuides
+          />
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-neutral-900 dark:text-neutral-50 uppercase">
+              Alexandre Dupont
+            </span>
+            <span className="text-[10px] font-mono text-neutral-600 dark:text-neutral-300">
+              STD-2025-8849
+            </span>
+            <span className="text-[9px] text-neutral-500">
+              Cloud & AI Engineering
+            </span>
+          </div>
+        </div>
+        <div className="flex justify-between items-center text-[9px] font-mono text-neutral-500">
+          <span>HIGH-SECURITY TD1 CARD</span>
+          <span>EXP: 2029-12-31</span>
+        </div>
+      </div>
+    </GenericIdCard>
+  ),
+};
+
+export const KinegramPrismaticCard: Story = {
+  args: {
+    variant: "glossy",
+    showSecurityLayers: true,
+    securityPreset: "kinegram",
+    guillocheVariant: "violet",
+    holoLogoPosition: "bottom-right",
+    orientation: "landscape",
+    size: "md",
+    rounded: true,
+  },
+  render: (args) => (
+    <div className="p-8 bg-gradient-to-tr from-slate-950 via-purple-950 to-slate-900 rounded-3xl flex items-center justify-center">
+      <GenericIdCard {...args}>
+        <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <InstitutionBadge
+              institutionName="Faculty of Science"
+              subTitle="Doctoral Research Pass"
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <CardAvatar
+              size="sm"
+              alt="Researcher portrait"
+              hasFramingGuides
+            />
+            <div className="flex flex-col">
+              <span className="text-xs font-bold text-neutral-900 dark:text-neutral-50 uppercase">
+                Dr. E. Vance
+              </span>
+              <span className="text-[10px] font-mono text-cyan-300">
+                OVD KINEGRAM TIER
+              </span>
+            </div>
+          </div>
+          <span className="text-[9px] font-mono text-neutral-400">
+            SECURE ACCESS ID • LEVEL 4
+          </span>
+        </div>
+      </GenericIdCard>
+    </div>
+  ),
+};
