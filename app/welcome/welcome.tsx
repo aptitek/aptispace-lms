@@ -50,7 +50,7 @@ export function Welcome({
 
       {/* Top Floating Controls */}
       <div className="auth-page__controls">
-        <LanguageToggle />
+        <LanguageToggle size="sm" />
         <ZenithThemeToggle size="sm" />
       </div>
 
