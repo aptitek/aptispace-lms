@@ -14,8 +14,8 @@ const layoutContainerStyle = css({
   minHeight: "100vh",
   display: "flex",
   flexDirection: "column",
-  backgroundColor: "solarized.bg",
-  color: "solarized.text",
+  backgroundColor: "bg.canvas",
+  color: "fg.default",
 });
 
 const mainContentStyle = css({

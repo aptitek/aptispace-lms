@@ -17,37 +17,42 @@ import {
   ZenithThemeToggle,
   LanguageToggle,
 } from "~/components/atoms/Toggle/Toggle";
+import { ThemeSelector } from "~/components/atoms/ThemeSelector/ThemeSelector";
 import { Footer } from "~/components/molecules/Footer/Footer";
 import type { AuthSession } from "~/lib/auth.server";
 
-const ICON_SIZE_GITHUB = 20;
-const ICON_SIZE_ALERT = 16;
-const ICON_SIZE_SPARKLES = 12;
-const ICON_SIZE_PERSONA = 18;
-const PARTICLE_COUNT = 70;
-const PARTICLE_SPEED = 1.1;
-
-export interface DevPersonaInfo {
+export interface DevPersona {
   key: string;
   name: string;
-  description: string;
   role: string;
-  iconType?: "admin" | "student";
+  email?: string;
+  description?: string;
+  iconType: "admin" | "student";
 }
+
+export type DevPersonaInfo = DevPersona;
 
 export interface WelcomeProps {
   session?: AuthSession | null;
+  authError?: string | null;
   error?: string | null;
   isDev?: boolean;
-  devPersonas?: DevPersonaInfo[];
+  devPersonas?: DevPersona[];
 }
+
+const PARTICLE_COUNT = 45;
+const PARTICLE_SPEED = 0.35;
+const ICON_SIZE_SPARKLES = 12;
+const ICON_SIZE_PERSONA = 18;
 
 export function Welcome({
   session,
+  authError,
   error,
   isDev = false,
   devPersonas = [],
 }: WelcomeProps) {
+  const resolvedError = authError ?? error;
   const { t } = useTranslation(["auth", "common"]);
   const [isGithubAuthenticating, setIsGithubAuthenticating] =
     useState<boolean>(false);
@@ -64,11 +69,25 @@ export function Welcome({
 
       {/* Top Floating Controls */}
       <div className="auth-page__controls">
-        <LanguageToggle size="sm" />
-        <ZenithThemeToggle size="sm" />
+        <LanguageToggle size="sm" data-testid="auth-language-toggle" />
+        <ThemeSelector compact data-testid="auth-theme-selector" />
+        <ZenithThemeToggle size="sm" data-testid="auth-theme-toggle" />
       </div>
 
-      {/* Simplified Clean Login Card with Pink Alpha Ribbon */}
+      {/* Authentication Error Toast */}
+      {resolvedError && (
+        <div
+          role="alert"
+          aria-live="polite"
+          data-testid="auth-error-banner"
+          className="auth-page__error-toast"
+        >
+          <AlertCircle size={16} />
+          <span>{resolvedError}</span>
+        </div>
+      )}
+
+      {/* Main Glassmorphic Security Credentials Card */}
       <div className="auth-page__card-wrapper">
         <Card variant="acrylic" className="auth-page__card-surface">
           {/* Pink Alpha Ribbon in Corner */}
@@ -82,36 +101,35 @@ export function Welcome({
           <div className="auth-page__brand-logo">
             <img
               src="/aptispace-logo.svg"
-              alt={t("auth:signInTitle", "AptiSpace")}
-              className="auth-page__brand-img"
+              alt={t("common:appName", "Aptispace LMS")}
+              className="auth-page__logo-img"
             />
           </div>
 
-          {/* Error feedback if any */}
-          {error && (
-            <div className="auth-page__error-banner motion-fade-through">
-              <AlertCircle size={ICON_SIZE_ALERT} />
-              <span>{decodeURIComponent(error)}</span>
-            </div>
-          )}
+          {/* Card Headline */}
+          <h1 className="auth-page__title">
+            {t("auth:portalTitle", "Academic Access Portal")}
+          </h1>
 
+          {/* Conditional Session State: Authenticated vs Unauthenticated */}
           {session ? (
-            /* Logged in state */
-            <div className="space-y-6 pt-2">
+            /* Authenticated state */
+            <div className="auth-page__session">
               {session.isImpersonating && (
                 <div
+                  data-testid="impersonation-notice"
                   className={css({
                     p: "3",
-                    backgroundColor: "activity.adminBg",
+                    backgroundColor: "status.warning.bg",
                     borderWidth: "1px",
                     borderStyle: "solid",
-                    borderColor: "activity.adminBorder",
+                    borderColor: "status.warning.border",
                     borderRadius: "xl",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: "3",
-                    color: "solarized.yellow",
+                    color: "status.warning.fg",
                     fontSize: "xs",
                   })}
                 >
@@ -138,13 +156,14 @@ export function Welcome({
                         css({
                           px: "2.5",
                           py: "1",
-                          backgroundColor: "activity.adminBg",
+                          backgroundColor: "status.warning.bg",
+                          color: "status.warning.fg",
                           fontWeight: "semibold",
                           borderRadius: "lg",
                           cursor: "pointer",
                           transition: "all 150ms ease",
                           _hover: {
-                            backgroundColor: "activity.adminBorder",
+                            backgroundColor: "status.warning.border",
                           },
                         }),
                       )}
@@ -158,10 +177,10 @@ export function Welcome({
               <div
                 className={css({
                   p: "4",
-                  backgroundColor: "solarized.bgHighlight",
+                  backgroundColor: "bg.surface",
                   borderWidth: "1px",
                   borderStyle: "solid",
-                  borderColor: "solarized.border",
+                  borderColor: "border.default",
                   borderRadius: "2xl",
                   display: "flex",
                   alignItems: "center",
@@ -173,11 +192,11 @@ export function Welcome({
                     width: "12",
                     height: "12",
                     borderRadius: "xl",
-                    backgroundColor: "solarized.cyan",
+                    backgroundColor: "accent.default",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "solarized.base3",
+                    color: "accent.fg",
                     fontWeight: "bold",
                     fontSize: "lg",
                     boxShadow: "sm",
@@ -195,7 +214,7 @@ export function Welcome({
                   <div
                     className={css({
                       fontWeight: "bold",
-                      color: "solarized.textEmphasized",
+                      color: "fg.emphasized",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
@@ -206,7 +225,7 @@ export function Welcome({
                   <div
                     className={css({
                       fontSize: "xs",
-                      color: "solarized.text",
+                      color: "fg.default",
                       opacity: "0.8",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -224,16 +243,56 @@ export function Welcome({
                       px: "2",
                       py: "0.5",
                       borderRadius: "full",
-                      fontSize: "10px",
+                      fontSize: "xs",
                       fontWeight: "semibold",
                       textTransform: "uppercase",
-                      backgroundColor: "activity.studentBg",
-                      color: "solarized.cyan",
+                      backgroundColor: "status.secondary.bg",
+                      color: "status.secondary.fg",
                     })}
                   >
                     {session.role}
                   </div>
                 </div>
+              </div>
+
+              {/* Enter Campus / Dashboard Link */}
+              <div
+                className={css({
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "2",
+                })}
+              >
+                <a
+                  href="/home"
+                  className={cx(
+                    "group motion-tactile",
+                    css({
+                      width: "full",
+                      py: "3",
+                      px: "4",
+                      borderRadius: "xl",
+                      backgroundColor: "accent.default",
+                      color: "accent.fg",
+                      fontWeight: "bold",
+                      fontSize: "sm",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "2",
+                      boxShadow: "md",
+                      cursor: "pointer",
+                      textDecoration: "none",
+                      transition: "all 150ms ease",
+                      _hover: {
+                        transform: "translateY(-1px)",
+                        boxShadow: "lg",
+                      },
+                    }),
+                  )}
+                >
+                  <span>{t("auth:enterCampus", "Enter Campus")}</span>
+                </a>
               </div>
 
               {/* Sign Out Button */}
@@ -247,11 +306,11 @@ export function Welcome({
                       py: "2.5",
                       px: "4",
                       borderRadius: "xl",
-                      backgroundColor: "activity.dangerBg",
-                      color: "solarized.red",
+                      backgroundColor: "status.error.bg",
+                      color: "status.error.fg",
                       borderWidth: "1px",
                       borderStyle: "solid",
-                      borderColor: "activity.dangerBorder",
+                      borderColor: "status.error.border",
                       fontWeight: "medium",
                       fontSize: "sm",
                       display: "flex",
@@ -261,7 +320,7 @@ export function Welcome({
                       cursor: "pointer",
                       transition: "all 150ms ease",
                       _hover: {
-                        borderColor: "solarized.red",
+                        borderColor: "status.error.fg",
                       },
                     }),
                   )}
@@ -286,30 +345,37 @@ export function Welcome({
               </p>
 
               {/* Primary GitHub SSO Button */}
-              <a
-                href="/auth/github"
-                onClick={() => setIsGithubAuthenticating(true)}
-                className="group motion-tactile auth-page__sso-button"
+              <form
+                method="post"
+                action="/auth/github"
+                onSubmit={() => setIsGithubAuthenticating(true)}
               >
-                <span className="inline-flex shrink-0 motion-tactile__icon-nudge">
-                  <IconBrandGithub size={ICON_SIZE_GITHUB} />
-                </span>
-                <span>
-                  {isGithubAuthenticating
-                    ? t("auth:authenticating", "Signing in...")
-                    : t("auth:signInWithGithub", "Sign in with GitHub")}
-                </span>
-              </a>
+                <button
+                  type="submit"
+                  disabled={isGithubAuthenticating}
+                  aria-label={t("auth:signInWithGithub", "Sign in with GitHub")}
+                  className="group motion-tactile auth-page__github-btn"
+                >
+                  <span className="auth-page__github-icon">
+                    <IconBrandGithub size={20} />
+                  </span>
+                  <span>
+                    {isGithubAuthenticating
+                      ? t("common:actions.loading", "Loading...")
+                      : t("auth:signInWithGithub", "Sign in with GitHub")}
+                  </span>
+                </button>
+              </form>
 
-              {/* Instant Dev Personas Panel (Only rendered when sent in dev mode) */}
+              {/* Developer Instant Persona Switcher Section */}
               {hasDevPersonas && (
-                <>
+                <div className="auth-page__dev-section">
                   <div className="auth-page__divider">
                     <div className="auth-page__divider-line" />
                     <span className="auth-page__divider-text">
                       <Sparkles
                         size={ICON_SIZE_SPARKLES}
-                        className="text-[var(--solarized-yellow)]"
+                        className={css({ color: "status.warning.fg" })}
                       />
                       {t("auth:orDivider", "OR INSTANT PERSONAS")}
                     </span>
@@ -326,8 +392,8 @@ export function Welcome({
                           : "auth-page__persona-avatar--student";
                       const badgeClass =
                         persona.iconType === "admin"
-                          ? "auth-page__persona-badge--admin"
-                          : "auth-page__persona-badge--student";
+                          ? "auth-page__persona-role--admin"
+                          : "auth-page__persona-role--student";
 
                       return (
                         <form
@@ -355,11 +421,11 @@ export function Welcome({
                                 <Icon size={ICON_SIZE_PERSONA} />
                               </div>
                               <div className="text-left">
-                                <div className="text-sm font-bold font-[var(--font-casual)] motion-tactile__text-glow">
+                                <div className="auth-page__persona-name">
                                   {persona.name}
                                 </div>
-                                <div className="text-xs text-[var(--md-sys-color-on-surface-variant)]">
-                                  {persona.description}
+                                <div className="auth-page__persona-email">
+                                  {persona.email}
                                 </div>
                               </div>
                             </div>
@@ -373,14 +439,15 @@ export function Welcome({
                       );
                     })}
                   </div>
-                </>
+                </div>
               )}
             </>
           )}
         </Card>
       </div>
 
-      <Footer />
+      {/* Footer Branding */}
+      <Footer className="mt-8" />
     </div>
   );
 }

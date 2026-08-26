@@ -35,31 +35,31 @@ export interface LabelProps extends Omit<
 }
 
 const sizeClassMap: Record<LabelSize, string> = {
-  xs: css({ fontSize: "10px", lineHeight: "tight" }),
-  sm: css({ fontSize: "xs", lineHeight: "normal" }),
-  md: css({ fontSize: "sm", lineHeight: "normal" }),
-  lg: css({ fontSize: "base", lineHeight: "normal" }),
+  xs: css({ fontSize: "xs", lineHeight: "tight" }),
+  sm: css({ fontSize: "sm", lineHeight: "normal" }),
+  md: css({ fontSize: "md", lineHeight: "normal" }),
+  lg: css({ fontSize: "lg", lineHeight: "normal" }),
 };
 
 const variantStyleMap: Record<LabelVariant, string> = {
   default: css({
     fontFamily: "var(--font-casual)",
-    color: "solarized.text",
+    color: "fg.default",
   }),
   mono: css({
     fontFamily: "var(--font-mono)",
     letterSpacing: "wider",
-    color: "solarized.textEmphasized",
+    color: "fg.emphasized",
   }),
   scifi: css({
     fontFamily: "var(--font-mono)",
     textTransform: "uppercase",
     letterSpacing: "widest",
-    color: "solarized.cyan",
+    color: "accent.default",
   }),
   glass: css({
     fontFamily: "var(--font-casual)",
-    color: "solarized.textEmphasized",
+    color: "fg.emphasized",
   }),
 };
 
@@ -160,7 +160,18 @@ export const Label: React.FC<LabelProps> = ({
               onKeyDown={handleKeyDown}
               onBlur={handleSave}
               className={cx(
-                "px-1.5 py-0.5 rounded border border-[var(--solarized-cyan)] bg-[var(--solarized-base2)] dark:bg-[var(--solarized-base02)] text-[var(--solarized-base00)] dark:text-[var(--solarized-base0)] outline-none focus:ring-1 focus:ring-[var(--solarized-cyan)] font-mono",
+                css({
+                  px: "1.5",
+                  py: "0.5",
+                  borderRadius: "sm",
+                  borderWidth: "1px",
+                  borderStyle: "solid",
+                  borderColor: "border.focus",
+                  bg: "bg.surface",
+                  color: "fg.default",
+                  outline: "none",
+                  fontFamily: "var(--font-mono)",
+                }),
                 sizeClassMap[size],
               )}
             />
@@ -168,7 +179,10 @@ export const Label: React.FC<LabelProps> = ({
               type="button"
               data-testid={`${dataTestId}-save-btn`}
               onClick={handleSave}
-              className="p-0.5 text-[var(--solarized-green)] hover:opacity-80 transition-opacity"
+              className={cx(
+                "p-0.5 hover:opacity-80 transition-opacity",
+                css({ color: "status.success.fg" }),
+              )}
               aria-label="Save label"
             >
               <Check size={14} />
@@ -177,7 +191,10 @@ export const Label: React.FC<LabelProps> = ({
               type="button"
               data-testid={`${dataTestId}-cancel-btn`}
               onClick={handleCancel}
-              className="p-0.5 text-[var(--solarized-red)] hover:opacity-80 transition-opacity"
+              className={cx(
+                "p-0.5 hover:opacity-80 transition-opacity",
+                css({ color: "status.error.fg" }),
+              )}
               aria-label="Cancel edit"
             >
               <X size={14} />
@@ -201,7 +218,10 @@ export const Label: React.FC<LabelProps> = ({
               sizeClassMap[size],
               variantStyleMap[variant],
               isEditable &&
-                "cursor-pointer hover:text-[var(--solarized-cyan)] group inline-flex items-center gap-1.5",
+                cx(
+                  "cursor-pointer group inline-flex items-center gap-1.5",
+                  css({ _hover: { color: "accent.default" } }),
+                ),
               className,
             )}
             {...props}
@@ -210,7 +230,10 @@ export const Label: React.FC<LabelProps> = ({
             {required && (
               <span
                 data-testid="required-indicator"
-                className="text-[var(--solarized-red)] font-bold text-xs"
+                className={cx(
+                  "font-bold text-xs",
+                  css({ color: "status.error.fg" }),
+                )}
                 aria-hidden="true"
               >
                 {requiredIndicator}
@@ -219,7 +242,10 @@ export const Label: React.FC<LabelProps> = ({
             {isEditable && (
               <Pencil
                 size={12}
-                className="opacity-0 group-hover:opacity-80 transition-opacity text-[var(--solarized-cyan)] shrink-0"
+                className={cx(
+                  "opacity-0 group-hover:opacity-80 transition-opacity shrink-0",
+                  css({ color: "accent.default" }),
+                )}
                 aria-hidden="true"
               />
             )}
@@ -233,7 +259,10 @@ export const Label: React.FC<LabelProps> = ({
         <div
           data-testid="label-error-text"
           role="alert"
-          className="inline-flex items-center gap-1 text-[11px] text-[var(--solarized-red)] font-medium"
+          className={cx(
+            "inline-flex items-center gap-1 text-xs font-medium",
+            css({ color: "status.error.fg" }),
+          )}
         >
           <AlertCircle size={12} className="shrink-0" aria-hidden="true" />
           <span>{errorText}</span>
@@ -242,7 +271,7 @@ export const Label: React.FC<LabelProps> = ({
       {!errorText && helperText && (
         <div
           data-testid="label-helper-text"
-          className="text-[11px] text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] opacity-80"
+          className={cx("text-xs opacity-80", css({ color: "fg.muted" }))}
         >
           {helperText}
         </div>
@@ -256,9 +285,9 @@ Label.displayName = "Label";
 function resolveHelperVariantClass(
   variant?: "default" | "error" | "success",
 ): string {
-  if (variant === "error") return "text-[var(--solarized-red)]";
-  if (variant === "success") return "text-[var(--solarized-green)]";
-  return "text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] opacity-80";
+  if (variant === "error") return css({ color: "status.error.fg" });
+  if (variant === "success") return css({ color: "status.success.fg" });
+  return css({ color: "fg.muted", opacity: "0.8" });
 }
 
 export const FieldLabel = Label;
@@ -268,7 +297,11 @@ export const FieldHelperText: React.FC<{
   className?: string;
 }> = ({ children, variant = "default", className = "" }) => (
   <div
-    className={cx("text-[11px]", resolveHelperVariantClass(variant), className)}
+    className={cx(
+      css({ fontSize: "xs" }),
+      resolveHelperVariantClass(variant),
+      className,
+    )}
   >
     {children}
   </div>

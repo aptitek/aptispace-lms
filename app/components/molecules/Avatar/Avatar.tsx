@@ -75,11 +75,11 @@ const shapeClipMap: Record<AvatarShape, string> = {
 };
 
 const sizeMap: Record<AvatarSize, string> = {
-  xs: css({ width: "6", height: "6", fontSize: "10px" }),
-  sm: css({ width: "8", height: "8", fontSize: "xs" }),
-  md: css({ width: "12", height: "12", fontSize: "sm" }),
-  lg: css({ width: "16", height: "16", fontSize: "base" }),
-  xl: css({ width: "24", height: "24", fontSize: "lg" }),
+  xs: css({ width: "6", height: "6", fontSize: "xs" }),
+  sm: css({ width: "8", height: "8", fontSize: "sm" }),
+  md: css({ width: "12", height: "12", fontSize: "md" }),
+  lg: css({ width: "16", height: "16", fontSize: "lg" }),
+  xl: css({ width: "24", height: "24", fontSize: "xl" }),
   cnie: css({ width: "20", height: "26", sm: { width: "24", height: "32" } }),
 };
 

@@ -214,6 +214,37 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // ----------------------------------------------------
+    // 6. ENFORCEMENT STRICT DES TOKENS SÉMANTIQUES DANS LES COMPOSANTS
+    // ----------------------------------------------------
+    files: [
+      "app/components/**/*.{ts,tsx}",
+      "app/welcome/**/*.{ts,tsx}",
+      "app/routes/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/^solarized\\./]",
+          message:
+            "Forbidden hardcoded primitive color token 'solarized.*'. Use semantic tokens (e.g. 'fg.default', 'bg.surface', 'status.primary.fg', 'accent.default').",
+        },
+        {
+          selector: "Literal[value=/^activity\\./]",
+          message:
+            "Forbidden legacy color token 'activity.*'. Use semantic tokens (e.g. 'status.primary.bg', 'status.error.bg').",
+        },
+        {
+          selector:
+            "Property[key.name='fontSize'] > Literal[value=/^[0-9]+px$/]",
+          message:
+            "Forbidden hardcoded pixel font size. Use design tokens: '3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', etc.",
+        },
+      ],
+    },
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   sonarjs.configs.recommended,
@@ -225,7 +256,6 @@ export default tseslint.config(
       "**/*.stories.{ts,tsx}",
       "workers/**",
       "app/routes/edge-status.tsx",
-      "app/welcome/**",
       "app/root.tsx",
     ],
     rules: {
@@ -233,6 +263,7 @@ export default tseslint.config(
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-magic-numbers": "off",
       "no-restricted-imports": "off",
+      "no-restricted-syntax": "off",
     },
   },
   storybook.configs["flat/recommended"],

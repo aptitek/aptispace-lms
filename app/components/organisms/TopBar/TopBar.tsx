@@ -43,7 +43,7 @@ const linkBrandStyle = css({
   _focusVisible: {
     outline: "none",
     ringWidth: "2px",
-    ringColor: "solarized.blue",
+    ringColor: "border.focus",
   },
   _hover: {
     transform: "translateY(-1px)",
@@ -54,8 +54,8 @@ const avatarCircleStyle = css({
   width: "7",
   height: "7",
   borderRadius: "full",
-  backgroundColor: "activity.studentBg",
-  color: "solarized.cyan",
+  backgroundColor: "status.secondary.bg",
+  color: "status.secondary.fg",
   fontWeight: "bold",
   fontSize: "xs",
   display: "flex",
@@ -63,17 +63,17 @@ const avatarCircleStyle = css({
   justifyContent: "center",
   borderWidth: "1px",
   borderStyle: "solid",
-  borderColor: "activity.studentBorder",
+  borderColor: "status.secondary.border",
 });
 
 const logoutBtnStyle = css({
   p: "1.5",
   borderRadius: "lg",
-  color: "solarized.red",
+  color: "status.error.fg",
   cursor: "pointer",
   transition: "all 150ms ease",
   _hover: {
-    backgroundColor: "activity.dangerBg",
+    backgroundColor: "status.error.bg",
     transform: "translateY(-1px)",
   },
 });
@@ -108,7 +108,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         </Link>
       </div>
 
-      {/* Right: Language + Solarized Theme Toggles + Optional User Session Chip */}
+      {/* Right: Language + Theme Selector + Optional User Session Chip */}
       <div className={hstack({ gap: "3" })}>
         <ToggleSection />
 
@@ -121,7 +121,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 pl: "2",
                 borderLeftWidth: "1px",
                 borderLeftStyle: "solid",
-                borderLeftColor: "solarized.border",
+                borderLeftColor: "border.default",
               }),
             )}
           >
@@ -142,7 +142,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   className={css({
                     fontSize: "xs",
                     fontWeight: "semibold",
-                    color: "solarized.textEmphasized",
+                    color: "fg.emphasized",
                     maxWidth: "120px",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -154,8 +154,8 @@ export const TopBar: React.FC<TopBarProps> = ({
                 {session.isImpersonating && (
                   <span
                     className={css({
-                      fontSize: "9px",
-                      color: "solarized.yellow",
+                      fontSize: "2xs",
+                      color: "status.warning.fg",
                       fontFamily: "var(--font-mono)",
                       display: "flex",
                       alignItems: "center",

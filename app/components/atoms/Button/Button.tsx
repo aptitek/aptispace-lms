@@ -42,7 +42,7 @@ const spinnerStyle = css({
   height: "1rem",
   borderWidth: "2px",
   borderStyle: "solid",
-  borderColor: "solarized.text",
+  borderColor: "fg.default",
   borderTopColor: "transparent",
   borderRadius: "full",
   flexShrink: 0,
