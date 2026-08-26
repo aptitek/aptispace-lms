@@ -227,158 +227,27 @@
   border-radius: 4px;
 }
 
-.border-amber-600\/70 {
-  border-color: rgba(217, 119, 6, 0.7);
-}
-.border-slate-500\/70 {
-  border-color: rgba(100, 116, 139, 0.7);
-}
-.border-amber-900\/70 {
-  border-color: rgba(120, 53, 15, 0.7);
-}
-
-.bg-amber-400 {
-  background-color: #fbbf24;
-}
-.bg-slate-300 {
-  background-color: #cbd5e1;
-}
-.bg-amber-700 {
-  background-color: #b45309;
-}
-
 /* ----------------------------------------------------------------------------
  * 4. Card Material Substrates & Semantic Themes
  * ---------------------------------------------------------------------------- */
-.bg-\[var\(--solarized-base3\)\] {
-  background-color: var(--solarized-base3);
-}
-
-.dark .dark\:bg-\[var\(--solarized-base03\)\] {
-  background-color: var(--solarized-base03);
-}
-
-.text-\[var\(--solarized-base03\)\] {
-  color: var(--solarized-base03);
-}
-
-.dark .dark\:text-\[var\(--solarized-base3\)\] {
-  color: var(--solarized-base3);
-}
-
-.border-\[var\(--solarized-base1\)\]\/60 {
-  border-color: rgba(147, 161, 161, 0.6);
-}
-
-.dark .dark\:border-\[var\(--solarized-base01\)\]\/70 {
-  border-color: rgba(88, 110, 117, 0.7);
-}
-
-.dark .dark\:border-\[var\(--solarized-base01\)\]\/60 {
-  border-color: rgba(88, 110, 117, 0.6);
-}
-
-.dark .dark\:border-\[var\(--solarized-base01\)\]\/50 {
-  border-color: rgba(88, 110, 117, 0.5);
-}
-
-.dark .dark\:border-\[var\(--solarized-base01\)\]\/40 {
-  border-color: rgba(88, 110, 117, 0.4);
-}
-
-.border-\[var\(--solarized-base1\)\]\/40 {
-  border-color: rgba(147, 161, 161, 0.4);
-}
-
-.border-\[var\(--solarized-base1\)\]\/30 {
-  border-color: rgba(147, 161, 161, 0.3);
-}
-
-.bg-\[var\(--solarized-base2\)\]\/70 {
-  background-color: rgba(238, 232, 213, 0.7);
-}
-
-.dark .dark\:bg-\[var\(--solarized-base02\)\]\/70 {
-  background-color: rgba(7, 54, 66, 0.7);
-}
-
-.bg-\[var\(--solarized-base2\)\]\/80 {
-  background-color: rgba(238, 232, 213, 0.8);
-}
-
-.dark .dark\:bg-\[var\(--solarized-base02\)\]\/80 {
-  background-color: rgba(7, 54, 66, 0.8);
-}
-
-.bg-\[var\(--solarized-base03\)\]\/60 {
-  background-color: rgba(0, 43, 54, 0.6);
-}
-
-.bg-\[var\(--solarized-base3\)\]\/75 {
-  background-color: rgba(253, 246, 227, 0.75);
-}
-
-.dark .dark\:bg-\[var\(--solarized-base03\)\]\/75 {
-  background-color: rgba(0, 43, 54, 0.75);
-}
-
-.bg-\[var\(--solarized-base3\)\]\/30 {
-  background-color: rgba(253, 246, 227, 0.3);
-}
-
-.dark .dark\:bg-\[var\(--solarized-base03\)\]\/40 {
-  background-color: rgba(0, 43, 54, 0.4);
-}
-
-.text-\[var\(--solarized-cyan\)\] {
-  color: var(--solarized-cyan);
-}
-
-.dark .dark\:text-\[var\(--solarized-cyan\)\] {
-  color: var(--solarized-cyan);
-}
-
-.border-\[var\(--solarized-cyan\)\] {
-  border-color: var(--solarized-cyan);
-}
-
-.text-\[var\(--solarized-blue\)\] {
-  color: var(--solarized-blue);
-}
-
-.text-\[var\(--solarized-base01\)\] {
-  color: var(--solarized-base01);
-}
-
-.dark .dark\:text-\[var\(--solarized-base0\)\] {
-  color: var(--solarized-base0);
-}
-
-.text-\[var\(--solarized-base00\)\] {
-  color: var(--solarized-base00);
-}
-
 /* Glass Substrate */
 [data-variant="glass"] {
-  background-color: var(--caelestia-glass-bg);
+  background-color: var(--colors-caelestia-glass-bg, var(--caelestia-glass-bg));
   backdrop-filter: var(--caelestia-blur);
   -webkit-backdrop-filter: var(--caelestia-blur);
-  border: 1px solid var(--caelestia-glass-border);
+  border: 1px solid
+    var(--colors-caelestia-glass-border, var(--caelestia-glass-border));
   box-shadow: var(--caelestia-shadow);
 }
 
 /* Transparent Substrate */
 [data-variant="transparent"] {
-  background-color: rgba(253, 246, 227, 0.3);
+  background-color: var(--colors-caelestia-glass-bg, rgba(253, 246, 227, 0.3));
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--caelestia-glass-border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-}
-
-.dark [data-variant="transparent"] {
-  background-color: rgba(0, 43, 54, 0.4);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  border: 1px solid
+    var(--colors-caelestia-glass-border, var(--caelestia-glass-border));
+  box-shadow: var(--caelestia-shadow);
 }
 
 /* ----------------------------------------------------------------------------

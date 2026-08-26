@@ -1,6 +1,7 @@
 import React, { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CreditCard } from "lucide-react";
+import { css, cx } from "styled-system/css";
 import {
   Card,
   type CardVariant,
@@ -191,7 +192,10 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
         <div
           data-testid="card-microtext-layer"
           aria-hidden="true"
-          className="absolute inset-x-2 top-1.5 flex justify-between overflow-hidden opacity-60 text-[5px] sm:text-[6px] font-mono tracking-widest uppercase text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] pointer-events-none z-10"
+          className={cx(
+            "absolute inset-x-2 top-1.5 flex justify-between overflow-hidden opacity-60 font-mono tracking-widest uppercase pointer-events-none z-10",
+            css({ fontSize: "3xs", color: "fg.muted" }),
+          )}
         >
           <span className="truncate">
             {microtextContent.repeat(MICROTEXT_REPEAT)}
@@ -211,8 +215,28 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
             spotlightIntensity={1.2}
             data-testid="card-holo-logo"
           >
-            <div className="w-full h-full rounded-full bg-gradient-to-br from-[var(--solarized-yellow)] via-[var(--solarized-orange)] to-[var(--solarized-red)] flex items-center justify-center border border-white/30 shadow-sm">
-              <span className="text-[6px] font-mono font-bold text-[var(--solarized-base03)]">
+            <div
+              className={cx(
+                "w-full h-full rounded-full flex items-center justify-center",
+                css({
+                  bg: "status.warning.fg",
+                  borderWidth: "1px",
+                  borderStyle: "solid",
+                  borderColor: "border.subtle",
+                  boxShadow: "sm",
+                }),
+              )}
+            >
+              <span
+                className={cx(
+                  css({
+                    fontFamily: "var(--font-mono)",
+                    fontWeight: "bold",
+                    fontSize: "3xs",
+                    color: "fg.inverted",
+                  }),
+                )}
+              >
                 OVD
               </span>
             </div>
@@ -261,13 +285,39 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
           {chipType === "empty-cavity" && (
             <div
               data-testid="chip-slot-cavity"
-              className="w-full h-full rounded-[3px] border border-[var(--solarized-base1)]/40 dark:border-[var(--solarized-base01)]/50 bg-[var(--solarized-base2)]/70 dark:bg-[var(--solarized-base02)]/70 shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.25)] flex items-center justify-center p-0.5 overflow-hidden"
+              className={cx(
+                "w-full h-full rounded-[3px] flex items-center justify-center p-0.5 overflow-hidden",
+                css({
+                  borderWidth: "1px",
+                  borderStyle: "solid",
+                  borderColor: "border.default",
+                  bg: "bg.surface",
+                }),
+              )}
             >
-              <div className="w-full h-full border border-dashed border-[var(--solarized-base1)]/50 dark:border-[var(--solarized-base01)]/50 rounded-[2px] grid grid-cols-2 gap-0 p-0.5 opacity-70">
+              <div
+                className={cx(
+                  "w-full h-full grid grid-cols-2 gap-0 p-0.5 opacity-70",
+                  css({
+                    borderWidth: "1px",
+                    borderStyle: "dashed",
+                    borderColor: "border.default",
+                    borderRadius: "2px",
+                  }),
+                )}
+              >
                 {ISO_PINS.map((pin) => (
                   <span
                     key={pin.id}
-                    className={`text-[5.5px] font-mono text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] border-[var(--solarized-base1)]/30 dark:border-[var(--solarized-base01)]/40 flex items-center justify-center ${pin.border}`.trim()}
+                    className={cx(
+                      `flex items-center justify-center ${pin.border}`.trim(),
+                      css({
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "3xs",
+                        color: "fg.muted",
+                        borderColor: "border.default",
+                      }),
+                    )}
                   >
                     {pin.id}
                   </span>
@@ -279,12 +329,40 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
           {chipType === "blueprint" && (
             <div
               data-testid="chip-slot-blueprint"
-              className="w-full h-full rounded-[3px] border border-dashed border-[var(--solarized-cyan)] bg-[var(--solarized-base02)]/80 flex flex-col items-center justify-center p-0.5"
+              className={cx(
+                "w-full h-full rounded-[3px] flex flex-col items-center justify-center p-0.5",
+                css({
+                  borderWidth: "1px",
+                  borderStyle: "dashed",
+                  borderColor: "accent.default",
+                  bg: "bg.surface",
+                }),
+              )}
             >
-              <span className="text-[6px] font-mono font-bold text-[var(--solarized-cyan)] leading-tight">
+              <span
+                className={cx(
+                  css({
+                    fontFamily: "var(--font-mono)",
+                    fontWeight: "bold",
+                    lineHeight: "tight",
+                    fontSize: "3xs",
+                    color: "accent.default",
+                  }),
+                )}
+              >
                 7816-2
               </span>
-              <span className="text-[5px] font-mono text-[var(--solarized-blue)] leading-none mt-0.5">
+              <span
+                className={cx(
+                  css({
+                    fontFamily: "var(--font-mono)",
+                    lineHeight: "none",
+                    mt: "0.5",
+                    fontSize: "3xs",
+                    color: "status.primary.fg",
+                  }),
+                )}
+              >
                 {ISO_7816_CHIP_WIDTH_MM}×{ISO_7816_CHIP_HEIGHT_MM}
               </span>
             </div>
@@ -328,10 +406,15 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
             className="w-full h-full flex flex-col items-center justify-center p-4 text-center opacity-40 hover:opacity-75 transition-opacity"
           >
             <CreditCard
-              className="w-8 h-8 text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] mb-2"
+              className={cx("w-8 h-8 mb-2", css({ color: "fg.muted" }))}
               aria-hidden="true"
             />
-            <span className="text-xs font-mono font-medium text-[var(--solarized-base00)] dark:text-[var(--solarized-base0)]">
+            <span
+              className={cx(
+                "text-xs font-mono font-medium",
+                css({ color: "fg.default" }),
+              )}
+            >
               {t("card.id1Format", "ISO/IEC 7810 ID-1")}
             </span>
           </div>

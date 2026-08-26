@@ -98,7 +98,14 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <div className={middleWrapperStyle}>
         <section
           data-testid="onboarding-card-section"
-          className="w-full max-w-[430px] flex flex-col items-center gap-4"
+          className={css({
+            width: "full",
+            maxWidth: "430px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "4",
+          })}
         >
           <GenericIdCard
             variant="matte"
@@ -107,16 +114,39 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             chipFinish="gold"
             showHoloLogo
             data-testid="onboarding-id1-card"
-            className="w-full shadow-2xl"
+            className={css({ width: "full", boxShadow: "2xl" })}
           >
-            <Guilloche variant="blue-gold" opacityClassName="opacity-30" />
-            <div className="p-3.5 flex flex-col justify-between h-full relative z-10">
-              <div className="flex items-center justify-between">
+            <Guilloche
+              variant="blue-gold"
+              opacityClassName={css({ opacity: 0.3 })}
+            />
+            <div
+              className={css({
+                p: "3.5",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                height: "full",
+                position: "relative",
+                zIndex: 10,
+              })}
+            >
+              <div
+                className={css({
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                })}
+              >
                 <Badge
                   variant="subtle"
                   tone="secondary"
                   size="xs"
-                  className="font-mono font-bold tracking-wider"
+                  className={css({
+                    fontFamily: "var(--font-mono)",
+                    fontWeight: "bold",
+                    letterSpacing: "wider",
+                  })}
                 >
                   {t("card.institutionName", "APTISPACE INSTITUTE")}
                 </Badge>
@@ -133,7 +163,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 </Badge>
               </div>
 
-              <div className="flex items-center gap-3 my-auto ml-[24%]">
+              <div
+                className={css({
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "3",
+                  my: "auto",
+                  ml: "24%",
+                })}
+              >
                 <Avatar
                   src={avatarSrc}
                   alt={displayName}
@@ -141,14 +179,38 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                   shape="rounded"
                   hasFramingGuides
                 />
-                <div>
-                  <div className="text-xs font-bold text-[var(--solarized-text)]">
+                <div
+                  className={css({
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.5",
+                  })}
+                >
+                  <div
+                    className={css({
+                      fontSize: "xs",
+                      fontWeight: "bold",
+                      color: "fg.emphasized",
+                    })}
+                  >
                     {displayName}
                   </div>
-                  <div className="text-[10px] text-[var(--solarized-base01)] font-mono">
+                  <div
+                    className={css({
+                      fontSize: "2xs",
+                      color: "fg.muted",
+                      fontFamily: "var(--font-mono)",
+                    })}
+                  >
                     {email}
                   </div>
-                  <div className="text-[9px] text-[var(--solarized-cyan)] font-semibold">
+                  <div
+                    className={css({
+                      fontSize: "2xs",
+                      color: "accent.default",
+                      fontWeight: "semibold",
+                    })}
+                  >
                     {isStudent
                       ? t("onboarding.trackStudent", "Cloud & Edge Architect")
                       : t("onboarding.trackAdmin", "System Administrator")}
@@ -156,7 +218,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 </div>
               </div>
 
-              <div className="flex justify-between items-end text-[8px] font-mono text-[var(--solarized-base01)]">
+              <div
+                className={css({
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  fontSize: "3xs",
+                  fontFamily: "var(--font-mono)",
+                  color: "fg.muted",
+                })}
+              >
                 <span>{t("card.id1Format", "ISO 7810 ID-1")}</span>
                 <span>{t("card.sec2026", "SEC-2026")}</span>
               </div>

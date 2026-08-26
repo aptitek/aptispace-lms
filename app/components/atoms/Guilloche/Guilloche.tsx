@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { css, cx } from "styled-system/css";
 
 export type GuillocheVariant = "blue-gold" | "emerald" | "violet" | "slate";
 
@@ -12,39 +13,33 @@ export interface GuillocheProps {
 const variantStyles: Record<
   GuillocheVariant,
   {
-    bgGradient: string;
     primaryStroke: string;
     secondaryStroke: string;
     accentStroke: string;
   }
 > = {
   "blue-gold": {
-    bgGradient:
-      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
-    primaryStroke: "rgba(38, 139, 210, 0.2)",
-    secondaryStroke: "rgba(181, 137, 0, 0.18)",
-    accentStroke: "rgba(42, 161, 152, 0.15)",
+    primaryStroke:
+      "var(--colors-status-primary-fg, var(--colors-accent-default))",
+    secondaryStroke: "var(--colors-status-warning-fg)",
+    accentStroke:
+      "var(--colors-status-secondary-fg, var(--colors-accent-default))",
   },
   emerald: {
-    bgGradient:
-      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
-    primaryStroke: "rgba(133, 153, 0, 0.2)",
-    secondaryStroke: "rgba(42, 161, 152, 0.18)",
-    accentStroke: "rgba(181, 137, 0, 0.15)",
+    primaryStroke: "var(--colors-status-success-fg)",
+    secondaryStroke:
+      "var(--colors-status-secondary-fg, var(--colors-accent-default))",
+    accentStroke: "var(--colors-status-warning-fg)",
   },
   violet: {
-    bgGradient:
-      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
-    primaryStroke: "rgba(108, 113, 196, 0.2)",
-    secondaryStroke: "rgba(211, 54, 130, 0.18)",
-    accentStroke: "rgba(38, 139, 210, 0.15)",
+    primaryStroke: "var(--colors-status-primary-fg)",
+    secondaryStroke: "var(--colors-status-error-fg)",
+    accentStroke: "var(--colors-accent-default)",
   },
   slate: {
-    bgGradient:
-      "from-[var(--solarized-base3)] via-[var(--solarized-base2)] to-[var(--solarized-base3)] dark:from-[var(--solarized-base03)] dark:via-[var(--solarized-base02)] dark:to-[var(--solarized-base03)]",
-    primaryStroke: "rgba(88, 110, 117, 0.2)",
-    secondaryStroke: "rgba(101, 123, 131, 0.18)",
-    accentStroke: "rgba(131, 148, 150, 0.15)",
+    primaryStroke: "var(--colors-fg-muted)",
+    secondaryStroke: "var(--colors-fg-subtle, var(--colors-fg-muted))",
+    accentStroke: "var(--colors-border-default)",
   },
 };
 
@@ -188,16 +183,32 @@ export const Guilloche: React.FC<GuillocheProps> = ({
     <div
       data-testid={dataTestId}
       data-variant={variant}
-      className={`absolute inset-0 pointer-events-none overflow-hidden rounded-[inherit] bg-gradient-to-br ${theme.bgGradient} ${opacityClassName} ${className}`.trim()}
+      className={cx(
+        css({
+          position: "absolute",
+          inset: "0",
+          pointerEvents: "none",
+          overflow: "hidden",
+          borderRadius: "inherit",
+          backgroundImage:
+            "linear-gradient(135deg, {colors.bg.canvas} 0%, {colors.bg.surface} 50%, {colors.bg.canvas} 100%)",
+        }),
+        opacityClassName,
+        className,
+      )}
     >
       <svg
         viewBox={`0 0 ${CARD_VIEW_WIDTH} ${CARD_VIEW_HEIGHT}`}
-        className="w-full h-full object-cover"
+        className={css({
+          width: "full",
+          height: "full",
+          objectFit: "cover",
+        })}
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <g strokeWidth="0.85" fill="none">
+        <g strokeWidth="0.85" fill="none" opacity={0.65}>
           {wavesTop.map((d, idx) => (
             <path key={`wt-${idx}`} d={d} stroke={theme.secondaryStroke} />
           ))}

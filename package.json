@@ -131,6 +131,7 @@
     "react-dom": "^19.2.7",
     "react-i18next": "^17.0.12",
     "react-router": "^8",
+    "sonner": "^2.0.8",
     "zod": "^4.4.3"
   },
   "devDependencies": {

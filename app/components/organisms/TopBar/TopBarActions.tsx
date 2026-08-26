@@ -2,14 +2,14 @@ import React from "react";
 import {
   LanguageToggle,
   ZenithThemeToggle,
+  DevThemeToggle,
 } from "~/components/atoms/Toggle/Toggle";
-import { ThemeSelector } from "~/components/atoms/ThemeSelector/ThemeSelector";
 
-export const ToggleSection: React.FC = () => {
+export const TopBarActions: React.FC = () => {
   return (
     <>
       <LanguageToggle size="sm" data-testid="topbar-language-toggle" />
-      <ThemeSelector compact data-testid="topbar-theme-selector" />
+      <DevThemeToggle size="sm" data-testid="topbar-dev-theme-toggle" />
       <ZenithThemeToggle size="sm" data-testid="topbar-theme-toggle" />
     </>
   );

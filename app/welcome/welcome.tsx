@@ -1,23 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  AlertCircle,
-  Shield,
-  GraduationCap,
-  Sparkles,
-  LogOut,
-  UserCheck,
-} from "lucide-react";
+import { Sparkles, LogOut, UserCheck } from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
 import { css, cx } from "styled-system/css";
-import { Card } from "~/components/atoms/Card/Card";
-import { Ribbon } from "~/components/atoms/Ribbon/Ribbon";
-import { AntigravityBackground } from "~/components/atoms/AntigravityBackground/AntigravityBackground";
+import { Card } from "~/components/atoms/Card";
+import { Ribbon } from "~/components/atoms/Ribbon";
+import { Divider } from "~/components/atoms/Divider";
+import { toast } from "~/components/atoms/Toast";
+import { AntigravityBackground } from "~/components/atoms/AntigravityBackground";
 import {
   ZenithThemeToggle,
   LanguageToggle,
-} from "~/components/atoms/Toggle/Toggle";
-import { ThemeSelector } from "~/components/atoms/ThemeSelector/ThemeSelector";
+  DevThemeToggle,
+} from "~/components/atoms/Toggle";
+import { UserCard } from "~/components/molecules/UserCard/UserCard";
+import { PersonaButton } from "~/components/molecules/PersonaButton/PersonaButton";
 import { Footer } from "~/components/molecules/Footer/Footer";
 import type { AuthSession } from "~/lib/auth.server";
 
@@ -43,7 +40,6 @@ export interface WelcomeProps {
 const PARTICLE_COUNT = 45;
 const PARTICLE_SPEED = 0.35;
 const ICON_SIZE_SPARKLES = 12;
-const ICON_SIZE_PERSONA = 18;
 
 export function Welcome({
   session,
@@ -56,6 +52,12 @@ export function Welcome({
   const { t } = useTranslation(["auth", "common"]);
   const [isGithubAuthenticating, setIsGithubAuthenticating] =
     useState<boolean>(false);
+
+  useEffect(() => {
+    if (resolvedError) {
+      toast.error(resolvedError);
+    }
+  }, [resolvedError]);
 
   const hasDevPersonas = isDev && devPersonas.length > 0;
 
@@ -70,22 +72,9 @@ export function Welcome({
       {/* Top Floating Controls */}
       <div className="auth-page__controls">
         <LanguageToggle size="sm" data-testid="auth-language-toggle" />
-        <ThemeSelector compact data-testid="auth-theme-selector" />
+        <DevThemeToggle size="sm" data-testid="auth-theme-selector" />
         <ZenithThemeToggle size="sm" data-testid="auth-theme-toggle" />
       </div>
-
-      {/* Authentication Error Toast */}
-      {resolvedError && (
-        <div
-          role="alert"
-          aria-live="polite"
-          data-testid="auth-error-banner"
-          className="auth-page__error-toast"
-        >
-          <AlertCircle size={16} />
-          <span>{resolvedError}</span>
-        </div>
-      )}
 
       {/* Main Glassmorphic Security Credentials Card */}
       <div className="auth-page__card-wrapper">
@@ -120,26 +109,20 @@ export function Welcome({
                   data-testid="impersonation-notice"
                   className={css({
                     p: "3",
-                    backgroundColor: "status.warning.bg",
+                    bg: "status.warning.bg",
+                    color: "status.warning.fg",
+                    borderRadius: "xl",
                     borderWidth: "1px",
                     borderStyle: "solid",
                     borderColor: "status.warning.border",
-                    borderRadius: "xl",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: "3",
-                    color: "status.warning.fg",
                     fontSize: "xs",
                   })}
                 >
-                  <div
-                    className={css({
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "2",
-                    })}
-                  >
+                  <div className="flex items-center gap-2">
                     <UserCheck size={16} />
                     <span>
                       {t("auth:impersonatingBanner", {
@@ -156,14 +139,18 @@ export function Welcome({
                         css({
                           px: "2.5",
                           py: "1",
-                          backgroundColor: "status.warning.bg",
+                          bg: "status.warning.bg",
                           color: "status.warning.fg",
                           fontWeight: "semibold",
+                          fontSize: "xs",
                           borderRadius: "lg",
                           cursor: "pointer",
+                          borderWidth: "1px",
+                          borderStyle: "solid",
+                          borderColor: "status.warning.border",
                           transition: "all 150ms ease",
                           _hover: {
-                            backgroundColor: "status.warning.border",
+                            bg: "status.warning.border",
                           },
                         }),
                       )}
@@ -174,86 +161,12 @@ export function Welcome({
                 </div>
               )}
 
-              <div
-                className={css({
-                  p: "4",
-                  backgroundColor: "bg.surface",
-                  borderWidth: "1px",
-                  borderStyle: "solid",
-                  borderColor: "border.default",
-                  borderRadius: "2xl",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "4",
-                })}
-              >
-                <div
-                  className={css({
-                    width: "12",
-                    height: "12",
-                    borderRadius: "xl",
-                    backgroundColor: "accent.default",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "accent.fg",
-                    fontWeight: "bold",
-                    fontSize: "lg",
-                    boxShadow: "sm",
-                  })}
-                >
-                  {session.displayName.charAt(0).toUpperCase()}
-                </div>
-                <div
-                  className={css({
-                    flex: "1",
-                    minWidth: "0",
-                    textAlign: "left",
-                  })}
-                >
-                  <div
-                    className={css({
-                      fontWeight: "bold",
-                      color: "fg.emphasized",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    })}
-                  >
-                    {session.displayName}
-                  </div>
-                  <div
-                    className={css({
-                      fontSize: "xs",
-                      color: "fg.default",
-                      opacity: "0.8",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    })}
-                  >
-                    {session.email}
-                  </div>
-                  <div
-                    className={css({
-                      mt: "1",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "1.5",
-                      px: "2",
-                      py: "0.5",
-                      borderRadius: "full",
-                      fontSize: "xs",
-                      fontWeight: "semibold",
-                      textTransform: "uppercase",
-                      backgroundColor: "status.secondary.bg",
-                      color: "status.secondary.fg",
-                    })}
-                  >
-                    {session.role}
-                  </div>
-                </div>
-              </div>
+              <UserCard
+                displayName={session.displayName}
+                email={session.email}
+                role={session.role}
+                badgeTone={session.role === "student" ? "secondary" : "warning"}
+              />
 
               {/* Enter Campus / Dashboard Link */}
               <div
@@ -370,74 +283,39 @@ export function Welcome({
               {/* Developer Instant Persona Switcher Section */}
               {hasDevPersonas && (
                 <div className="auth-page__dev-section">
-                  <div className="auth-page__divider">
-                    <div className="auth-page__divider-line" />
-                    <span className="auth-page__divider-text">
-                      <Sparkles
-                        size={ICON_SIZE_SPARKLES}
-                        className={css({ color: "status.warning.fg" })}
-                      />
-                      {t("auth:orDivider", "OR INSTANT PERSONAS")}
-                    </span>
-                    <div className="auth-page__divider-line" />
-                  </div>
+                  <Divider data-testid="persona-divider">
+                    <Sparkles
+                      size={ICON_SIZE_SPARKLES}
+                      className={css({ color: "status.warning.fg" })}
+                    />
+                    <span>{t("auth:orDivider", "OR INSTANT PERSONAS")}</span>
+                  </Divider>
 
                   <div className="auth-page__personas">
-                    {devPersonas.map((persona) => {
-                      const Icon =
-                        persona.iconType === "admin" ? Shield : GraduationCap;
-                      const avatarClass =
-                        persona.iconType === "admin"
-                          ? "auth-page__persona-avatar--admin"
-                          : "auth-page__persona-avatar--student";
-                      const badgeClass =
-                        persona.iconType === "admin"
-                          ? "auth-page__persona-role--admin"
-                          : "auth-page__persona-role--student";
-
-                      return (
-                        <form
-                          key={persona.key}
-                          method="post"
-                          action={`/auth/dev-login?personaKey=${persona.key}`}
-                        >
-                          <input
-                            type="hidden"
-                            name="personaKey"
-                            value={persona.key}
-                          />
-                          <button
-                            type="submit"
-                            className="group motion-tactile auth-page__persona-btn w-full cursor-pointer"
-                            aria-label={t(
-                              `auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`,
-                              `Log in as ${persona.name}`,
-                            )}
-                          >
-                            <div className="flex items-center gap-3">
-                              <div
-                                className={`${avatarClass} motion-tactile__icon-nudge`}
-                              >
-                                <Icon size={ICON_SIZE_PERSONA} />
-                              </div>
-                              <div className="text-left">
-                                <div className="auth-page__persona-name">
-                                  {persona.name}
-                                </div>
-                                <div className="auth-page__persona-email">
-                                  {persona.email}
-                                </div>
-                              </div>
-                            </div>
-                            <span
-                              className={`${badgeClass} motion-tactile__badge-nudge`}
-                            >
-                              {persona.role}
-                            </span>
-                          </button>
-                        </form>
-                      );
-                    })}
+                    {devPersonas.map((persona) => (
+                      <form
+                        key={persona.key}
+                        method="post"
+                        action={`/auth/dev-login?personaKey=${persona.key}`}
+                      >
+                        <input
+                          type="hidden"
+                          name="personaKey"
+                          value={persona.key}
+                        />
+                        <PersonaButton
+                          type="submit"
+                          name={persona.name}
+                          role={persona.role}
+                          email={persona.email}
+                          iconType={persona.iconType}
+                          aria-label={t(
+                            `auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`,
+                            `Log in as ${persona.name}`,
+                          )}
+                        />
+                      </form>
+                    ))}
                   </div>
                 </div>
               )}

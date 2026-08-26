@@ -68,17 +68,14 @@ const roundedMap: Record<string, string> = {
 };
 
 const variantClassMap: Record<CardVariant, string> = {
-  elevated: cx(
-    "auth-card--elevated",
-    css({
-      bg: "bg.surface",
-      boxShadow: "caelestiaShadow",
-      borderWidth: "1px",
-      borderStyle: "solid",
-      borderColor: "border.default",
-      color: "fg.default",
-    }),
-  ),
+  elevated: css({
+    bg: "bg.surface",
+    boxShadow: "caelestiaShadow",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    color: "fg.default",
+  }),
   filled: css({
     bg: "bg.surface",
     borderWidth: "1px",
@@ -107,24 +104,21 @@ const variantClassMap: Record<CardVariant, string> = {
     borderColor: "border.default",
     color: "fg.default",
   }),
-  acrylic: cx(
-    "auth-card--acrylic",
-    css({
-      bg: "bg.surface",
-      backdropFilter: "blur(24px)",
-      borderWidth: "1px",
-      borderStyle: "solid",
-      borderColor: "border.default",
-      color: "fg.default",
-    }),
-  ),
+  acrylic: css({
+    bg: "bg.surface",
+    backdropFilter: "blur(24px)",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    color: "fg.default",
+  }),
   blank: css({
     bg: "bg.canvas",
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: "border.default",
     color: "fg.default",
-    boxShadow: "0 4px 20px -2px rgba(0,0,0,0.08)",
+    boxShadow: "sm",
   }),
   matte: css({
     bg: "bg.canvas",
@@ -134,16 +128,14 @@ const variantClassMap: Record<CardVariant, string> = {
     color: "fg.default",
     boxShadow: "sm",
   }),
-  glossy: cx(
-    css({
-      bg: "bg.surface",
-      borderWidth: "1px",
-      borderStyle: "solid",
-      borderColor: "border.default",
-      color: "fg.default",
-      boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
-    }),
-  ),
+  glossy: css({
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    color: "fg.default",
+    boxShadow: "md",
+  }),
   glass: css({
     bg: "caelestia.glassBg",
     backdropFilter: "blur(16px)",
@@ -151,18 +143,16 @@ const variantClassMap: Record<CardVariant, string> = {
     borderStyle: "solid",
     borderColor: "caelestia.glassBorder",
     color: "fg.default",
-    boxShadow: "0 8px 32px 0 rgba(38, 139, 210, 0.15)",
+    boxShadow: "caelestiaShadow",
   }),
-  transparent: cx(
-    css({
-      bg: "caelestia.glassBg",
-      backdropFilter: "blur(20px)",
-      borderWidth: "1px",
-      borderStyle: "solid",
-      borderColor: "caelestia.glassBorder",
-      color: "fg.default",
-    }),
-  ),
+  transparent: css({
+    bg: "caelestia.glassBg",
+    backdropFilter: "blur(20px)",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "caelestia.glassBorder",
+    color: "fg.default",
+  }),
   blueprint: css({
     bg: "bg.surface",
     color: "accent.default",
@@ -170,26 +160,23 @@ const variantClassMap: Record<CardVariant, string> = {
     borderWidth: "2px",
     borderStyle: "dashed",
     borderColor: "accent.default",
-    boxShadow: "0 0 24px -4px rgba(42,161,152,0.25)",
+    boxShadow: "sm",
   }),
-  embossed: cx(
-    css({
-      bg: "bg.surface",
-      borderWidth: "2px",
-      borderStyle: "solid",
-      borderColor: "border.default",
-      color: "fg.default",
-      boxShadow:
-        "0 6px 24px -4px rgba(0,0,0,0.12), inset 0 1px 1px rgba(255,255,255,0.8)",
-    }),
-  ),
+  embossed: css({
+    bg: "bg.surface",
+    borderWidth: "2px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    color: "fg.default",
+    boxShadow: "md",
+  }),
   "chip-slot": css({
     bg: "bg.canvas",
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: "border.default",
     color: "fg.default",
-    boxShadow: "0 4px 20px -2px rgba(0,0,0,0.08)",
+    boxShadow: "sm",
   }),
 };
 

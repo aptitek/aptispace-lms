@@ -10,16 +10,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--md-sys-color-surface);
+  background-color: var(--colors-bg-canvas);
   background-image:
     radial-gradient(
       circle at 20% 20%,
-      var(--activity-atom-bg) 0%,
+      var(--colors-activity-atom-bg, rgba(42, 161, 152, 0.08)) 0%,
       transparent 45%
     ),
     radial-gradient(
       circle at 80% 80%,
-      var(--activity-lab-bg) 0%,
+      var(--colors-activity-lab-bg, rgba(38, 139, 210, 0.08)) 0%,
       transparent 45%
     );
   background-attachment: fixed;
@@ -46,8 +46,8 @@
 .auth-page__card-surface {
   padding: 2.5rem 2rem;
   text-align: center;
-  border: 1px solid var(--caelestia-glass-border);
-  box-shadow: var(--caelestia-shadow), var(--caelestia-glow);
+  border: 1px solid var(--colors-border-default);
+  box-shadow: var(--shadows-caelestia-shadow, var(--caelestia-shadow));
   position: relative;
   overflow: hidden;
 }
@@ -222,197 +222,6 @@
   color: var(--solarized-cyan);
   border: 1px solid rgba(42, 161, 152, 0.4);
   flex-shrink: 0;
-}
-
-/* ----------------------------------------------------------------------------
- * Corner Badge Ribbons (BEM Standardized)
- * ---------------------------------------------------------------------------- */
-.auth-ribbon__wrapper--tr-md {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 96px;
-  height: 96px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-  border-top-right-radius: inherit;
-}
-
-.auth-ribbon__wrapper--tl-md {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 96px;
-  height: 96px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-  border-top-left-radius: inherit;
-}
-
-.auth-ribbon__wrapper--tr-sm {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 80px;
-  height: 80px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-  border-top-right-radius: inherit;
-}
-
-.auth-ribbon__wrapper--tl-sm {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 80px;
-  height: 80px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-  border-top-left-radius: inherit;
-}
-
-.auth-ribbon__banner--tr-md {
-  position: absolute;
-  top: 18px;
-  right: -32px;
-  width: 130px;
-  transform: rotate(45deg);
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 800;
-  font-family: var(--font-casual);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.3rem 0;
-  border-top: 1px solid rgba(253, 246, 227, 0.35);
-  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  user-select: none;
-}
-
-.auth-ribbon__banner--tl-md {
-  position: absolute;
-  top: 18px;
-  left: -32px;
-  width: 130px;
-  transform: rotate(-45deg);
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 800;
-  font-family: var(--font-casual);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.3rem 0;
-  border-top: 1px solid rgba(253, 246, 227, 0.35);
-  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  user-select: none;
-}
-
-.auth-ribbon__banner--tr-sm {
-  position: absolute;
-  top: 14px;
-  right: -30px;
-  width: 110px;
-  transform: rotate(45deg);
-  text-align: center;
-  font-size: 0.65rem;
-  font-weight: 800;
-  font-family: var(--font-casual);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.2rem 0;
-  border-top: 1px solid rgba(253, 246, 227, 0.35);
-  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  user-select: none;
-}
-
-.auth-ribbon__banner--tl-sm {
-  position: absolute;
-  top: 14px;
-  left: -30px;
-  width: 110px;
-  transform: rotate(-45deg);
-  text-align: center;
-  font-size: 0.65rem;
-  font-weight: 800;
-  font-family: var(--font-casual);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.2rem 0;
-  border-top: 1px solid rgba(253, 246, 227, 0.35);
-  border-bottom: 1px solid rgba(0, 20, 26, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  user-select: none;
-}
-
-.auth-ribbon--pink {
-  background: linear-gradient(
-    135deg,
-    rgba(225, 48, 133, 0.92),
-    rgba(211, 54, 130, 0.95)
-  );
-  color: var(--solarized-base3);
-  box-shadow:
-    0 3px 10px rgba(0, 20, 26, 0.35),
-    0 0 16px rgba(211, 54, 130, 0.6);
-}
-
-.auth-ribbon--cyan {
-  background: linear-gradient(
-    135deg,
-    rgba(42, 161, 152, 0.95),
-    rgba(38, 139, 210, 0.95)
-  );
-  color: var(--solarized-base03);
-  box-shadow:
-    0 3px 10px rgba(0, 20, 26, 0.35),
-    0 0 14px rgba(42, 161, 152, 0.5);
-}
-
-.auth-ribbon--blue {
-  background: linear-gradient(
-    135deg,
-    rgba(38, 139, 210, 0.95),
-    rgba(108, 113, 196, 0.95)
-  );
-  color: var(--solarized-base3);
-  box-shadow:
-    0 3px 10px rgba(0, 20, 26, 0.35),
-    0 0 14px rgba(38, 139, 210, 0.5);
-}
-
-.auth-ribbon--yellow {
-  background: linear-gradient(
-    135deg,
-    rgba(181, 137, 0, 0.95),
-    rgba(203, 75, 22, 0.95)
-  );
-  color: var(--solarized-base03);
-  box-shadow:
-    0 3px 10px rgba(0, 20, 26, 0.35),
-    0 0 14px rgba(181, 137, 0, 0.5);
-}
-
-.auth-ribbon--violet {
-  background: linear-gradient(
-    135deg,
-    rgba(108, 113, 196, 0.95),
-    rgba(211, 54, 130, 0.95)
-  );
-  color: var(--solarized-base3);
-  box-shadow:
-    0 3px 10px rgba(0, 20, 26, 0.35),
-    0 0 14px rgba(108, 113, 196, 0.5);
 }
 
 /* ----------------------------------------------------------------------------

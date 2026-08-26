@@ -1,11 +1,13 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import React from "react";
+import { ThemeProvider } from "~/context/ThemeContext";
 import {
   Toggle,
   ZenithThemeToggle,
   LanguageToggle,
   LanguageSwitcher,
+  DevThemeToggle,
 } from "./Toggle";
 
 describe("Toggle Atom Component", () => {
@@ -56,14 +58,47 @@ describe("Toggle Atom Component", () => {
     expect(btn).toHaveAttribute("data-variant", "cyber");
   });
 
-  it("renders backward-compatible ZenithThemeToggle, LanguageToggle, and LanguageSwitcher", () => {
-    render(<ZenithThemeToggle data-testid="zenith-alias" />);
-    expect(screen.getByTestId("zenith-alias")).toBeInTheDocument();
+  it("renders dev theme toggle in dev mode and toggles theme", () => {
+    const handleToggle = vi.fn();
+    render(
+      <ThemeProvider defaultThemeFamily="solarized">
+        <DevThemeToggle
+          isDev={true}
+          onToggle={handleToggle}
+          data-testid="dev-toggle"
+        />
+      </ThemeProvider>,
+    );
 
-    render(<LanguageToggle data-testid="lang-alias" />);
-    expect(screen.getByTestId("lang-alias")).toBeInTheDocument();
+    const btn = screen.getByTestId("dev-toggle");
+    expect(btn).toBeInTheDocument();
+    expect(btn).toHaveAttribute("data-variant", "dev");
+    expect(screen.getByText("SOL")).toBeInTheDocument();
 
-    render(<LanguageSwitcher data-testid="lang-switcher" />);
-    expect(screen.getByTestId("lang-switcher")).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(handleToggle).toHaveBeenCalledWith(true);
+  });
+
+  it("does NOT render dev theme toggle when isDev is false", () => {
+    render(<DevThemeToggle isDev={false} data-testid="dev-toggle-hidden" />);
+    expect(screen.queryByTestId("dev-toggle-hidden")).not.toBeInTheDocument();
+  });
+
+  it("renders all toggles correctly under dev theme provider", () => {
+    render(
+      <ThemeProvider defaultThemeFamily="dev">
+        <ZenithThemeToggle data-testid="zenith-dev" />
+        <LanguageToggle data-testid="meridian-dev" />
+        <LanguageSwitcher data-testid="switcher-dev" />
+        <Toggle variant="cyber" checked={true} data-testid="cyber-dev" />
+        <Toggle variant="switch" checked={true} data-testid="switch-dev" />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByTestId("zenith-dev")).toBeInTheDocument();
+    expect(screen.getByTestId("meridian-dev")).toBeInTheDocument();
+    expect(screen.getByTestId("switcher-dev")).toBeInTheDocument();
+    expect(screen.getByTestId("cyber-dev")).toBeInTheDocument();
+    expect(screen.getByTestId("switch-dev")).toBeInTheDocument();
   });
 });

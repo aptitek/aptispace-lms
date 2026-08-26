@@ -38,6 +38,7 @@ const OPACITY_VAR_LIGHT = 0.5;
 const OPACITY_VAR_DARK = 0.7;
 const TWINKLE_SPD_BASE = 0.02;
 const TWINKLE_SPD_VAR = 0.04;
+const PALETTE_COUNT = 6;
 const TWO_PI = Math.PI * 2;
 
 const LCG_MULTIPLIER = 1664525;
@@ -52,21 +53,50 @@ function deterministicRandom(): number {
   return seedState / LCG_MODULUS;
 }
 
-const getRandomStellarColor = (isLight = false) => {
-  if (typeof window === "undefined") return isLight ? "#2aa198" : "#fffdf5";
-  const theme = isLight ? "primary" : "secondary"; // Let's use primary/secondary or whatever variables are actually defined in CSS. Let's fallback gracefully.
-  const val = getComputedStyle(document.documentElement)
-    .getPropertyValue(`--md-sys-color-${theme}`)
+function resolveStellarPalette(): { colors: string[]; coreColor: string } {
+  if (typeof window === "undefined") {
+    return {
+      colors: ["#2aa198", "#268bd2", "#859900", "#b58900"],
+      coreColor: "#073642",
+    };
+  }
+
+  const style = getComputedStyle(document.documentElement);
+  const accent = style.getPropertyValue("--colors-accent-default").trim();
+  const fgDefault = style.getPropertyValue("--colors-fg-default").trim();
+  const fgEmphasized = style.getPropertyValue("--colors-fg-emphasized").trim();
+  const statusPrimary = style
+    .getPropertyValue("--colors-status-primary-fg")
     .trim();
-  return val || (isLight ? "#2aa198" : "#fffdf5");
-};
+  const statusSecondary = style
+    .getPropertyValue("--colors-status-secondary-fg")
+    .trim();
+  const statusWarning = style
+    .getPropertyValue("--colors-status-warning-fg")
+    .trim();
+  const bgSurface = style.getPropertyValue("--colors-bg-surface").trim();
+
+  const palette = [
+    accent,
+    statusSecondary,
+    fgEmphasized,
+    statusPrimary,
+    statusWarning,
+    fgDefault,
+  ].filter(Boolean);
+
+  return {
+    colors: palette.length > 0 ? palette : ["#2aa198", "#268bd2", "#859900"],
+    coreColor: bgSurface || fgDefault || "#073642",
+  };
+}
 
 interface WarpStar {
   x: number;
   y: number;
   z: number;
   prevZ: number;
-  color: string;
+  paletteIndex: number;
   baseRadius: number;
   rotation: number;
   rotationSpeed: number;
@@ -140,14 +170,14 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
     const spawnStar = (star?: WarpStar): WarpStar => {
       const spread = Math.max(width, height) * SPREAD_FACTOR;
       const isLight =
-        document.documentElement.getAttribute("data-theme") === "light" ||
+        document.documentElement.getAttribute("data-color-mode") === "light" ||
         document.documentElement.classList.contains("light");
       return {
         x: (deterministicRandom() - ROT_SPEED_OFFSET) * spread,
         y: (deterministicRandom() - ROT_SPEED_OFFSET) * spread,
         z: star ? MAX_Z : deterministicRandom() * MAX_Z,
         prevZ: star ? MAX_Z : deterministicRandom() * MAX_Z,
-        color: getRandomStellarColor(isLight),
+        paletteIndex: Math.floor(deterministicRandom() * PALETTE_COUNT),
         baseRadius: BASE_R_MIN + deterministicRandom() * BASE_R_VAR,
         rotation: deterministicRandom() * TWO_PI,
         rotationSpeed:
@@ -172,6 +202,7 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
       r: number,
       angle: number,
       color: string,
+      coreColor: string,
       alpha: number,
     ) => {
       context.save();
@@ -197,14 +228,7 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
         context.shadowBlur = 0;
         context.beginPath();
         context.arc(0, 0, r * CORE_R_FACTOR, 0, TWO_PI);
-        const isLight =
-          document.documentElement.getAttribute("data-theme") === "light" ||
-          document.documentElement.classList.contains("light");
-        const theme = isLight ? "primary" : "secondary";
-        context.fillStyle =
-          getComputedStyle(document.documentElement)
-            .getPropertyValue(`--md-sys-color-${theme}`)
-            .trim() || (isLight ? "#073642" : "#fffdf5");
+        context.fillStyle = coreColor;
         context.fill();
       }
 
@@ -216,6 +240,9 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
     const render = () => {
       ctx.clearRect(0, 0, width, height);
       time += 1;
+
+      const { colors: livePalette, coreColor: liveCoreColor } =
+        resolveStellarPalette();
 
       const focal = focalOffsetRef.current;
       focal.x += (focal.targetX - focal.x) * LERP_FACTOR;
@@ -267,13 +294,17 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
           ),
         );
 
+        const starColor =
+          livePalette[star.paletteIndex % livePalette.length] || "#2aa198";
+
         drawConcaveStar(
           ctx,
           px,
           py,
           apparentRadius,
           star.rotation,
-          star.color,
+          starColor,
+          liveCoreColor,
           apparentAlpha,
         );
       }

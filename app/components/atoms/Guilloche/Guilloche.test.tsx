@@ -16,4 +16,21 @@ describe("Guilloche Atom Component", () => {
     const el = screen.getByTestId("guilloche-emerald");
     expect(el).toHaveAttribute("data-variant", "emerald");
   });
+
+  it("renders with violet and slate variants", () => {
+    const { unmount } = render(
+      <Guilloche variant="violet" data-testid="guilloche-violet" />,
+    );
+    expect(screen.getByTestId("guilloche-violet")).toHaveAttribute(
+      "data-variant",
+      "violet",
+    );
+    unmount();
+
+    render(<Guilloche variant="slate" data-testid="guilloche-slate" />);
+    expect(screen.getByTestId("guilloche-slate")).toHaveAttribute(
+      "data-variant",
+      "slate",
+    );
+  });
 });

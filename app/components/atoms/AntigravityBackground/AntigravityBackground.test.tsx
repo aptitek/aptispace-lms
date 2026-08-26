@@ -34,4 +34,12 @@ describe("AntigravityBackground Atom", () => {
     const canvas = container.querySelector("canvas");
     expect(canvas).toHaveClass("custom-test-class");
   });
+
+  it("adapts dynamically when data-theme dev is active", () => {
+    document.documentElement.setAttribute("data-theme", "dev");
+    document.documentElement.setAttribute("data-color-mode", "dark");
+    const { container } = render(<AntigravityBackground particleCount={10} />);
+    const canvas = container.querySelector("canvas");
+    expect(canvas).toBeInTheDocument();
+  });
 });

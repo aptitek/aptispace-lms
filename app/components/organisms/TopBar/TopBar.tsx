@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LogOut, UserCheck } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { hstack, vstack } from "styled-system/patterns";
-import { ToggleSection } from "./ToggleSection";
+import { TopBarActions } from "./TopBarActions";
 import type { AuthSession } from "~/lib/auth.server";
 
 export interface TopBarProps {
@@ -110,7 +110,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right: Language + Theme Selector + Optional User Session Chip */}
       <div className={hstack({ gap: "3" })}>
-        <ToggleSection />
+        <TopBarActions />
 
         {session && (
           <div

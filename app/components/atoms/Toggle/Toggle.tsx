@@ -4,11 +4,12 @@ import React, {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Sun, Moon, Check, Zap } from "lucide-react";
-import { cx } from "styled-system/css";
+import { Sun, Moon, Check, Zap, Terminal, Palette } from "lucide-react";
+import { css, cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
 import { useTheme } from "~/context/ThemeContext";
 
-export type ToggleVariant = "switch" | "zenith" | "meridian" | "cyber";
+export type ToggleVariant = "switch" | "zenith" | "meridian" | "cyber" | "dev";
 export type ToggleSize = "sm" | "md" | "lg";
 
 export interface ToggleOption {
@@ -29,6 +30,7 @@ export interface ToggleProps extends BaseToggleButtonProps {
   size?: ToggleSize;
   checked?: boolean;
   isDark?: boolean;
+  isDev?: boolean;
   showLabels?: boolean;
   onToggle?: (checked: boolean) => void;
   activeOption?: string;
@@ -73,6 +75,15 @@ export interface SwitchToggleProps extends BaseToggleButtonProps {
   size?: ToggleSize;
   checked?: boolean;
   onToggle?: (checked: boolean) => void;
+  className?: string;
+  "data-testid"?: string;
+}
+
+export interface DevToggleProps extends BaseToggleButtonProps {
+  size?: ToggleSize;
+  isDev?: boolean;
+  checked?: boolean;
+  onToggle?: (isDevTheme: boolean) => void;
   className?: string;
   "data-testid"?: string;
 }
@@ -201,6 +212,16 @@ const CYBER_ICON_MD = 12;
 const SWITCH_ICON_SM = 8;
 const SWITCH_ICON_MD = 10;
 
+const DEV_ICON_SM = 12;
+const DEV_ICON_MD = 14;
+const DEV_ICON_LG = 16;
+
+function getDevIconSize(size: ToggleSize): number {
+  if (size === "sm") return DEV_ICON_SM;
+  if (size === "lg") return DEV_ICON_LG;
+  return DEV_ICON_MD;
+}
+
 function getZenithDimensions(size: ToggleSize) {
   if (size === "sm") {
     return {
@@ -237,39 +258,39 @@ function getMeridianDimensions(size: ToggleSize) {
 }
 
 function resolveCyberDimensions(size: ToggleSize, isChecked: boolean) {
-  let trackSize = "w-14 h-7";
-  let thumbSize = "w-5 h-5";
-  let thumbTranslate = isChecked ? "translate-x-7" : "translate-x-1";
+  let thumbTranslate = isChecked
+    ? css({ transform: "translateX(1.75rem)" })
+    : css({ transform: "translateX(0.25rem)" });
 
   if (size === "sm") {
-    trackSize = "w-12 h-6";
-    thumbSize = "w-4 h-4";
-    thumbTranslate = isChecked ? "translate-x-6" : "translate-x-1";
+    thumbTranslate = isChecked
+      ? css({ transform: "translateX(1.5rem)" })
+      : css({ transform: "translateX(0.25rem)" });
   } else if (size === "lg") {
-    trackSize = "w-16 h-8";
-    thumbSize = "w-6 h-6";
-    thumbTranslate = isChecked ? "translate-x-8" : "translate-x-1";
+    thumbTranslate = isChecked
+      ? css({ transform: "translateX(2rem)" })
+      : css({ transform: "translateX(0.25rem)" });
   }
 
-  return { trackSize, thumbSize, thumbTranslate };
+  return { thumbTranslate };
 }
 
 function resolveSwitchDimensions(size: ToggleSize, isChecked: boolean) {
-  let trackSize = "w-12 h-6";
-  let thumbSize = "w-4.5 h-4.5";
-  let thumbTranslate = isChecked ? "translate-x-6" : "translate-x-0.5";
+  let thumbTranslate = isChecked
+    ? css({ transform: "translateX(1.5rem)" })
+    : css({ transform: "translateX(0.125rem)" });
 
   if (size === "sm") {
-    trackSize = "w-10 h-5";
-    thumbSize = "w-3.5 h-3.5";
-    thumbTranslate = isChecked ? "translate-x-5" : "translate-x-0.5";
+    thumbTranslate = isChecked
+      ? css({ transform: "translateX(1.25rem)" })
+      : css({ transform: "translateX(0.125rem)" });
   } else if (size === "lg") {
-    trackSize = "w-14 h-7";
-    thumbSize = "w-5.5 h-5.5";
-    thumbTranslate = isChecked ? "translate-x-7" : "translate-x-0.5";
+    thumbTranslate = isChecked
+      ? css({ transform: "translateX(1.75rem)" })
+      : css({ transform: "translateX(0.125rem)" });
   }
 
-  return { trackSize, thumbSize, thumbTranslate };
+  return { thumbTranslate };
 }
 
 function createToggleClickHandler(
@@ -358,9 +379,7 @@ const ZenithToggleView = forwardRef<HTMLButtonElement, ZenithToggleProps>(
         >
           <path
             d={arcD}
-            stroke={
-              isDark ? "rgba(88, 110, 117, 0.35)" : "rgba(147, 161, 161, 0.4)"
-            }
+            stroke="var(--colors-border-muted, rgba(88, 110, 117, 0.35))"
             strokeWidth="1.2"
             strokeDasharray="2 3"
           />
@@ -513,6 +532,80 @@ const MeridianToggleView = forwardRef<HTMLButtonElement, MeridianToggleProps>(
 );
 MeridianToggleView.displayName = "MeridianToggleView";
 
+const StyledCyberTrack = styled("button", {
+  base: {
+    position: "relative",
+    display: "inline-flex",
+    alignItems: "center",
+    borderRadius: "full",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    cursor: "pointer",
+    userSelect: "none",
+    transition: "all 200ms ease",
+    _focusVisible: {
+      outline: "none",
+      ringWidth: "2px",
+      ringColor: "border.focus",
+    },
+  },
+  variants: {
+    size: {
+      sm: { width: "12", height: "6" },
+      md: { width: "14", height: "7" },
+      lg: { width: "16", height: "8" },
+    },
+    checked: {
+      true: {
+        bg: "bg.surface",
+        borderColor: "accent.default",
+        boxShadow: "0 0 12px var(--colors-accent-subtle, rgba(42,161,152,0.4))",
+      },
+      false: {
+        bg: "bg.canvas",
+        borderColor: "border.default",
+        opacity: 0.7,
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+    checked: false,
+  },
+});
+
+const StyledCyberThumb = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "full",
+    transition: "transform 200ms ease",
+  },
+  variants: {
+    size: {
+      sm: { width: "4", height: "4" },
+      md: { width: "5", height: "5" },
+      lg: { width: "6", height: "6" },
+    },
+    checked: {
+      true: {
+        bg: "accent.default",
+        color: "bg.canvas",
+        boxShadow: "sm",
+      },
+      false: {
+        bg: "border.default",
+        color: "bg.canvas",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+    checked: false,
+  },
+});
+
 // 3. Cyber Sci-Fi Toggle Implementation
 const CyberToggleView = forwardRef<HTMLButtonElement, CyberToggleProps>(
   (
@@ -533,13 +626,10 @@ const CyberToggleView = forwardRef<HTMLButtonElement, CyberToggleProps>(
       onToggle,
       isChecked,
     );
-    const { trackSize, thumbSize, thumbTranslate } = resolveCyberDimensions(
-      size,
-      isChecked,
-    );
+    const { thumbTranslate } = resolveCyberDimensions(size, isChecked);
 
     return (
-      <button
+      <StyledCyberTrack
         ref={ref}
         type="button"
         role="switch"
@@ -548,33 +638,85 @@ const CyberToggleView = forwardRef<HTMLButtonElement, CyberToggleProps>(
         onClick={handleCyberClick}
         data-testid={dataTestId}
         data-variant="cyber"
-        className={cx(
-          "relative inline-flex items-center rounded-full border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--solarized-cyan)] select-none",
-          trackSize,
-          isChecked
-            ? "bg-[var(--solarized-base02)] border-[var(--solarized-cyan)] shadow-[0_0_12px_rgba(42,161,152,0.4)]"
-            : "bg-[var(--solarized-base03)] border-[var(--solarized-base01)] opacity-70",
-          className,
-        )}
+        size={size}
+        checked={isChecked}
+        className={className}
         {...buttonProps}
       >
-        <span
-          className={cx(
-            "inline-flex items-center justify-center rounded-full transition-transform duration-200",
-            thumbSize,
-            thumbTranslate,
-            isChecked
-              ? "bg-[var(--solarized-cyan)] text-[var(--solarized-base03)] shadow-sm"
-              : "bg-[var(--solarized-base01)] text-[var(--solarized-base03)]",
-          )}
+        <StyledCyberThumb
+          size={size}
+          checked={isChecked}
+          className={thumbTranslate}
         >
           <Zap size={size === "sm" ? CYBER_ICON_SM : CYBER_ICON_MD} />
-        </span>
-      </button>
+        </StyledCyberThumb>
+      </StyledCyberTrack>
     );
   },
 );
 CyberToggleView.displayName = "CyberToggleView";
+
+const StyledSwitchTrack = styled("button", {
+  base: {
+    position: "relative",
+    display: "inline-flex",
+    alignItems: "center",
+    borderRadius: "full",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    cursor: "pointer",
+    userSelect: "none",
+    transition: "all 200ms ease",
+    _focusVisible: {
+      outline: "none",
+      ringWidth: "2px",
+      ringColor: "border.focus",
+    },
+  },
+  variants: {
+    size: {
+      sm: { width: "10", height: "5" },
+      md: { width: "12", height: "6" },
+      lg: { width: "14", height: "7" },
+    },
+    checked: {
+      true: {
+        bg: "accent.default",
+        borderColor: "accent.default",
+      },
+      false: {
+        bg: "bg.surface",
+        borderColor: "border.default",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+    checked: false,
+  },
+});
+
+const StyledSwitchThumb = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "full",
+    bg: "bg.canvas",
+    boxShadow: "sm",
+    transition: "transform 200ms ease",
+  },
+  variants: {
+    size: {
+      sm: { width: "3.5", height: "3.5" },
+      md: { width: "4.5", height: "4.5" },
+      lg: { width: "5.5", height: "5.5" },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
 
 // 4. Standard Switch Toggle Implementation
 const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
@@ -596,13 +738,10 @@ const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
       onToggle,
       isChecked,
     );
-    const { trackSize, thumbSize, thumbTranslate } = resolveSwitchDimensions(
-      size,
-      isChecked,
-    );
+    const { thumbTranslate } = resolveSwitchDimensions(size, isChecked);
 
     return (
-      <button
+      <StyledSwitchTrack
         ref={ref}
         type="button"
         role="switch"
@@ -611,39 +750,201 @@ const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
         onClick={handleSwitchPress}
         data-testid={dataTestId}
         data-variant="switch"
-        className={cx(
-          "relative inline-flex items-center rounded-full border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--solarized-cyan)] select-none",
-          trackSize,
-          isChecked
-            ? "bg-[var(--solarized-cyan)] border-[var(--solarized-cyan)]"
-            : "bg-[var(--solarized-base2)] dark:bg-[var(--solarized-base02)] border-[var(--solarized-base1)] dark:border-[var(--solarized-base01)]",
-          className,
-        )}
+        size={size}
+        checked={isChecked}
+        className={className}
         {...buttonProps}
       >
-        <span
-          className={cx(
-            "inline-flex items-center justify-center rounded-full bg-white dark:bg-[var(--solarized-base3)] shadow-md transition-transform duration-200",
-            thumbSize,
-            thumbTranslate,
-          )}
-        >
+        <StyledSwitchThumb size={size} className={thumbTranslate}>
           {isChecked && (
             <Check
               size={size === "sm" ? SWITCH_ICON_SM : SWITCH_ICON_MD}
-              className="text-[var(--solarized-cyan)]"
+              className={css({ color: "accent.default" })}
             />
           )}
-        </span>
-      </button>
+        </StyledSwitchThumb>
+      </StyledSwitchTrack>
     );
   },
 );
 SwitchToggleView.displayName = "SwitchToggleView";
 
-export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
+const StyledDevButton = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    borderRadius: "full",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    cursor: "pointer",
+    userSelect: "none",
+    position: "relative",
+    transition: "all 200ms ease",
+    _focusVisible: {
+      outline: "none",
+      ringWidth: "2px",
+      ringColor: "border.focus",
+    },
+  },
+  variants: {
+    size: {
+      sm: { height: "7", px: "1", gap: "1" },
+      md: { height: "8", px: "1.5", gap: "1.5" },
+      lg: { height: "10", px: "2", gap: "2" },
+    },
+    active: {
+      true: {
+        bg: "status.warning.bg",
+        borderColor: "status.warning.border",
+        color: "status.warning.fg",
+        boxShadow: "sm",
+      },
+      false: {
+        bg: "bg.surface",
+        borderColor: "border.default",
+        color: "fg.muted",
+        _hover: {
+          borderColor: "border.focus",
+          color: "fg.default",
+        },
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+    active: false,
+  },
+});
+
+const StyledDevBadge = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "full",
+    transition: "all 200ms ease",
+  },
+  variants: {
+    size: {
+      sm: { width: "5", height: "5" },
+      md: { width: "6", height: "6" },
+      lg: { width: "7", height: "7" },
+    },
+    active: {
+      true: {
+        bg: "status.warning.fg",
+        color: "status.warning.bg",
+      },
+      false: {
+        bg: "bg.canvas",
+        color: "fg.muted",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+    active: false,
+  },
+});
+
+const StyledDevLabel = styled("span", {
+  base: {
+    fontFamily: "var(--font-mono)",
+    fontWeight: "bold",
+    letterSpacing: "wider",
+    textTransform: "uppercase",
+    pr: "1",
+  },
+  variants: {
+    size: {
+      sm: { fontSize: "3xs" },
+      md: { fontSize: "2xs" },
+      lg: { fontSize: "xs" },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+// 5. Dev Mode Theme Switcher (Solarized <-> Dev Theme)
+const DevToggleView = forwardRef<HTMLButtonElement, DevToggleProps>(
   (
     {
+      size = "md",
+      isDev = import.meta.env.DEV,
+      checked: controlledChecked,
+      onToggle,
+      className = "",
+      disabled = false,
+      "data-testid": dataTestId = "dev-theme-toggle",
+      ...buttonProps
+    },
+    ref,
+  ) => {
+    const { t } = useTranslation();
+    const themeContext = useTheme();
+    const isDevTheme =
+      controlledChecked !== undefined
+        ? controlledChecked
+        : themeContext?.themeFamily === "dev";
+
+    if (!isDev) {
+      return null;
+    }
+
+    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+      buttonProps.onClick?.(e);
+      if (e.defaultPrevented) return;
+      const nextDevTheme = !isDevTheme;
+      if (onToggle) {
+        onToggle(nextDevTheme);
+      } else if (themeContext?.setThemeFamily) {
+        themeContext.setThemeFamily(nextDevTheme ? "dev" : "solarized");
+      }
+    };
+
+    const iconSize = getDevIconSize(size);
+
+    return (
+      <StyledDevButton
+        ref={ref}
+        type="button"
+        role="switch"
+        aria-checked={isDevTheme}
+        aria-label={
+          isDevTheme
+            ? t("theme.switchToSolarized", "Switch to Solarized theme")
+            : t("theme.switchToDev", "Switch to Dev theme")
+        }
+        disabled={disabled}
+        onClick={handleClick}
+        data-testid={dataTestId}
+        data-variant="dev"
+        size={size}
+        active={isDevTheme}
+        className={cx("group motion-tactile", className)}
+        {...buttonProps}
+      >
+        <StyledDevBadge size={size} active={isDevTheme}>
+          {isDevTheme ? (
+            <Terminal size={iconSize} />
+          ) : (
+            <Palette size={iconSize} />
+          )}
+        </StyledDevBadge>
+        <StyledDevLabel size={size}>
+          {isDevTheme ? "DEV" : "SOL"}
+        </StyledDevLabel>
+      </StyledDevButton>
+    );
+  },
+);
+DevToggleView.displayName = "DevToggleView";
+
+export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
+  (props, ref) => {
+    const {
       variant = "switch",
       activeOption,
       options,
@@ -652,55 +953,65 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
       onLanguageChange,
       checked,
       isDark,
+      isDev,
       showLabels,
       onToggle,
       ...restProps
-    },
-    ref,
-  ) => {
-    if (variant === "zenith") {
-      return (
-        <ZenithToggleView
-          ref={ref}
-          checked={checked}
-          isDark={isDark}
-          showLabels={showLabels}
-          onToggle={onToggle}
-          {...restProps}
-        />
-      );
+    } = props;
+
+    switch (variant) {
+      case "zenith":
+        return (
+          <ZenithToggleView
+            ref={ref}
+            checked={checked}
+            isDark={isDark}
+            showLabels={showLabels}
+            onToggle={onToggle}
+            {...restProps}
+          />
+        );
+      case "meridian":
+        return (
+          <MeridianToggleView
+            ref={ref}
+            activeOption={activeOption}
+            options={options}
+            languages={languages}
+            onOptionChange={onOptionChange}
+            onLanguageChange={onLanguageChange}
+            {...restProps}
+          />
+        );
+      case "cyber":
+        return (
+          <CyberToggleView
+            ref={ref}
+            checked={checked}
+            onToggle={onToggle}
+            {...restProps}
+          />
+        );
+      case "dev":
+        return (
+          <DevToggleView
+            ref={ref}
+            isDev={isDev}
+            checked={checked}
+            onToggle={onToggle}
+            {...restProps}
+          />
+        );
+      default:
+        return (
+          <SwitchToggleView
+            ref={ref}
+            checked={checked}
+            onToggle={onToggle}
+            {...restProps}
+          />
+        );
     }
-    if (variant === "meridian") {
-      return (
-        <MeridianToggleView
-          ref={ref}
-          activeOption={activeOption}
-          options={options}
-          languages={languages}
-          onOptionChange={onOptionChange}
-          onLanguageChange={onLanguageChange}
-          {...restProps}
-        />
-      );
-    }
-    if (variant === "cyber") {
-      return (
-        <CyberToggleView
-          ref={ref}
-          checked={checked}
-          onToggle={onToggle}
-          {...restProps}
-        />
-      );
-    }
-    return (
-      <SwitchToggleView
-        ref={ref}
-        checked={checked}
-        onToggle={onToggle}
-        {...restProps}
-      />
-    );
   },
 );
 
@@ -719,3 +1030,8 @@ export const LanguageToggle = forwardRef<
 LanguageToggle.displayName = "LanguageToggle";
 
 export const LanguageSwitcher = LanguageToggle;
+
+export const DevThemeToggle = forwardRef<HTMLButtonElement, DevToggleProps>(
+  (props, ref) => <Toggle ref={ref} variant="dev" {...props} />,
+);
+DevThemeToggle.displayName = "DevThemeToggle";

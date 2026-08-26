@@ -10,6 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { I18nProvider } from "~/i18n/I18nProvider";
 import { ThemeProvider, type Theme } from "~/context/ThemeContext";
+import { Toaster } from "~/components/atoms/Toast";
 
 import type { Route } from "./+types/root";
 import { css } from "styled-system/css";
@@ -98,8 +99,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body
         className={css({
           fontFamily: "var(--font-sans)",
-          backgroundColor: "solarized.bg",
-          color: "solarized.text",
+          backgroundColor: "bg.canvas",
+          color: "fg.default",
           minHeight: "100vh",
           margin: "0",
           fontSmoothing: "antialiased",
@@ -108,6 +109,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <ThemeProvider defaultTheme={theme}>
           <I18nProvider initialLanguage={i18n.language}>
             {children}
+            <Toaster />
           </I18nProvider>
         </ThemeProvider>
         <ScrollRestoration />
@@ -157,8 +159,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
         justifyContent: "center",
         p: "6",
         textAlign: "center",
-        backgroundColor: "solarized.bg",
-        color: "solarized.text",
+        backgroundColor: "bg.canvas",
+        color: "fg.default",
         fontFamily: "var(--font-sans)",
       })}
     >
@@ -170,8 +172,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
           borderRadius: "2xl",
           borderWidth: "1px",
           borderStyle: "solid",
-          borderColor: "solarized.border",
-          backgroundColor: "solarized.bgHighlight",
+          borderColor: "border.default",
+          backgroundColor: "bg.surface",
           boxShadow: "sm",
           display: "flex",
           flexDirection: "column",
@@ -183,12 +185,12 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
             fontSize: "2xl",
             fontWeight: "bold",
             letterSpacing: "tight",
-            color: "solarized.textEmphasized",
+            color: "fg.emphasized",
           })}
         >
           {title}
         </h1>
-        <p className={css({ fontSize: "sm", color: "solarized.text" })}>
+        <p className={css({ fontSize: "sm", color: "fg.default" })}>
           {message}
         </p>
         {stack && (
@@ -199,9 +201,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
               fontFamily: "var(--font-mono)",
               p: "4",
               borderRadius: "lg",
-              backgroundColor: "solarized.bg",
+              backgroundColor: "bg.canvas",
               overflowX: "auto",
-              color: "solarized.text",
+              color: "fg.default",
             })}
           >
             <code>{stack}</code>
