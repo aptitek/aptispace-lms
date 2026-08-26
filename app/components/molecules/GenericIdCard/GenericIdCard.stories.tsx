@@ -1,10 +1,10 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GenericIdCard } from "./GenericIdCard";
-import { CardAvatar } from "~/components/atoms/CardAvatar/CardAvatar";
-import { InstitutionBadge } from "~/components/atoms/InstitutionBadge/InstitutionBadge";
+import { Avatar } from "~/components/molecules/Avatar";
+import { InstitutionBadge } from "~/components/atoms/Badge";
 import { IcaoMrzZone } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
-import { GuillocheBackground } from "~/components/molecules/GuillocheBackground/GuillocheBackground";
+import { Guilloche } from "~/components/atoms/Guilloche";
 
 const meta: Meta<typeof GenericIdCard> = {
   title: "Molecules/GenericIdCard",
@@ -412,7 +412,7 @@ export const SlottedCredentialExample: Story = {
   },
   render: (args) => (
     <GenericIdCard {...args}>
-      <GuillocheBackground variant="blue-gold" opacityClassName="opacity-60" />
+      <Guilloche variant="blue-gold" opacityClassName="opacity-60" />
       <div className="relative z-10 w-full h-full p-4 flex flex-col justify-between">
         {/* Top Header */}
         <div className="flex items-center justify-between">
@@ -439,7 +439,7 @@ export const SlottedCredentialExample: Story = {
               Computer Science & AI
             </span>
           </div>
-          <CardAvatar
+          <Avatar
             size="sm"
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop"
             alt="Student portrait"
@@ -486,7 +486,7 @@ export const HighSecurityWithHoloLogoAndGuilloche: Story = {
           />
         </div>
         <div className="flex items-center gap-3">
-          <CardAvatar
+          <Avatar
             size="sm"
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop"
             alt="Student portrait"
@@ -535,7 +535,7 @@ export const KinegramPrismaticCard: Story = {
             />
           </div>
           <div className="flex items-center gap-3">
-            <CardAvatar
+            <Avatar
               size="sm"
               alt="Researcher portrait"
               hasFramingGuides

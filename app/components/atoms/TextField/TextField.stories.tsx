@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TextField } from "./TextField";
 import { Search, Lock, Mail, UserCheck, KeyRound } from "lucide-react";
-import { PillBadge } from "../PillBadge/PillBadge";
+import { Badge } from "../Badge/Badge";
 
 const meta: Meta<typeof TextField> = {
   title: "Atoms/TextField",
@@ -75,9 +75,9 @@ export const WithRequiredAndBadge: Story = {
     variant: "liquid-glass",
     leadingIcon: <KeyRound size={16} />,
     badge: (
-      <PillBadge size="xs" variant="gold" showDot pulseDot>
+      <Badge pill size="xs" tone="gold" showDot pulseDot>
         SÉCURISÉ
-      </PillBadge>
+      </Badge>
     ),
     helperText: "Chiffrement de bout en bout conforme ISO/IEC 7816",
   },

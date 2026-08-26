@@ -1,8 +1,12 @@
+import { useTranslation } from "react-i18next";
 import { css } from "styled-system/css";
 import type { Route } from "./+types/home";
 import { getAuthSession, getAppContext } from "~/lib/auth.server";
 import { MainLayout } from "~/components/templates/MainLayout";
-import { OnboardingCard } from "~/components/organisms/OnboardingCard";
+import { GenericIdCard } from "~/components/molecules/GenericIdCard";
+import { Avatar } from "~/components/molecules/Avatar";
+import { Badge, InstitutionBadge } from "~/components/atoms/Badge";
+import { Guilloche } from "~/components/atoms/Guilloche";
 import { Welcome } from "~/welcome/welcome";
 
 export function meta() {
@@ -64,6 +68,8 @@ const middleWrapperStyle = css({
 });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
+  const { t } = useTranslation();
+
   // Landing page is the Login/Welcome page whenever logged out
   if (!loaderData.session) {
     return (
@@ -76,11 +82,72 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     );
   }
 
+  const { displayName, email, role, githubId } = loaderData.session;
+  const isStudent = role === "student";
+  const avatarSrc = githubId ? `https://avatars.githubusercontent.com/u/${githubId}` : undefined;
+
   // When logged in, render the onboarding ID-1 card centered in the middle
   return (
     <MainLayout session={loaderData.session}>
       <div className={middleWrapperStyle}>
-        <OnboardingCard session={loaderData.session} />
+        <section
+          data-testid="onboarding-card-section"
+          className="w-full max-w-[430px] flex flex-col items-center gap-4"
+        >
+          <GenericIdCard
+            variant="matte"
+            showChipSlot
+            chipType="security-chip"
+            chipFinish="gold"
+            showHoloLogo
+            data-testid="onboarding-id1-card"
+            className="w-full shadow-2xl"
+          >
+            <Guilloche variant="blue-gold" opacityClassName="opacity-30" />
+            <div className="p-3.5 flex flex-col justify-between h-full relative z-10">
+              <div className="flex items-center justify-between">
+                <InstitutionBadge institutionName="APTISPACE INSTITUTE" />
+                <Badge
+                  pill
+                  size="xs"
+                  tone={isStudent ? "cyan" : "gold"}
+                  showDot
+                  pulseDot
+                >
+                  {isStudent ? t("roles.student", "STUDENT") : t("roles.admin", "ADMIN")}
+                </Badge>
+              </div>
+
+              <div className="flex items-center gap-3 my-auto ml-[24%]">
+                <Avatar
+                  src={avatarSrc}
+                  alt={displayName}
+                  size="md"
+                  shape="rounded"
+                  hasFramingGuides
+                />
+                <div>
+                  <div className="text-xs font-bold text-[var(--solarized-text)]">
+                    {displayName}
+                  </div>
+                  <div className="text-[10px] text-[var(--solarized-base01)] font-mono">
+                    {email}
+                  </div>
+                  <div className="text-[9px] text-[var(--solarized-cyan)] font-semibold">
+                    {isStudent
+                      ? t("onboarding.trackStudent", "Cloud & Edge Architect")
+                      : t("onboarding.trackAdmin", "System Administrator")}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between items-end text-[8px] font-mono text-[var(--solarized-base01)]">
+                <span>{t("card.id1Format", "ISO 7810 ID-1")}</span>
+                <span>{t("card.sec2026", "SEC-2026")}</span>
+              </div>
+            </div>
+          </GenericIdCard>
+        </section>
       </div>
     </MainLayout>
   );

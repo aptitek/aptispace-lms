@@ -5,19 +5,19 @@ import React, {
   type ReactNode,
 } from "react";
 import { cx } from "styled-system/css";
-import { FieldLabel, type FieldLabelVariant } from "../FieldLabel/FieldLabel";
-import { FieldHelperText, type FieldHelperStatus } from "../FieldHelperText/FieldHelperText";
+import { Label, type LabelVariant } from "../Label/Label";
 
 export type TextFieldVariant = "liquid-glass" | "filled" | "outlined";
 export type TextFieldSize = "sm" | "md" | "lg";
 export type TextFieldRounding = "full" | "xl" | "lg";
+export type TextFieldStatus = "idle" | "error" | "success" | "info";
 
 export interface TextFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: ReactNode;
-  labelVariant?: FieldLabelVariant;
+  labelVariant?: LabelVariant;
   helperText?: ReactNode;
-  status?: FieldHelperStatus;
+  status?: TextFieldStatus;
   variant?: TextFieldVariant;
   size?: TextFieldSize;
   rounding?: TextFieldRounding;
@@ -77,7 +77,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     return (
       <div className={cx("field-group", className)} data-testid={`${dataTestId}-group`}>
         {label && (
-          <FieldLabel
+          <Label
             htmlFor={inputId}
             variant={labelVariant}
             required={required}
@@ -85,7 +85,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             data-testid={`${dataTestId}-label`}
           >
             {label}
-          </FieldLabel>
+          </Label>
         )}
 
         <div
@@ -124,9 +124,14 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         </div>
 
         {helperText && (
-          <FieldHelperText status={status} data-testid={`${dataTestId}-helper`}>
-            {helperText}
-          </FieldHelperText>
+          <Label
+            htmlFor={inputId}
+            variant="default"
+            size="xs"
+            errorText={isError ? helperText : undefined}
+            helperText={!isError ? helperText : undefined}
+            data-testid={`${dataTestId}-helper`}
+          />
         )}
       </div>
     );
