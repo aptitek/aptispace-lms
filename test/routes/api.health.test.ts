@@ -21,7 +21,11 @@ describe("API Health Endpoint", () => {
     };
 
     const request = new Request("https://aptispace.edu/api/health");
-    const response = await loader({ request, params: {}, context });
+    const response = await loader({
+      request,
+      params: {},
+      context,
+    } as any);
     const data = await response.json();
 
     expect(data.status).toBe("healthy");
@@ -50,7 +54,11 @@ describe("API Health Endpoint", () => {
     };
 
     const request = new Request("https://aptispace.edu/api/health");
-    const response = await loader({ request, params: {}, context });
+    const response = await loader({
+      request,
+      params: {},
+      context,
+    } as any);
     const data = await response.json();
 
     expect(data.status).toBe("degraded");
