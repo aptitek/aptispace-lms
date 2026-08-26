@@ -3,14 +3,88 @@ import {
   Toaster as SonnerToaster,
   type ToasterProps as SonnerProps,
 } from "sonner";
+import { css, cx } from "styled-system/css";
 import { useTheme } from "~/context/ThemeContext";
 
 export interface ToasterProps extends SonnerProps {
   "data-testid"?: string;
 }
 
+const toasterStyle = css({
+  fontFamily: "var(--font-sans)",
+  zIndex: "9999",
+});
+
+const toastItemStyle = css({
+  fontFamily: "var(--font-sans)",
+  borderRadius: "xl",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "caelestia.glassBorder",
+  backgroundColor: "caelestia.glassBg",
+  color: "fg.default",
+  backdropFilter: "blur(20px)",
+  boxShadow: "2xl",
+  fontSize: "xs",
+});
+
+const descriptionStyle = css({
+  color: "fg.muted",
+  fontSize: "2xs",
+});
+
+const actionBtnStyle = css({
+  backgroundColor: "accent.default",
+  color: "accent.fg",
+  fontSize: "2xs",
+  fontWeight: "semibold",
+  borderRadius: "md",
+  px: "2",
+  py: "1",
+  cursor: "pointer",
+  transition: "all 150ms ease",
+  _hover: {
+    opacity: "0.9",
+  },
+});
+
+const cancelBtnStyle = css({
+  backgroundColor: "bg.canvas",
+  color: "fg.muted",
+  fontSize: "2xs",
+  borderRadius: "md",
+  px: "2",
+  py: "1",
+  cursor: "pointer",
+});
+
+const errorToastStyle = css({
+  borderColor: "status.error.border",
+  backgroundColor: "status.error.bg",
+  color: "status.error.fg",
+});
+
+const successToastStyle = css({
+  borderColor: "status.success.border",
+  backgroundColor: "status.success.bg",
+  color: "status.success.fg",
+});
+
+const warningToastStyle = css({
+  borderColor: "status.warning.border",
+  backgroundColor: "status.warning.bg",
+  color: "status.warning.fg",
+});
+
+const infoToastStyle = css({
+  borderColor: "status.info.border",
+  backgroundColor: "status.info.bg",
+  color: "status.info.fg",
+});
+
 export const Toaster: React.FC<ToasterProps> = ({
   "data-testid": dataTestId = "sonner-toaster",
+  className,
   ...props
 }) => {
   const { resolvedColorMode } = useTheme();
@@ -18,23 +92,17 @@ export const Toaster: React.FC<ToasterProps> = ({
   return (
     <SonnerToaster
       theme={resolvedColorMode}
-      className="toaster group"
+      className={cx(toasterStyle, className)}
       toastOptions={{
         classNames: {
-          toast:
-            "group toast group-[.toaster]:bg-[var(--colors-bg-surface)] group-[.toaster]:text-[var(--colors-fg-default)] group-[.toaster]:border-[var(--colors-border-default)] group-[.toaster]:shadow-lg group-[.toaster]:rounded-xl font-sans",
-          description: "group-[.toast]:text-[var(--colors-fg-muted)]",
-          actionButton:
-            "group-[.toast]:bg-[var(--colors-accent-default)] group-[.toast]:text-[var(--colors-accent-fg)]",
-          cancelButton:
-            "group-[.toast]:bg-[var(--colors-bg-canvas)] group-[.toast]:text-[var(--colors-fg-muted)]",
-          error:
-            "group-[.toaster]:bg-[var(--colors-status-error-bg)] group-[.toaster]:text-[var(--colors-status-error-fg)] group-[.toaster]:border-[var(--colors-status-error-border)]",
-          success:
-            "group-[.toaster]:bg-[var(--colors-status-success-bg)] group-[.toaster]:text-[var(--colors-status-success-fg)] group-[.toaster]:border-[var(--colors-status-success-border)]",
-          warning:
-            "group-[.toaster]:bg-[var(--colors-status-warning-bg)] group-[.toaster]:text-[var(--colors-status-warning-fg)] group-[.toaster]:border-[var(--colors-status-warning-border)]",
-          info: "group-[.toaster]:bg-[var(--colors-status-info-bg)] group-[.toaster]:text-[var(--colors-status-info-fg)] group-[.toaster]:border-[var(--colors-status-info-border)]",
+          toast: toastItemStyle,
+          description: descriptionStyle,
+          actionButton: actionBtnStyle,
+          cancelButton: cancelBtnStyle,
+          error: errorToastStyle,
+          success: successToastStyle,
+          warning: warningToastStyle,
+          info: infoToastStyle,
         },
       }}
       data-testid={dataTestId}

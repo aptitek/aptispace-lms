@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { I18nextProvider } from "react-i18next";
 import i18n from "~/i18n/i18n.config";
 import { ThemeProvider } from "~/context/ThemeContext";
+import { StatusCenterProvider } from "~/context/StatusCenterContext";
 import { MainLayout } from "./MainLayout";
 
 describe("MainLayout Template", () => {
@@ -16,7 +17,9 @@ describe("MainLayout Template", () => {
       <MemoryRouter>
         <I18nextProvider i18n={i18n}>
           <ThemeProvider>
-            <MainLayout>{children}</MainLayout>
+            <StatusCenterProvider>
+              <MainLayout>{children}</MainLayout>
+            </StatusCenterProvider>
           </ThemeProvider>
         </I18nextProvider>
       </MemoryRouter>,

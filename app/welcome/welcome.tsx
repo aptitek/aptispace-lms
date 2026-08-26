@@ -8,11 +8,7 @@ import { Ribbon } from "~/components/atoms/Ribbon";
 import { Divider } from "~/components/atoms/Divider";
 import { toast } from "~/components/atoms/Toast";
 import { AntigravityBackground } from "~/components/atoms/AntigravityBackground";
-import {
-  ZenithThemeToggle,
-  LanguageToggle,
-  DevThemeToggle,
-} from "~/components/atoms/Toggle";
+import { TopBarActions } from "~/components/organisms/TopBar";
 import { UserCard } from "~/components/molecules/UserCard/UserCard";
 import { PersonaButton } from "~/components/molecules/PersonaButton/PersonaButton";
 import { Footer } from "~/components/molecules/Footer/Footer";
@@ -71,9 +67,7 @@ export function Welcome({
 
       {/* Top Floating Controls */}
       <div className="auth-page__controls">
-        <LanguageToggle size="sm" data-testid="auth-language-toggle" />
-        <DevThemeToggle size="sm" data-testid="auth-theme-selector" />
-        <ZenithThemeToggle size="sm" data-testid="auth-theme-toggle" />
+        <TopBarActions />
       </div>
 
       {/* Main Glassmorphic Security Credentials Card */}

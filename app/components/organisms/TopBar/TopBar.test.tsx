@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { I18nextProvider } from "react-i18next";
 import i18n from "~/i18n/i18n.config";
 import { ThemeProvider } from "~/context/ThemeContext";
+import { StatusCenterProvider } from "~/context/StatusCenterContext";
 import { TopBar } from "./TopBar";
 import type { AuthSession } from "~/lib/auth.server";
 
@@ -17,7 +18,9 @@ describe("TopBar Organism", () => {
       <MemoryRouter>
         <I18nextProvider i18n={i18n}>
           <ThemeProvider>
-            <TopBar session={session} />
+            <StatusCenterProvider>
+              <TopBar session={session} />
+            </StatusCenterProvider>
           </ThemeProvider>
         </I18nextProvider>
       </MemoryRouter>,
@@ -40,8 +43,11 @@ describe("TopBar Organism", () => {
     expect(logoLink).toHaveAttribute("href", "/");
   });
 
-  it("renders both language and solarized theme toggles on the right", () => {
+  it("renders status center, language and solarized theme toggles on the right", () => {
     renderTopBar();
+    expect(
+      screen.getByTestId("topbar-status-center-trigger"),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("topbar-language-toggle")).toBeInTheDocument();
     expect(screen.getByTestId("topbar-theme-toggle")).toBeInTheDocument();
     expect(screen.queryByTestId("topbar-user-section")).not.toBeInTheDocument();

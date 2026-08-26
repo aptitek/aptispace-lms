@@ -1,0 +1,215 @@
+/**
+ * ============================================================================
+ * APTISPACE LMS — SONNER TOAST THEME HARMONIZATION
+ * ============================================================================
+ * Integrates Sonner toast notifications with the Panda CSS multi-theme engine:
+ * - Solarized Light, Solarized Dark & Dev Neon theme tokens
+ * - High-contrast readable typography (no red-on-red)
+ * - Glassmorphism, backdrop filters & tactile spring feedback
+ * ============================================================================
+ */
+
+[data-sonner-toaster] {
+  font-family: var(--font-sans);
+  z-index: 9999;
+}
+
+[data-sonner-toast] {
+  font-family: var(--font-sans);
+  border-radius: var(--radii-xl, 1rem) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 16px !important;
+  gap: 12px !important;
+  transition: all 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.25),
+    0 8px 10px -6px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Base Toast Colors */
+[data-sonner-toast]:not([data-type]) {
+  background-color: var(
+    --colors-caelestia-glass-bg,
+    var(--colors-bg-surface)
+  ) !important;
+  color: var(--colors-fg-default) !important;
+  border-color: var(
+    --colors-caelestia-glass-border,
+    var(--colors-border-default)
+  ) !important;
+}
+
+[data-sonner-toast] [data-title] {
+  font-family: var(--font-sans);
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  color: var(--colors-fg-emphasized) !important;
+}
+
+[data-sonner-toast] [data-description] {
+  font-family: var(--font-sans);
+  font-size: 0.75rem !important;
+  color: var(--colors-fg-muted) !important;
+  line-height: 1.35 !important;
+}
+
+/* ============================================================================
+ * ERROR VARIANT (Solarized Red Accent with High Contrast)
+ * ============================================================================ */
+[data-sonner-toast][data-type="error"] {
+  background-color: var(--colors-status-error-bg) !important;
+  border-color: var(--colors-status-error-border) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-title] {
+  color: var(--colors-status-error-fg) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-description] {
+  color: var(--colors-fg-default) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-button] {
+  background-color: var(--colors-bg-surface) !important;
+  color: var(--colors-status-error-fg) !important;
+  border: 1px solid var(--colors-status-error-border) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-button]:hover {
+  background-color: var(--colors-status-error-fg) !important;
+  color: #ffffff !important;
+  border-color: var(--colors-status-error-fg) !important;
+}
+
+/* ============================================================================
+ * SUCCESS VARIANT (Solarized Green Accent with High Contrast)
+ * ============================================================================ */
+[data-sonner-toast][data-type="success"] {
+  background-color: var(--colors-status-success-bg) !important;
+  border-color: var(--colors-status-success-border) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-title] {
+  color: var(--colors-status-success-fg) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-description] {
+  color: var(--colors-fg-default) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-button] {
+  background-color: var(--colors-bg-surface) !important;
+  color: var(--colors-status-success-fg) !important;
+  border: 1px solid var(--colors-status-success-border) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-button]:hover {
+  background-color: var(--colors-status-success-fg) !important;
+  color: #ffffff !important;
+  border-color: var(--colors-status-success-fg) !important;
+}
+
+/* ============================================================================
+ * WARNING VARIANT (Solarized Yellow Accent with High Contrast)
+ * ============================================================================ */
+[data-sonner-toast][data-type="warning"] {
+  background-color: var(--colors-status-warning-bg) !important;
+  border-color: var(--colors-status-warning-border) !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-title] {
+  color: var(--colors-status-warning-fg) !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-description] {
+  color: var(--colors-fg-default) !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-button] {
+  background-color: var(--colors-bg-surface) !important;
+  color: var(--colors-status-warning-fg) !important;
+  border: 1px solid var(--colors-status-warning-border) !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-button]:hover {
+  background-color: var(--colors-status-warning-fg) !important;
+  color: #002b36 !important;
+  border-color: var(--colors-status-warning-fg) !important;
+}
+
+/* ============================================================================
+ * INFO VARIANT (Solarized Blue/Cyan Accent with High Contrast)
+ * ============================================================================ */
+[data-sonner-toast][data-type="info"] {
+  background-color: var(--colors-status-info-bg) !important;
+  border-color: var(--colors-status-info-border) !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-title] {
+  color: var(--colors-status-info-fg) !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-description] {
+  color: var(--colors-fg-default) !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-button] {
+  background-color: var(--colors-bg-surface) !important;
+  color: var(--colors-status-info-fg) !important;
+  border: 1px solid var(--colors-status-info-border) !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-button]:hover {
+  background-color: var(--colors-status-info-fg) !important;
+  color: #ffffff !important;
+  border-color: var(--colors-status-info-fg) !important;
+}
+
+/* ============================================================================
+ * SHARED ACTION & CONTROLS STYLING
+ * ============================================================================ */
+[data-sonner-toast] [data-button] {
+  font-family: var(--font-sans);
+  border-radius: var(--radii-md, 0.375rem) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  line-height: 1 !important;
+  padding: 6px 12px !important;
+  border: 1px solid var(--colors-border-default) !important;
+  background-color: var(--colors-bg-surface) !important;
+  color: var(--colors-fg-emphasized) !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-sonner-toast] [data-button]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-sonner-toast] [data-cancel] {
+  font-family: var(--font-sans);
+  border-radius: var(--radii-md, 0.375rem) !important;
+  font-size: 0.75rem !important;
+  padding: 6px 10px !important;
+  background-color: var(--colors-bg-canvas) !important;
+  color: var(--colors-fg-muted) !important;
+  border: 1px solid var(--colors-border-default) !important;
+  cursor: pointer !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  background-color: var(--colors-bg-surface) !important;
+  color: var(--colors-fg-muted) !important;
+  border: 1px solid var(--colors-border-default) !important;
+  border-radius: 9999px !important;
+  transition: all 150ms ease !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  color: var(--colors-fg-default) !important;
+  background-color: var(--colors-bg-canvas) !important;
+}

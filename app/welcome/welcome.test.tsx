@@ -1,9 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { MemoryRouter } from "react-router";
-import { Welcome, type DevPersonaInfo } from "./welcome";
+import { Welcome, type DevPersonaInfo, type WelcomeProps } from "./welcome";
 import i18n from "~/i18n/i18n.config";
 import { I18nextProvider } from "react-i18next";
+import { ThemeProvider } from "~/context/ThemeContext";
+import { StatusCenterProvider } from "~/context/StatusCenterContext";
 import type { AuthSession } from "~/lib/auth.server";
 
 const MOCK_TEST_PERSONAS: DevPersonaInfo[] = [
@@ -42,27 +44,33 @@ describe("Welcome Screen Component", () => {
     });
   });
 
-  it("renders AptiSpace brand logo and Alpha ribbon", () => {
-    render(
+  const renderWelcome = (props?: WelcomeProps) => {
+    return render(
       <MemoryRouter>
         <I18nextProvider i18n={i18n}>
-          <Welcome />
+          <ThemeProvider>
+            <StatusCenterProvider>
+              <Welcome {...props} />
+            </StatusCenterProvider>
+          </ThemeProvider>
         </I18nextProvider>
       </MemoryRouter>,
     );
+  };
+
+  it("renders AptiSpace brand logo, Alpha ribbon, and TopBarActions controls", () => {
+    renderWelcome();
 
     expect(screen.getByAltText(/AptiSpace/i)).toBeInTheDocument();
     expect(screen.getByText("ALPHA")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("topbar-status-center-trigger"),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("topbar-language-toggle")).toBeInTheDocument();
   });
 
   it("does NOT render dev personas when isDev is false or personas are empty (production safety)", () => {
-    render(
-      <MemoryRouter>
-        <I18nextProvider i18n={i18n}>
-          <Welcome isDev={false} devPersonas={[]} />
-        </I18nextProvider>
-      </MemoryRouter>,
-    );
+    renderWelcome({ isDev: false, devPersonas: [] });
 
     expect(screen.queryByText(/OR INSTANT PERSONAS/i)).not.toBeInTheDocument();
     expect(
@@ -72,13 +80,7 @@ describe("Welcome Screen Component", () => {
   });
 
   it("renders GitHub sign in button and instant personas when in dev mode", () => {
-    render(
-      <MemoryRouter>
-        <I18nextProvider i18n={i18n}>
-          <Welcome isDev={true} devPersonas={MOCK_TEST_PERSONAS} />
-        </I18nextProvider>
-      </MemoryRouter>,
-    );
+    renderWelcome({ isDev: true, devPersonas: MOCK_TEST_PERSONAS });
 
     expect(screen.getByText(/Sign in with GitHub/i)).toBeInTheDocument();
     expect(screen.getByText(/Aptitek \(Administrator\)/i)).toBeInTheDocument();
@@ -88,13 +90,7 @@ describe("Welcome Screen Component", () => {
   });
 
   it("renders persona submit buttons targeting dev-login route", () => {
-    render(
-      <MemoryRouter>
-        <I18nextProvider i18n={i18n}>
-          <Welcome isDev={true} devPersonas={MOCK_TEST_PERSONAS} />
-        </I18nextProvider>
-      </MemoryRouter>,
-    );
+    renderWelcome({ isDev: true, devPersonas: MOCK_TEST_PERSONAS });
 
     const adminBtn = screen.getByLabelText(/Log in as Admin/i);
     expect(adminBtn).toBeInTheDocument();
@@ -107,13 +103,7 @@ describe("Welcome Screen Component", () => {
 
   it("renders properly in French when language is switched", async () => {
     await i18n.changeLanguage("fr");
-    render(
-      <MemoryRouter>
-        <I18nextProvider i18n={i18n}>
-          <Welcome isDev={true} devPersonas={MOCK_TEST_PERSONAS} />
-        </I18nextProvider>
-      </MemoryRouter>,
-    );
+    renderWelcome({ isDev: true, devPersonas: MOCK_TEST_PERSONAS });
 
     expect(screen.getByText(/Se connecter avec GitHub/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Connexion Admin/i)).toBeInTheDocument();
@@ -129,13 +119,7 @@ describe("Welcome Screen Component", () => {
       expiresAt: Date.now() + 100000,
     };
 
-    render(
-      <MemoryRouter>
-        <I18nextProvider i18n={i18n}>
-          <Welcome session={mockSession} />
-        </I18nextProvider>
-      </MemoryRouter>,
-    );
+    renderWelcome({ session: mockSession });
 
     expect(screen.getByText("Commander Shepard")).toBeInTheDocument();
     expect(screen.getByText("shepard@aptispace.edu")).toBeInTheDocument();

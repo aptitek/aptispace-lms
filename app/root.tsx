@@ -10,6 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { I18nProvider } from "~/i18n/I18nProvider";
 import { ThemeProvider, type Theme } from "~/context/ThemeContext";
+import { StatusCenterProvider } from "~/context/StatusCenterContext";
 import { Toaster } from "~/components/atoms/Toast";
 
 import type { Route } from "./+types/root";
@@ -108,8 +109,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       >
         <ThemeProvider defaultTheme={theme}>
           <I18nProvider initialLanguage={i18n.language}>
-            {children}
-            <Toaster />
+            <StatusCenterProvider>
+              {children}
+              <Toaster />
+            </StatusCenterProvider>
           </I18nProvider>
         </ThemeProvider>
         <ScrollRestoration />

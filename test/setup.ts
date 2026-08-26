@@ -8,3 +8,13 @@ afterEach(() => {
   cleanup();
   void i18n.changeLanguage("fr");
 });
+
+if (typeof globalThis.ResizeObserver === "undefined") {
+  class MockResizeObserver {
+    observe = () => {};
+    unobserve = () => {};
+    disconnect = () => {};
+  }
+  globalThis.ResizeObserver =
+    MockResizeObserver as unknown as typeof ResizeObserver;
+}
