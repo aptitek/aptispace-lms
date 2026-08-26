@@ -14,8 +14,8 @@ const meta: Meta<typeof Badge> = {
 **Badge Atom Component**
 
 Unified semantic badge for states, categories, role tags, linked actions, and image branding:
-- **Variants**: \`primary\`, \`secondary\`, \`outline\`, \`subtle\`, \`glass\`, \`scifi\`
-- **Tones**: \`default\`, \`gold\`, \`cyan\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`violet\`, \`magenta\`
+- **Variants**: \`solid\`, \`primary\`, \`secondary\`, \`outline\`, \`subtle\`, \`glass\`, \`scifi\`, \`holo\`
+- **Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`
 - **Shapes**: \`rounded\`, \`pill\`, \`square\`, \`squircle\`
 - **Link**: Supply \`href\` to render as an accessible \`<a>\` tag with tactile hover
 - **Image**: Supply \`imageSrc\` with \`imagePosition="left"|"right"\` for inline brand logos
@@ -28,20 +28,27 @@ Unified semantic badge for states, categories, role tags, linked actions, and im
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "outline", "subtle", "glass", "scifi"],
+      options: [
+        "solid",
+        "primary",
+        "secondary",
+        "outline",
+        "subtle",
+        "glass",
+        "scifi",
+        "holo",
+      ],
     },
     tone: {
       control: "select",
       options: [
-        "default",
-        "gold",
-        "cyan",
+        "primary",
+        "secondary",
         "success",
         "info",
         "warning",
         "error",
-        "violet",
-        "magenta",
+        "debug",
       ],
     },
     size: {
@@ -74,17 +81,17 @@ export const Default: Story = {
   args: {
     children: "Badge",
     variant: "subtle",
-    tone: "default",
+    tone: "primary",
     size: "sm",
     shape: "rounded",
   },
 };
 
-export const GoldAdmin: Story = {
+export const WarningAdmin: Story = {
   args: {
     children: "Administrator",
     variant: "subtle",
-    tone: "gold",
+    tone: "warning",
     icon: <Shield size={12} />,
     shape: "pill",
   },
@@ -94,8 +101,18 @@ export const LiquidGlass: Story = {
   args: {
     children: "Verified ID",
     variant: "glass",
-    tone: "cyan",
+    tone: "secondary",
     icon: <Cpu size={12} />,
+    shape: "pill",
+  },
+};
+
+export const HoloBadge: Story = {
+  args: {
+    children: "Holographic",
+    variant: "holo",
+    tone: "debug",
+    icon: <Sparkles size={12} />,
     shape: "pill",
   },
 };
@@ -104,16 +121,16 @@ export const SquircleBadge: Story = {
   args: {
     children: "Squircle Badge",
     variant: "subtle",
-    tone: "violet",
+    tone: "debug",
     shape: "squircle",
   },
 };
 
-export const CyanStudent: Story = {
+export const SecondaryStudent: Story = {
   args: {
     children: "Student Cadet",
     variant: "scifi",
-    tone: "cyan",
+    tone: "secondary",
     icon: <Sparkles size={12} />,
     showDot: true,
     pulseDot: true,
@@ -142,7 +159,7 @@ export const ImageLeft: Story = {
     imageAlt: "Logo",
     imagePosition: "left",
     variant: "subtle",
-    tone: "cyan",
+    tone: "secondary",
     shape: "pill",
     size: "md",
   },
@@ -152,45 +169,49 @@ export const ToneCollection: Story = {
   name: "All Tones & Variants",
   render: () => (
     <div className="flex flex-wrap items-center gap-3 p-6 rounded-2xl bg-[var(--md-sys-color-surface-container)]">
-      <Badge shape="pill" tone="cyan" size="sm" showDot pulseDot>
-        CYAN
+      <Badge shape="pill" tone="secondary" size="sm" showDot pulseDot>
+        SECONDARY
       </Badge>
-      <Badge shape="pill" tone="gold" size="sm" icon={<Shield size={12} />}>
-        GOLD
+      <Badge shape="pill" tone="warning" size="sm" icon={<Shield size={12} />}>
+        WARNING
       </Badge>
       <Badge shape="pill" tone="success" size="sm" icon={<Star size={12} />}>
-        GREEN
+        SUCCESS
+      </Badge>
+      <Badge shape="pill" tone="info" size="sm" icon={<Sparkles size={12} />}>
+        INFO
+      </Badge>
+      <Badge shape="pill" tone="debug" size="sm" icon={<Zap size={12} />}>
+        DEBUG
       </Badge>
       <Badge
         shape="pill"
-        tone="magenta"
+        variant="glass"
+        tone="secondary"
         size="sm"
-        icon={<Sparkles size={12} />}
+        interactive
       >
-        MAGENTA
-      </Badge>
-      <Badge shape="pill" tone="violet" size="sm" icon={<Zap size={12} />}>
-        VIOLET
-      </Badge>
-      <Badge shape="pill" variant="glass" tone="cyan" size="sm" interactive>
         GLASS
+      </Badge>
+      <Badge shape="pill" variant="holo" tone="debug" size="sm" interactive>
+        HOLO
       </Badge>
       <Badge variant="scifi" tone="success" showDot pulseDot>
         GATEWAY ONLINE
       </Badge>
-      <Badge variant="scifi" tone="cyan">
+      <Badge variant="scifi" tone="secondary">
         SEC-LVL-04
       </Badge>
       <Badge
         shape="pill"
         variant="subtle"
-        tone="cyan"
+        tone="secondary"
         size="xs"
         className="font-mono font-bold tracking-widest"
       >
         2026/2027
       </Badge>
-      <Badge variant="subtle" tone="default" size="xs" className="font-mono">
+      <Badge variant="subtle" tone="primary" size="xs" className="font-mono">
         jean.dupont
       </Badge>
     </div>

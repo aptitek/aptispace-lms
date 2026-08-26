@@ -14,18 +14,7 @@ import { css, cx } from "styled-system/css";
 import { card } from "styled-system/recipes";
 
 export type CardVariant =
-  | "elevated"
-  | "filled"
-  | "outlined"
-  | "acrylic"
-  | "blank"
-  | "matte"
-  | "glossy"
-  | "glass"
-  | "transparent"
-  | "blueprint"
-  | "embossed"
-  | "chip-slot";
+  "solid" | "outline" | "matte" | "glass" | "blueprint" | "chip-slot";
 
 export type CardRatio = "id-1" | "tcg" | "video" | "square" | "none";
 export type CardOrientation = "landscape" | "portrait";

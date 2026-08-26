@@ -1,22 +1,21 @@
 import React, { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { css, cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
 import { badge } from "styled-system/recipes";
-
 import { STANDARD_SIZES, type StandardSize } from "~/types/sizes";
 
 export type BadgeVariant =
-  "primary" | "secondary" | "outline" | "subtle" | "glass" | "scifi";
+  | "solid"
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "subtle"
+  | "glass"
+  | "scifi"
+  | "holo";
 
 export type BadgeTone =
-  | "default"
-  | "gold"
-  | "cyan"
-  | "success"
-  | "info"
-  | "warning"
-  | "error"
-  | "violet"
-  | "magenta";
+  "primary" | "secondary" | "success" | "info" | "warning" | "error" | "debug";
 
 export const BADGE_SIZES = STANDARD_SIZES;
 export type BadgeSize = StandardSize;
@@ -42,68 +41,55 @@ export interface BadgeProps extends HTMLAttributes<HTMLElement> {
   "data-testid"?: string;
 }
 
-const toneStyles: Record<
-  BadgeTone,
-  {
-    bg: string;
-    text: string;
-    border: string;
-    dotClass: string;
-  }
-> = {
-  default: {
-    bg: "solarized.bgHighlight",
-    text: "solarized.text",
-    border: "solarized.border",
-    dotClass: "bg-[var(--solarized-base01)] dark:bg-[var(--solarized-base1)]",
+interface ToneStyle {
+  bg: string;
+  text: string;
+  border: string;
+  dotColor: string;
+}
+
+const toneStyles: Record<BadgeTone, ToneStyle> = {
+  primary: {
+    bg: "activity.labBg",
+    text: "solarized.blue",
+    border: "solarized.blue",
+    dotColor: "solarized.blue",
   },
-  gold: {
-    bg: "activity.adminBg",
-    text: "solarized.yellow",
-    border: "activity.adminBorder",
-    dotClass: "bg-[var(--solarized-yellow)]",
-  },
-  cyan: {
+  secondary: {
     bg: "activity.studentBg",
     text: "solarized.cyan",
     border: "activity.studentBorder",
-    dotClass: "bg-[var(--solarized-cyan)]",
+    dotColor: "solarized.cyan",
   },
   success: {
-    bg: "activity.submissionBg",
+    bg: "activity.successBg",
     text: "solarized.green",
-    border: "activity.submissionBorder",
-    dotClass: "bg-[var(--solarized-green)]",
+    border: "activity.successBorder",
+    dotColor: "solarized.green",
   },
   info: {
-    bg: "activity.discussionBg",
+    bg: "activity.labBg",
     text: "solarized.blue",
-    border: "activity.discussionBorder",
-    dotClass: "bg-[var(--solarized-blue)]",
+    border: "activity.labBg",
+    dotColor: "solarized.blue",
   },
   warning: {
     bg: "activity.adminBg",
     text: "solarized.yellow",
     border: "activity.adminBorder",
-    dotClass: "bg-[var(--solarized-yellow)]",
+    dotColor: "solarized.yellow",
   },
   error: {
-    bg: "activity.overdueBg",
+    bg: "activity.dangerBg",
     text: "solarized.red",
-    border: "activity.overdueBorder",
-    dotClass: "bg-[var(--solarized-red)]",
+    border: "activity.dangerBorder",
+    dotColor: "solarized.red",
   },
-  violet: {
-    bg: "activity.discussionBg",
-    text: "solarized.violet",
-    border: "activity.discussionBorder",
-    dotClass: "bg-[var(--solarized-violet)]",
-  },
-  magenta: {
-    bg: "activity.quizBg",
-    text: "solarized.magenta",
-    border: "activity.quizBorder",
-    dotClass: "bg-[var(--solarized-magenta)]",
+  debug: {
+    bg: "solarized.bgHighlight",
+    text: "solarized.textEmphasized",
+    border: "solarized.border",
+    dotColor: "solarized.textEmphasized",
   },
 };
 
@@ -115,18 +101,82 @@ const sizeStyles: Record<BadgeSize, string> = {
 };
 
 const dotSizeMap: Record<BadgeSize, string> = {
-  xs: "w-1.5 h-1.5",
-  sm: "w-2 h-2",
-  md: "w-2.5 h-2.5",
-  lg: "w-3 h-3",
+  xs: css({ width: "1.5", height: "1.5" }),
+  sm: css({ width: "2", height: "2" }),
+  md: css({ width: "2.5", height: "2.5" }),
+  lg: css({ width: "3", height: "3" }),
 };
 
 const imageSizeMap: Record<BadgeSize, string> = {
-  xs: "h-2.5 w-auto max-h-2.5",
-  sm: "h-3.5 w-auto max-h-3.5",
-  md: "h-4 w-auto max-h-4",
-  lg: "h-5 w-auto max-h-5",
+  xs: css({ height: "2.5", maxHeight: "2.5", width: "auto" }),
+  sm: css({ height: "3.5", maxHeight: "3.5", width: "auto" }),
+  md: css({ height: "4", maxHeight: "4", width: "auto" }),
+  lg: css({ height: "5", maxHeight: "5", width: "auto" }),
 };
+
+const StyledBadgeSpan = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    fontWeight: "bold",
+    letterSpacing: "wider",
+    userSelect: "none",
+    textDecoration: "none",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    lineHeight: "none",
+    transition: "all 150ms cubic-bezier(0.2, 0, 0, 1)",
+  },
+});
+
+const StyledBadgeAnchor = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    fontWeight: "bold",
+    letterSpacing: "wider",
+    userSelect: "none",
+    textDecoration: "none",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    lineHeight: "none",
+    transition: "all 150ms cubic-bezier(0.2, 0, 0, 1)",
+  },
+});
+
+const StyledDot = styled("span", {
+  base: {
+    display: "inline-block",
+    borderRadius: "full",
+    flexShrink: 0,
+  },
+});
+
+const StyledImage = styled("img", {
+  base: {
+    display: "inline-block",
+    objectFit: "contain",
+    flexShrink: 0,
+    maxHeight: "100%",
+  },
+});
+
+const StyledIcon = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+});
+
+const StyledText = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    lineHeight: "none",
+  },
+});
 
 function resolveBorderRadius(shape: BadgeShape): "full" | "none" | "md" | "xl" {
   if (shape === "pill") return "full";
@@ -137,29 +187,37 @@ function resolveBorderRadius(shape: BadgeShape): "full" | "none" | "md" | "xl" {
 
 function resolveVariantCss(
   variant: BadgeVariant,
-  resolvedTone: (typeof toneStyles)[BadgeTone],
+  resolvedTone: ToneStyle,
 ): string {
   if (variant === "glass") {
     return css({
-      bg: "var(--caelestia-glass-bg)",
-      backdropFilter: "var(--caelestia-blur)",
-      color: "var(--solarized-base01)",
-      _dark: { color: "var(--solarized-base1)" },
-      borderColor: "var(--caelestia-glass-border)",
-      boxShadow: "var(--caelestia-glow)",
+      bg: "caelestia.glassBg",
+      backdropFilter: "blur(16px)",
+      color: "solarized.textEmphasized",
+      borderColor: "caelestia.glassBorder",
+      boxShadow: "caelestiaGlow",
+    });
+  }
+  if (variant === "holo") {
+    return css({
+      bg: "caelestia.glassBg",
+      backdropFilter: "blur(12px)",
+      color: resolvedTone.text,
+      borderColor: resolvedTone.border,
+      boxShadow: "caelestiaGlow",
     });
   }
   if (variant === "scifi") {
-    return cx(
-      "font-mono tracking-wider uppercase",
-      css({
-        borderWidth: "1px",
-        borderStyle: "solid",
-        borderColor: resolvedTone.border,
-        bg: resolvedTone.bg,
-        color: resolvedTone.text,
-      }),
-    );
+    return css({
+      fontFamily: "var(--font-mono)",
+      letterSpacing: "wider",
+      textTransform: "uppercase",
+      borderWidth: "1px",
+      borderStyle: "solid",
+      borderColor: resolvedTone.border,
+      bg: resolvedTone.bg,
+      color: resolvedTone.text,
+    });
   }
   if (variant === "outline") {
     return css({
@@ -168,11 +226,18 @@ function resolveVariantCss(
       borderColor: resolvedTone.border,
     });
   }
-  if (variant === "primary") {
+  if (variant === "solid" || variant === "primary") {
     return css({
       bg: resolvedTone.text,
       color: "solarized.bg",
       borderColor: "transparent",
+    });
+  }
+  if (variant === "secondary") {
+    return css({
+      bg: resolvedTone.bg,
+      color: resolvedTone.text,
+      borderColor: resolvedTone.border,
     });
   }
   return css({
@@ -185,13 +250,14 @@ function resolveVariantCss(
 function resolveBaseRecipeVariant(
   variant: BadgeVariant,
 ): "solid" | "outline" | "subtle" {
-  if (variant === "primary") return "solid";
+  if (variant === "solid" || variant === "primary") return "solid";
   if (variant === "outline") return "outline";
   return "subtle";
 }
 
-function resolveBaseRecipeSize(size: BadgeSize): "sm" | "md" {
+function resolveBaseRecipeSize(size: BadgeSize): "sm" | "md" | "lg" {
   if (size === "xs" || size === "sm") return "sm";
+  if (size === "lg") return "lg";
   return "md";
 }
 
@@ -199,7 +265,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
   (
     {
       variant = "subtle",
-      tone = "default",
+      tone = "primary",
       size = "sm",
       shape = "rounded",
       icon,
@@ -219,7 +285,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
     },
     ref,
   ) => {
-    const resolvedTone = toneStyles[tone] || toneStyles.default;
+    const resolvedTone = toneStyles[tone] || toneStyles.primary;
 
     const baseRecipe = badge({
       size: resolveBaseRecipeSize(size),
@@ -231,46 +297,30 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
     const isInteractive = interactive || Boolean(href);
 
     const imageElement = imageSrc ? (
-      <img
+      <StyledImage
         src={imageSrc}
         alt={imageAlt || ""}
         data-testid="badge-image"
-        className={cx(
-          "inline-block object-contain shrink-0",
-          imageSizeMap[size],
-        )}
+        className={imageSizeMap[size]}
       />
     ) : null;
 
     const content = (
       <>
         {showDot && (
-          <span
+          <StyledDot
             data-testid="badge-dot"
             className={cx(
-              "shrink-0 rounded-full",
               dotSizeMap[size],
-              resolvedTone.dotClass,
+              css({ bg: resolvedTone.dotColor }),
               pulseDot && "animate-pulse",
             )}
             aria-hidden="true"
           />
         )}
-        {icon && (
-          <span
-            className={css({
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            })}
-            data-testid="badge-icon"
-          >
-            {icon}
-          </span>
-        )}
+        {icon && <StyledIcon data-testid="badge-icon">{icon}</StyledIcon>}
         {imagePosition === "left" && imageElement}
-        {children && <span>{children}</span>}
+        {children && <StyledText>{children}</StyledText>}
         {imagePosition === "right" && imageElement}
       </>
     );
@@ -279,18 +329,9 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
       baseRecipe,
       "motion-tactile",
       css({
-        display: "inline-flex",
-        alignItems: "center",
         fontFamily:
           variant === "scifi" ? "var(--font-mono)" : "var(--font-casual)",
-        fontWeight: "bold",
-        letterSpacing: "wider",
-        userSelect: "none",
-        textDecoration: "none",
-        borderWidth: "1px",
-        borderStyle: "solid",
         borderRadius,
-        transition: "all 150ms var(--md-sys-motion-easing-standard)",
       }),
       variantCss,
       sizeStyles[size],
@@ -307,7 +348,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
       const resolvedRel =
         target === "_blank" && !rel ? "noopener noreferrer" : rel;
       return (
-        <a
+        <StyledBadgeAnchor
           ref={ref as React.Ref<HTMLAnchorElement>}
           href={href}
           target={target}
@@ -320,12 +361,12 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
           {...(props as HTMLAttributes<HTMLAnchorElement>)}
         >
           {content}
-        </a>
+        </StyledBadgeAnchor>
       );
     }
 
     return (
-      <span
+      <StyledBadgeSpan
         ref={ref as React.Ref<HTMLSpanElement>}
         data-testid={dataTestId}
         data-variant={variant}
@@ -335,7 +376,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
         {...props}
       >
         {content}
-      </span>
+      </StyledBadgeSpan>
     );
   },
 );
