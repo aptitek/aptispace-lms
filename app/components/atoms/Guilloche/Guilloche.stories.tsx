@@ -34,7 +34,12 @@ Anti-counterfeit mathematical engraving pattern overlay:
   decorators: [
     (Story) => (
       <div className="p-8 bg-[var(--md-sys-color-surface-container)] rounded-2xl flex items-center justify-center">
-        <Card variant="blank" ratio="id-1" rounded="xl" className="w-full max-w-[430px] relative overflow-hidden">
+        <Card
+          variant="blank"
+          ratio="id-1"
+          rounded="xl"
+          className="w-full max-w-[430px] relative overflow-hidden"
+        >
           <Story />
         </Card>
       </div>
@@ -79,7 +84,12 @@ export const AllVariants: Story = {
     <div className="grid grid-cols-2 gap-4 p-4">
       {(["blue-gold", "emerald", "violet", "slate"] as const).map((v) => (
         <div key={v} className="flex flex-col items-center gap-1">
-          <Card variant="blank" ratio="none" rounded="lg" className="w-48 h-28 relative overflow-hidden">
+          <Card
+            variant="blank"
+            ratio="none"
+            rounded="lg"
+            className="w-48 h-28 relative overflow-hidden"
+          >
             <Guilloche variant={v} opacityClassName="opacity-30" />
           </Card>
           <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">

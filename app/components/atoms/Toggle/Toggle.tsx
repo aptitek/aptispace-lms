@@ -1,4 +1,8 @@
-import React, { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import React, {
+  forwardRef,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { Sun, Moon, Check, Zap } from "lucide-react";
 import { cx } from "styled-system/css";
@@ -81,16 +85,38 @@ const UK_CROSS_THIN = 2.5;
 const UK_CROSS_INNER = 5;
 
 const UkFlag: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size} viewBox={`0 0 ${FLAG_VIEWBOX} ${FLAG_VIEWBOX}`} className="rounded-full block shrink-0" aria-hidden="true">
+  <svg
+    width={size}
+    height={size}
+    viewBox={`0 0 ${FLAG_VIEWBOX} ${FLAG_VIEWBOX}`}
+    className="rounded-full block shrink-0"
+    aria-hidden="true"
+  >
     <clipPath id="uk-circle">
       <circle cx={FLAG_RADIUS} cy={FLAG_RADIUS} r={FLAG_RADIUS} />
     </clipPath>
     <g clipPath="url(#uk-circle)">
       <rect width={FLAG_VIEWBOX} height={FLAG_VIEWBOX} fill="#012169" />
-      <path d="M0 0 L32 32 M32 0 L0 32" stroke="#fdf6e3" strokeWidth={UK_CROSS_MED} />
-      <path d="M0 0 L32 32 M32 0 L0 32" stroke="#C8102E" strokeWidth={UK_CROSS_THIN} />
-      <path d="M16 0 V32 M0 16 H32" stroke="#fdf6e3" strokeWidth={UK_CROSS_THICK} />
-      <path d="M16 0 V32 M0 16 H32" stroke="#C8102E" strokeWidth={UK_CROSS_INNER} />
+      <path
+        d="M0 0 L32 32 M32 0 L0 32"
+        stroke="#fdf6e3"
+        strokeWidth={UK_CROSS_MED}
+      />
+      <path
+        d="M0 0 L32 32 M32 0 L0 32"
+        stroke="#C8102E"
+        strokeWidth={UK_CROSS_THIN}
+      />
+      <path
+        d="M16 0 V32 M0 16 H32"
+        stroke="#fdf6e3"
+        strokeWidth={UK_CROSS_THICK}
+      />
+      <path
+        d="M16 0 V32 M0 16 H32"
+        stroke="#C8102E"
+        strokeWidth={UK_CROSS_INNER}
+      />
     </g>
   </svg>
 );
@@ -100,14 +126,30 @@ const FR_STRIPE_MID_W = 10.68;
 const FR_STRIPE_X3 = 21.34;
 
 const FrFlag: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size} viewBox={`0 0 ${FLAG_VIEWBOX} ${FLAG_VIEWBOX}`} className="rounded-full block shrink-0" aria-hidden="true">
+  <svg
+    width={size}
+    height={size}
+    viewBox={`0 0 ${FLAG_VIEWBOX} ${FLAG_VIEWBOX}`}
+    className="rounded-full block shrink-0"
+    aria-hidden="true"
+  >
     <clipPath id="fr-circle">
       <circle cx={FLAG_RADIUS} cy={FLAG_RADIUS} r={FLAG_RADIUS} />
     </clipPath>
     <g clipPath="url(#fr-circle)">
       <rect x="0" width={FR_STRIPE_W} height={FLAG_VIEWBOX} fill="#002654" />
-      <rect x={FR_STRIPE_W} width={FR_STRIPE_MID_W} height={FLAG_VIEWBOX} fill="#fdf6e3" />
-      <rect x={FR_STRIPE_X3} width={FR_STRIPE_W} height={FLAG_VIEWBOX} fill="#ED2939" />
+      <rect
+        x={FR_STRIPE_W}
+        width={FR_STRIPE_MID_W}
+        height={FLAG_VIEWBOX}
+        fill="#fdf6e3"
+      />
+      <rect
+        x={FR_STRIPE_X3}
+        width={FR_STRIPE_W}
+        height={FLAG_VIEWBOX}
+        fill="#ED2939"
+      />
     </g>
   </svg>
 );
@@ -118,8 +160,20 @@ const UK_OUTLINE =
   "M 16.2 2.6 L 14.9 4.1 L 16.9 4.8 L 16.5 6.7 L 15.5 7.6 L 14.4 8.4 L 16.9 11.2 L 18.2 14.1 L 17.4 14.5 L 18.6 16.8 L 20.4 17.7 L 19.6 19.2 L 18.3 20.0 L 19.5 20.9 L 16.6 21.4 L 14.3 21.3 L 12.8 21.0 L 10.7 21.5 L 8.6 21.8 L 10.6 20.3 L 13.3 19.4 L 12.3 19.2 L 11.1 18.2 L 11.2 17.2 L 12.2 15.7 L 11.9 15.1 L 13.9 14.6 L 14.2 13.9 L 13.9 12.6 L 13.6 11.0 L 12.4 11.0 L 12.5 9.6 L 12.8 8.0 L 12.2 8.2 L 12.0 8.3 L 11.7 8.5 L 12.5 6.6 L 11.5 6.1 L 12.3 4.6 L 12.9 3.5 L 13.5 2.7 L 14.2 2.1 L 16.4 2.4 L 16.3 2.5 Z";
 
 export const DEFAULT_MERIDIAN_OPTIONS: ToggleOption[] = [
-  { code: "fr", name: "French", nativeName: "Français", icon: FrFlag, outlinePath: FRANCE_OUTLINE },
-  { code: "en", name: "English", nativeName: "English", icon: UkFlag, outlinePath: UK_OUTLINE },
+  {
+    code: "fr",
+    name: "French",
+    nativeName: "Français",
+    icon: FrFlag,
+    outlinePath: FRANCE_OUTLINE,
+  },
+  {
+    code: "en",
+    name: "English",
+    nativeName: "English",
+    icon: UkFlag,
+    outlinePath: UK_OUTLINE,
+  },
 ];
 
 const ICON_SIZE_SM = 14;
@@ -149,12 +203,27 @@ const SWITCH_ICON_MD = 10;
 
 function getZenithDimensions(size: ToggleSize) {
   if (size === "sm") {
-    return { trackClass: "zenith-toggle__track--sm", iconSize: ICON_SIZE_SM, svgW: SVG_W_SM, svgH: SVG_H_SM };
+    return {
+      trackClass: "zenith-toggle__track--sm",
+      iconSize: ICON_SIZE_SM,
+      svgW: SVG_W_SM,
+      svgH: SVG_H_SM,
+    };
   }
   if (size === "lg") {
-    return { trackClass: "zenith-toggle__track--lg", iconSize: ICON_SIZE_LG, svgW: SVG_W_LG, svgH: SVG_H_LG };
+    return {
+      trackClass: "zenith-toggle__track--lg",
+      iconSize: ICON_SIZE_LG,
+      svgW: SVG_W_LG,
+      svgH: SVG_H_LG,
+    };
   }
-  return { trackClass: "zenith-toggle__track--md", iconSize: ICON_SIZE_MD, svgW: SVG_W_MD, svgH: SVG_H_MD };
+  return {
+    trackClass: "zenith-toggle__track--md",
+    iconSize: ICON_SIZE_MD,
+    svgW: SVG_W_MD,
+    svgH: SVG_H_MD,
+  };
 }
 
 function getMeridianDimensions(size: ToggleSize) {
@@ -244,7 +313,11 @@ const ZenithToggleView = forwardRef<HTMLButtonElement, ZenithToggleProps>(
   ) => {
     const { t } = useTranslation();
     const themeContext = useTheme();
-    const isDark = resolveIsDark(controlledIsDark, controlledChecked, themeContext?.resolvedTheme);
+    const isDark = resolveIsDark(
+      controlledIsDark,
+      controlledChecked,
+      themeContext?.resolvedTheme,
+    );
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       buttonProps.onClick?.(e);
@@ -270,25 +343,46 @@ const ZenithToggleView = forwardRef<HTMLButtonElement, ZenithToggleProps>(
         onClick={handleClick}
         data-testid={dataTestId}
         data-variant="zenith"
-        className={cx("group zenith-toggle__track motion-tactile select-none", dim.trackClass, className)}
+        className={cx(
+          "group zenith-toggle__track motion-tactile select-none",
+          dim.trackClass,
+          className,
+        )}
         {...buttonProps}
       >
-        <svg className="zenith-toggle__overlay" viewBox={`0 0 ${dim.svgW} ${dim.svgH}`} fill="none" aria-hidden="true">
+        <svg
+          className="zenith-toggle__overlay"
+          viewBox={`0 0 ${dim.svgW} ${dim.svgH}`}
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d={arcD}
-            stroke={isDark ? "rgba(88, 110, 117, 0.35)" : "rgba(147, 161, 161, 0.4)"}
+            stroke={
+              isDark ? "rgba(88, 110, 117, 0.35)" : "rgba(147, 161, 161, 0.4)"
+            }
             strokeWidth="1.2"
             strokeDasharray="2 3"
           />
         </svg>
         <div
-          className={cx("zenith-toggle__sun", isDark ? "zenith-toggle__sun--submerged" : "zenith-toggle__sun--at-zenith")}
+          className={cx(
+            "zenith-toggle__sun",
+            isDark
+              ? "zenith-toggle__sun--submerged"
+              : "zenith-toggle__sun--at-zenith",
+          )}
           aria-hidden="true"
         >
           <Sun size={dim.iconSize} />
         </div>
         <div
-          className={cx("zenith-toggle__moon", isDark ? "zenith-toggle__moon--at-zenith" : "zenith-toggle__moon--submerged")}
+          className={cx(
+            "zenith-toggle__moon",
+            isDark
+              ? "zenith-toggle__moon--at-zenith"
+              : "zenith-toggle__moon--submerged",
+          )}
           aria-hidden="true"
         >
           <Moon size={dim.iconSize} />
@@ -336,8 +430,13 @@ const MeridianToggleView = forwardRef<HTMLButtonElement, MeridianToggleProps>(
     const effectiveOptions = options || languages || DEFAULT_MERIDIAN_OPTIONS;
     const effectiveCallback = onOptionChange || onLanguageChange;
 
-    const currentLangCode = activeOption || (i18n.language?.startsWith("fr") ? "fr" : i18n.language || "en");
-    const activeIdx = Math.max(0, effectiveOptions.findIndex((o) => o.code === currentLangCode));
+    const currentLangCode =
+      activeOption ||
+      (i18n.language?.startsWith("fr") ? "fr" : i18n.language || "en");
+    const activeIdx = Math.max(
+      0,
+      effectiveOptions.findIndex((o) => o.code === currentLangCode),
+    );
     const currentOpt = effectiveOptions[activeIdx] || effectiveOptions[0];
     const nextIdx = (activeIdx + 1) % effectiveOptions.length;
     const nextOpt = effectiveOptions[nextIdx];
@@ -351,8 +450,12 @@ const MeridianToggleView = forwardRef<HTMLButtonElement, MeridianToggleProps>(
 
     const dim = getMeridianDimensions(size);
     const isFirst = activeIdx === 0;
-    const puckClass = isFirst ? "meridian-toggle__puck--left" : "meridian-toggle__puck--right";
-    const openZoneClass = isFirst ? "meridian-toggle__zone--right" : "meridian-toggle__zone--left";
+    const puckClass = isFirst
+      ? "meridian-toggle__puck--left"
+      : "meridian-toggle__puck--right";
+    const openZoneClass = isFirst
+      ? "meridian-toggle__zone--right"
+      : "meridian-toggle__zone--left";
 
     return (
       <button
@@ -364,19 +467,42 @@ const MeridianToggleView = forwardRef<HTMLButtonElement, MeridianToggleProps>(
         onClick={handleClick}
         data-testid={dataTestId}
         data-variant="meridian"
-        className={cx("group meridian-toggle__track motion-tactile select-none", dim.trackClass, className)}
+        className={cx(
+          "group meridian-toggle__track motion-tactile select-none",
+          dim.trackClass,
+          className,
+        )}
         {...buttonProps}
       >
         {currentOpt.outlinePath && (
-          <div className={cx("meridian-toggle__map-enter", openZoneClass)} key={`map-${currentOpt.code}`}>
-            <svg className="w-full h-full" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-              <path d={currentOpt.outlinePath} className="meridian-toggle__map-silhouette" />
-              <path d={currentOpt.outlinePath} className="meridian-toggle__map-stroke" />
+          <div
+            className={cx("meridian-toggle__map-enter", openZoneClass)}
+            key={`map-${currentOpt.code}`}
+          >
+            <svg
+              className="w-full h-full"
+              viewBox="0 0 28 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d={currentOpt.outlinePath}
+                className="meridian-toggle__map-silhouette"
+              />
+              <path
+                d={currentOpt.outlinePath}
+                className="meridian-toggle__map-stroke"
+              />
             </svg>
           </div>
         )}
-        <span className="meridian-toggle__code-center">{currentOpt.code.toUpperCase()}</span>
-        <div className={cx("meridian-toggle__puck motion-tactile", puckClass)} key={`puck-${currentOpt.code}`}>
+        <span className="meridian-toggle__code-center">
+          {currentOpt.code.toUpperCase()}
+        </span>
+        <div
+          className={cx("meridian-toggle__puck motion-tactile", puckClass)}
+          key={`puck-${currentOpt.code}`}
+        >
           <div className="meridian-toggle__flag-spin">
             {resolveFlagNode(currentOpt, dim.flagSize)}
           </div>
@@ -402,8 +528,15 @@ const CyberToggleView = forwardRef<HTMLButtonElement, CyberToggleProps>(
     ref,
   ) => {
     const isChecked = Boolean(controlledChecked);
-    const handleCyberClick = createToggleClickHandler(buttonProps.onClick, onToggle, isChecked);
-    const { trackSize, thumbSize, thumbTranslate } = resolveCyberDimensions(size, isChecked);
+    const handleCyberClick = createToggleClickHandler(
+      buttonProps.onClick,
+      onToggle,
+      isChecked,
+    );
+    const { trackSize, thumbSize, thumbTranslate } = resolveCyberDimensions(
+      size,
+      isChecked,
+    );
 
     return (
       <button
@@ -458,8 +591,15 @@ const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
     ref,
   ) => {
     const isChecked = Boolean(controlledChecked);
-    const handleSwitchPress = createToggleClickHandler(buttonProps.onClick, onToggle, isChecked);
-    const { trackSize, thumbSize, thumbTranslate } = resolveSwitchDimensions(size, isChecked);
+    const handleSwitchPress = createToggleClickHandler(
+      buttonProps.onClick,
+      onToggle,
+      isChecked,
+    );
+    const { trackSize, thumbSize, thumbTranslate } = resolveSwitchDimensions(
+      size,
+      isChecked,
+    );
 
     return (
       <button
@@ -488,7 +628,12 @@ const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
             thumbTranslate,
           )}
         >
-          {isChecked && <Check size={size === "sm" ? SWITCH_ICON_SM : SWITCH_ICON_MD} className="text-[var(--solarized-cyan)]" />}
+          {isChecked && (
+            <Check
+              size={size === "sm" ? SWITCH_ICON_SM : SWITCH_ICON_MD}
+              className="text-[var(--solarized-cyan)]"
+            />
+          )}
         </span>
       </button>
     );
@@ -539,24 +684,38 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
       );
     }
     if (variant === "cyber") {
-      return <CyberToggleView ref={ref} checked={checked} onToggle={onToggle} {...restProps} />;
+      return (
+        <CyberToggleView
+          ref={ref}
+          checked={checked}
+          onToggle={onToggle}
+          {...restProps}
+        />
+      );
     }
-    return <SwitchToggleView ref={ref} checked={checked} onToggle={onToggle} {...restProps} />;
+    return (
+      <SwitchToggleView
+        ref={ref}
+        checked={checked}
+        onToggle={onToggle}
+        {...restProps}
+      />
+    );
   },
 );
 
 Toggle.displayName = "Toggle";
 
-export const ZenithThemeToggle = forwardRef<HTMLButtonElement, ZenithToggleProps>(
-  (props, ref) => <Toggle ref={ref} variant="zenith" {...props} />,
-);
+export const ZenithThemeToggle = forwardRef<
+  HTMLButtonElement,
+  ZenithToggleProps
+>((props, ref) => <Toggle ref={ref} variant="zenith" {...props} />);
 ZenithThemeToggle.displayName = "ZenithThemeToggle";
 
-export const LanguageToggle = forwardRef<HTMLButtonElement, MeridianToggleProps>(
-  (props, ref) => <Toggle ref={ref} variant="meridian" {...props} />,
-);
+export const LanguageToggle = forwardRef<
+  HTMLButtonElement,
+  MeridianToggleProps
+>((props, ref) => <Toggle ref={ref} variant="meridian" {...props} />);
 LanguageToggle.displayName = "LanguageToggle";
 
 export const LanguageSwitcher = LanguageToggle;
-
-

@@ -13,7 +13,11 @@ describe("HoloSticker Atom Component", () => {
 
     expect(screen.getByTestId("test-holo-sticker")).toBeInTheDocument();
     expect(screen.getByText("Holographic Security Shield")).toBeInTheDocument();
-    expect(screen.getByTestId("test-holo-sticker-refraction")).toBeInTheDocument();
-    expect(screen.getByTestId("test-holo-sticker-spotlight")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("test-holo-sticker-refraction"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("test-holo-sticker-spotlight"),
+    ).toBeInTheDocument();
   });
 });

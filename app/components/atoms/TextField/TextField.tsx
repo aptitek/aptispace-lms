@@ -12,8 +12,10 @@ export type TextFieldSize = "sm" | "md" | "lg";
 export type TextFieldRounding = "full" | "xl" | "lg";
 export type TextFieldStatus = "idle" | "error" | "success" | "info";
 
-export interface TextFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+export interface TextFieldProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "size"
+> {
   label?: ReactNode;
   labelVariant?: LabelVariant;
   helperText?: ReactNode;
@@ -75,7 +77,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const isError = status === "error";
 
     return (
-      <div className={cx("field-group", className)} data-testid={`${dataTestId}-group`}>
+      <div
+        className={cx("field-group", className)}
+        data-testid={`${dataTestId}-group`}
+      >
         {label && (
           <Label
             htmlFor={inputId}
@@ -100,7 +105,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           data-testid={`${dataTestId}-wrapper`}
         >
           {leadingIcon && (
-            <span className="field-slot-leading" data-testid={`${dataTestId}-leading-icon`}>
+            <span
+              className="field-slot-leading"
+              data-testid={`${dataTestId}-leading-icon`}
+            >
               {leadingIcon}
             </span>
           )}
@@ -117,7 +125,10 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           />
 
           {trailingIcon && (
-            <span className="field-slot-trailing" data-testid={`${dataTestId}-trailing-icon`}>
+            <span
+              className="field-slot-trailing"
+              data-testid={`${dataTestId}-trailing-icon`}
+            >
               {trailingIcon}
             </span>
           )}

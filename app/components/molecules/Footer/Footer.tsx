@@ -14,7 +14,10 @@ export const Footer: React.FC<FooterProps> = ({
   const { t } = useTranslation(["common"]);
 
   return (
-    <footer data-testid={dataTestId} className={`auth-page__footer ${className}`.trim()}>
+    <footer
+      data-testid={dataTestId}
+      className={`auth-page__footer ${className}`.trim()}
+    >
       <Badge
         href="https://aptitek.io"
         target="_blank"

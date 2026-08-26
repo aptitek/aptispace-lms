@@ -9,7 +9,14 @@
 /**
  * All supported component sizes from extra-extra-small to 2x-large.
  */
-export const ALL_COMPONENT_SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
+export const ALL_COMPONENT_SIZES = [
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "2xl",
+] as const;
 export type ComponentSize = (typeof ALL_COMPONENT_SIZES)[number];
 
 /**

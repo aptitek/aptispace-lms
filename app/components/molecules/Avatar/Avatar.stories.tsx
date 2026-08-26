@@ -27,8 +27,17 @@ Multi-shape avatar with editable image management:
     shape: {
       control: "select",
       options: [
-        "circle", "square", "rounded", "squircle", "hexagon", "clover",
-        "burst", "diamond", "pentagon", "pill", "id-photo",
+        "circle",
+        "square",
+        "rounded",
+        "squircle",
+        "hexagon",
+        "clover",
+        "burst",
+        "diamond",
+        "pentagon",
+        "pill",
+        "id-photo",
       ],
     },
     size: {
@@ -46,7 +55,8 @@ Multi-shape avatar with editable image management:
 export default meta;
 type Story = StoryObj<typeof Avatar>;
 
-const samplePhoto = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop";
+const samplePhoto =
+  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop";
 
 export const DefaultPlaceholder: Story = {
   args: {
@@ -103,8 +113,17 @@ export const ShapeGallery: Story = {
   name: "All Shapes",
   render: () => {
     const shapes = [
-      "circle", "square", "rounded", "squircle", "hexagon", "clover",
-      "burst", "diamond", "pentagon", "pill", "id-photo",
+      "circle",
+      "square",
+      "rounded",
+      "squircle",
+      "hexagon",
+      "clover",
+      "burst",
+      "diamond",
+      "pentagon",
+      "pill",
+      "id-photo",
     ] as const;
     return (
       <div className="flex flex-wrap items-end gap-4 p-6 bg-[var(--md-sys-color-surface-container)] rounded-2xl">

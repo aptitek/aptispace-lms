@@ -26,7 +26,9 @@ describe("Electronics Atom Component", () => {
         ]}
       />,
     );
-    expect(screen.getByTestId("electronics-connector-system")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("electronics-connector-system"),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("connector-trace-t1")).toBeInTheDocument();
     expect(screen.getByText("BUS-1")).toBeInTheDocument();
   });

@@ -50,7 +50,11 @@ export const Default: Story = {
     showGlare: true,
   },
   render: (args) => (
-    <HoloSticker {...args} className="w-32 h-32" aria-label="Holographic sticker demo">
+    <HoloSticker
+      {...args}
+      className="w-32 h-32"
+      aria-label="Holographic sticker demo"
+    >
       <div className="w-full h-full bg-gradient-to-br from-[var(--solarized-cyan)] to-[var(--solarized-blue)] rounded-2xl flex items-center justify-center">
         <span className="text-xs font-mono font-bold tracking-widest uppercase text-[var(--solarized-base3)]">
           HOLO
@@ -71,7 +75,12 @@ export const SecuritySeal: Story = {
     showGlare: true,
   },
   render: (args) => (
-    <HoloSticker {...args} className="w-20 h-20" roundedClassName="rounded-full" aria-label="Security seal">
+    <HoloSticker
+      {...args}
+      className="w-20 h-20"
+      roundedClassName="rounded-full"
+      aria-label="Security seal"
+    >
       <div className="w-full h-full bg-gradient-to-br from-[var(--solarized-yellow)] via-[var(--solarized-orange)] to-[var(--solarized-red)] rounded-full flex items-center justify-center">
         <span className="text-[10px] font-mono font-bold text-[var(--solarized-base03)] tracking-wider">
           OVD
@@ -90,7 +99,11 @@ export const NoTilt: Story = {
     showGlare: true,
   },
   render: (args) => (
-    <HoloSticker {...args} className="w-40 h-24" aria-label="Flat holographic sticker">
+    <HoloSticker
+      {...args}
+      className="w-40 h-24"
+      aria-label="Flat holographic sticker"
+    >
       <div className="w-full h-full bg-gradient-to-r from-[var(--solarized-violet)] to-[var(--solarized-magenta)] rounded-2xl flex items-center justify-center">
         <span className="text-xs font-mono font-bold text-[var(--solarized-base3)]">
           FLAT HOLO

@@ -19,7 +19,7 @@ describe("MainLayout Template", () => {
             <MainLayout>{children}</MainLayout>
           </ThemeProvider>
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
   };
 

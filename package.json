@@ -22,8 +22,12 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
+      "prettier --write",
       "eslint --max-warnings=0 --no-warn-ignored",
       "vitest related --run"
+    ],
+    "*.{json,md,css,yaml,yml}": [
+      "prettier --write"
     ]
   },
   "wireit": {
@@ -151,6 +155,7 @@
     "@typescript-eslint/parser": "^8.67.0",
     "drizzle-kit": "^0.31.10",
     "eslint": "^10.9.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-boundaries": "^7.2.0",
     "eslint-plugin-i18next": "^6.1.5",
     "eslint-plugin-react": "^7.37.5",
@@ -160,6 +165,7 @@
     "husky": "^9.1.7",
     "jsdom": "^30.0.1",
     "lint-staged": "^17.3.0",
+    "prettier": "^3.9.6",
     "storybook": "^10.5.10",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0",

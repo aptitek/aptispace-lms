@@ -88,15 +88,21 @@ export const AllSizes: Story = {
     <div className="flex items-center gap-8">
       <div className="flex flex-col items-center gap-2">
         <ZenithThemeToggle size="sm" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">SM</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          SM
+        </span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <ZenithThemeToggle size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">MD</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          MD
+        </span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <ZenithThemeToggle size="lg" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">LG</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          LG
+        </span>
       </div>
     </div>
   ),
@@ -107,19 +113,27 @@ export const AllVariants: Story = {
     <div className="flex flex-wrap items-center gap-8 p-4 bg-[var(--md-sys-color-surface-container)] rounded-xl">
       <div className="flex flex-col items-center gap-2">
         <Toggle variant="switch" size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">Switch</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          Switch
+        </span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <ZenithThemeToggle size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">Zenith</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          Zenith
+        </span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <LanguageToggle size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">Meridian</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          Meridian
+        </span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <Toggle variant="cyber" size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">Cyber</span>
+        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
+          Cyber
+        </span>
       </div>
     </div>
   ),

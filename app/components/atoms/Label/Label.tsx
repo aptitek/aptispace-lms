@@ -12,8 +12,10 @@ import { css, cx } from "styled-system/css";
 export type LabelSize = "xs" | "sm" | "md" | "lg";
 export type LabelVariant = "default" | "mono" | "scifi" | "glass";
 
-export interface LabelProps
-  extends Omit<LabelHTMLAttributes<HTMLLabelElement>, "onChange"> {
+export interface LabelProps extends Omit<
+  LabelHTMLAttributes<HTMLLabelElement>,
+  "onChange"
+> {
   children?: ReactNode;
   value?: string;
   isEditable?: boolean;
@@ -133,9 +135,16 @@ export const Label: React.FC<LabelProps> = ({
   const displayContent = typeof value === "string" ? value : children;
 
   return (
-    <div className="flex flex-col gap-1 w-full" data-testid={`${dataTestId}-wrapper`}>
+    <div
+      className="flex flex-col gap-1 w-full"
+      data-testid={`${dataTestId}-wrapper`}
+    >
       <div className="inline-flex items-center gap-1.5 flex-wrap">
-        {icon && <span className="shrink-0 inline-flex items-center text-current">{icon}</span>}
+        {icon && (
+          <span className="shrink-0 inline-flex items-center text-current">
+            {icon}
+          </span>
+        )}
 
         {editing ? (
           <div className="inline-flex items-center gap-1">
@@ -177,8 +186,16 @@ export const Label: React.FC<LabelProps> = ({
         ) : (
           <label
             data-testid={dataTestId}
-            onClick={editTrigger === "click" && isEditable ? handleStartEdit : undefined}
-            onDoubleClick={editTrigger === "double-click" && isEditable ? handleStartEdit : undefined}
+            onClick={
+              editTrigger === "click" && isEditable
+                ? handleStartEdit
+                : undefined
+            }
+            onDoubleClick={
+              editTrigger === "double-click" && isEditable
+                ? handleStartEdit
+                : undefined
+            }
             className={cx(
               "inline-flex items-center gap-1 font-semibold select-none transition-colors",
               sizeClassMap[size],
@@ -236,7 +253,9 @@ export const Label: React.FC<LabelProps> = ({
 
 Label.displayName = "Label";
 
-function resolveHelperVariantClass(variant?: "default" | "error" | "success"): string {
+function resolveHelperVariantClass(
+  variant?: "default" | "error" | "success",
+): string {
   if (variant === "error") return "text-[var(--solarized-red)]";
   if (variant === "success") return "text-[var(--solarized-green)]";
   return "text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] opacity-80";
@@ -248,7 +267,9 @@ export const FieldHelperText: React.FC<{
   variant?: "default" | "error" | "success";
   className?: string;
 }> = ({ children, variant = "default", className = "" }) => (
-  <div className={cx("text-[11px]", resolveHelperVariantClass(variant), className)}>
+  <div
+    className={cx("text-[11px]", resolveHelperVariantClass(variant), className)}
+  >
     {children}
   </div>
 );

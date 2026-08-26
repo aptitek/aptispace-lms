@@ -12,8 +12,16 @@
   justify-content: center;
   background-color: var(--md-sys-color-surface);
   background-image:
-    radial-gradient(circle at 20% 20%, var(--activity-atom-bg) 0%, transparent 45%),
-    radial-gradient(circle at 80% 80%, var(--activity-lab-bg) 0%, transparent 45%);
+    radial-gradient(
+      circle at 20% 20%,
+      var(--activity-atom-bg) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      var(--activity-lab-bg) 0%,
+      transparent 45%
+    );
   background-attachment: fixed;
   padding: 2rem 1rem;
   position: relative;
@@ -99,7 +107,9 @@
 
 .auth-page__sso-button:hover {
   border-color: rgba(253, 246, 227, 0.6);
-  box-shadow: 0 0 16px rgba(38, 139, 210, 0.5), 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 0 16px rgba(38, 139, 210, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 .auth-page__sso-button:disabled {
@@ -154,7 +164,9 @@
 .auth-page__persona-btn:hover {
   border-color: var(--solarized-cyan);
   background-color: var(--md-sys-color-surface-container-highest);
-  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 0 12px rgba(42, 161, 152, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .auth-page__persona-btn:disabled {
@@ -344,33 +356,63 @@
 }
 
 .auth-ribbon--pink {
-  background: linear-gradient(135deg, rgba(225, 48, 133, 0.92), rgba(211, 54, 130, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(225, 48, 133, 0.92),
+    rgba(211, 54, 130, 0.95)
+  );
   color: var(--solarized-base3);
-  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 16px rgba(211, 54, 130, 0.6);
+  box-shadow:
+    0 3px 10px rgba(0, 20, 26, 0.35),
+    0 0 16px rgba(211, 54, 130, 0.6);
 }
 
 .auth-ribbon--cyan {
-  background: linear-gradient(135deg, rgba(42, 161, 152, 0.95), rgba(38, 139, 210, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(42, 161, 152, 0.95),
+    rgba(38, 139, 210, 0.95)
+  );
   color: var(--solarized-base03);
-  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(42, 161, 152, 0.5);
+  box-shadow:
+    0 3px 10px rgba(0, 20, 26, 0.35),
+    0 0 14px rgba(42, 161, 152, 0.5);
 }
 
 .auth-ribbon--blue {
-  background: linear-gradient(135deg, rgba(38, 139, 210, 0.95), rgba(108, 113, 196, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(38, 139, 210, 0.95),
+    rgba(108, 113, 196, 0.95)
+  );
   color: var(--solarized-base3);
-  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(38, 139, 210, 0.5);
+  box-shadow:
+    0 3px 10px rgba(0, 20, 26, 0.35),
+    0 0 14px rgba(38, 139, 210, 0.5);
 }
 
 .auth-ribbon--yellow {
-  background: linear-gradient(135deg, rgba(181, 137, 0, 0.95), rgba(203, 75, 22, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(181, 137, 0, 0.95),
+    rgba(203, 75, 22, 0.95)
+  );
   color: var(--solarized-base03);
-  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(181, 137, 0, 0.5);
+  box-shadow:
+    0 3px 10px rgba(0, 20, 26, 0.35),
+    0 0 14px rgba(181, 137, 0, 0.5);
 }
 
 .auth-ribbon--violet {
-  background: linear-gradient(135deg, rgba(108, 113, 196, 0.95), rgba(211, 54, 130, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(108, 113, 196, 0.95),
+    rgba(211, 54, 130, 0.95)
+  );
   color: var(--solarized-base3);
-  box-shadow: 0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(108, 113, 196, 0.5);
+  box-shadow:
+    0 3px 10px rgba(0, 20, 26, 0.35),
+    0 0 14px rgba(108, 113, 196, 0.5);
 }
 
 /* ----------------------------------------------------------------------------
@@ -409,7 +451,9 @@
 .auth-page__footer-badge:hover {
   border-color: var(--solarized-cyan);
   color: var(--md-sys-color-on-surface);
-  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 0 12px rgba(42, 161, 152, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .auth-page__footer-logo {

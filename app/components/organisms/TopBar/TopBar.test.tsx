@@ -20,7 +20,7 @@ describe("TopBar Organism", () => {
             <TopBar session={session} />
           </ThemeProvider>
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
   };
 
@@ -34,7 +34,7 @@ describe("TopBar Organism", () => {
     const logoImg = screen.getByAltText("Aptispace LMS");
     expect(logoImg).toBeInTheDocument();
     expect(logoImg).toHaveAttribute("src", "/aptispace-logo.svg");
-    
+
     const logoLink = logoImg.closest("a");
     expect(logoLink).toBeInTheDocument();
     expect(logoLink).toHaveAttribute("href", "/");

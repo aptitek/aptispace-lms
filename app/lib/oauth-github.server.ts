@@ -37,7 +37,7 @@ const DEFAULT_INSTITUTION_NAME = "AptiSpace Academy";
 export function getGithubAuthUrl(
   clientId: string,
   redirectUri: string,
-  state: string
+  state: string,
 ): string {
   const params = new URLSearchParams({
     client_id: clientId,
@@ -56,7 +56,7 @@ export async function exchangeGithubCode(
   code: string,
   clientId: string,
   clientSecret: string,
-  redirectUri: string
+  redirectUri: string,
 ): Promise<string> {
   const response = await fetch(GITHUB_TOKEN_ENDPOINT, {
     method: "POST",
@@ -84,7 +84,11 @@ export async function exchangeGithubCode(
   };
 
   if (data.error || !data.access_token) {
-    throw new Error(data.error_description || data.error || "No access token received from GitHub");
+    throw new Error(
+      data.error_description ||
+        data.error ||
+        "No access token received from GitHub",
+    );
   }
 
   return data.access_token;
@@ -93,7 +97,9 @@ export async function exchangeGithubCode(
 /**
  * Fetches authenticated user profile and primary verified email from GitHub API.
  */
-export async function fetchGithubUserProfile(accessToken: string): Promise<GithubUserProfile> {
+export async function fetchGithubUserProfile(
+  accessToken: string,
+): Promise<GithubUserProfile> {
   const userResponse = await fetch(GITHUB_USER_ENDPOINT, {
     headers: {
       Authorization: `Bearer ${accessToken}`,
@@ -103,7 +109,9 @@ export async function fetchGithubUserProfile(accessToken: string): Promise<Githu
   });
 
   if (!userResponse.ok) {
-    throw new Error(`Failed to fetch GitHub user profile: HTTP ${userResponse.status}`);
+    throw new Error(
+      `Failed to fetch GitHub user profile: HTTP ${userResponse.status}`,
+    );
   }
 
   const rawUser = (await userResponse.json()) as {
@@ -128,7 +136,8 @@ export async function fetchGithubUserProfile(accessToken: string): Promise<Githu
 
       if (emailResponse.ok) {
         const emails = (await emailResponse.json()) as GithubEmailItem[];
-        const primary = emails.find((e) => e.primary && e.verified) ?? emails[0];
+        const primary =
+          emails.find((e) => e.primary && e.verified) ?? emails[0];
         if (primary) {
           primaryEmail = primary.email;
         }
@@ -152,7 +161,7 @@ export async function fetchGithubUserProfile(accessToken: string): Promise<Githu
  */
 export async function upsertGithubUserAndAffiliation(
   db: Database,
-  profile: GithubUserProfile
+  profile: GithubUserProfile,
 ): Promise<{ user: User; affiliation: Affiliation }> {
   // 1. Check if user already exists with this githubId
   const existingUsers = await db

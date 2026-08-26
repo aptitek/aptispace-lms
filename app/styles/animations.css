@@ -25,7 +25,8 @@
 }
 
 .motion-container-transform {
-  animation: motion-container-transform-enter var(--md-duration-spring) var(--md-motion-spring-default) forwards;
+  animation: motion-container-transform-enter var(--md-duration-spring)
+    var(--md-motion-spring-default) forwards;
   transform-origin: center center;
   will-change: transform, opacity, border-radius;
 }
@@ -42,7 +43,8 @@
 }
 
 .motion-fade-through {
-  animation: motion-fade-through-enter var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+  animation: motion-fade-through-enter var(--md-sys-motion-duration-medium2)
+    var(--md-sys-motion-easing-emphasized-decelerate) forwards;
 }
 
 /* ----------------------------------------------------------------------------
@@ -53,19 +55,24 @@
     transform var(--md-duration-short) var(--md-motion-spring-fast),
     box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
     border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
-    background-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    background-color var(--md-duration-short)
+      var(--md-sys-motion-easing-standard),
     color var(--md-duration-short) var(--md-sys-motion-easing-standard);
   will-change: transform;
 }
 
 .motion-tactile:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 0 12px rgba(42, 161, 152, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .dark .motion-tactile:hover,
 [data-theme="dark"] .motion-tactile:hover {
-  box-shadow: 0 0 16px rgba(42, 161, 152, 0.35), 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 0 16px rgba(42, 161, 152, 0.35),
+    0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .motion-tactile:active {

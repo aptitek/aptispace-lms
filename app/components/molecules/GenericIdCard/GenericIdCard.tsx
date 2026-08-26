@@ -1,8 +1,16 @@
 import React, { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CreditCard } from "lucide-react";
-import { Card, type CardVariant, type CardOrientation } from "~/components/atoms/Card";
-import { Electronics, type ElectronicsFinish, type ElectronicsPinCount } from "~/components/atoms/Electronics";
+import {
+  Card,
+  type CardVariant,
+  type CardOrientation,
+} from "~/components/atoms/Card";
+import {
+  Electronics,
+  type ElectronicsFinish,
+  type ElectronicsPinCount,
+} from "~/components/atoms/Electronics";
 import { Guilloche, type GuillocheVariant } from "~/components/atoms/Guilloche";
 import { HoloSticker } from "~/components/atoms/HoloSticker";
 import { IcaoMrzZone } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
@@ -10,10 +18,17 @@ import { type Td1MrzData } from "~/lib/icao9303";
 
 export type GenericIdCardVariant = CardVariant | "chip-slot";
 export type GenericIdCardFace = "recto" | "verso";
-export type GenericIdCardChipType = "empty-cavity" | "security-chip" | "blueprint";
+export type GenericIdCardChipType =
+  "empty-cavity" | "security-chip" | "blueprint";
 export type GenericIdCardChipSide = "left" | "right";
 export type GenericIdCardRotation = 0 | 180;
-export type HoloLogoPosition = "top-right" | "top-left" | "bottom-right" | "bottom-left" | "center-right" | "center";
+export type HoloLogoPosition =
+  | "top-right"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-left"
+  | "center-right"
+  | "center";
 
 export interface GenericIdCardProps {
   variant?: GenericIdCardVariant;
@@ -82,7 +97,10 @@ const POSITION_CLASSES: Record<HoloLogoPosition, string> = {
 
 const MICROTEXT_REPEAT = 4;
 
-function resolveChipPositionClass(isLandscape: boolean, isRight: boolean): string {
+function resolveChipPositionClass(
+  isLandscape: boolean,
+  isRight: boolean,
+): string {
   if (isLandscape) {
     return isRight
       ? "right-[11.97%] top-[35.62%] w-[14.02%] h-[19.45%]"
@@ -130,15 +148,20 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
 }) => {
   const { t } = useTranslation();
   const isLandscape = orientation === "landscape";
-  const resolvedAlt = alt || t("card.genericCardAria", "ID-1 Identification Card");
+  const resolvedAlt =
+    alt || t("card.genericCardAria", "ID-1 Identification Card");
   const resolvedChipSide: GenericIdCardChipSide =
     chipSide === "right" || rotation === ROTATION_180 ? "right" : "left";
 
   const isBlueprintMode = variant === "blueprint" || showDimensionsGuide;
   const isChipSlotActive = showChipSlot || isBlueprintMode;
   const isNfcActive = variant === "transparent" || showNfcCircuit;
-  const isMrzActive = showMrzSlot || Boolean(mrzData) || Boolean(mrzLines) || Boolean(mrzSlot);
-  const chipPositionClass = resolveChipPositionClass(isLandscape, resolvedChipSide === "right");
+  const isMrzActive =
+    showMrzSlot || Boolean(mrzData) || Boolean(mrzLines) || Boolean(mrzSlot);
+  const chipPositionClass = resolveChipPositionClass(
+    isLandscape,
+    resolvedChipSide === "right",
+  );
 
   return (
     <Card
@@ -157,7 +180,10 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
     >
       {/* 1. Modular Guilloche Spirograph Layer */}
       {showGuilloche && (
-        <Guilloche variant={guillocheVariant} data-testid="card-guilloche-layer" />
+        <Guilloche
+          variant={guillocheVariant}
+          data-testid="card-guilloche-layer"
+        />
       )}
 
       {/* 2. Microtext Security Printing Band */}
@@ -167,13 +193,17 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
           aria-hidden="true"
           className="absolute inset-x-2 top-1.5 flex justify-between overflow-hidden opacity-60 text-[5px] sm:text-[6px] font-mono tracking-widest uppercase text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)] pointer-events-none z-10"
         >
-          <span className="truncate">{microtextContent.repeat(MICROTEXT_REPEAT)}</span>
+          <span className="truncate">
+            {microtextContent.repeat(MICROTEXT_REPEAT)}
+          </span>
         </div>
       )}
 
       {/* 3. Holographic Security Logo (OVD) */}
       {showHoloLogo && (
-        <div className={`absolute z-20 pointer-events-none select-none ${POSITION_CLASSES[holoLogoPosition]}`}>
+        <div
+          className={`absolute z-20 pointer-events-none select-none ${POSITION_CLASSES[holoLogoPosition]}`}
+        >
           <HoloSticker
             className="w-7 h-7 sm:w-8 sm:h-8"
             roundedClassName="rounded-full"
@@ -288,17 +318,24 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
       )}
 
       {/* Empty Card State */}
-      {!children && !isBlueprintMode && !isChipSlotActive && !isNfcActive && !isMrzActive && (
-        <div
-          data-testid="empty-card-placeholder"
-          className="w-full h-full flex flex-col items-center justify-center p-4 text-center opacity-40 hover:opacity-75 transition-opacity"
-        >
-          <CreditCard className="w-8 h-8 text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] mb-2" aria-hidden="true" />
-          <span className="text-xs font-mono font-medium text-[var(--solarized-base00)] dark:text-[var(--solarized-base0)]">
-            {t("card.id1Format", "ISO/IEC 7810 ID-1")}
-          </span>
-        </div>
-      )}
+      {!children &&
+        !isBlueprintMode &&
+        !isChipSlotActive &&
+        !isNfcActive &&
+        !isMrzActive && (
+          <div
+            data-testid="empty-card-placeholder"
+            className="w-full h-full flex flex-col items-center justify-center p-4 text-center opacity-40 hover:opacity-75 transition-opacity"
+          >
+            <CreditCard
+              className="w-8 h-8 text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] mb-2"
+              aria-hidden="true"
+            />
+            <span className="text-xs font-mono font-medium text-[var(--solarized-base00)] dark:text-[var(--solarized-base0)]">
+              {t("card.id1Format", "ISO/IEC 7810 ID-1")}
+            </span>
+          </div>
+        )}
     </Card>
   );
 };

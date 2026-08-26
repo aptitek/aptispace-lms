@@ -1,6 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { generateTd1Mrz, validateTd1Mrz, type Td1MrzData } from "~/lib/icao9303";
+import {
+  generateTd1Mrz,
+  validateTd1Mrz,
+  type Td1MrzData,
+} from "~/lib/icao9303";
 
 export interface IcaoMrzZoneProps {
   data?: Td1MrzData;

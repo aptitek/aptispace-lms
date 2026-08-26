@@ -2,7 +2,15 @@ import type { Route } from "./+types/edge-status";
 import type { R2Bucket, R2Object } from "@cloudflare/workers-types";
 import { Form } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Database as DatabaseIcon, HardDrive, FileText, Activity, Server, AlertTriangle, CheckCircle2 } from "lucide-react";
+import {
+  Database as DatabaseIcon,
+  HardDrive,
+  FileText,
+  Activity,
+  Server,
+  AlertTriangle,
+  CheckCircle2,
+} from "lucide-react";
 import { getDb, users, type Database } from "~/db";
 import { uploadToR2, listFromR2 } from "~/storage/r2.server";
 import { requireUser, getAppContext } from "~/lib/auth.server";
@@ -19,7 +27,10 @@ async function handleSeedD1(db: Database) {
     });
     return { success: true, message: id };
   } catch (err) {
-    return { success: false, error: err instanceof Error ? err.message : String(err) };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 
@@ -30,7 +41,10 @@ async function handleTestR2(storage: R2Bucket) {
     await uploadToR2(storage, key, content, { contentType: "text/plain" });
     return { success: true, message: key };
   } catch (err) {
-    return { success: false, error: err instanceof Error ? err.message : String(err) };
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 
@@ -38,13 +52,15 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const appContext = getAppContext(context);
   const env = appContext.cloudflare?.env || (context as any).cloudflare?.env;
   const sessionSecret = env?.SESSION_SECRET || process.env.SESSION_SECRET || "";
-  
+
   // Enforce authentication: returns 403 when logged out
   await requireUser(request, sessionSecret);
 
-  const db = appContext.db ?? ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
+  const db =
+    appContext.db ??
+    ((context as any).db as Database | undefined) ??
+    (env?.DB ? getDb(env.DB) : undefined);
   const isCloudflare = Boolean(env);
-
 
   let d1Status = "unavailable";
   let d1UserCount = 0;
@@ -81,7 +97,12 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   return {
     isCloudflare,
     d1: { status: d1Status, userCount: d1UserCount, error: d1Error },
-    r2: { status: r2Status, filesCount: r2FilesCount, files: r2FileKeys, error: r2Error },
+    r2: {
+      status: r2Status,
+      filesCount: r2FilesCount,
+      files: r2FileKeys,
+      error: r2Error,
+    },
     timestamp: new Date().toISOString(),
   };
 }
@@ -90,16 +111,18 @@ export async function action({ request, context }: Route.ActionArgs) {
   const appContext = getAppContext(context);
   const env = appContext.cloudflare?.env || (context as any).cloudflare?.env;
   const sessionSecret = env?.SESSION_SECRET || process.env.SESSION_SECRET || "";
-  
+
   // Enforce authentication: returns 403 when logged out
   await requireUser(request, sessionSecret);
 
-  const db = appContext.db ?? ((context as any).db as Database | undefined) ?? (env?.DB ? getDb(env.DB) : undefined);
+  const db =
+    appContext.db ??
+    ((context as any).db as Database | undefined) ??
+    (env?.DB ? getDb(env.DB) : undefined);
 
   if (!env && !db) {
     return { success: false, error: "Cloudflare environment not available" };
   }
-
 
   const formData = await request.formData();
   const intent = formData.get("intent");
@@ -117,10 +140,7 @@ export async function action({ request, context }: Route.ActionArgs) {
 
 import type { TFunction } from "i18next";
 
-function getServiceStatusLabel(
-  status: string,
-  t: TFunction
-): string {
+function getServiceStatusLabel(status: string, t: TFunction): string {
   if (status === "connected") {
     return t("edgeStatus.connected");
   }
@@ -131,8 +151,9 @@ function getServiceStatusLabel(
 }
 
 function getActionFeedbackMessage(
-  actionData: { success: boolean; message?: string; error?: string } | undefined,
-  t: TFunction
+  actionData:
+    { success: boolean; message?: string; error?: string } | undefined,
+  t: TFunction,
 ): string | null {
   if (!actionData) {
     return null;
@@ -146,7 +167,10 @@ function getActionFeedbackMessage(
   return `${t("edgeStatus.errorPrefix")} ${actionData.error}`;
 }
 
-export default function EdgeStatus({ loaderData, actionData }: Route.ComponentProps) {
+export default function EdgeStatus({
+  loaderData,
+  actionData,
+}: Route.ComponentProps) {
   const { t } = useTranslation();
   const { isCloudflare, d1, r2, timestamp } = loaderData;
 
@@ -160,7 +184,9 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
         <header className="border-b border-neutral-200 dark:border-neutral-800 pb-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">{t("edgeStatus.title")}</h1>
+              <h1 className="text-3xl font-bold tracking-tight">
+                {t("edgeStatus.title")}
+              </h1>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
                 {t("edgeStatus.description")}
               </p>
@@ -173,7 +199,9 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
               }`}
             >
               {isCloudflare ? <Activity size={14} /> : <Server size={14} />}
-              {isCloudflare ? t("edgeStatus.edgeActive") : t("edgeStatus.standardMode")}
+              {isCloudflare
+                ? t("edgeStatus.edgeActive")
+                : t("edgeStatus.standardMode")}
             </span>
           </div>
           <p className="text-xs text-neutral-400 mt-2">
@@ -189,7 +217,11 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
                 : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300"
             }`}
           >
-            {actionData?.success ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}
+            {actionData?.success ? (
+              <CheckCircle2 size={18} />
+            ) : (
+              <AlertTriangle size={18} />
+            )}
             <span>{actionFeedback}</span>
           </div>
         )}
@@ -216,9 +248,15 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
             <div className="space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
               <p>
                 {t("edgeStatus.d1Users")}{" "}
-                <span className="font-bold text-neutral-900 dark:text-neutral-50">{d1.userCount}</span>
+                <span className="font-bold text-neutral-900 dark:text-neutral-50">
+                  {d1.userCount}
+                </span>
               </p>
-              {d1.error && <p className="text-xs text-rose-500 font-mono break-all">{d1.error}</p>}
+              {d1.error && (
+                <p className="text-xs text-rose-500 font-mono break-all">
+                  {d1.error}
+                </p>
+              )}
             </div>
 
             <Form method="post">
@@ -254,19 +292,28 @@ export default function EdgeStatus({ loaderData, actionData }: Route.ComponentPr
             <div className="space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
               <p>
                 {t("edgeStatus.r2Files")}{" "}
-                <span className="font-bold text-neutral-900 dark:text-neutral-50">{r2.filesCount}</span>
+                <span className="font-bold text-neutral-900 dark:text-neutral-50">
+                  {r2.filesCount}
+                </span>
               </p>
               {r2.files.length > 0 && (
                 <ul className="text-xs font-mono space-y-1 bg-neutral-50 dark:bg-neutral-950 p-2 rounded border border-neutral-200 dark:border-neutral-800">
                   {r2.files.map((file: string) => (
-                    <li key={file} className="truncate flex items-center gap-1.5">
+                    <li
+                      key={file}
+                      className="truncate flex items-center gap-1.5"
+                    >
                       <FileText size={12} className="shrink-0 text-cyan-500" />
                       <span>{file}</span>
                     </li>
                   ))}
                 </ul>
               )}
-              {r2.error && <p className="text-xs text-rose-500 font-mono break-all">{r2.error}</p>}
+              {r2.error && (
+                <p className="text-xs text-rose-500 font-mono break-all">
+                  {r2.error}
+                </p>
+              )}
             </div>
 
             <Form method="post">

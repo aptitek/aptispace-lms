@@ -55,7 +55,9 @@ function safeSetCookie(key: string, value: string): void {
 function safeGetCookie(key: string): string | null {
   try {
     if (typeof document !== "undefined") {
-      const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${key}=(light|dark|system)(?:;|$)`));
+      const match = document.cookie.match(
+        new RegExp(`(?:^|;\\s*)${key}=(light|dark|system)(?:;|$)`),
+      );
       if (match) {
         return match[1];
       }
@@ -68,8 +70,13 @@ function safeGetCookie(key: string): string | null {
 
 function getSystemTheme(): ResolvedTheme {
   try {
-    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function"
+    ) {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     }
   } catch {
     // Fallback if matchMedia is unavailable
@@ -129,7 +136,11 @@ export function ThemeProvider({
 
   // Listen to OS system color-scheme changes if theme === 'system'
   useEffect(() => {
-    if (theme !== "system" || typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    if (
+      theme !== "system" ||
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
       return;
     }
 

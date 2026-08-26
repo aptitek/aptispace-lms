@@ -61,7 +61,10 @@ export const HoloSticker = forwardRef<HTMLDivElement, HoloStickerProps>(
       const el = internalRef.current;
       if (el) {
         el.style.setProperty("--holo-strength", String(refractionStrength));
-        el.style.setProperty("--spotlight-intensity", String(spotlightIntensity));
+        el.style.setProperty(
+          "--spotlight-intensity",
+          String(spotlightIntensity),
+        );
         if (patternUrl) {
           el.style.setProperty("--holo-pattern-url", `url(${patternUrl})`);
         }
@@ -71,23 +74,38 @@ export const HoloSticker = forwardRef<HTMLDivElement, HoloStickerProps>(
       }
     }, [refractionStrength, spotlightIntensity, patternUrl, maskUrl]);
 
-    const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-      const el = internalRef.current;
-      if (!el) return;
-      const bounds = el.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
+    const handlePointerMove = useCallback(
+      (e: React.PointerEvent<HTMLDivElement>) => {
+        const el = internalRef.current;
+        if (!el) return;
+        const bounds = el.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
 
-      const posX = e.clientX - bounds.left;
-      const posY = e.clientY - bounds.top;
-      const ratioX = posX / bounds.width - POINTER_OFFSET;
-      const ratioY = posY / bounds.height - POINTER_OFFSET;
+        const posX = e.clientX - bounds.left;
+        const posY = e.clientY - bounds.top;
+        const ratioX = posX / bounds.width - POINTER_OFFSET;
+        const ratioY = posY / bounds.height - POINTER_OFFSET;
 
-      const pointerX = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioX * POINTER_FACTOR));
-      const pointerY = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioY * POINTER_FACTOR));
+        const pointerX = Math.max(
+          BOUND_MIN,
+          Math.min(BOUND_MAX, ratioX * POINTER_FACTOR),
+        );
+        const pointerY = Math.max(
+          BOUND_MIN,
+          Math.min(BOUND_MAX, ratioY * POINTER_FACTOR),
+        );
 
-      el.style.setProperty("--sticker-pointer-x", pointerX.toFixed(POINTER_PRECISION));
-      el.style.setProperty("--sticker-pointer-y", pointerY.toFixed(POINTER_PRECISION));
-    }, []);
+        el.style.setProperty(
+          "--sticker-pointer-x",
+          pointerX.toFixed(POINTER_PRECISION),
+        );
+        el.style.setProperty(
+          "--sticker-pointer-y",
+          pointerY.toFixed(POINTER_PRECISION),
+        );
+      },
+      [],
+    );
 
     const handlePointerEnter = useCallback(() => setIsHovered(true), []);
     const handlePointerLeave = useCallback(() => {
@@ -99,7 +117,10 @@ export const HoloSticker = forwardRef<HTMLDivElement, HoloStickerProps>(
       }
     }, []);
 
-    const tiltClass = tilt && isHovered ? "holo-tilt__card--tilting" : "holo-tilt__card--resetting";
+    const tiltClass =
+      tilt && isHovered
+        ? "holo-tilt__card--tilting"
+        : "holo-tilt__card--resetting";
 
     return (
       <div
@@ -113,8 +134,12 @@ export const HoloSticker = forwardRef<HTMLDivElement, HoloStickerProps>(
         onPointerLeave={handlePointerLeave}
         className={`holo-tilt relative select-none ${roundedClassName} ${className}`.trim()}
       >
-        <div className={`holo-tilt__card relative w-full h-full ${roundedClassName} ${tiltClass}`.trim()}>
-          <div className={`relative z-0 w-full h-full ${roundedClassName} overflow-hidden`}>
+        <div
+          className={`holo-tilt__card relative w-full h-full ${roundedClassName} ${tiltClass}`.trim()}
+        >
+          <div
+            className={`relative z-0 w-full h-full ${roundedClassName} overflow-hidden`}
+          >
             {children}
 
             {patternUrl && (

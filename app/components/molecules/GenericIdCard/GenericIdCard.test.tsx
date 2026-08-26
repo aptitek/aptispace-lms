@@ -82,7 +82,9 @@ describe("GenericIdCard Component", () => {
     );
 
     expect(screen.getByTestId("custom-card-content")).toBeInTheDocument();
-    expect(screen.queryByTestId("empty-card-placeholder")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("empty-card-placeholder"),
+    ).not.toBeInTheDocument();
   });
 
   it("renders NFC circuit when variant is transparent", () => {

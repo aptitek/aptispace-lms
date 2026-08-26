@@ -1,12 +1,7 @@
 import { redirect } from "react-router";
 import type { Route } from "./+types/auth.impersonate";
 import { eq } from "drizzle-orm";
-import {
-  getDb,
-  users,
-  affiliations,
-  auditLogs,
-} from "~/db";
+import { getDb, users, affiliations, auditLogs } from "~/db";
 import {
   requireAdmin,
   createSessionCookie,
@@ -26,11 +21,15 @@ export async function action({ request, context }: Route.ActionArgs) {
   const targetUserId = String(formData.get("targetUserId") || "").trim();
 
   if (!targetUserId) {
-    return new Response("Bad Request: Target user ID is required", { status: 400 });
+    return new Response("Bad Request: Target user ID is required", {
+      status: 400,
+    });
   }
 
   if (!db) {
-    return new Response("Service Unavailable: Database connection required", { status: 503 });
+    return new Response("Service Unavailable: Database connection required", {
+      status: 503,
+    });
   }
 
   // 2. Fetch target user
@@ -42,7 +41,9 @@ export async function action({ request, context }: Route.ActionArgs) {
 
   const targetUser = targetUsers[0];
   if (!targetUser) {
-    return new Response("Not Found: Target user does not exist", { status: 404 });
+    return new Response("Not Found: Target user does not exist", {
+      status: 404,
+    });
   }
 
   // 3. Fetch target user's active affiliation
@@ -54,7 +55,9 @@ export async function action({ request, context }: Route.ActionArgs) {
 
   const targetAffiliation = targetAffiliations[0];
   const targetRole = targetAffiliation?.role || "student";
-  const targetEmail = targetAffiliation?.email || `${targetUser.githubId || targetUser.id}@aptispace.edu`;
+  const targetEmail =
+    targetAffiliation?.email ||
+    `${targetUser.githubId || targetUser.id}@aptispace.edu`;
 
   // 4. Audit Log Entry for Traceability
   try {
@@ -80,7 +83,9 @@ export async function action({ request, context }: Route.ActionArgs) {
   const sessionCookie = await createSessionCookie(
     {
       userId: targetUser.id,
-      displayName: targetUser.displayName || `${targetUser.firstName} ${targetUser.lastName}`,
+      displayName:
+        targetUser.displayName ||
+        `${targetUser.firstName} ${targetUser.lastName}`,
       email: targetEmail,
       role: targetRole,
       githubId: targetUser.githubId,
@@ -88,7 +93,7 @@ export async function action({ request, context }: Route.ActionArgs) {
       isImpersonating: true,
       realAdminUserId: currentAdminSession.userId,
     },
-    sessionSecret
+    sessionSecret,
   );
 
   return redirect("/", {

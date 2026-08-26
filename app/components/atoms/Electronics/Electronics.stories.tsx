@@ -26,7 +26,14 @@ Unified electronic hardware rendering for smart card interfaces:
   argTypes: {
     type: {
       control: "select",
-      options: ["chip", "nfc-circuit", "dual-interface", "antenna", "contact-plate", "connector-bus"],
+      options: [
+        "chip",
+        "nfc-circuit",
+        "dual-interface",
+        "antenna",
+        "contact-plate",
+        "connector-bus",
+      ],
     },
     finish: {
       control: "select",
@@ -53,7 +60,12 @@ Unified electronic hardware rendering for smart card interfaces:
   decorators: [
     (Story) => (
       <div className="p-8 bg-[var(--md-sys-color-surface-container)] rounded-2xl flex items-center justify-center">
-        <Card variant="blank" ratio="id-1" rounded="xl" className="w-full max-w-[430px] relative">
+        <Card
+          variant="blank"
+          ratio="id-1"
+          rounded="xl"
+          className="w-full max-w-[430px] relative"
+        >
           <Story />
         </Card>
       </div>
@@ -126,14 +138,16 @@ export const AllFinishes: Story = {
   name: "Finish Comparison",
   render: () => (
     <div className="flex flex-wrap items-center gap-6 p-6 bg-[var(--md-sys-color-surface-container)] rounded-2xl">
-      {(["gold", "silver", "bronze", "copper", "cyan-laser"] as const).map((finish) => (
-        <div key={finish} className="flex flex-col items-center gap-1">
-          <Electronics type="chip" finish={finish} size="lg" />
-          <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
-            {finish}
-          </span>
-        </div>
-      ))}
+      {(["gold", "silver", "bronze", "copper", "cyan-laser"] as const).map(
+        (finish) => (
+          <div key={finish} className="flex flex-col items-center gap-1">
+            <Electronics type="chip" finish={finish} size="lg" />
+            <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
+              {finish}
+            </span>
+          </div>
+        ),
+      )}
     </div>
   ),
 };

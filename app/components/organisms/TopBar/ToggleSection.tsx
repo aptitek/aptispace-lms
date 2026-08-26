@@ -1,5 +1,8 @@
 import React from "react";
-import { LanguageToggle, ZenithThemeToggle } from "~/components/atoms/Toggle/Toggle";
+import {
+  LanguageToggle,
+  ZenithThemeToggle,
+} from "~/components/atoms/Toggle/Toggle";
 
 export const ToggleSection: React.FC = () => {
   return (

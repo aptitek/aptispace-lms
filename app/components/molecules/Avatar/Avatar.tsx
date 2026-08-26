@@ -7,7 +7,15 @@ import React, {
   type ClipboardEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { User, Camera, Upload, Link, Clipboard, RotateCcw, X } from "lucide-react";
+import {
+  User,
+  Camera,
+  Upload,
+  Link,
+  Clipboard,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import { css, cx } from "styled-system/css";
 
 export type AvatarShape =
@@ -99,7 +107,8 @@ export const Avatar: React.FC<AvatarProps> = ({
   const [urlInput, setUrlInput] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const resolvedAlt = alt || t("card.avatarAlt", "Biometric Identification Portrait");
+  const resolvedAlt =
+    alt || t("card.avatarAlt", "Biometric Identification Portrait");
 
   const handleUpdate = useCallback(
     (newSrc: string) => {
@@ -180,7 +189,10 @@ export const Avatar: React.FC<AvatarProps> = ({
   };
 
   return (
-    <div className="relative inline-block" data-testid={`${dataTestId}-container`}>
+    <div
+      className="relative inline-block"
+      data-testid={`${dataTestId}-container`}
+    >
       <div
         data-testid={dataTestId}
         data-shape={shape}
@@ -189,7 +201,8 @@ export const Avatar: React.FC<AvatarProps> = ({
           "relative overflow-hidden bg-[var(--solarized-bg-highlight)] border border-[var(--solarized-border)] flex items-center justify-center select-none shadow-inner transition-transform",
           shapeClipMap[shape],
           sizeMap[size],
-          isGhost && "opacity-35 grayscale contrast-125 mix-blend-multiply dark:mix-blend-screen",
+          isGhost &&
+            "opacity-35 grayscale contrast-125 mix-blend-multiply dark:mix-blend-screen",
           className,
         )}
       >
@@ -295,7 +308,10 @@ export const Avatar: React.FC<AvatarProps> = ({
                 <Clipboard size={20} />
               </div>
               <span className="text-xs font-medium">
-                {t("card.browseOrPaste", "Browse file or press Ctrl+V to paste")}
+                {t(
+                  "card.browseOrPaste",
+                  "Browse file or press Ctrl+V to paste",
+                )}
               </span>
               <span className="text-[10px] opacity-60">
                 {t("card.supportedFormats", "PNG, JPG, WebP, SVG")}

@@ -57,7 +57,8 @@ Conforms to physical standards:
     },
     showMrzSlot: {
       control: "boolean",
-      description: "Display ICAO 9303 Part 5 TD1 (Type 1) MRZ zone (3 lines x 30 characters)",
+      description:
+        "Display ICAO 9303 Part 5 TD1 (Type 1) MRZ zone (3 lines x 30 characters)",
     },
     showMrzValidation: {
       control: "boolean",
@@ -75,7 +76,8 @@ Conforms to physical standards:
     rotation: {
       control: "radio",
       options: [0, 180],
-      description: "Rotation angle (0° standard vs 180° reversed with chip on right)",
+      description:
+        "Rotation angle (0° standard vs 180° reversed with chip on right)",
     },
     chipType: {
       control: "radio",
@@ -394,7 +396,8 @@ export const PhysicalMillimeterScale: Story = {
   render: (args) => (
     <div className="flex flex-col gap-2">
       <span className="text-xs text-neutral-500 dark:text-neutral-400">
-        1:1 physical millimeter scale (Card: 85.60 mm × 53.98 mm • Chip: 10.25 mm from left, 19.23 mm from top):
+        1:1 physical millimeter scale (Card: 85.60 mm × 53.98 mm • Chip: 10.25
+        mm from left, 19.23 mm from top):
       </span>
       <GenericIdCard {...args} />
     </div>
@@ -416,7 +419,12 @@ export const SlottedCredentialExample: Story = {
       <div className="relative z-10 w-full h-full p-4 flex flex-col justify-between">
         {/* Top Header */}
         <div className="flex items-center justify-between">
-          <Badge variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-wider">
+          <Badge
+            variant="subtle"
+            tone="cyan"
+            size="xs"
+            className="font-mono font-bold tracking-wider"
+          >
             AptiSpace Institute
           </Badge>
           <span className="text-[10px] font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
@@ -479,7 +487,12 @@ export const HighSecurityWithHoloLogoAndGuilloche: Story = {
     <GenericIdCard {...args}>
       <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
         <div className="flex items-center justify-between">
-          <Badge variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-wider">
+          <Badge
+            variant="subtle"
+            tone="cyan"
+            size="xs"
+            className="font-mono font-bold tracking-wider"
+          >
             AptiSpace Institute
           </Badge>
         </div>
@@ -527,16 +540,17 @@ export const KinegramPrismaticCard: Story = {
       <GenericIdCard {...args}>
         <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <Badge variant="subtle" tone="violet" size="xs" className="font-mono font-bold tracking-wider">
+            <Badge
+              variant="subtle"
+              tone="violet"
+              size="xs"
+              className="font-mono font-bold tracking-wider"
+            >
               Faculty of Science
             </Badge>
           </div>
           <div className="flex items-center gap-3">
-            <Avatar
-              size="sm"
-              alt="Researcher portrait"
-              hasFramingGuides
-            />
+            <Avatar size="sm" alt="Researcher portrait" hasFramingGuides />
             <div className="flex flex-col">
               <span className="text-xs font-bold text-neutral-900 dark:text-neutral-50 uppercase">
                 Dr. E. Vance

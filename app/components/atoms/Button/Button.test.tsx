@@ -13,7 +13,9 @@ function TranslatedButton() {
 describe("Button component", () => {
   it("renders children text correctly", () => {
     render(<Button>Click me</Button>);
-    expect(screen.getByRole("button", { name: /click me/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /click me/i }),
+    ).toBeInTheDocument();
   });
 
   it("handles click events", async () => {
@@ -57,7 +59,9 @@ describe("Button component", () => {
     const { rerender } = render(<TranslatedButton />);
 
     // French translation: "Soumettre"
-    expect(screen.getByRole("button", { name: "Soumettre" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Soumettre" }),
+    ).toBeInTheDocument();
 
     // Switch to English: "Submit"
     await act(async () => {

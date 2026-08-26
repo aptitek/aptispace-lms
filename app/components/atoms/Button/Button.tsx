@@ -6,7 +6,8 @@ export type ButtonVariant = "solid" | "outline" | "ghost" | "link" | "subtle";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
 export interface ButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">,
+  extends
+    Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">,
     ButtonVariantProps {
   isLoading?: boolean;
   leftIcon?: ReactNode;

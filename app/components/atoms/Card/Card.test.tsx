@@ -45,7 +45,11 @@ describe("Card Atom Component", () => {
 
   it("renders backward-compatible FlipCard wrapper", () => {
     render(
-      <FlipCard front={<div>Front</div>} back={<div>Back</div>} data-testid="flip-alias" />,
+      <FlipCard
+        front={<div>Front</div>}
+        back={<div>Back</div>}
+        data-testid="flip-alias"
+      />,
     );
     expect(screen.getByTestId("flip-alias")).toBeInTheDocument();
   });

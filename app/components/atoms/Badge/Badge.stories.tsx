@@ -32,7 +32,17 @@ Unified semantic badge for states, categories, role tags, linked actions, and im
     },
     tone: {
       control: "select",
-      options: ["default", "gold", "cyan", "success", "info", "warning", "error", "violet", "magenta"],
+      options: [
+        "default",
+        "gold",
+        "cyan",
+        "success",
+        "info",
+        "warning",
+        "error",
+        "violet",
+        "magenta",
+      ],
     },
     size: {
       control: "select",
@@ -151,7 +161,12 @@ export const ToneCollection: Story = {
       <Badge shape="pill" tone="success" size="sm" icon={<Star size={12} />}>
         GREEN
       </Badge>
-      <Badge shape="pill" tone="magenta" size="sm" icon={<Sparkles size={12} />}>
+      <Badge
+        shape="pill"
+        tone="magenta"
+        size="sm"
+        icon={<Sparkles size={12} />}
+      >
         MAGENTA
       </Badge>
       <Badge shape="pill" tone="violet" size="sm" icon={<Zap size={12} />}>
@@ -166,7 +181,13 @@ export const ToneCollection: Story = {
       <Badge variant="scifi" tone="cyan">
         SEC-LVL-04
       </Badge>
-      <Badge shape="pill" variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-widest">
+      <Badge
+        shape="pill"
+        variant="subtle"
+        tone="cyan"
+        size="xs"
+        className="font-mono font-bold tracking-widest"
+      >
         2026/2027
       </Badge>
       <Badge variant="subtle" tone="default" size="xs" className="font-mono">

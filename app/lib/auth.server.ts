@@ -28,7 +28,8 @@ export function getAppContext(context: unknown): AppContext {
   return {};
 }
 
-const DEFAULT_DEV_SECRET = "aptispace-dev-insecure-secret-key-change-in-production";
+const DEFAULT_DEV_SECRET =
+  "aptispace-dev-insecure-secret-key-change-in-production";
 const DAYS_IN_WEEK = 7;
 const HOURS_IN_DAY = 24;
 const MINUTES_IN_HOUR = 60;
@@ -37,8 +38,14 @@ const MS_IN_SECOND = 1000;
 const OAUTH_STATE_MINUTES = 10;
 const BASE64_MODULO = 4;
 
-const SESSION_DURATION_MS = DAYS_IN_WEEK * HOURS_IN_DAY * MINUTES_IN_HOUR * SECONDS_IN_MINUTE * MS_IN_SECOND; // 7 days
-const OAUTH_STATE_DURATION_MS = OAUTH_STATE_MINUTES * SECONDS_IN_MINUTE * MS_IN_SECOND; // 10 minutes
+const SESSION_DURATION_MS =
+  DAYS_IN_WEEK *
+  HOURS_IN_DAY *
+  MINUTES_IN_HOUR *
+  SECONDS_IN_MINUTE *
+  MS_IN_SECOND; // 7 days
+const OAUTH_STATE_DURATION_MS =
+  OAUTH_STATE_MINUTES * SECONDS_IN_MINUTE * MS_IN_SECOND; // 10 minutes
 
 /**
  * Encodes Uint8Array or ArrayBuffer to base64url string.
@@ -83,7 +90,7 @@ async function getCryptoKey(secret: string): Promise<CryptoKey> {
     keyData,
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign", "verify"]
+    ["sign", "verify"],
   );
 }
 
@@ -103,7 +110,10 @@ export async function signData(data: string, secret: string): Promise<string> {
 /**
  * Verifies HMAC-SHA256 signature and returns original decoded string or null if invalid/tampered.
  */
-export async function verifyAndExtract(signedToken: string, secret: string): Promise<string | null> {
+export async function verifyAndExtract(
+  signedToken: string,
+  secret: string,
+): Promise<string | null> {
   if (!signedToken || !signedToken.includes(".")) {
     return null;
   }
@@ -122,7 +132,7 @@ export async function verifyAndExtract(signedToken: string, secret: string): Pro
       "HMAC",
       key,
       signatureBytes as BufferSource,
-      payloadBytes as BufferSource
+      payloadBytes as BufferSource,
     );
 
     if (!isValid) {
@@ -139,7 +149,10 @@ export async function verifyAndExtract(signedToken: string, secret: string): Pro
 /**
  * Helper to parse a specific cookie value from Request headers.
  */
-export function getCookieValue(request: Request, cookieName: string): string | null {
+export function getCookieValue(
+  request: Request,
+  cookieName: string,
+): string | null {
   const cookieHeader = request.headers.get("Cookie");
   if (!cookieHeader) {
     return null;
@@ -160,7 +173,7 @@ export function getCookieValue(request: Request, cookieName: string): string | n
  */
 export async function createSessionCookie(
   session: Omit<AuthSession, "expiresAt"> & { expiresAt?: number },
-  secret: string
+  secret: string,
 ): Promise<string> {
   const expiresAt = session.expiresAt ?? Date.now() + SESSION_DURATION_MS;
   const fullSession: AuthSession = {
@@ -180,7 +193,7 @@ export async function createSessionCookie(
  */
 export async function parseSessionCookie(
   request: Request,
-  secret: string
+  secret: string,
 ): Promise<AuthSession | null> {
   const signedToken = getCookieValue(request, SESSION_COOKIE_NAME);
   if (!signedToken) {
@@ -194,7 +207,11 @@ export async function parseSessionCookie(
 
   try {
     const session = JSON.parse(rawJson) as AuthSession;
-    if (!session.userId || !session.expiresAt || session.expiresAt < Date.now()) {
+    if (
+      !session.userId ||
+      !session.expiresAt ||
+      session.expiresAt < Date.now()
+    ) {
       return null;
     }
     return session;
@@ -210,12 +227,13 @@ export function destroySessionCookie(): string {
   return `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Secure`;
 }
 
-
-
 /**
  * Creates signed OAuth state cookie header value.
  */
-export async function createOauthStateCookie(state: string, secret: string): Promise<string> {
+export async function createOauthStateCookie(
+  state: string,
+  secret: string,
+): Promise<string> {
   const signed = await signData(state, secret);
   const maxAgeSeconds = Math.floor(OAUTH_STATE_DURATION_MS / MS_IN_SECOND);
   return `${OAUTH_STATE_COOKIE_NAME}=${signed}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}; Secure`;
@@ -227,7 +245,7 @@ export async function createOauthStateCookie(state: string, secret: string): Pro
 export async function verifyOauthStateCookie(
   request: Request,
   stateFromQuery: string,
-  secret: string
+  secret: string,
 ): Promise<boolean> {
   if (!stateFromQuery) {
     return false;
@@ -254,7 +272,7 @@ export function destroyOauthStateCookie(): string {
  */
 export async function getAuthSession(
   request: Request,
-  secret?: string
+  secret?: string,
 ): Promise<AuthSession | null> {
   return parseSessionCookie(request, secret || DEFAULT_DEV_SECRET);
 }
@@ -264,7 +282,7 @@ export async function getAuthSession(
  */
 export async function requireUser(
   request: Request,
-  secret?: string
+  secret?: string,
 ): Promise<AuthSession> {
   const session = await getAuthSession(request, secret);
   if (!session) {
@@ -273,13 +291,12 @@ export async function requireUser(
   return session;
 }
 
-
 /**
  * Guard that requires an admin role or throws with 403 Forbidden response.
  */
 export async function requireAdmin(
   request: Request,
-  secret?: string
+  secret?: string,
 ): Promise<AuthSession> {
   const session = await requireUser(request, secret);
   if (session.role !== "admin") {

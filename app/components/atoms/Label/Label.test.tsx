@@ -6,13 +6,19 @@ import { Label, FieldLabel, FieldHelperText } from "./Label";
 describe("Label Atom Component", () => {
   it("renders static label with helper text and required star", () => {
     render(
-      <Label required helperText="Enter full official name" errorText={undefined}>
+      <Label
+        required
+        helperText="Enter full official name"
+        errorText={undefined}
+      >
         Cardholder Name
       </Label>,
     );
     expect(screen.getByText("Cardholder Name")).toBeInTheDocument();
     expect(screen.getByTestId("required-indicator")).toBeInTheDocument();
-    expect(screen.getByTestId("label-helper-text")).toHaveTextContent("Enter full official name");
+    expect(screen.getByTestId("label-helper-text")).toHaveTextContent(
+      "Enter full official name",
+    );
   });
 
   it("handles inline edit mode on click, typing, and save", () => {

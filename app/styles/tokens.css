@@ -72,10 +72,20 @@
   --caelestia-glass-bg: rgba(253, 246, 227, 0.75);
   --caelestia-glass-hover: rgba(238, 232, 213, 0.9);
   --caelestia-glass-border: rgba(88, 110, 117, 0.2);
-  --caelestia-liquid-glass-bg: linear-gradient(135deg, rgba(253, 246, 227, 0.85) 0%, rgba(238, 232, 213, 0.65) 100%);
+  --caelestia-liquid-glass-bg: linear-gradient(
+    135deg,
+    rgba(253, 246, 227, 0.85) 0%,
+    rgba(238, 232, 213, 0.65) 100%
+  );
   --caelestia-liquid-glass-border: rgba(88, 110, 117, 0.28);
-  --caelestia-liquid-glass-sheen: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
-  --caelestia-liquid-glass-shadow: 0 8px 32px 0 rgba(38, 139, 210, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6);
+  --caelestia-liquid-glass-sheen: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.8) 0%,
+    transparent 60%
+  );
+  --caelestia-liquid-glass-shadow:
+    0 8px 32px 0 rgba(38, 139, 210, 0.12),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.6);
   --caelestia-modal-backdrop: rgba(7, 54, 66, 0.75);
   --caelestia-blur: blur(20px) saturate(180%);
   --caelestia-glow: 0 0 24px rgba(38, 139, 210, 0.25);
@@ -87,7 +97,8 @@
   --field-bg-focus: rgba(253, 246, 227, 0.95);
   --field-border: var(--solarized-base1);
   --field-border-focus: var(--solarized-cyan);
-  --field-ring-focus: 0 0 0 3px rgba(42, 161, 152, 0.25), 0 0 16px rgba(42, 161, 152, 0.2);
+  --field-ring-focus:
+    0 0 0 3px rgba(42, 161, 152, 0.25), 0 0 16px rgba(42, 161, 152, 0.2);
   --field-label-color: var(--solarized-base00);
   --field-text-color: var(--solarized-base03);
 
@@ -123,9 +134,12 @@
    * Typography Font Stacks
    * -------------------------------------------------------------------------- */
   --font-casual: "Recursive", sans-serif;
-  --font-sans: "Recursive", "Inter", ui-sans-serif, system-ui, sans-serif,
+  --font-sans:
+    "Recursive", "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-mono: "Recursive", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono:
+    "Recursive", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
   color-scheme: light;
 }
@@ -210,10 +224,20 @@
     --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
     --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
     --caelestia-glass-border: rgba(147, 161, 161, 0.18);
-    --caelestia-liquid-glass-bg: linear-gradient(135deg, rgba(7, 54, 66, 0.75) 0%, rgba(0, 43, 54, 0.85) 100%);
+    --caelestia-liquid-glass-bg: linear-gradient(
+      135deg,
+      rgba(7, 54, 66, 0.75) 0%,
+      rgba(0, 43, 54, 0.85) 100%
+    );
     --caelestia-liquid-glass-border: rgba(147, 161, 161, 0.22);
-    --caelestia-liquid-glass-sheen: radial-gradient(circle at 50% 0%, rgba(42, 161, 152, 0.4) 0%, transparent 60%);
-    --caelestia-liquid-glass-shadow: 0 8px 32px 0 rgba(0, 20, 26, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+    --caelestia-liquid-glass-sheen: radial-gradient(
+      circle at 50% 0%,
+      rgba(42, 161, 152, 0.4) 0%,
+      transparent 60%
+    );
+    --caelestia-liquid-glass-shadow:
+      0 8px 32px 0 rgba(0, 20, 26, 0.6),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
     --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
     --caelestia-blur: blur(20px) saturate(180%);
     --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
@@ -225,7 +249,8 @@
     --field-bg-focus: rgba(7, 54, 66, 0.9);
     --field-border: var(--solarized-base01);
     --field-border-focus: var(--solarized-cyan);
-    --field-ring-focus: 0 0 0 3px rgba(42, 161, 152, 0.3), 0 0 16px rgba(42, 161, 152, 0.35);
+    --field-ring-focus:
+      0 0 0 3px rgba(42, 161, 152, 0.3), 0 0 16px rgba(42, 161, 152, 0.35);
     --field-label-color: var(--solarized-base0);
     --field-text-color: var(--solarized-base3);
 
@@ -273,10 +298,20 @@
   --caelestia-glass-bg: rgba(7, 54, 66, 0.65);
   --caelestia-glass-hover: rgba(11, 65, 80, 0.85);
   --caelestia-glass-border: rgba(147, 161, 161, 0.18);
-  --caelestia-liquid-glass-bg: linear-gradient(135deg, rgba(7, 54, 66, 0.75) 0%, rgba(0, 43, 54, 0.85) 100%);
+  --caelestia-liquid-glass-bg: linear-gradient(
+    135deg,
+    rgba(7, 54, 66, 0.75) 0%,
+    rgba(0, 43, 54, 0.85) 100%
+  );
   --caelestia-liquid-glass-border: rgba(147, 161, 161, 0.22);
-  --caelestia-liquid-glass-sheen: radial-gradient(circle at 50% 0%, rgba(42, 161, 152, 0.4) 0%, transparent 60%);
-  --caelestia-liquid-glass-shadow: 0 8px 32px 0 rgba(0, 20, 26, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+  --caelestia-liquid-glass-sheen: radial-gradient(
+    circle at 50% 0%,
+    rgba(42, 161, 152, 0.4) 0%,
+    transparent 60%
+  );
+  --caelestia-liquid-glass-shadow:
+    0 8px 32px 0 rgba(0, 20, 26, 0.6),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
   --caelestia-modal-backdrop: rgba(0, 20, 26, 0.82);
   --caelestia-blur: blur(20px) saturate(180%);
   --caelestia-glow: 0 0 24px rgba(42, 161, 152, 0.3);
@@ -288,7 +323,8 @@
   --field-bg-focus: rgba(7, 54, 66, 0.9);
   --field-border: var(--solarized-base01);
   --field-border-focus: var(--solarized-cyan);
-  --field-ring-focus: 0 0 0 3px rgba(42, 161, 152, 0.3), 0 0 16px rgba(42, 161, 152, 0.35);
+  --field-ring-focus:
+    0 0 0 3px rgba(42, 161, 152, 0.3), 0 0 16px rgba(42, 161, 152, 0.35);
   --field-label-color: var(--solarized-base0);
   --field-text-color: var(--solarized-base3);
 

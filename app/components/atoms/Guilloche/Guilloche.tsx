@@ -96,8 +96,14 @@ function generateRosettePath(
   const points: string[] = [];
   for (let i = 0; i <= steps; i++) {
     const theta = (i / steps) * Math.PI * CIRCLE_DEGREES_FACTOR * p;
-    const x = cx + (r1 - r2) * Math.cos(theta) + r2 * Math.cos(((r1 - r2) / r2) * theta);
-    const y = cy + (r1 - r2) * Math.sin(theta) - r2 * Math.sin(((r1 - r2) / r2) * theta);
+    const x =
+      cx +
+      (r1 - r2) * Math.cos(theta) +
+      r2 * Math.cos(((r1 - r2) / r2) * theta);
+    const y =
+      cy +
+      (r1 - r2) * Math.sin(theta) -
+      r2 * Math.sin(((r1 - r2) / r2) * theta);
     points.push(`${i === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`);
   }
   return points.join(" ");
@@ -134,15 +140,49 @@ export const Guilloche: React.FC<GuillocheProps> = ({
 }) => {
   const theme = variantStyles[variant];
 
-  const { rosette1, rosette2, rosette3, wavesTop, wavesBottom } = useMemo(() => {
-    return {
-      rosette1: generateRosettePath(R1_CENTER, R1_CY, R1_RADIUS, R1_INNER, R1_PETALS, R1_STEPS),
-      rosette2: generateRosettePath(R2_CENTER, R2_CY, R2_RADIUS, R2_INNER, R2_PETALS, R2_STEPS),
-      rosette3: generateRosettePath(R3_CENTER, R3_CY, R3_RADIUS, R3_INNER, R3_PETALS, R3_STEPS),
-      wavesTop: generateWaveBand(0, CARD_VIEW_WIDTH, TOP_WAVE_Y, TOP_WAVE_FREQ, TOP_WAVE_AMP),
-      wavesBottom: generateWaveBand(0, CARD_VIEW_WIDTH, BOT_WAVE_Y, BOT_WAVE_FREQ, BOT_WAVE_AMP),
-    };
-  }, []);
+  const { rosette1, rosette2, rosette3, wavesTop, wavesBottom } =
+    useMemo(() => {
+      return {
+        rosette1: generateRosettePath(
+          R1_CENTER,
+          R1_CY,
+          R1_RADIUS,
+          R1_INNER,
+          R1_PETALS,
+          R1_STEPS,
+        ),
+        rosette2: generateRosettePath(
+          R2_CENTER,
+          R2_CY,
+          R2_RADIUS,
+          R2_INNER,
+          R2_PETALS,
+          R2_STEPS,
+        ),
+        rosette3: generateRosettePath(
+          R3_CENTER,
+          R3_CY,
+          R3_RADIUS,
+          R3_INNER,
+          R3_PETALS,
+          R3_STEPS,
+        ),
+        wavesTop: generateWaveBand(
+          0,
+          CARD_VIEW_WIDTH,
+          TOP_WAVE_Y,
+          TOP_WAVE_FREQ,
+          TOP_WAVE_AMP,
+        ),
+        wavesBottom: generateWaveBand(
+          0,
+          CARD_VIEW_WIDTH,
+          BOT_WAVE_Y,
+          BOT_WAVE_FREQ,
+          BOT_WAVE_AMP,
+        ),
+      };
+    }, []);
 
   return (
     <div

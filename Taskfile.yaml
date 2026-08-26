@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 
 tasks:
   # --- 1. DÉMARRAGE ET DÉVELOPPEMENT ---
@@ -35,7 +35,6 @@ tasks:
     cmds:
       - pnpm panda --watch
 
-
   # --- 2. BASE DE DONNÉES (DRIZZLE & CLOUDFLARE D1) ---
   db:generate:
     desc: "Génère les migrations SQL depuis le schéma TypeScript"
@@ -63,7 +62,6 @@ tasks:
     cmds:
       - pnpm exec storybook build
 
-
   # --- 4. ASSURANCE QUALITÉ ET VERROUILLAGE ---
   test:
     desc: "Exécute la suite de tests Vitest (logique métier et RTL)"
@@ -80,6 +78,16 @@ tasks:
     cmds:
       - pnpm eslint . --max-warnings 0
 
+  format:
+    desc: "Formate tout le code source avec Prettier"
+    cmds:
+      - pnpm prettier --write "app/**/*.{ts,tsx,js,jsx,css,json,md}" "workers/**/*.{ts,tsx}" "*.{json,js,ts,yaml,yml,md}"
+
+  format:check:
+    desc: "Vérifie que le code est correctement formaté (CI)"
+    cmds:
+      - pnpm prettier --check "app/**/*.{ts,tsx,js,jsx,css,json,md}" "workers/**/*.{ts,tsx}" "*.{json,js,ts,yaml,yml,md}"
+
   typecheck:
     desc: "Vérifie les contrats de types de bout en bout sans compiler"
     cmds:
@@ -90,16 +98,16 @@ tasks:
   build:
     desc: "Séquence de build complet pour le déploiement sur Cloudflare"
     sources:
-      - 'app/**/*'
-      - 'public/**/*'
-      - 'panda.config.ts'
-      - 'react-router.config.ts'
-      - 'vite.config.ts'
-      - 'wrangler.jsonc'
+      - "app/**/*"
+      - "public/**/*"
+      - "panda.config.ts"
+      - "react-router.config.ts"
+      - "vite.config.ts"
+      - "wrangler.jsonc"
     generates:
-      - 'build/server/index.js'
-      - 'build/server/wrangler.json'
-      - 'build/client/**/*'
+      - "build/server/index.js"
+      - "build/server/wrangler.json"
+      - "build/client/**/*"
     cmds:
       - pnpm panda codegen
       - pnpm react-router build
@@ -114,7 +122,6 @@ tasks:
     cmds:
       - pnpm wrangler dev --live-reload
 
-
   preview:
     desc: "Prévisualise le build Cloudflare localement avec reconstruction et rechargement automatique aux modifications"
     cmds:
@@ -124,8 +131,6 @@ tasks:
   preview:watch:
     internal: true
     deps: [build:watch, wrangler:dev]
-
-
 
   # --- 6. HUSKY PRE-COMMIT HOOK ---
   hook:pre-commit:

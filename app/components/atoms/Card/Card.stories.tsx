@@ -26,8 +26,18 @@ Unified card substrate combining materials, ratios, 3D flip, and interactive ref
     variant: {
       control: "select",
       options: [
-        "elevated", "filled", "outlined", "acrylic", "blank", "matte",
-        "glossy", "glass", "transparent", "blueprint", "embossed", "chip-slot",
+        "elevated",
+        "filled",
+        "outlined",
+        "acrylic",
+        "blank",
+        "matte",
+        "glossy",
+        "glass",
+        "transparent",
+        "blueprint",
+        "embossed",
+        "chip-slot",
       ],
     },
     ratio: {
@@ -193,12 +203,16 @@ export const ControlledFlip: Story = {
           className="w-full max-w-[430px]"
           front={
             <div className="p-4 h-full flex items-center justify-center bg-[var(--md-sys-color-surface-container)]">
-              <span className="font-bold text-[var(--solarized-text)]">Glossy Front</span>
+              <span className="font-bold text-[var(--solarized-text)]">
+                Glossy Front
+              </span>
             </div>
           }
           back={
             <div className="p-4 h-full flex items-center justify-center bg-[var(--md-sys-color-surface-container-high)]">
-              <span className="font-bold text-[var(--solarized-text)]">Glossy Back</span>
+              <span className="font-bold text-[var(--solarized-text)]">
+                Glossy Back
+              </span>
             </div>
           }
         />
@@ -211,8 +225,18 @@ export const MaterialGallery: Story = {
   name: "Material Finish Gallery",
   render: () => {
     const variants = [
-      "elevated", "filled", "outlined", "acrylic", "blank", "matte",
-      "glossy", "glass", "transparent", "blueprint", "embossed", "chip-slot",
+      "elevated",
+      "filled",
+      "outlined",
+      "acrylic",
+      "blank",
+      "matte",
+      "glossy",
+      "glass",
+      "transparent",
+      "blueprint",
+      "embossed",
+      "chip-slot",
     ] as const;
     return (
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4">

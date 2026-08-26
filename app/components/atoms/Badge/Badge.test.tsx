@@ -13,7 +13,13 @@ describe("Badge Atom Component", () => {
 
   it("renders with standard variants and tones", () => {
     render(
-      <Badge variant="scifi" tone="cyan" showDot pulseDot data-testid="scifi-badge">
+      <Badge
+        variant="scifi"
+        tone="cyan"
+        showDot
+        pulseDot
+        data-testid="scifi-badge"
+      >
         STUDENT ID
       </Badge>,
     );

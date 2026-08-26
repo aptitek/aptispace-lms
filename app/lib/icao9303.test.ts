@@ -20,14 +20,23 @@ describe("ISO/IEC 7810 ID-1 Physical Specification & ICAO 9303 TD1 Standard", ()
 
       expect(ISO_7810_ID1_SPEC.widthMm).toBeCloseTo(targetWidth, precision);
       expect(ISO_7810_ID1_SPEC.heightMm).toBeCloseTo(targetHeight, precision);
-      expect(ISO_7810_ID1_SPEC.thicknessMm).toBeCloseTo(targetThickness, precision);
-      expect(ISO_7810_ID1_SPEC.cornerRadiusMm).toBeCloseTo(targetRadius, precision);
+      expect(ISO_7810_ID1_SPEC.thicknessMm).toBeCloseTo(
+        targetThickness,
+        precision,
+      );
+      expect(ISO_7810_ID1_SPEC.cornerRadiusMm).toBeCloseTo(
+        targetRadius,
+        precision,
+      );
     });
 
     it("verifies exact nominal aspect ratio of 1.58577... (85.6 / 53.98)", () => {
       const expectedRatio = 85.6 / 53.98;
       const precision = 5;
-      expect(ISO_7810_ID1_SPEC.aspectRatio).toBeCloseTo(expectedRatio, precision);
+      expect(ISO_7810_ID1_SPEC.aspectRatio).toBeCloseTo(
+        expectedRatio,
+        precision,
+      );
       expect(ISO_7810_ID1_SPEC.aspectRatio).toBeGreaterThan(1.585);
       expect(ISO_7810_ID1_SPEC.aspectRatio).toBeLessThan(1.586);
     });
@@ -67,8 +76,14 @@ describe("ISO/IEC 7810 ID-1 Physical Specification & ICAO 9303 TD1 Standard", ()
       const expectedEdgePercent = (19.23 / 85.6) * 100;
       const precision = 2;
 
-      expect(ISO_7816_SPEC.topOffsetPercent).toBeCloseTo(expectedTopPercent, precision);
-      expect(ISO_7816_SPEC.edgeOffsetPercent).toBeCloseTo(expectedEdgePercent, precision);
+      expect(ISO_7816_SPEC.topOffsetPercent).toBeCloseTo(
+        expectedTopPercent,
+        precision,
+      );
+      expect(ISO_7816_SPEC.edgeOffsetPercent).toBeCloseTo(
+        expectedEdgePercent,
+        precision,
+      );
       expect(ISO_7816_SPEC.pinCount).toBe(8);
       expect(ISO_7816_SPEC.pinLabels).toHaveLength(8);
     });
@@ -96,7 +111,9 @@ describe("ISO/IEC 7810 ID-1 Physical Specification & ICAO 9303 TD1 Standard", ()
 
   describe("sanitizeIcaoString", () => {
     it("uppercases text, removes accents and replaces spaces/special chars with '<'", () => {
-      expect(sanitizeIcaoString("Élise-Marie DuPont")).toBe("ELISE<MARIE<DUPONT");
+      expect(sanitizeIcaoString("Élise-Marie DuPont")).toBe(
+        "ELISE<MARIE<DUPONT",
+      );
       expect(sanitizeIcaoString("Müller")).toBe("MULLER");
     });
 

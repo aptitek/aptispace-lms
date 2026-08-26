@@ -33,7 +33,8 @@ export const MOCK_STUDENT_PERSONA: MockPersona = {
   email: "elena.rostova@aptispace.edu",
   role: "student",
   githubUsername: "elena-rostova",
-  avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+  avatarUrl:
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
   title: "Cadet Student",
   description: "Edge Architect Track • AptiSpace Academy",
   schoolId: "sch-aptispace",
@@ -41,7 +42,8 @@ export const MOCK_STUDENT_PERSONA: MockPersona = {
   studentProfile: {
     firstName: "Elena",
     lastName: "ROSTOVA",
-    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+    photoUrl:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
   },
 };
 

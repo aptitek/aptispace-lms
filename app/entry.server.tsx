@@ -22,7 +22,7 @@ export default async function handleRequest(
         console.error(error);
         statusCode = HTTP_INTERNAL_SERVER_ERROR;
       },
-    }
+    },
   );
 
   if (isbot(userAgent)) {

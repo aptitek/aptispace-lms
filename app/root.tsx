@@ -20,7 +20,9 @@ const HTTP_FORBIDDEN = 403;
 
 export async function loader({ request }: Route.LoaderArgs) {
   const cookieHeader = request.headers.get("Cookie") || "";
-  const match = cookieHeader.match(/(?:^|;\s*)aptispace-theme=(light|dark|system)(?:;|$)/);
+  const match = cookieHeader.match(
+    /(?:^|;\s*)aptispace-theme=(light|dark|system)(?:;|$)/,
+  );
   const theme = (match ? match[1] : "system") as Theme;
   return { theme };
 }
@@ -186,7 +188,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
         >
           {title}
         </h1>
-        <p className={css({ fontSize: "sm", color: "solarized.text" })}>{message}</p>
+        <p className={css({ fontSize: "sm", color: "solarized.text" })}>
+          {message}
+        </p>
         {stack && (
           <pre
             className={css({

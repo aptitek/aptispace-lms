@@ -9,7 +9,7 @@ describe("Footer Molecule", () => {
     render(
       <I18nextProvider i18n={i18n}>
         <Footer />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     const link = screen.getByRole("link");

@@ -36,7 +36,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
   ratio?: CardRatio;
   orientation?: CardOrientation;
-  rounded?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full" | boolean;
+  rounded?:
+    "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full" | boolean;
   interactive?: boolean;
   refraction?: boolean;
   spotlight?: boolean;
@@ -162,7 +163,8 @@ const variantClassMap: Record<CardVariant, string> = {
       borderStyle: "solid",
       borderColor: "solarized.border",
       color: "solarized.text",
-      boxShadow: "0 6px 24px -4px rgba(0,0,0,0.12), inset 0 1px 1px rgba(255,255,255,0.8)",
+      boxShadow:
+        "0 6px 24px -4px rgba(0,0,0,0.12), inset 0 1px 1px rgba(255,255,255,0.8)",
     }),
   ),
   "chip-slot": css({
@@ -177,12 +179,28 @@ const variantClassMap: Record<CardVariant, string> = {
 
 const ratioClassMap: Record<CardRatio, Record<CardOrientation, string>> = {
   "id-1": {
-    landscape: css({ aspectRatio: "85.6 / 53.98", width: "full", maxWidth: "856px" }),
-    portrait: css({ aspectRatio: "53.98 / 85.6", width: "full", maxWidth: "540px" }),
+    landscape: css({
+      aspectRatio: "85.6 / 53.98",
+      width: "full",
+      maxWidth: "856px",
+    }),
+    portrait: css({
+      aspectRatio: "53.98 / 85.6",
+      width: "full",
+      maxWidth: "540px",
+    }),
   },
   tcg: {
-    portrait: css({ aspectRatio: "2.5 / 3.5", width: "full", maxWidth: "630px" }),
-    landscape: css({ aspectRatio: "3.5 / 2.5", width: "full", maxWidth: "880px" }),
+    portrait: css({
+      aspectRatio: "2.5 / 3.5",
+      width: "full",
+      maxWidth: "630px",
+    }),
+    landscape: css({
+      aspectRatio: "3.5 / 2.5",
+      width: "full",
+      maxWidth: "880px",
+    }),
   },
   video: {
     landscape: css({ aspectRatio: "16 / 9", width: "full" }),
@@ -210,7 +228,10 @@ function resolveRoundingClass(rounded: CardProps["rounded"]): string {
   return "";
 }
 
-function resolveFlipperClass(flipDirection: CardFlipDirection, isFlipped: boolean): string {
+function resolveFlipperClass(
+  flipDirection: CardFlipDirection,
+  isFlipped: boolean,
+): string {
   if (flipDirection === "vertical") {
     return isFlipped
       ? "flip-card__flipper flip-card__flipper--flipped-v"
@@ -311,7 +332,10 @@ const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
         )}
         {...props}
       >
-        <div data-testid={`${dataTestId}-flipper`} className={cx(flipperClass, roundingClass, "w-full h-full")}>
+        <div
+          data-testid={`${dataTestId}-flipper`}
+          className={cx(flipperClass, roundingClass, "w-full h-full")}
+        >
           <div
             data-testid={`${dataTestId}-front`}
             data-face="recto"
@@ -380,11 +404,23 @@ const StandardCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
               const posY = e.clientY - bounds.top;
               const ratioX = posX / bounds.width - POINTER_OFFSET;
               const ratioY = posY / bounds.height - POINTER_OFFSET;
-              const pointerX = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioX * POINTER_FACTOR));
-              const pointerY = Math.max(BOUND_MIN, Math.min(BOUND_MAX, ratioY * POINTER_FACTOR));
+              const pointerX = Math.max(
+                BOUND_MIN,
+                Math.min(BOUND_MAX, ratioX * POINTER_FACTOR),
+              );
+              const pointerY = Math.max(
+                BOUND_MIN,
+                Math.min(BOUND_MAX, ratioY * POINTER_FACTOR),
+              );
 
-              el.style.setProperty("--sticker-pointer-x", pointerX.toFixed(POINTER_PRECISION));
-              el.style.setProperty("--sticker-pointer-y", pointerY.toFixed(POINTER_PRECISION));
+              el.style.setProperty(
+                "--sticker-pointer-x",
+                pointerX.toFixed(POINTER_PRECISION),
+              );
+              el.style.setProperty(
+                "--sticker-pointer-y",
+                pointerY.toFixed(POINTER_PRECISION),
+              );
             }
           }
         }
@@ -490,11 +526,17 @@ export const FlipCard = forwardRef<HTMLDivElement, CardProps>((props, ref) => (
 FlipCard.displayName = "FlipCard";
 
 export const HoloCard = forwardRef<HTMLDivElement, CardProps>((props, ref) => (
-  <Card ref={ref} refraction={true} spotlight={true} interactive={true} {...props} />
+  <Card
+    ref={ref}
+    refraction={true}
+    spotlight={true}
+    interactive={true}
+    {...props}
+  />
 ));
 HoloCard.displayName = "HoloCard";
 
-export const CardMaterial = forwardRef<HTMLDivElement, CardProps>((props, ref) => (
-  <Card ref={ref} {...props} />
-));
+export const CardMaterial = forwardRef<HTMLDivElement, CardProps>(
+  (props, ref) => <Card ref={ref} {...props} />,
+);
 CardMaterial.displayName = "CardMaterial";

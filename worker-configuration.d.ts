@@ -1,4 +1,9 @@
-import type { D1Database, R2Bucket, Fetcher, ExecutionContext } from "@cloudflare/workers-types";
+import type {
+  D1Database,
+  R2Bucket,
+  Fetcher,
+  ExecutionContext,
+} from "@cloudflare/workers-types";
 import type { Database } from "~/db";
 
 declare global {

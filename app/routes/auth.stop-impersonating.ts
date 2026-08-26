@@ -1,12 +1,7 @@
 import { redirect } from "react-router";
 import type { Route } from "./+types/auth.stop-impersonating";
 import { eq } from "drizzle-orm";
-import {
-  getDb,
-  users,
-  affiliations,
-  auditLogs,
-} from "~/db";
+import { getDb, users, affiliations, auditLogs } from "~/db";
 import {
   requireUser,
   createSessionCookie,
@@ -41,7 +36,8 @@ export async function action({ request, context }: Route.ActionArgs) {
 
     const adminUser = adminUsers[0];
     if (adminUser) {
-      adminDisplayName = adminUser.displayName || `${adminUser.firstName} ${adminUser.lastName}`;
+      adminDisplayName =
+        adminUser.displayName || `${adminUser.firstName} ${adminUser.lastName}`;
       adminGithubId = adminUser.githubId;
     }
 
@@ -88,7 +84,7 @@ export async function action({ request, context }: Route.ActionArgs) {
       isImpersonating: false,
       realAdminUserId: null,
     },
-    sessionSecret
+    sessionSecret,
   );
 
   return redirect("/", {

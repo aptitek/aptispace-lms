@@ -23,7 +23,9 @@ describe("IcaoMrzZone (TD1 3-Line Machine Readable Zone Atom)", () => {
     });
     render(<IcaoMrzZone data={sampleData} />);
 
-    const mrzZone = screen.getByRole("region", { name: /machine readable zone/i });
+    const mrzZone = screen.getByRole("region", {
+      name: /machine readable zone/i,
+    });
     expect(mrzZone).toBeInTheDocument();
 
     const codeElement = mrzZone.querySelector("code");
@@ -43,7 +45,9 @@ describe("IcaoMrzZone (TD1 3-Line Machine Readable Zone Atom)", () => {
     ];
 
     render(<IcaoMrzZone lines={rawLines} />);
-    const codeElement = screen.getByText((content) => content.includes("ALEXANDRE<<LEO"));
+    const codeElement = screen.getByText((content) =>
+      content.includes("ALEXANDRE<<LEO"),
+    );
     expect(codeElement).toBeInTheDocument();
   });
 
@@ -53,7 +57,11 @@ describe("IcaoMrzZone (TD1 3-Line Machine Readable Zone Atom)", () => {
   });
 
   it("warns on invalid lines length when showValidation is enabled", () => {
-    const corruptedLines = ["INVALID_SHORT", "LINE2", "LINE3"] as unknown as [string, string, string];
+    const corruptedLines = ["INVALID_SHORT", "LINE2", "LINE3"] as unknown as [
+      string,
+      string,
+      string,
+    ];
     render(<IcaoMrzZone lines={corruptedLines} showValidation />);
     expect(screen.getByTestId("mrz-invalid-badge")).toBeInTheDocument();
   });

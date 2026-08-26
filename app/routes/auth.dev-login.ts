@@ -10,7 +10,11 @@ import {
   type Database,
 } from "~/db";
 import { createSessionCookie, getAppContext } from "~/lib/auth.server";
-import { MOCK_ADMIN_PERSONA, MOCK_STUDENT_PERSONA, type MockPersona } from "~/types/personas";
+import {
+  MOCK_ADMIN_PERSONA,
+  MOCK_STUDENT_PERSONA,
+  type MockPersona,
+} from "~/types/personas";
 
 const DEFAULT_INSTITUTION_SLUG = "aptispace-academy";
 const DEFAULT_INSTITUTION_NAME = "AptiSpace Academy";
@@ -96,7 +100,7 @@ async function ensureAffiliation(
   userId: string,
   instId: string,
   cohortId: string | null,
-  persona: MockPersona
+  persona: MockPersona,
 ) {
   const existing = await db
     .select()
@@ -132,7 +136,7 @@ async function syncPersonaToDatabase(db: Database, persona: MockPersona) {
       userId,
       inst.id,
       cohortId,
-      persona
+      persona,
     );
     return { userId, activeAffiliationId };
   } catch (dbErr) {
@@ -161,7 +165,6 @@ async function extractPersonaKey(request: Request): Promise<string> {
   return "student";
 }
 
-
 async function handleDevLogin(request: Request, context: unknown) {
   const appContext = getAppContext(context);
   const env = appContext.cloudflare?.env;
@@ -172,13 +175,17 @@ async function handleDevLogin(request: Request, context: unknown) {
   const isProduction =
     env?.ENVIRONMENT === "production" || process.env.NODE_ENV === "production";
   if (isProduction) {
-    return new Response("Forbidden: Dev persona login is disabled in production", {
-      status: 403,
-    });
+    return new Response(
+      "Forbidden: Dev persona login is disabled in production",
+      {
+        status: 403,
+      },
+    );
   }
 
   const personaKey = await extractPersonaKey(request);
-  const persona = personaKey === "admin" ? MOCK_ADMIN_PERSONA : MOCK_STUDENT_PERSONA;
+  const persona =
+    personaKey === "admin" ? MOCK_ADMIN_PERSONA : MOCK_STUDENT_PERSONA;
 
   let finalUserId = persona.id;
   let activeAffiliationId: string | null = null;
@@ -200,7 +207,7 @@ async function handleDevLogin(request: Request, context: unknown) {
       activeAffiliationId,
       isImpersonating: false,
     },
-    sessionSecret
+    sessionSecret,
   );
 
   return redirect("/", {

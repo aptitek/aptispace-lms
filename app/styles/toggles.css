@@ -53,25 +53,32 @@
 [data-theme="light"] .zenith-toggle__track {
   background-color: var(--solarized-base2);
   border: 1.5px solid var(--solarized-base1);
-  box-shadow: inset 0 2px 4px rgba(101, 123, 131, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    inset 0 2px 4px rgba(101, 123, 131, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .dark .zenith-toggle__track,
 [data-theme="dark"] .zenith-toggle__track {
   background-color: var(--solarized-base02);
   border: 1.5px solid var(--solarized-base01);
-  box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 43, 54, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .zenith-toggle__track:hover {
   border-color: var(--md-sys-color-primary);
-  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), inset 0 2px 4px rgba(0, 43, 54, 0.3);
+  box-shadow:
+    0 0 12px rgba(42, 161, 152, 0.25),
+    inset 0 2px 4px rgba(0, 43, 54, 0.3);
 }
 
 /* Sky Atmosphere (Stardust & Solar Rays) */
 .zenith-toggle__stardust,
 .zenith-toggle__solarrays {
-  transition: opacity var(--md-duration-medium) var(--md-sys-motion-easing-standard);
+  transition: opacity var(--md-duration-medium)
+    var(--md-sys-motion-easing-standard);
 }
 
 .zenith-toggle__stardust--active {
@@ -314,19 +321,25 @@
 [data-theme="light"] .meridian-toggle__track {
   background-color: var(--solarized-base2);
   border: 1.5px solid var(--solarized-base1);
-  box-shadow: inset 0 2px 4px rgba(101, 123, 131, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    inset 0 2px 4px rgba(101, 123, 131, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .dark .meridian-toggle__track,
 [data-theme="dark"] .meridian-toggle__track {
   background-color: var(--solarized-base02);
   border: 1.5px solid var(--solarized-base01);
-  box-shadow: inset 0 2px 4px rgba(0, 43, 54, 0.6), 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 43, 54, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .meridian-toggle__track:hover {
   border-color: var(--md-sys-color-primary);
-  box-shadow: 0 0 12px rgba(42, 161, 152, 0.25), inset 0 2px 4px rgba(0, 43, 54, 0.3);
+  box-shadow:
+    0 0 12px rgba(42, 161, 152, 0.25),
+    inset 0 2px 4px rgba(0, 43, 54, 0.3);
 }
 
 .meridian-toggle__puck {
@@ -337,7 +350,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0, 20, 26, 0.4), 0 0 8px rgba(42, 161, 152, 0.35);
+  box-shadow:
+    0 2px 6px rgba(0, 20, 26, 0.4),
+    0 0 8px rgba(42, 161, 152, 0.35);
   transition:
     left var(--md-duration-medium) var(--md-motion-spring-default),
     transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
@@ -355,12 +370,14 @@
 
 .meridian-toggle__track:hover .meridian-toggle__zone--right {
   transform: translateX(-2px);
-  transition: transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  transition: transform var(--md-duration-short)
+    var(--md-sys-motion-easing-standard);
 }
 
 .meridian-toggle__track:hover .meridian-toggle__zone--left {
   transform: translateX(2px);
-  transition: transform var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  transition: transform var(--md-duration-short)
+    var(--md-sys-motion-easing-standard);
 }
 
 @keyframes meridian-flag-flip {
@@ -381,7 +398,8 @@
   justify-content: center;
   border-radius: 50%;
   overflow: hidden;
-  animation: meridian-flag-flip var(--md-duration-medium) var(--md-motion-spring-default) forwards;
+  animation: meridian-flag-flip var(--md-duration-medium)
+    var(--md-motion-spring-default) forwards;
   transform-origin: center center;
 }
 
@@ -397,13 +415,15 @@
 }
 
 .meridian-toggle__map-enter {
-  animation: meridian-map-slide var(--md-duration-medium) var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+  animation: meridian-map-slide var(--md-duration-medium)
+    var(--md-sys-motion-easing-emphasized-decelerate) forwards;
 }
 
 .meridian-toggle__map-silhouette {
   fill: var(--solarized-cyan);
   opacity: 0.25;
-  transition: opacity var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  transition: opacity var(--md-duration-short)
+    var(--md-sys-motion-easing-standard);
 }
 
 .dark .meridian-toggle__map-silhouette,
@@ -417,7 +437,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.8;
-  transition: opacity var(--md-duration-short) var(--md-sys-motion-easing-standard), stroke var(--md-duration-short) var(--md-sys-motion-easing-standard);
+  transition:
+    opacity var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    stroke var(--md-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .dark .meridian-toggle__map-stroke,

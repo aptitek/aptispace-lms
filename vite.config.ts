@@ -32,10 +32,10 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias: {
-      "styled-system": fileURLToPath(new URL("./styled-system", import.meta.url)),
+      "styled-system": fileURLToPath(
+        new URL("./styled-system", import.meta.url),
+      ),
       "holographic-sticker": "holographic-sticker/dist/index.esm.js",
     },
   },
-
 });
-

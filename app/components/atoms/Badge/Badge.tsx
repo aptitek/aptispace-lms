@@ -1,20 +1,11 @@
-import React, {
-  forwardRef,
-  type HTMLAttributes,
-  type ReactNode,
-} from "react";
+import React, { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { css, cx } from "styled-system/css";
 import { badge } from "styled-system/recipes";
 
 import { STANDARD_SIZES, type StandardSize } from "~/types/sizes";
 
 export type BadgeVariant =
-  | "primary"
-  | "secondary"
-  | "outline"
-  | "subtle"
-  | "glass"
-  | "scifi";
+  "primary" | "secondary" | "outline" | "subtle" | "glass" | "scifi";
 
 export type BadgeTone =
   | "default"
@@ -191,7 +182,9 @@ function resolveVariantCss(
   });
 }
 
-function resolveBaseRecipeVariant(variant: BadgeVariant): "solid" | "outline" | "subtle" {
+function resolveBaseRecipeVariant(
+  variant: BadgeVariant,
+): "solid" | "outline" | "subtle" {
   if (variant === "primary") return "solid";
   if (variant === "outline") return "outline";
   return "subtle";
@@ -242,7 +235,10 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
         src={imageSrc}
         alt={imageAlt || ""}
         data-testid="badge-image"
-        className={cx("inline-block object-contain shrink-0", imageSizeMap[size])}
+        className={cx(
+          "inline-block object-contain shrink-0",
+          imageSizeMap[size],
+        )}
       />
     ) : null;
 
@@ -285,7 +281,8 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
       css({
         display: "inline-flex",
         alignItems: "center",
-        fontFamily: variant === "scifi" ? "var(--font-mono)" : "var(--font-casual)",
+        fontFamily:
+          variant === "scifi" ? "var(--font-mono)" : "var(--font-casual)",
         fontWeight: "bold",
         letterSpacing: "wider",
         userSelect: "none",
@@ -307,7 +304,8 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
     );
 
     if (href) {
-      const resolvedRel = target === "_blank" && !rel ? "noopener noreferrer" : rel;
+      const resolvedRel =
+        target === "_blank" && !rel ? "noopener noreferrer" : rel;
       return (
         <a
           ref={ref as React.Ref<HTMLAnchorElement>}

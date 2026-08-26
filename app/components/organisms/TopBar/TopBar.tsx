@@ -110,7 +110,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right: Language + Solarized Theme Toggles + Optional User Session Chip */}
       <div className={hstack({ gap: "3" })}>
-          <ToggleSection/>
+        <ToggleSection />
 
         {session && (
           <div
@@ -126,10 +126,18 @@ export const TopBar: React.FC<TopBarProps> = ({
             )}
           >
             <div className={hstack({ gap: "2" })}>
-              <div data-testid="topbar-user-avatar" className={avatarCircleStyle}>
+              <div
+                data-testid="topbar-user-avatar"
+                className={avatarCircleStyle}
+              >
                 {session.displayName.charAt(0).toUpperCase()}
               </div>
-              <div className={cx(vstack({ gap: "0", alignItems: "flex-start" }), css({ display: { base: "none", sm: "flex" } }))}>
+              <div
+                className={cx(
+                  vstack({ gap: "0", alignItems: "flex-start" }),
+                  css({ display: { base: "none", sm: "flex" } }),
+                )}
+              >
                 <span
                   className={css({
                     fontSize: "xs",
@@ -169,7 +177,9 @@ export const TopBar: React.FC<TopBarProps> = ({
                 aria-label={t("auth:signOut", "Sign Out")}
                 data-testid="topbar-logout-btn"
               >
-                <span className={css({ display: "inline-flex", flexShrink: 0 })}>
+                <span
+                  className={css({ display: "inline-flex", flexShrink: 0 })}
+                >
                   <LogOut size={16} />
                 </span>
               </button>

@@ -1,12 +1,22 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, Shield, GraduationCap, Sparkles, LogOut, UserCheck } from "lucide-react";
+import {
+  AlertCircle,
+  Shield,
+  GraduationCap,
+  Sparkles,
+  LogOut,
+  UserCheck,
+} from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
 import { css, cx } from "styled-system/css";
 import { Card } from "~/components/atoms/Card/Card";
 import { Ribbon } from "~/components/atoms/Ribbon/Ribbon";
 import { AntigravityBackground } from "~/components/atoms/AntigravityBackground/AntigravityBackground";
-import { ZenithThemeToggle, LanguageToggle } from "~/components/atoms/Toggle/Toggle";
+import {
+  ZenithThemeToggle,
+  LanguageToggle,
+} from "~/components/atoms/Toggle/Toggle";
 import { Footer } from "~/components/molecules/Footer/Footer";
 import type { AuthSession } from "~/lib/auth.server";
 
@@ -39,14 +49,18 @@ export function Welcome({
   devPersonas = [],
 }: WelcomeProps) {
   const { t } = useTranslation(["auth", "common"]);
-  const [isGithubAuthenticating, setIsGithubAuthenticating] = useState<boolean>(false);
+  const [isGithubAuthenticating, setIsGithubAuthenticating] =
+    useState<boolean>(false);
 
   const hasDevPersonas = isDev && devPersonas.length > 0;
 
   return (
     <div className="auth-page">
       {/* 4-Point Star Antigravity Physics Background */}
-      <AntigravityBackground particleCount={PARTICLE_COUNT} speed={PARTICLE_SPEED} />
+      <AntigravityBackground
+        particleCount={PARTICLE_COUNT}
+        speed={PARTICLE_SPEED}
+      />
 
       {/* Top Floating Controls */}
       <div className="auth-page__controls">
@@ -58,7 +72,11 @@ export function Welcome({
       <div className="auth-page__card-wrapper">
         <Card variant="acrylic" className="auth-page__card-surface">
           {/* Pink Alpha Ribbon in Corner */}
-          <Ribbon text={t("common:alpha", "ALPHA")} variant="pink" position="top-right" />
+          <Ribbon
+            text={t("common:alpha", "ALPHA")}
+            variant="pink"
+            position="top-right"
+          />
 
           {/* AptiSpace Brand Logo */}
           <div className="auth-page__brand-logo">
@@ -97,7 +115,13 @@ export function Welcome({
                     fontSize: "xs",
                   })}
                 >
-                  <div className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+                  <div
+                    className={css({
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "2",
+                    })}
+                  >
                     <UserCheck size={16} />
                     <span>
                       {t("auth:impersonatingBanner", {
@@ -161,7 +185,13 @@ export function Welcome({
                 >
                   {session.displayName.charAt(0).toUpperCase()}
                 </div>
-                <div className={css({ flex: "1", minWidth: "0", textAlign: "left" })}>
+                <div
+                  className={css({
+                    flex: "1",
+                    minWidth: "0",
+                    textAlign: "left",
+                  })}
+                >
                   <div
                     className={css({
                       fontWeight: "bold",
@@ -236,7 +266,9 @@ export function Welcome({
                     }),
                   )}
                 >
-                  <span className={css({ display: "inline-flex", flexShrink: 0 })}>
+                  <span
+                    className={css({ display: "inline-flex", flexShrink: 0 })}
+                  >
                     <LogOut size={16} />
                   </span>
                   <span>{t("auth:signOut", "Sign Out")}</span>
@@ -247,7 +279,10 @@ export function Welcome({
             /* Unauthenticated state */
             <>
               <p className="auth-page__subtitle">
-                {t("auth:signInSubtitle", "Sign in with your GitHub account to continue.")}
+                {t(
+                  "auth:signInSubtitle",
+                  "Sign in with your GitHub account to continue.",
+                )}
               </p>
 
               {/* Primary GitHub SSO Button */}
@@ -272,7 +307,10 @@ export function Welcome({
                   <div className="auth-page__divider">
                     <div className="auth-page__divider-line" />
                     <span className="auth-page__divider-text">
-                      <Sparkles size={ICON_SIZE_SPARKLES} className="text-[var(--solarized-yellow)]" />
+                      <Sparkles
+                        size={ICON_SIZE_SPARKLES}
+                        className="text-[var(--solarized-yellow)]"
+                      />
                       {t("auth:orDivider", "OR INSTANT PERSONAS")}
                     </span>
                     <div className="auth-page__divider-line" />
@@ -280,7 +318,8 @@ export function Welcome({
 
                   <div className="auth-page__personas">
                     {devPersonas.map((persona) => {
-                      const Icon = persona.iconType === "admin" ? Shield : GraduationCap;
+                      const Icon =
+                        persona.iconType === "admin" ? Shield : GraduationCap;
                       const avatarClass =
                         persona.iconType === "admin"
                           ? "auth-page__persona-avatar--admin"
@@ -296,14 +335,23 @@ export function Welcome({
                           method="post"
                           action={`/auth/dev-login?personaKey=${persona.key}`}
                         >
-                          <input type="hidden" name="personaKey" value={persona.key} />
+                          <input
+                            type="hidden"
+                            name="personaKey"
+                            value={persona.key}
+                          />
                           <button
                             type="submit"
                             className="group motion-tactile auth-page__persona-btn w-full cursor-pointer"
-                            aria-label={t(`auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`, `Log in as ${persona.name}`)}
+                            aria-label={t(
+                              `auth:loginAs${persona.key === "admin" ? "Admin" : "Student"}`,
+                              `Log in as ${persona.name}`,
+                            )}
                           >
                             <div className="flex items-center gap-3">
-                              <div className={`${avatarClass} motion-tactile__icon-nudge`}>
+                              <div
+                                className={`${avatarClass} motion-tactile__icon-nudge`}
+                              >
                                 <Icon size={ICON_SIZE_PERSONA} />
                               </div>
                               <div className="text-left">
@@ -315,7 +363,9 @@ export function Welcome({
                                 </div>
                               </div>
                             </div>
-                            <span className={`${badgeClass} motion-tactile__badge-nudge`}>
+                            <span
+                              className={`${badgeClass} motion-tactile__badge-nudge`}
+                            >
                               {persona.role}
                             </span>
                           </button>

@@ -29,7 +29,7 @@ export default {
       const isStaticAsset =
         url.pathname.startsWith("/assets/") ||
         /\.(js|css|svg|png|jpg|jpeg|gif|webp|woff|woff2|ttf|eot|ico|json|map|txt)$/i.test(
-          url.pathname
+          url.pathname,
         );
 
       const assetResponse = await env.ASSETS.fetch(request);
@@ -59,4 +59,3 @@ export default {
     });
   },
 } satisfies ExportedHandler<Env>;
-

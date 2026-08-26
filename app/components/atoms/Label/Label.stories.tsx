@@ -129,10 +129,18 @@ export const AllVariants: Story = {
   name: "Variant Comparison",
   render: () => (
     <div className="flex flex-col gap-4 p-4 bg-[var(--md-sys-color-surface-container)] rounded-xl">
-      <Label variant="default" size="sm">Default Variant</Label>
-      <Label variant="mono" size="sm">Mono Variant — Monospace</Label>
-      <Label variant="scifi" size="sm">SCIFI VARIANT // UPPERCASE</Label>
-      <Label variant="glass" size="sm">Glass Variant</Label>
+      <Label variant="default" size="sm">
+        Default Variant
+      </Label>
+      <Label variant="mono" size="sm">
+        Mono Variant — Monospace
+      </Label>
+      <Label variant="scifi" size="sm">
+        SCIFI VARIANT // UPPERCASE
+      </Label>
+      <Label variant="glass" size="sm">
+        Glass Variant
+      </Label>
     </div>
   ),
 };

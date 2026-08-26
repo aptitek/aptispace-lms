@@ -48,7 +48,7 @@ describe("Welcome Screen Component", () => {
         <I18nextProvider i18n={i18n}>
           <Welcome />
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     expect(screen.getByAltText(/AptiSpace/i)).toBeInTheDocument();
@@ -61,11 +61,13 @@ describe("Welcome Screen Component", () => {
         <I18nextProvider i18n={i18n}>
           <Welcome isDev={false} devPersonas={[]} />
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     expect(screen.queryByText(/OR INSTANT PERSONAS/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Aptitek \(Administrator\)/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Aptitek \(Administrator\)/i),
+    ).not.toBeInTheDocument();
     expect(screen.queryByText(/Elena Rostova/i)).not.toBeInTheDocument();
   });
 
@@ -75,7 +77,7 @@ describe("Welcome Screen Component", () => {
         <I18nextProvider i18n={i18n}>
           <Welcome isDev={true} devPersonas={MOCK_TEST_PERSONAS} />
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     expect(screen.getByText(/Sign in with GitHub/i)).toBeInTheDocument();
@@ -91,17 +93,17 @@ describe("Welcome Screen Component", () => {
         <I18nextProvider i18n={i18n}>
           <Welcome isDev={true} devPersonas={MOCK_TEST_PERSONAS} />
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     const adminBtn = screen.getByLabelText(/Log in as Admin/i);
     expect(adminBtn).toBeInTheDocument();
     expect(adminBtn).toHaveAttribute("type", "submit");
     const form = adminBtn.closest("form");
-    expect(form?.getAttribute("action")).toContain("/auth/dev-login?personaKey=admin");
+    expect(form?.getAttribute("action")).toContain(
+      "/auth/dev-login?personaKey=admin",
+    );
   });
-
-
 
   it("renders properly in French when language is switched", async () => {
     await i18n.changeLanguage("fr");
@@ -110,7 +112,7 @@ describe("Welcome Screen Component", () => {
         <I18nextProvider i18n={i18n}>
           <Welcome isDev={true} devPersonas={MOCK_TEST_PERSONAS} />
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     expect(screen.getByText(/Se connecter avec GitHub/i)).toBeInTheDocument();
@@ -132,7 +134,7 @@ describe("Welcome Screen Component", () => {
         <I18nextProvider i18n={i18n}>
           <Welcome session={mockSession} />
         </I18nextProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     expect(screen.getByText("Commander Shepard")).toBeInTheDocument();

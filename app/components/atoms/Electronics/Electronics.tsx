@@ -9,7 +9,8 @@ export type ElectronicsType =
   | "contact-plate"
   | "connector-bus";
 
-export type ElectronicsFinish = "gold" | "silver" | "bronze" | "copper" | "cyan-laser";
+export type ElectronicsFinish =
+  "gold" | "silver" | "bronze" | "copper" | "cyan-laser";
 export type ElectronicsChipSide = "left" | "right";
 export type ElectronicsPinCount = 6 | 8;
 
@@ -265,13 +266,19 @@ function generateSpiralCoilPath(
     const nextR = Math.max(MIN_RADIUS, baseRadius - (i + 1) * spacing);
 
     commands.push(`H ${(x + w - r).toFixed(2)}`);
-    commands.push(`A ${r} ${r} 0 0 1 ${(x + w).toFixed(2)} ${(y + r).toFixed(2)}`);
+    commands.push(
+      `A ${r} ${r} 0 0 1 ${(x + w).toFixed(2)} ${(y + r).toFixed(2)}`,
+    );
 
     commands.push(`V ${(y + h - r).toFixed(2)}`);
-    commands.push(`A ${r} ${r} 0 0 1 ${(x + w - r).toFixed(2)} ${(y + h).toFixed(2)}`);
+    commands.push(
+      `A ${r} ${r} 0 0 1 ${(x + w - r).toFixed(2)} ${(y + h).toFixed(2)}`,
+    );
 
     commands.push(`H ${(x + r).toFixed(2)}`);
-    commands.push(`A ${r} ${r} 0 0 1 ${x.toFixed(2)} ${(y + h - r).toFixed(2)}`);
+    commands.push(
+      `A ${r} ${r} 0 0 1 ${x.toFixed(2)} ${(y + h - r).toFixed(2)}`,
+    );
 
     commands.push(`V ${(y + r).toFixed(2)}`);
     commands.push(`A ${r} ${r} 0 0 1 ${(x + r).toFixed(2)} ${y.toFixed(2)}`);
@@ -294,25 +301,49 @@ function resolveAnchorPosition(
 
   switch (anchor) {
     case "chip-C1":
-      return { x: chipCenterX - ANCHOR_OFFSET_X, y: CHIP_CENTER_Y - ANCHOR_OFFSET_Y_1 };
+      return {
+        x: chipCenterX - ANCHOR_OFFSET_X,
+        y: CHIP_CENTER_Y - ANCHOR_OFFSET_Y_1,
+      };
     case "chip-C2":
       return { x: chipCenterX - ANCHOR_OFFSET_X, y: CHIP_CENTER_Y };
     case "chip-C3":
-      return { x: chipCenterX - ANCHOR_OFFSET_X, y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_1 };
+      return {
+        x: chipCenterX - ANCHOR_OFFSET_X,
+        y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_1,
+      };
     case "chip-C4":
-      return { x: chipCenterX - ANCHOR_OFFSET_X, y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_2 };
+      return {
+        x: chipCenterX - ANCHOR_OFFSET_X,
+        y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_2,
+      };
     case "chip-C5":
-      return { x: chipCenterX + ANCHOR_OFFSET_X, y: CHIP_CENTER_Y - ANCHOR_OFFSET_Y_1 };
+      return {
+        x: chipCenterX + ANCHOR_OFFSET_X,
+        y: CHIP_CENTER_Y - ANCHOR_OFFSET_Y_1,
+      };
     case "chip-C6":
       return { x: chipCenterX + ANCHOR_OFFSET_X, y: CHIP_CENTER_Y };
     case "chip-C7":
-      return { x: chipCenterX + ANCHOR_OFFSET_X, y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_1 };
+      return {
+        x: chipCenterX + ANCHOR_OFFSET_X,
+        y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_1,
+      };
     case "chip-C8":
-      return { x: chipCenterX + ANCHOR_OFFSET_X, y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_2 };
+      return {
+        x: chipCenterX + ANCHOR_OFFSET_X,
+        y: CHIP_CENTER_Y + ANCHOR_OFFSET_Y_2,
+      };
     case "antenna-feed-top":
-      return { x: OUTER_COIL_BASE_X + FEED_OFFSET_X, y: OUTER_COIL_BASE_Y + FEED_OFFSET_Y };
+      return {
+        x: OUTER_COIL_BASE_X + FEED_OFFSET_X,
+        y: OUTER_COIL_BASE_Y + FEED_OFFSET_Y,
+      };
     case "antenna-feed-bottom":
-      return { x: OUTER_COIL_BASE_X + FEED_OFFSET_X, y: VIEW_H - OUTER_COIL_BASE_Y - FEED_OFFSET_Y };
+      return {
+        x: OUTER_COIL_BASE_X + FEED_OFFSET_X,
+        y: VIEW_H - OUTER_COIL_BASE_Y - FEED_OFFSET_Y,
+      };
     case "bus-rail-top":
       return { x: VIEW_W / 2, y: BUS_RAIL_Y };
     case "bus-rail-bottom":
@@ -348,8 +379,10 @@ export const Electronics: React.FC<ElectronicsProps> = ({
   const couplingBaseX = chipCenterX - COUPLING_BASE_W / 2;
   const couplingBaseY = CHIP_CENTER_Y - COUPLING_BASE_H / 2;
 
-  const showAntenna = type === "nfc-circuit" || type === "dual-interface" || type === "antenna";
-  const showChip = type === "chip" || type === "dual-interface" || type === "contact-plate";
+  const showAntenna =
+    type === "nfc-circuit" || type === "dual-interface" || type === "antenna";
+  const showChip =
+    type === "chip" || type === "dual-interface" || type === "contact-plate";
 
   const outerCoilPath = useMemo(() => {
     if (!showAntenna) return "";
@@ -400,13 +433,30 @@ export const Electronics: React.FC<ElectronicsProps> = ({
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id={`elec-grad-${finish}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient
+            id={`elec-grad-${finish}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
             <stop offset="0%" stopColor={theme.gradientStart} />
             <stop offset="50%" stopColor={theme.gradientMid} />
             <stop offset="100%" stopColor={theme.gradientEnd} />
           </linearGradient>
-          <filter id={`elec-glow-${finish}`} x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="0" stdDeviation="1.2" floodColor={theme.glowColor} />
+          <filter
+            id={`elec-glow-${finish}`}
+            x="-10%"
+            y="-10%"
+            width="120%"
+            height="120%"
+          >
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="1.2"
+              floodColor={theme.glowColor}
+            />
           </filter>
         </defs>
 
@@ -484,12 +534,42 @@ export const Electronics: React.FC<ElectronicsProps> = ({
             {/* Contact Grooves */}
             {pinCount === PIN_COUNT_8 ? (
               <g stroke={theme.grooveColor} strokeWidth="1.4" fill="none">
-                <line x1={chipCenterX - PIN_OFFSET_X} y1={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} x2={chipCenterX - PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} />
-                <line x1={chipCenterX + PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} x2={chipCenterX + PIN_OFFSET_X} y2={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} />
-                <line x1={chipCenterX - PIN_OFFSET_X} y1={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} x2={chipCenterX - PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} />
-                <line x1={chipCenterX + PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} x2={chipCenterX + PIN_OFFSET_X} y2={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} />
-                <line x1={chipCenterX - PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y - PIN_OFFSET_Y} x2={chipCenterX - PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y + PIN_OFFSET_Y} />
-                <line x1={chipCenterX + PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y - PIN_OFFSET_Y} x2={chipCenterX + PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y + PIN_OFFSET_Y} />
+                <line
+                  x1={chipCenterX - PIN_OFFSET_X}
+                  y1={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
+                  x2={chipCenterX - PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
+                />
+                <line
+                  x1={chipCenterX + PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
+                  x2={chipCenterX + PIN_OFFSET_X}
+                  y2={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
+                />
+                <line
+                  x1={chipCenterX - PIN_OFFSET_X}
+                  y1={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
+                  x2={chipCenterX - PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
+                />
+                <line
+                  x1={chipCenterX + PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
+                  x2={chipCenterX + PIN_OFFSET_X}
+                  y2={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
+                />
+                <line
+                  x1={chipCenterX - PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
+                  x2={chipCenterX - PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                />
+                <line
+                  x1={chipCenterX + PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
+                  x2={chipCenterX + PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                />
                 <path
                   d={`M${chipCenterX - PIN_OFFSET_INNER_X},${CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} L${chipCenterX - PIN_OCT_X},${CHIP_CENTER_Y - PIN_OCT_Y} L${chipCenterX + PIN_OCT_X},${CHIP_CENTER_Y - PIN_OCT_Y} L${chipCenterX + PIN_OFFSET_INNER_X},${CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} L${chipCenterX + PIN_OFFSET_INNER_X},${CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} L${chipCenterX + PIN_OCT_X},${CHIP_CENTER_Y + PIN_OCT_Y} L${chipCenterX - PIN_OCT_X},${CHIP_CENTER_Y + PIN_OCT_Y} L${chipCenterX - PIN_OFFSET_INNER_X},${CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} Z`}
                   fill={theme.dieColor}
@@ -498,10 +578,30 @@ export const Electronics: React.FC<ElectronicsProps> = ({
               </g>
             ) : (
               <g stroke={theme.grooveColor} strokeWidth="1.4" fill="none">
-                <line x1={chipCenterX - PIN_OFFSET_X} y1={CHIP_CENTER_Y} x2={chipCenterX - PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y} />
-                <line x1={chipCenterX + PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y} x2={chipCenterX + PIN_OFFSET_X} y2={CHIP_CENTER_Y} />
-                <line x1={chipCenterX - PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y - PIN_OFFSET_Y} x2={chipCenterX - PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y + PIN_OFFSET_Y} />
-                <line x1={chipCenterX + PIN_OFFSET_INNER_X} y1={CHIP_CENTER_Y - PIN_OFFSET_Y} x2={chipCenterX + PIN_OFFSET_INNER_X} y2={CHIP_CENTER_Y + PIN_OFFSET_Y} />
+                <line
+                  x1={chipCenterX - PIN_OFFSET_X}
+                  y1={CHIP_CENTER_Y}
+                  x2={chipCenterX - PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y}
+                />
+                <line
+                  x1={chipCenterX + PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y}
+                  x2={chipCenterX + PIN_OFFSET_X}
+                  y2={CHIP_CENTER_Y}
+                />
+                <line
+                  x1={chipCenterX - PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
+                  x2={chipCenterX - PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                />
+                <line
+                  x1={chipCenterX + PIN_OFFSET_INNER_X}
+                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
+                  x2={chipCenterX + PIN_OFFSET_INNER_X}
+                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                />
               </g>
             )}
           </g>
@@ -577,8 +677,18 @@ export const Electronics: React.FC<ElectronicsProps> = ({
                   />
                   {trace.showVias !== false && (
                     <>
-                      <circle cx={pt1.x} cy={pt1.y} r="2.5" fill={traceTheme.viaColor} />
-                      <circle cx={pt2.x} cy={pt2.y} r="2.5" fill={traceTheme.viaColor} />
+                      <circle
+                        cx={pt1.x}
+                        cy={pt1.y}
+                        r="2.5"
+                        fill={traceTheme.viaColor}
+                      />
+                      <circle
+                        cx={pt2.x}
+                        cy={pt2.y}
+                        r="2.5"
+                        fill={traceTheme.viaColor}
+                      />
                     </>
                   )}
                   {trace.label && (
@@ -605,9 +715,14 @@ export const Electronics: React.FC<ElectronicsProps> = ({
 
 // Backward-compatibility aliases
 export const SecurityChip: React.FC<
-  Omit<ElectronicsProps, "type"> & { finish?: ElectronicsFinish; pinCount?: ElectronicsPinCount }
+  Omit<ElectronicsProps, "type"> & {
+    finish?: ElectronicsFinish;
+    pinCount?: ElectronicsPinCount;
+  }
 > = (props) => <Electronics type="chip" {...props} />;
 
 export const NfcCircuit: React.FC<
   Omit<ElectronicsProps, "type"> & { variant?: ElectronicsFinish }
-> = ({ variant = "copper", ...props }) => <Electronics type="nfc-circuit" finish={variant} {...props} />;
+> = ({ variant = "copper", ...props }) => (
+  <Electronics type="nfc-circuit" finish={variant} {...props} />
+);

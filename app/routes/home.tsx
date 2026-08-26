@@ -12,7 +12,10 @@ import { Welcome } from "~/welcome/welcome";
 export function meta() {
   return [
     { title: "Aptispace LMS" },
-    { name: "description", content: "Plateforme d'apprentissage moderne sur Cloudflare Edge" },
+    {
+      name: "description",
+      content: "Plateforme d'apprentissage moderne sur Cloudflare Edge",
+    },
   ];
 }
 
@@ -24,7 +27,8 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const error = url.searchParams.get("error");
 
-  const isDev = env?.ENVIRONMENT !== "production" && process.env.NODE_ENV !== "production";
+  const isDev =
+    env?.ENVIRONMENT !== "production" && process.env.NODE_ENV !== "production";
 
   // Safety first: Dev personas payload is strictly generated and sent only in dev mode
   const devPersonas = isDev
@@ -84,7 +88,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   const { displayName, email, role, githubId } = loaderData.session;
   const isStudent = role === "student";
-  const avatarSrc = githubId ? `https://avatars.githubusercontent.com/u/${githubId}` : undefined;
+  const avatarSrc = githubId
+    ? `https://avatars.githubusercontent.com/u/${githubId}`
+    : undefined;
 
   // When logged in, render the onboarding ID-1 card centered in the middle
   return (
@@ -106,7 +112,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <Guilloche variant="blue-gold" opacityClassName="opacity-30" />
             <div className="p-3.5 flex flex-col justify-between h-full relative z-10">
               <div className="flex items-center justify-between">
-                <Badge variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-wider">
+                <Badge
+                  variant="subtle"
+                  tone="cyan"
+                  size="xs"
+                  className="font-mono font-bold tracking-wider"
+                >
                   {t("card.institutionName", "APTISPACE INSTITUTE")}
                 </Badge>
                 <Badge
@@ -116,7 +127,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                   showDot
                   pulseDot
                 >
-                  {isStudent ? t("roles.student", "STUDENT") : t("roles.admin", "ADMIN")}
+                  {isStudent
+                    ? t("roles.student", "STUDENT")
+                    : t("roles.admin", "ADMIN")}
                 </Badge>
               </div>
 
@@ -154,6 +167,3 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     </MainLayout>
   );
 }
-
-
-

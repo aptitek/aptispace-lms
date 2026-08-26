@@ -8,7 +8,6 @@ export interface AntigravityBackgroundProps {
   className?: string;
 }
 
-
 const DEFAULT_PARTICLE_COUNT = 75;
 const DEFAULT_SPEED = 1.2;
 const MAX_Z = 1200;
@@ -56,7 +55,9 @@ function deterministicRandom(): number {
 const getRandomStellarColor = (isLight = false) => {
   if (typeof window === "undefined") return isLight ? "#2aa198" : "#fffdf5";
   const theme = isLight ? "primary" : "secondary"; // Let's use primary/secondary or whatever variables are actually defined in CSS. Let's fallback gracefully.
-  const val = getComputedStyle(document.documentElement).getPropertyValue(`--md-sys-color-${theme}`).trim();
+  const val = getComputedStyle(document.documentElement)
+    .getPropertyValue(`--md-sys-color-${theme}`)
+    .trim();
   return val || (isLight ? "#2aa198" : "#fffdf5");
 };
 
@@ -120,8 +121,10 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
     const handleMouseMove = (e: MouseEvent) => {
       const centerX = width / 2;
       const centerY = height / 2;
-      focalOffsetRef.current.targetX = ((e.clientX - centerX) / (centerX || 1)) * MOUSE_SHIFT_X;
-      focalOffsetRef.current.targetY = ((e.clientY - centerY) / (centerY || 1)) * MOUSE_SHIFT_Y;
+      focalOffsetRef.current.targetX =
+        ((e.clientX - centerX) / (centerX || 1)) * MOUSE_SHIFT_X;
+      focalOffsetRef.current.targetY =
+        ((e.clientY - centerY) / (centerY || 1)) * MOUSE_SHIFT_Y;
     };
 
     const handleMouseLeave = () => {
@@ -147,17 +150,19 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
         color: getRandomStellarColor(isLight),
         baseRadius: BASE_R_MIN + deterministicRandom() * BASE_R_VAR,
         rotation: deterministicRandom() * TWO_PI,
-        rotationSpeed: (deterministicRandom() - ROT_SPEED_OFFSET) * ROT_SPEED_SCALE,
+        rotationSpeed:
+          (deterministicRandom() - ROT_SPEED_OFFSET) * ROT_SPEED_SCALE,
         opacity: isLight
           ? BASE_OPACITY_LIGHT + deterministicRandom() * OPACITY_VAR_LIGHT
           : BASE_OPACITY_DARK + deterministicRandom() * OPACITY_VAR_DARK,
-        twinkleSpeed: TWINKLE_SPD_BASE + deterministicRandom() * TWINKLE_SPD_VAR,
+        twinkleSpeed:
+          TWINKLE_SPD_BASE + deterministicRandom() * TWINKLE_SPD_VAR,
         twinkleOffset: deterministicRandom() * TWO_PI,
       };
     };
 
     const stars: WarpStar[] = Array.from({ length: particleCount }, () =>
-      spawnStar()
+      spawnStar(),
     );
 
     const drawConcaveStar = (
@@ -167,7 +172,7 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
       r: number,
       angle: number,
       color: string,
-      alpha: number
+      alpha: number,
     ) => {
       context.save();
       context.translate(cxCoord, cyCoord);
@@ -196,7 +201,10 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
           document.documentElement.getAttribute("data-theme") === "light" ||
           document.documentElement.classList.contains("light");
         const theme = isLight ? "primary" : "secondary";
-        context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(`--md-sys-color-${theme}`).trim() || (isLight ? "#073642" : "#fffdf5");
+        context.fillStyle =
+          getComputedStyle(document.documentElement)
+            .getPropertyValue(`--md-sys-color-${theme}`)
+            .trim() || (isLight ? "#073642" : "#fffdf5");
         context.fill();
       }
 
@@ -246,7 +254,7 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
         const progress = 1 - star.z / MAX_Z;
         const apparentRadius = Math.min(
           MAX_RADIUS,
-          Math.max(MIN_RADIUS, star.baseRadius * k * RADIUS_SCALE)
+          Math.max(MIN_RADIUS, star.baseRadius * k * RADIUS_SCALE),
         );
         const twinkle =
           Math.sin(time * star.twinkleSpeed + star.twinkleOffset) *
@@ -255,8 +263,8 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
           1,
           Math.max(
             MIN_ALPHA,
-            (star.opacity + twinkle) * Math.pow(progress, ALPHA_EXP)
-          )
+            (star.opacity + twinkle) * Math.pow(progress, ALPHA_EXP),
+          ),
         );
 
         drawConcaveStar(
@@ -266,7 +274,7 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
           apparentRadius,
           star.rotation,
           star.color,
-          apparentAlpha
+          apparentAlpha,
         );
       }
 

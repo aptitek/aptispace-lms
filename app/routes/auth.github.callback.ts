@@ -18,7 +18,8 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const env = appContext.cloudflare?.env;
   const db = appContext.db ?? (env?.DB ? getDb(env.DB) : undefined);
   const clientId = env?.GITHUB_CLIENT_ID || process.env.GITHUB_CLIENT_ID;
-  const clientSecret = env?.GITHUB_CLIENT_SECRET || process.env.GITHUB_CLIENT_SECRET;
+  const clientSecret =
+    env?.GITHUB_CLIENT_SECRET || process.env.GITHUB_CLIENT_SECRET;
   const sessionSecret = env?.SESSION_SECRET || process.env.SESSION_SECRET || "";
 
   const url = new URL(request.url);
@@ -28,11 +29,14 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const errorDescription = url.searchParams.get("error_description");
 
   if (error) {
-    return redirect(`/?error=${encodeURIComponent(errorDescription || error)}`, {
-      headers: {
-        "Set-Cookie": destroyOauthStateCookie(),
+    return redirect(
+      `/?error=${encodeURIComponent(errorDescription || error)}`,
+      {
+        headers: {
+          "Set-Cookie": destroyOauthStateCookie(),
+        },
       },
-    });
+    );
   }
 
   if (!code) {
@@ -44,7 +48,11 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   }
 
   // 1. Validate CSRF OAuth state against signed cookie
-  const isStateValid = await verifyOauthStateCookie(request, state, sessionSecret);
+  const isStateValid = await verifyOauthStateCookie(
+    request,
+    state,
+    sessionSecret,
+  );
   if (!isStateValid) {
     return new Response("Forbidden: Invalid OAuth CSRF state parameter", {
       status: 403,
@@ -64,9 +72,17 @@ export async function loader({ request, context }: Route.LoaderArgs) {
 
   try {
     const redirectUri = `${url.origin}/auth/github/callback`;
-    const accessToken = await exchangeGithubCode(code, clientId, clientSecret, redirectUri);
+    const accessToken = await exchangeGithubCode(
+      code,
+      clientId,
+      clientSecret,
+      redirectUri,
+    );
     const profile = await fetchGithubUserProfile(accessToken);
-    const { user, affiliation } = await upsertGithubUserAndAffiliation(db, profile);
+    const { user, affiliation } = await upsertGithubUserAndAffiliation(
+      db,
+      profile,
+    );
 
     const sessionCookie = await createSessionCookie(
       {
@@ -78,7 +94,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
         activeAffiliationId: affiliation.id,
         isImpersonating: false,
       },
-      sessionSecret
+      sessionSecret,
     );
 
     const responseHeaders = new Headers();

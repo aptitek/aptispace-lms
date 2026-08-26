@@ -29,7 +29,7 @@ describe("AntigravityBackground Atom", () => {
 
   it("applies custom className prop", () => {
     const { container } = render(
-      <AntigravityBackground className="custom-test-class" />
+      <AntigravityBackground className="custom-test-class" />,
     );
     const canvas = container.querySelector("canvas");
     expect(canvas).toHaveClass("custom-test-class");

@@ -24,7 +24,10 @@ export default defineConfig({
   include: ["./app/**/*.{js,jsx,ts,tsx}"],
 
   // Files to exclude
-  exclude: ["./app/**/*.stories.{js,jsx,ts,tsx}", "./app/**/*.test.{js,jsx,ts,tsx}"],
+  exclude: [
+    "./app/**/*.stories.{js,jsx,ts,tsx}",
+    "./app/**/*.test.{js,jsx,ts,tsx}",
+  ],
 
   // Theme customization
   theme: {
@@ -32,14 +35,18 @@ export default defineConfig({
       tokens: {
         fonts: {
           recursive: {
-            value: "'Recursive', ui-sans-serif, system-ui, -apple-system, sans-serif",
-            description: "Recursive Variable Font with CASL, CRSV, MONO, wght, and slnt axes",
+            value:
+              "'Recursive', ui-sans-serif, system-ui, -apple-system, sans-serif",
+            description:
+              "Recursive Variable Font with CASL, CRSV, MONO, wght, and slnt axes",
           },
           mono: {
-            value: "'Recursive', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+            value:
+              "'Recursive', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           },
           sans: {
-            value: "'Recursive', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+            value:
+              "'Recursive', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
           },
         },
         radii: {
@@ -65,7 +72,9 @@ export default defineConfig({
         },
         shadows: {
           caelestiaGlow: { value: "0 0 24px rgba(38, 139, 210, 0.25)" },
-          caelestiaShadow: { value: "0 16px 36px -8px rgba(88, 110, 117, 0.25)" },
+          caelestiaShadow: {
+            value: "0 16px 36px -8px rgba(88, 110, 117, 0.25)",
+          },
         },
         blurs: {
           caelestia: { value: "20px" },
@@ -76,14 +85,38 @@ export default defineConfig({
           // ----------------------------------------------------
           solarized: {
             // Background & Content base tones
-            base03: { value: "#002b36", description: "Darkest background (dark theme bg)" },
-            base02: { value: "#073642", description: "Dark background highlight" },
-            base01: { value: "#586e75", description: "Optional emphasized content (dark theme)" },
-            base00: { value: "#657b83", description: "Primary content (dark theme) / Secondary (light)" },
-            base0: { value: "#839496", description: "Primary content (light theme) / Secondary (dark)" },
-            base1: { value: "#93a1a1", description: "Optional emphasized content (light theme)" },
-            base2: { value: "#eee8d5", description: "Light background highlight" },
-            base3: { value: "#fdf6e3", description: "Lightest background (light theme bg)" },
+            base03: {
+              value: "#002b36",
+              description: "Darkest background (dark theme bg)",
+            },
+            base02: {
+              value: "#073642",
+              description: "Dark background highlight",
+            },
+            base01: {
+              value: "#586e75",
+              description: "Optional emphasized content (dark theme)",
+            },
+            base00: {
+              value: "#657b83",
+              description: "Primary content (dark theme) / Secondary (light)",
+            },
+            base0: {
+              value: "#839496",
+              description: "Primary content (light theme) / Secondary (dark)",
+            },
+            base1: {
+              value: "#93a1a1",
+              description: "Optional emphasized content (light theme)",
+            },
+            base2: {
+              value: "#eee8d5",
+              description: "Light background highlight",
+            },
+            base3: {
+              value: "#fdf6e3",
+              description: "Lightest background (light theme bg)",
+            },
             // Accent colors
             yellow: { value: "#b58900" },
             orange: { value: "#cb4b16" },

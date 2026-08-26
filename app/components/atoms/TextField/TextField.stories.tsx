@@ -112,7 +112,9 @@ export const SuccessState: Story = {
     helperText: "Jeton vérifié par le runtime Edge avec succès.",
     variant: "liquid-glass",
     leadingIcon: <Lock size={16} />,
-    trailingIcon: <UserCheck size={16} className="text-[var(--solarized-green)]" />,
+    trailingIcon: (
+      <UserCheck size={16} className="text-[var(--solarized-green)]" />
+    ),
   },
   render: (args) => (
     <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">

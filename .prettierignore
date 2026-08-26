@@ -1,0 +1,10 @@
+build/
+.react-router/
+node_modules/
+.wireit/
+styled-system/
+storybook-static/
+.wrangler/
+migrations/
+pnpm-lock.yaml
+.agents/

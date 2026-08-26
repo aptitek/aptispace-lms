@@ -47,13 +47,8 @@ export const Ribbon: React.FC<RibbonProps> = ({
   const variantClass = variantClassMap[variant] || "auth-ribbon--pink";
 
   return (
-    <div
-      aria-label={`Status: ${text}`}
-      className={wrapperClass}
-    >
-      <div
-        className={`${bannerClass} ${variantClass}`.trim()}
-      >
+    <div aria-label={`Status: ${text}`} className={wrapperClass}>
+      <div className={`${bannerClass} ${variantClass}`.trim()}>
         {children || text}
       </div>
     </div>

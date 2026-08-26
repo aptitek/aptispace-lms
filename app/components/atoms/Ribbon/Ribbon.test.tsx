@@ -15,7 +15,11 @@ describe("Ribbon Atom", () => {
   });
 
   it("renders custom children if passed", () => {
-    render(<Ribbon><span>CUSTOM BADGE</span></Ribbon>);
+    render(
+      <Ribbon>
+        <span>CUSTOM BADGE</span>
+      </Ribbon>,
+    );
     expect(screen.getByText("CUSTOM BADGE")).toBeInTheDocument();
   });
 });

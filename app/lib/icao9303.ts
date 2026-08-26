@@ -105,8 +105,10 @@ export const ISO_7816_SPEC = {
   // Relative percentages on ID-1 Card
   topOffsetPercent: (ISO7816_ROW1_TOP_MIN_MM / ID1_HEIGHT_MM) * PERCENT_FACTOR, // 18.99%
   edgeOffsetPercent: (ISO7816_COL1_LEFT_MIN_MM / ID1_WIDTH_MM) * PERCENT_FACTOR, // 22.47%
-  moduleWidthPercent: (ISO7816_MODULE_TYPICAL_WIDTH_MM / ID1_WIDTH_MM) * PERCENT_FACTOR, // 13.78%
-  moduleHeightPercent: (ISO7816_MODULE_TYPICAL_HEIGHT_MM / ID1_HEIGHT_MM) * PERCENT_FACTOR, // 17.60%
+  moduleWidthPercent:
+    (ISO7816_MODULE_TYPICAL_WIDTH_MM / ID1_WIDTH_MM) * PERCENT_FACTOR, // 13.78%
+  moduleHeightPercent:
+    (ISO7816_MODULE_TYPICAL_HEIGHT_MM / ID1_HEIGHT_MM) * PERCENT_FACTOR, // 17.60%
   pinLabels: [
     "C1: VCC (Supply voltage)",
     "C2: RST (Reset signal)",
@@ -233,11 +235,16 @@ export function sanitizeIcaoString(str: string, targetLength?: number): string {
  * Generates an ICAO Doc 9303 compliant TD1 Machine Readable Zone (MRZ).
  * Returns exactly 3 lines of 30 characters each.
  */
-export function generateTd1Mrz(data: Td1MrzData): { lines: [string, string, string]; raw: string } {
+export function generateTd1Mrz(data: Td1MrzData): {
+  lines: [string, string, string];
+  raw: string;
+} {
   // Document Code (2 chars)
   const docCodeRaw = data.documentCode?.toUpperCase() || "I";
   const docCode =
-    docCodeRaw.length === 1 ? `${docCodeRaw}<` : sanitizeIcaoString(docCodeRaw, DOC_CODE_LENGTH);
+    docCodeRaw.length === 1
+      ? `${docCodeRaw}<`
+      : sanitizeIcaoString(docCodeRaw, DOC_CODE_LENGTH);
 
   // Issuing State (3 chars)
   const issuingState = sanitizeIcaoString(data.issuingState, ISSUER_LENGTH);
@@ -247,7 +254,10 @@ export function generateTd1Mrz(data: Td1MrzData): { lines: [string, string, stri
   const docNumCheck = calculateIcaoCheckDigit(docNumClean);
 
   // Optional Data 1 (15 chars)
-  const optData1 = sanitizeIcaoString(data.optionalData1 || "", OPT_DATA_1_LENGTH);
+  const optData1 = sanitizeIcaoString(
+    data.optionalData1 || "",
+    OPT_DATA_1_LENGTH,
+  );
 
   // Line 1: [DocCode(2)][Issuer(3)][DocNumber(9)][CheckDigit(1)][OptData1(15)] -> Total 30 chars
   const line1 = `${docCode}${issuingState}${docNumClean}${docNumCheck}${optData1}`;
@@ -257,7 +267,9 @@ export function generateTd1Mrz(data: Td1MrzData): { lines: [string, string, stri
   const dobCheck = calculateIcaoCheckDigit(dobClean);
 
   // Sex (1 char: M, F, X, or <)
-  const sexChar = data.sex ? sanitizeIcaoString(data.sex, SEX_FIELD_LENGTH) : "<";
+  const sexChar = data.sex
+    ? sanitizeIcaoString(data.sex, SEX_FIELD_LENGTH)
+    : "<";
 
   // Expiration Date (6 chars: YYMMDD) + Check Digit (1 char)
   const expClean = sanitizeIcaoString(data.expiryDate, DATE_FIELD_LENGTH);
@@ -267,7 +279,10 @@ export function generateTd1Mrz(data: Td1MrzData): { lines: [string, string, stri
   const nationality = sanitizeIcaoString(data.nationality, NATIONALITY_LENGTH);
 
   // Optional Data 2 (11 chars)
-  const optData2 = sanitizeIcaoString(data.optionalData2 || "", OPT_DATA_2_LENGTH);
+  const optData2 = sanitizeIcaoString(
+    data.optionalData2 || "",
+    OPT_DATA_2_LENGTH,
+  );
 
   // Composite Check Digit Calculation for TD1 Line 2:
   const compositeInput = `${docNumClean}${docNumCheck}${optData1}${dobClean}${dobCheck}${expClean}${expCheck}${optData2}`;
@@ -277,8 +292,12 @@ export function generateTd1Mrz(data: Td1MrzData): { lines: [string, string, stri
   const line2 = `${dobClean}${dobCheck}${sexChar}${expClean}${expCheck}${nationality}${optData2}${compositeCheck}`;
 
   // Line 3: Name: [Surname]<<[GivenNames] padded with '<' to 30 chars
-  const cleanSurname = sanitizeIcaoString(data.surname).replace(/<+/g, "<").replace(/^<|>$/g, "");
-  const cleanGiven = sanitizeIcaoString(data.givenNames).replace(/<+/g, "<").replace(/^<|>$/g, "");
+  const cleanSurname = sanitizeIcaoString(data.surname)
+    .replace(/<+/g, "<")
+    .replace(/^<|>$/g, "");
+  const cleanGiven = sanitizeIcaoString(data.givenNames)
+    .replace(/<+/g, "<")
+    .replace(/^<|>$/g, "");
   const fullNameStr = `${cleanSurname}<<${cleanGiven}`;
   const line3 = sanitizeIcaoString(fullNameStr, TD1_LINE_LENGTH);
 
@@ -304,13 +323,19 @@ export function validateTd1Mrz(lines: string[]): MrzValidationResult {
   const [line1, line2, line3] = lines;
 
   if (line1?.length !== TD1_LINE_LENGTH) {
-    errors.push(`Line 1 length is ${line1?.length || 0}, expected ${TD1_LINE_LENGTH}.`);
+    errors.push(
+      `Line 1 length is ${line1?.length || 0}, expected ${TD1_LINE_LENGTH}.`,
+    );
   }
   if (line2?.length !== TD1_LINE_LENGTH) {
-    errors.push(`Line 2 length is ${line2?.length || 0}, expected ${TD1_LINE_LENGTH}.`);
+    errors.push(
+      `Line 2 length is ${line2?.length || 0}, expected ${TD1_LINE_LENGTH}.`,
+    );
   }
   if (line3?.length !== TD1_LINE_LENGTH) {
-    errors.push(`Line 3 length is ${line3?.length || 0}, expected ${TD1_LINE_LENGTH}.`);
+    errors.push(
+      `Line 3 length is ${line3?.length || 0}, expected ${TD1_LINE_LENGTH}.`,
+    );
   }
 
   if (errors.length > 0) {
@@ -325,7 +350,9 @@ export function validateTd1Mrz(lines: string[]): MrzValidationResult {
   const docNumCheck = l1.substring(L1_DOC_CHECK, L1_DOC_CHECK_END);
   const expectedDocNumCheck = calculateIcaoCheckDigit(docNum);
   if (docNumCheck !== expectedDocNumCheck) {
-    errors.push(`Document number check digit mismatch: got ${docNumCheck}, expected ${expectedDocNumCheck}`);
+    errors.push(
+      `Document number check digit mismatch: got ${docNumCheck}, expected ${expectedDocNumCheck}`,
+    );
   }
 
   // Verify Line 2 check digits (DOB & Expiry)
@@ -333,24 +360,33 @@ export function validateTd1Mrz(lines: string[]): MrzValidationResult {
   const dobCheck = l2.substring(L2_DOB_CHECK, L2_DOB_CHECK_END);
   const expectedDobCheck = calculateIcaoCheckDigit(dob);
   if (dobCheck !== expectedDobCheck) {
-    errors.push(`Date of birth check digit mismatch: got ${dobCheck}, expected ${expectedDobCheck}`);
+    errors.push(
+      `Date of birth check digit mismatch: got ${dobCheck}, expected ${expectedDobCheck}`,
+    );
   }
 
   const exp = l2.substring(L2_EXP_START, L2_EXP_END);
   const expCheck = l2.substring(L2_EXP_CHECK, L2_EXP_CHECK_END);
   const expectedExpCheck = calculateIcaoCheckDigit(exp);
   if (expCheck !== expectedExpCheck) {
-    errors.push(`Expiration date check digit mismatch: got ${expCheck}, expected ${expectedExpCheck}`);
+    errors.push(
+      `Expiration date check digit mismatch: got ${expCheck}, expected ${expectedExpCheck}`,
+    );
   }
 
   // Verify composite check digit (Line 2 char 29)
   const optData1 = l1.substring(L1_OPT1_START, L1_OPT1_END);
   const optData2 = l2.substring(L2_OPT2_START, L2_OPT2_END);
   const compositeInput = `${docNum}${docNumCheck}${optData1}${dob}${dobCheck}${exp}${expCheck}${optData2}`;
-  const compositeCheck = l2.substring(L2_COMPOSITE_CHECK, L2_COMPOSITE_CHECK_END);
+  const compositeCheck = l2.substring(
+    L2_COMPOSITE_CHECK,
+    L2_COMPOSITE_CHECK_END,
+  );
   const expectedCompositeCheck = calculateIcaoCheckDigit(compositeInput);
   if (compositeCheck !== expectedCompositeCheck) {
-    errors.push(`Composite check digit mismatch: got ${compositeCheck}, expected ${expectedCompositeCheck}`);
+    errors.push(
+      `Composite check digit mismatch: got ${compositeCheck}, expected ${expectedCompositeCheck}`,
+    );
   }
 
   return {
