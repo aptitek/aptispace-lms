@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import React from "react";
-import { Badge, PillBadge, SciFiAccessBadge, AcademicYearBadge } from "./Badge";
+import { Badge } from "./Badge";
 
 describe("Badge Atom Component", () => {
   it("renders with default props", () => {
@@ -24,15 +24,21 @@ describe("Badge Atom Component", () => {
     expect(screen.getByTestId("badge-dot")).toHaveClass("animate-pulse");
   });
 
-  it("renders backward-compatible PillBadge and AcademicYearBadge", () => {
-    render(<PillBadge variant="gold">2026-2027</PillBadge>);
-    expect(screen.getByTestId("badge")).toHaveTextContent("2026-2027");
+  it("renders with shapes including pill, square, and squircle", () => {
+    const { unmount } = render(
+      <Badge shape="pill" tone="gold" data-testid="pill-badge">
+        2026-2027
+      </Badge>,
+    );
+    expect(screen.getByTestId("pill-badge")).toHaveTextContent("2026-2027");
+    unmount();
 
-    render(<SciFiAccessBadge variant="green">SECURE</SciFiAccessBadge>);
-    expect(screen.getByText("SECURE")).toBeInTheDocument();
-
-    render(<AcademicYearBadge year="2025/2026" />);
-    expect(screen.getByTestId("academic-year-badge")).toHaveTextContent("2025/2026");
+    render(
+      <Badge shape="squircle" tone="violet" data-testid="squircle-badge">
+        SQUIRCLE
+      </Badge>,
+    );
+    expect(screen.getByTestId("squircle-badge")).toHaveTextContent("SQUIRCLE");
   });
 
   it("renders with link and image capabilities", () => {
@@ -76,4 +82,3 @@ describe("Badge Atom Component", () => {
     expect(img).toBeInTheDocument();
   });
 });
-

@@ -5,7 +5,7 @@ import { getAuthSession, getAppContext } from "~/lib/auth.server";
 import { MainLayout } from "~/components/templates/MainLayout";
 import { GenericIdCard } from "~/components/molecules/GenericIdCard";
 import { Avatar } from "~/components/molecules/Avatar";
-import { Badge, InstitutionBadge } from "~/components/atoms/Badge";
+import { Badge } from "~/components/atoms/Badge";
 import { Guilloche } from "~/components/atoms/Guilloche";
 import { Welcome } from "~/welcome/welcome";
 
@@ -106,9 +106,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <Guilloche variant="blue-gold" opacityClassName="opacity-30" />
             <div className="p-3.5 flex flex-col justify-between h-full relative z-10">
               <div className="flex items-center justify-between">
-                <InstitutionBadge institutionName="APTISPACE INSTITUTE" />
+                <Badge variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-wider">
+                  {t("card.institutionName", "APTISPACE INSTITUTE")}
+                </Badge>
                 <Badge
-                  pill
+                  shape="pill"
                   size="xs"
                   tone={isStudent ? "cyan" : "gold"}
                   showDot

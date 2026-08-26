@@ -2,7 +2,7 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { GenericIdCard } from "./GenericIdCard";
 import { Avatar } from "~/components/molecules/Avatar";
-import { InstitutionBadge } from "~/components/atoms/Badge";
+import { Badge } from "~/components/atoms/Badge";
 import { IcaoMrzZone } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
 import { Guilloche } from "~/components/atoms/Guilloche";
 
@@ -416,10 +416,9 @@ export const SlottedCredentialExample: Story = {
       <div className="relative z-10 w-full h-full p-4 flex flex-col justify-between">
         {/* Top Header */}
         <div className="flex items-center justify-between">
-          <InstitutionBadge
-            institutionName="AptiSpace Institute"
-            subTitle="ISO/IEC 7810 ID-1 • ISO/IEC 7816"
-          />
+          <Badge variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-wider">
+            AptiSpace Institute
+          </Badge>
           <span className="text-[10px] font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded">
             2026-2027
           </span>
@@ -480,10 +479,9 @@ export const HighSecurityWithHoloLogoAndGuilloche: Story = {
     <GenericIdCard {...args}>
       <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
         <div className="flex items-center justify-between">
-          <InstitutionBadge
-            institutionName="AptiSpace Institute"
-            subTitle="Paris Campus • Official ID"
-          />
+          <Badge variant="subtle" tone="cyan" size="xs" className="font-mono font-bold tracking-wider">
+            AptiSpace Institute
+          </Badge>
         </div>
         <div className="flex items-center gap-3">
           <Avatar
@@ -529,10 +527,9 @@ export const KinegramPrismaticCard: Story = {
       <GenericIdCard {...args}>
         <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <InstitutionBadge
-              institutionName="Faculty of Science"
-              subTitle="Doctoral Research Pass"
-            />
+            <Badge variant="subtle" tone="violet" size="xs" className="font-mono font-bold tracking-wider">
+              Faculty of Science
+            </Badge>
           </div>
           <div className="flex items-center gap-3">
             <Avatar

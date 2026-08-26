@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
         rel="noopener noreferrer"
         variant="subtle"
         tone="default"
-        pill
+        shape="pill"
         size="sm"
         imageSrc="/aptitek-logo.svg"
         imageAlt="aptitek.io"

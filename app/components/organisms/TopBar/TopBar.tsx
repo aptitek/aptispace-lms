@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LogOut, UserCheck } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { hstack, vstack } from "styled-system/patterns";
-import { LanguageToggle, ZenithThemeToggle } from "~/components/atoms/Toggle/Toggle";
+import { ToggleSection } from "./ToggleSection";
 import type { AuthSession } from "~/lib/auth.server";
 
 export interface TopBarProps {
@@ -110,8 +110,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right: Language + Solarized Theme Toggles + Optional User Session Chip */}
       <div className={hstack({ gap: "3" })}>
-        <LanguageToggle size="sm" data-testid="topbar-language-toggle" />
-        <ZenithThemeToggle size="sm" data-testid="topbar-theme-toggle" />
+          <ToggleSection/>
 
         {session && (
           <div

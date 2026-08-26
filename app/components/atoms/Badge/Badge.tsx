@@ -6,6 +6,8 @@ import React, {
 import { css, cx } from "styled-system/css";
 import { badge } from "styled-system/recipes";
 
+import { STANDARD_SIZES, type StandardSize } from "~/types/sizes";
+
 export type BadgeVariant =
   | "primary"
   | "secondary"
@@ -18,25 +20,26 @@ export type BadgeTone =
   | "default"
   | "gold"
   | "cyan"
-  | "green"
-  | "danger"
+  | "success"
+  | "info"
+  | "warning"
+  | "error"
   | "violet"
   | "magenta";
 
-export type BadgeSize = "xs" | "sm" | "md" | "lg";
-export type BadgeShape = "rounded" | "pill" | "square";
+export const BADGE_SIZES = STANDARD_SIZES;
+export type BadgeSize = StandardSize;
+export type BadgeShape = "rounded" | "pill" | "square" | "squircle";
 
 export interface BadgeProps extends HTMLAttributes<HTMLElement> {
   variant?: BadgeVariant;
   tone?: BadgeTone;
   size?: BadgeSize;
   shape?: BadgeShape;
-  pill?: boolean;
   icon?: ReactNode;
   imageSrc?: string;
   imageAlt?: string;
   imagePosition?: "left" | "right";
-  imageClassName?: string;
   href?: string;
   target?: string;
   rel?: string;
@@ -75,13 +78,25 @@ const toneStyles: Record<
     border: "activity.studentBorder",
     dotClass: "bg-[var(--solarized-cyan)]",
   },
-  green: {
+  success: {
     bg: "activity.submissionBg",
     text: "solarized.green",
     border: "activity.submissionBorder",
     dotClass: "bg-[var(--solarized-green)]",
   },
-  danger: {
+  info: {
+    bg: "activity.discussionBg",
+    text: "solarized.blue",
+    border: "activity.discussionBorder",
+    dotClass: "bg-[var(--solarized-blue)]",
+  },
+  warning: {
+    bg: "activity.adminBg",
+    text: "solarized.yellow",
+    border: "activity.adminBorder",
+    dotClass: "bg-[var(--solarized-yellow)]",
+  },
+  error: {
     bg: "activity.overdueBg",
     text: "solarized.red",
     border: "activity.overdueBorder",
@@ -122,9 +137,10 @@ const imageSizeMap: Record<BadgeSize, string> = {
   lg: "h-5 w-auto max-h-5",
 };
 
-function resolveBorderRadius(isPill: boolean, isSquare: boolean): "full" | "none" | "md" {
-  if (isPill) return "full";
-  if (isSquare) return "none";
+function resolveBorderRadius(shape: BadgeShape): "full" | "none" | "md" | "xl" {
+  if (shape === "pill") return "full";
+  if (shape === "square") return "none";
+  if (shape === "squircle") return "xl";
   return "md";
 }
 
@@ -134,11 +150,12 @@ function resolveVariantCss(
 ): string {
   if (variant === "glass") {
     return css({
-      bg: "caelestia.glassBg",
-      backdropFilter: "blur(20px)",
-      color: "solarized.textEmphasized",
-      borderColor: "caelestia.glassBorder",
-      boxShadow: "0 2px 8px rgba(38, 139, 210, 0.15)",
+      bg: "var(--caelestia-glass-bg)",
+      backdropFilter: "var(--caelestia-blur)",
+      color: "var(--solarized-base01)",
+      _dark: { color: "var(--solarized-base1)" },
+      borderColor: "var(--caelestia-glass-border)",
+      boxShadow: "var(--caelestia-glow)",
     });
   }
   if (variant === "scifi") {
@@ -192,12 +209,10 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
       tone = "default",
       size = "sm",
       shape = "rounded",
-      pill = false,
       icon,
       imageSrc,
       imageAlt,
       imagePosition = "right",
-      imageClassName = "",
       href,
       target,
       rel,
@@ -211,8 +226,6 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
     },
     ref,
   ) => {
-    const isPill = pill || shape === "pill";
-    const isSquare = shape === "square";
     const resolvedTone = toneStyles[tone] || toneStyles.default;
 
     const baseRecipe = badge({
@@ -221,7 +234,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
     });
 
     const variantCss = resolveVariantCss(variant, resolvedTone);
-    const borderRadius = resolveBorderRadius(isPill, isSquare);
+    const borderRadius = resolveBorderRadius(shape);
     const isInteractive = interactive || Boolean(href);
 
     const imageElement = imageSrc ? (
@@ -229,7 +242,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
         src={imageSrc}
         alt={imageAlt || ""}
         data-testid="badge-image"
-        className={cx("inline-block object-contain shrink-0", imageSizeMap[size], imageClassName)}
+        className={cx("inline-block object-contain shrink-0", imageSizeMap[size])}
       />
     ) : null;
 
@@ -248,7 +261,15 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
           />
         )}
         {icon && (
-          <span className={css({ display: "inline-flex", flexShrink: 0 })} data-testid="badge-icon">
+          <span
+            className={css({
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            })}
+            data-testid="badge-icon"
+          >
             {icon}
           </span>
         )}
@@ -322,94 +343,3 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
 );
 
 Badge.displayName = "Badge";
-
-export const PillBadge: React.FC<
-  Omit<BadgeProps, "shape" | "pill" | "variant"> & { variant?: string }
-> = ({ variant, ...props }) => {
-  let mappedVariant: BadgeVariant = "subtle";
-  let mappedTone: BadgeTone = "default";
-
-  if (variant === "glass") {
-    mappedVariant = "glass";
-  } else if (variant === "gold") {
-    mappedTone = "gold";
-  } else if (variant === "cyan" || variant === "blue") {
-    mappedTone = "cyan";
-  } else if (variant === "green") {
-    mappedTone = "green";
-  } else if (variant === "magenta") {
-    mappedTone = "magenta";
-  } else if (variant === "violet") {
-    mappedTone = "violet";
-  } else if (
-    variant === "primary" ||
-    variant === "secondary" ||
-    variant === "outline" ||
-    variant === "subtle" ||
-    variant === "scifi"
-  ) {
-    mappedVariant = variant;
-  }
-
-  return <Badge pill variant={mappedVariant} tone={mappedTone} {...props} />;
-};
-
-export const AcademicYearBadge: React.FC<{
-  year: string;
-  className?: string;
-  "data-testid"?: string;
-}> = ({ year, className = "", "data-testid": dataTestId = "academic-year-badge" }) => (
-  <Badge
-    pill
-    variant="subtle"
-    tone="cyan"
-    size="xs"
-    className={cx("font-mono font-bold tracking-widest", className)}
-    data-testid={dataTestId}
-  >
-    {year}
-  </Badge>
-);
-
-export const InstitutionBadge: React.FC<{
-  institutionName: string;
-  subTitle?: string;
-  className?: string;
-}> = ({ institutionName, subTitle, className = "" }) => (
-  <div className={cx("flex flex-col", className)} data-testid="institution-badge">
-    <span className="text-[10px] sm:text-xs font-bold font-mono tracking-wider uppercase text-[var(--solarized-cyan)]">
-      {institutionName}
-    </span>
-    {subTitle && (
-      <span className="text-[8px] sm:text-[9px] font-mono text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)]">
-        {subTitle}
-      </span>
-    )}
-  </div>
-);
-
-export const SciFiAccessBadge: React.FC<
-  Omit<BadgeProps, "variant"> & { variant?: "green" | "yellow" | "red" | "cyan" }
-> = ({ variant = "green", ...props }) => {
-  let mappedTone: BadgeTone = "green";
-  if (variant === "yellow") mappedTone = "gold";
-  if (variant === "red") mappedTone = "danger";
-  if (variant === "cyan") mappedTone = "cyan";
-
-  return <Badge variant="scifi" tone={mappedTone} {...props} />;
-};
-
-export const UsernameBadge: React.FC<{
-  username: string;
-  className?: string;
-}> = ({ username, className = "" }) => (
-  <Badge
-    variant="subtle"
-    tone="default"
-    size="xs"
-    className={cx("font-mono", className)}
-    data-testid="username-badge"
-  >
-    {username}
-  </Badge>
-);

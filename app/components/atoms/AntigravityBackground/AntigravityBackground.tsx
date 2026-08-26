@@ -8,28 +8,6 @@ export interface AntigravityBackgroundProps {
   className?: string;
 }
 
-const STELLAR_WEIGHT_HIGH = 4;
-const STELLAR_WEIGHT_MED = 3;
-const STELLAR_WEIGHT_LOW = 2;
-const STELLAR_WEIGHT_MIN = 1;
-
-const STELLAR_COLORS_DARK = [
-  { hex: "#fffdf5", weight: STELLAR_WEIGHT_HIGH },
-  { hex: "#fdf6e3", weight: STELLAR_WEIGHT_HIGH },
-  { hex: "#268bd2", weight: STELLAR_WEIGHT_LOW },
-  { hex: "#b58900", weight: STELLAR_WEIGHT_LOW },
-  { hex: "#cb4b16", weight: STELLAR_WEIGHT_MIN },
-  { hex: "#dc322f", weight: STELLAR_WEIGHT_MIN },
-];
-
-const STELLAR_COLORS_LIGHT = [
-  { hex: "#2aa198", weight: STELLAR_WEIGHT_MED },
-  { hex: "#268bd2", weight: STELLAR_WEIGHT_MED },
-  { hex: "#6c71c4", weight: STELLAR_WEIGHT_LOW },
-  { hex: "#d33682", weight: STELLAR_WEIGHT_LOW },
-  { hex: "#b58900", weight: STELLAR_WEIGHT_LOW },
-  { hex: "#073642", weight: STELLAR_WEIGHT_LOW },
-];
 
 const DEFAULT_PARTICLE_COUNT = 75;
 const DEFAULT_SPEED = 1.2;
@@ -68,7 +46,7 @@ const LCG_INCREMENT = 1013904223;
 const LCG_MODULUS = 4294967296;
 const INITIAL_SEED = 123456789;
 
-// Simple fast deterministic seed-based RNG helper to comply with lint
+// Simple fast deterministic seed-based RNG helper
 let seedState = INITIAL_SEED;
 function deterministicRandom(): number {
   seedState = (seedState * LCG_MULTIPLIER + LCG_INCREMENT) % LCG_MODULUS;
@@ -76,14 +54,10 @@ function deterministicRandom(): number {
 }
 
 const getRandomStellarColor = (isLight = false) => {
-  const palette = isLight ? STELLAR_COLORS_LIGHT : STELLAR_COLORS_DARK;
-  const totalWeight = palette.reduce((acc, c) => acc + c.weight, 0);
-  let random = deterministicRandom() * totalWeight;
-  for (const c of palette) {
-    if (random < c.weight) return c.hex;
-    random -= c.weight;
-  }
-  return isLight ? "#2aa198" : "#fffdf5";
+  if (typeof window === "undefined") return isLight ? "#2aa198" : "#fffdf5";
+  const theme = isLight ? "primary" : "secondary"; // Let's use primary/secondary or whatever variables are actually defined in CSS. Let's fallback gracefully.
+  const val = getComputedStyle(document.documentElement).getPropertyValue(`--md-sys-color-${theme}`).trim();
+  return val || (isLight ? "#2aa198" : "#fffdf5");
 };
 
 interface WarpStar {
@@ -221,7 +195,8 @@ export const AntigravityBackground: React.FC<AntigravityBackgroundProps> = ({
         const isLight =
           document.documentElement.getAttribute("data-theme") === "light" ||
           document.documentElement.classList.contains("light");
-        context.fillStyle = isLight ? "#073642" : "#fffdf5";
+        const theme = isLight ? "primary" : "secondary";
+        context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(`--md-sys-color-${theme}`).trim() || (isLight ? "#073642" : "#fffdf5");
         context.fill();
       }
 
