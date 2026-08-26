@@ -641,9 +641,12 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                   type="button"
                   onClick={() =>
                     reportError(
-                      t("errors.generic", "Simulated Diagnostic Error"),
+                      t("errors.simulated", "Simulated Diagnostic Error"),
                       {
-                        description: "Telemetry anomaly",
+                        description: t(
+                          "errors.simulatedDesc",
+                          "Telemetry anomaly simulated",
+                        ),
                       },
                     )
                   }
@@ -652,7 +655,7 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                     css({ color: "status.error.fg" }),
                   )}
                   data-testid="status-test-error-btn"
-                  title="Simulate Error"
+                  title={t("statusCenter.simulateError", "Simulate Error")}
                 >
                   <Bug size={10} />
                 </button>

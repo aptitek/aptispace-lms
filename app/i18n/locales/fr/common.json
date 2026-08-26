@@ -147,7 +147,18 @@
     "notFound": "La page demandée est introuvable.",
     "pageNotFound": "404 - Page non trouvée",
     "forbidden": "Accès interdit. Authentification requise.",
-    "forbiddenTitle": "403 - Accès interdit"
+    "forbiddenTitle": "403 - Accès interdit",
+    "unauthorized": "Accès non autorisé.",
+    "networkDisconnected": "Réseau du navigateur déconnecté.",
+    "edgeUnreachable": "L'API Edge est inaccessible.",
+    "databaseError": "Une erreur de requête de base de données est survenue.",
+    "simulated": "Erreur de diagnostic simulée",
+    "simulatedDesc": "Anomalie de télémétrie simulée",
+    "copyFailed": "Échec de la copie dans le presse-papiers.",
+    "authRequired": "Authentification requise.",
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "invalidCredentials": "Identifiants fournis invalides.",
+    "unknown": "Erreur inconnue"
   },
 
   "edgeStatus": {
@@ -202,6 +213,8 @@
     "stackTrace": "Trace de la pile",
     "telemetry": "télémétrie",
     "nominal": "NOMINAL",
-    "errShort": "{{count}} ERR"
+    "errShort": "{{count}} ERR",
+    "unavailable": "DÉCONNECTÉ",
+    "simulateError": "Simuler une erreur"
   }
 }

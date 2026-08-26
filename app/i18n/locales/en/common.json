@@ -147,7 +147,18 @@
     "notFound": "The requested page could not be found.",
     "pageNotFound": "404 - Page Not Found",
     "forbidden": "Access forbidden. Authentication is required.",
-    "forbiddenTitle": "403 - Forbidden"
+    "forbiddenTitle": "403 - Forbidden",
+    "unauthorized": "Unauthorized access.",
+    "networkDisconnected": "Browser network disconnected.",
+    "edgeUnreachable": "Edge API is unreachable.",
+    "databaseError": "Database query error occurred.",
+    "simulated": "Simulated Diagnostic Error",
+    "simulatedDesc": "Telemetry anomaly simulated",
+    "copyFailed": "Failed to copy to clipboard.",
+    "authRequired": "Authentication required.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "invalidCredentials": "Invalid credentials provided.",
+    "unknown": "Unknown error"
   },
 
   "edgeStatus": {
@@ -202,6 +213,8 @@
     "stackTrace": "Stack Trace",
     "telemetry": "telemetry",
     "nominal": "NOMINAL",
-    "errShort": "{{count}} ERR"
+    "errShort": "{{count}} ERR",
+    "unavailable": "DISCONNECTED",
+    "simulateError": "Simulate Error"
   }
 }

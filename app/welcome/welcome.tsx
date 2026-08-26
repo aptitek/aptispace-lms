@@ -51,9 +51,14 @@ export function Welcome({
 
   useEffect(() => {
     if (resolvedError) {
-      toast.error(resolvedError);
+      const translatedMsg = t(`common:errors.${resolvedError}`, {
+        defaultValue: t(`auth:${resolvedError}`, {
+          defaultValue: resolvedError,
+        }),
+      });
+      toast.error(translatedMsg);
     }
-  }, [resolvedError]);
+  }, [resolvedError, t]);
 
   const hasDevPersonas = isDev && devPersonas.length > 0;
 
