@@ -53,7 +53,17 @@
     "switchToEnglish": "Switch to English",
     "switchToFrench": "Passer en français",
     "languageAria": "Changer de langue",
-    "zenithTransit": "Transit céleste : commutateur de thème Solarized"
+    "zenithTransit": "Transit céleste : commutateur de thème Solarized",
+    "themeFamily": "Thème",
+    "solarized": "Solarized",
+    "dev": "Dev Linter (Néon)",
+    "standard": "Standard",
+    "colorMode": "Mode",
+    "system": "Système",
+    "animation": "Animation",
+    "tactile": "Ressort tactile",
+    "smooth": "Fluide",
+    "instant": "Instantané"
   },
   "status": {
     "success": "Succès",

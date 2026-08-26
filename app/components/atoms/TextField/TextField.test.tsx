@@ -21,7 +21,8 @@ describe("TextField Atom Component", () => {
   it("applies liquid-glass variant and rounded-full styles by default", () => {
     render(<TextField data-testid="test-input" />);
     const wrapper = screen.getByTestId("test-input-wrapper");
-    expect(wrapper).toHaveClass("field-input-wrapper--liquid-glass");
+    expect(wrapper).toHaveAttribute("data-variant", "liquid-glass");
+    expect(wrapper).toHaveAttribute("data-rounding", "full");
   });
 
   it("handles error state with aria-invalid and error styling", () => {
@@ -36,7 +37,7 @@ describe("TextField Atom Component", () => {
     const input = screen.getByTestId("email-input");
     expect(input).toHaveAttribute("aria-invalid", "true");
     const wrapper = screen.getByTestId("email-input-wrapper");
-    expect(wrapper).toHaveClass("field-input-wrapper--error");
+    expect(wrapper).toHaveAttribute("data-status", "error");
   });
 
   it("renders leading and trailing icons", () => {

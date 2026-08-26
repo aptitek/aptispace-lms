@@ -4,12 +4,14 @@ import React, {
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
-import { cx } from "styled-system/css";
+import { css, cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
+import { fieldInput } from "styled-system/recipes";
 import { Label, type LabelVariant } from "../Label/Label";
 
 export type TextFieldVariant = "liquid-glass" | "filled" | "outlined";
 export type TextFieldSize = "sm" | "md" | "lg";
-export type TextFieldRounding = "full" | "xl" | "lg";
+export type TextFieldRounding = "full" | "xl" | "lg" | "md";
 export type TextFieldStatus = "idle" | "error" | "success" | "info";
 
 export interface TextFieldProps extends Omit<
@@ -31,23 +33,44 @@ export interface TextFieldProps extends Omit<
   "data-testid"?: string;
 }
 
-const variantClassMap: Record<TextFieldVariant, string> = {
-  "liquid-glass": "field-input-wrapper--liquid-glass",
-  filled: "field-input-wrapper--filled",
-  outlined: "field-input-wrapper--outlined",
-};
+const StyledGroup = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "1.5",
+    width: "full",
+  },
+});
 
-const roundingClassMap: Record<TextFieldRounding, string> = {
-  full: "",
-  xl: "field-input-wrapper--rounded-xl",
-  lg: "field-input-wrapper--rounded-lg",
-};
+const StyledInputWrapper = styled("div");
 
-const sizeClassMap: Record<TextFieldSize, string> = {
-  sm: "field-native-input--sm",
-  md: "",
-  lg: "field-native-input--lg",
-};
+const StyledNativeInput = styled("input", {
+  base: {
+    flex: "1 1 0%",
+    bg: "transparent",
+    border: "none",
+    outline: "none",
+    color: "fg.default",
+    fontFamily: "inherit",
+    width: "full",
+    _placeholder: {
+      color: "fg.muted",
+    },
+    _disabled: {
+      cursor: "not-allowed",
+    },
+  },
+});
+
+const StyledSlot = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    color: "fg.muted",
+  },
+});
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   (
@@ -76,11 +99,16 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const inputId = customId || generatedId;
     const isError = status === "error";
 
+    const recipeClass = fieldInput({
+      variant,
+      rounding,
+      size,
+      status,
+      disabled,
+    });
+
     return (
-      <div
-        className={cx("field-group", className)}
-        data-testid={`${dataTestId}-group`}
-      >
+      <StyledGroup className={className} data-testid={`${dataTestId}-group`}>
         {label && (
           <Label
             htmlFor={inputId}
@@ -93,46 +121,42 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           </Label>
         )}
 
-        <div
-          className={cx(
-            "field-input-wrapper motion-tactile",
-            variantClassMap[variant],
-            roundingClassMap[rounding],
-            isError && "field-input-wrapper--error",
-            disabled && "field-input-wrapper--disabled",
-            wrapperClassName,
-          )}
+        <StyledInputWrapper
+          className={cx(recipeClass, wrapperClassName)}
           data-testid={`${dataTestId}-wrapper`}
+          data-variant={variant}
+          data-status={status}
+          data-rounding={rounding}
+          data-size={size}
         >
           {leadingIcon && (
-            <span
-              className="field-slot-leading"
+            <StyledSlot
+              className={css({ mr: "2" })}
               data-testid={`${dataTestId}-leading-icon`}
             >
               {leadingIcon}
-            </span>
+            </StyledSlot>
           )}
 
-          <input
+          <StyledNativeInput
             ref={ref}
             id={inputId}
             disabled={disabled}
             required={required}
             aria-invalid={isError ? "true" : undefined}
             data-testid={dataTestId}
-            className={cx("field-native-input", sizeClassMap[size])}
             {...inputProps}
           />
 
           {trailingIcon && (
-            <span
-              className="field-slot-trailing"
+            <StyledSlot
+              className={css({ ml: "2" })}
               data-testid={`${dataTestId}-trailing-icon`}
             >
               {trailingIcon}
-            </span>
+            </StyledSlot>
           )}
-        </div>
+        </StyledInputWrapper>
 
         {helperText && (
           <Label
@@ -144,7 +168,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             data-testid={`${dataTestId}-helper`}
           />
         )}
-      </div>
+      </StyledGroup>
     );
   },
 );

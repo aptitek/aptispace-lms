@@ -55,6 +55,7 @@ export default tseslint.config(
         version: "detect",
       },
       "boundaries/elements": [
+        { type: "theme", pattern: "app/theme/**" },
         { type: "atoms", pattern: "app/components/atoms/**" },
         { type: "molecules", pattern: "app/components/molecules/**" },
         { type: "organisms", pattern: "app/components/organisms/**" },
@@ -73,8 +74,17 @@ export default tseslint.config(
           ignoreAttribute: [
             "className",
             "data-testid",
+            "data-variant",
+            "data-status",
+            "data-rounding",
+            "data-size",
+            "data-theme",
+            "data-color-mode",
+            "data-animation",
             "variant",
             "size",
+            "tone",
+            "shape",
             "id",
             "name",
             "type",
@@ -89,17 +99,25 @@ export default tseslint.config(
         },
       ],
       // ----------------------------------------------------
-      // 2. FORCER LES TOKENS DESIGN (PANDA CSS)
+      // 2. FORCER LES TOKENS & RECIPES PANDA CSS
       // ----------------------------------------------------
       "@pandacss/no-escape-hatch": "error",
       "@pandacss/no-hardcoded-color": "error",
+      "@pandacss/no-dynamic-styling": "warn",
+
       // ----------------------------------------------------
       // 3. FORCER LES BONNES PRATIQUES REACT & TYPESCRIPT
       // ----------------------------------------------------
       "react/forbid-dom-props": [
         "error",
         {
-          forbid: ["style"],
+          forbid: [
+            {
+              propName: "style",
+              message:
+                "Inline styles are forbidden. Use Panda CSS styled factory or recipes instead.",
+            },
+          ],
         },
       ],
       "@typescript-eslint/no-magic-numbers": [
@@ -112,13 +130,31 @@ export default tseslint.config(
         },
       ],
       // ----------------------------------------------------
-      // 4. FORCER L'ARCHITECTURE ATOMIQUE
+      // 4. FORCER L'ARCHITECTURE ATOMIQUE & MODULE THEME
       // ----------------------------------------------------
       "boundaries/dependencies": [
         2,
         {
           default: "allow",
           policies: [
+            {
+              from: { element: { type: "theme" } },
+              disallow: [
+                {
+                  to: {
+                    element: {
+                      type: [
+                        "atoms",
+                        "molecules",
+                        "organisms",
+                        "templates",
+                        "routes",
+                      ],
+                    },
+                  },
+                },
+              ],
+            },
             {
               from: { element: { type: "atoms" } },
               disallow: [
@@ -154,7 +190,9 @@ export default tseslint.config(
           ],
         },
       ],
-      // Prevent raw token imports — use the theme system instead
+      // ----------------------------------------------------
+      // 5. RESTRICTIONS D'IMPORTATION POUR LE THÈME
+      // ----------------------------------------------------
       "no-restricted-imports": [
         "error",
         {
@@ -162,7 +200,14 @@ export default tseslint.config(
             {
               name: "styled-system/tokens",
               message:
-                "Do not use raw design tokens directly in components. Use the theme system.",
+                "Do not import raw tokens directly in UI components. Use Panda CSS semantic tokens, styled factory, or recipes.",
+            },
+          ],
+          patterns: [
+            {
+              group: ["~/styles/*.css", "../styles/*.css", "./styles/*.css"],
+              message:
+                "Do not import legacy raw CSS files into components. Author styles using Panda CSS styled factory and recipes.",
             },
           ],
         },
@@ -181,11 +226,13 @@ export default tseslint.config(
       "workers/**",
       "app/routes/edge-status.tsx",
       "app/welcome/**",
+      "app/root.tsx",
     ],
     rules: {
       "i18next/no-literal-string": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-magic-numbers": "off",
+      "no-restricted-imports": "off",
     },
   },
   storybook.configs["flat/recommended"],

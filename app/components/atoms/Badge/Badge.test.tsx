@@ -14,18 +14,18 @@ describe("Badge Atom Component", () => {
   it("renders with standard variants and tones", () => {
     render(
       <Badge
-        variant="scifi"
+        variant="solid"
         tone="secondary"
         showDot
         pulseDot
-        data-testid="scifi-badge"
+        data-testid="solid-badge"
       >
         STUDENT ID
       </Badge>,
     );
-    const badge = screen.getByTestId("scifi-badge");
+    const badge = screen.getByTestId("solid-badge");
     expect(badge).toBeInTheDocument();
-    expect(badge).toHaveAttribute("data-variant", "scifi");
+    expect(badge).toHaveAttribute("data-variant", "solid");
     expect(badge).toHaveAttribute("data-tone", "secondary");
     expect(screen.getByTestId("badge-dot")).toHaveClass("animate-pulse");
   });

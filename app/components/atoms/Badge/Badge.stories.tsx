@@ -14,7 +14,7 @@ const meta: Meta<typeof Badge> = {
 **Badge Atom Component**
 
 Unified semantic badge for states, categories, role tags, linked actions, and image branding:
-- **Variants**: \`solid\`, \`primary\`, \`secondary\`, \`outline\`, \`subtle\`, \`glass\`, \`scifi\`, \`holo\`
+- **Variants**: \`solid\`, \`outline\`, \`subtle\`, \`glass\`, \`holo\`
 - **Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`
 - **Shapes**: \`rounded\`, \`pill\`, \`square\`, \`squircle\`
 - **Link**: Supply \`href\` to render as an accessible \`<a>\` tag with tactile hover
@@ -28,16 +28,7 @@ Unified semantic badge for states, categories, role tags, linked actions, and im
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "solid",
-        "primary",
-        "secondary",
-        "outline",
-        "subtle",
-        "glass",
-        "scifi",
-        "holo",
-      ],
+      options: ["solid", "outline", "subtle", "glass", "holo"],
     },
     tone: {
       control: "select",
@@ -129,7 +120,7 @@ export const SquircleBadge: Story = {
 export const SecondaryStudent: Story = {
   args: {
     children: "Student Cadet",
-    variant: "scifi",
+    variant: "subtle",
     tone: "secondary",
     icon: <Sparkles size={12} />,
     showDot: true,
@@ -196,10 +187,10 @@ export const ToneCollection: Story = {
       <Badge shape="pill" variant="holo" tone="debug" size="sm" interactive>
         HOLO
       </Badge>
-      <Badge variant="scifi" tone="success" showDot pulseDot>
+      <Badge variant="solid" tone="success" showDot pulseDot>
         GATEWAY ONLINE
       </Badge>
-      <Badge variant="scifi" tone="secondary">
+      <Badge variant="outline" tone="secondary">
         SEC-LVL-04
       </Badge>
       <Badge
