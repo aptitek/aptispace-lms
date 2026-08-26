@@ -421,7 +421,7 @@ export const SlottedCredentialExample: Story = {
         <div className="flex items-center justify-between">
           <Badge
             variant="subtle"
-            tone="cyan"
+            tone="secondary"
             size="xs"
             className="font-mono font-bold tracking-wider"
           >
@@ -489,7 +489,7 @@ export const HighSecurityWithHoloLogoAndGuilloche: Story = {
         <div className="flex items-center justify-between">
           <Badge
             variant="subtle"
-            tone="cyan"
+            tone="secondary"
             size="xs"
             className="font-mono font-bold tracking-wider"
           >
@@ -542,7 +542,7 @@ export const KinegramPrismaticCard: Story = {
           <div className="flex items-center justify-between">
             <Badge
               variant="subtle"
-              tone="violet"
+              tone="info"
               size="xs"
               className="font-mono font-bold tracking-wider"
             >

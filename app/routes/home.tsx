@@ -114,7 +114,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               <div className="flex items-center justify-between">
                 <Badge
                   variant="subtle"
-                  tone="cyan"
+                  tone="secondary"
                   size="xs"
                   className="font-mono font-bold tracking-wider"
                 >
@@ -123,7 +123,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 <Badge
                   shape="pill"
                   size="xs"
-                  tone={isStudent ? "cyan" : "gold"}
+                  tone={isStudent ? "secondary" : "warning"}
                   showDot
                   pulseDot
                 >

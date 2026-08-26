@@ -79,7 +79,7 @@ export const WithBadge: Story = {
     children: "ISO/IEC 7816-2 Puce",
     size: "sm",
     badge: (
-      <Badge variant="scifi" tone="cyan" size="xs" showDot pulseDot>
+      <Badge variant="scifi" tone="secondary" size="xs" showDot pulseDot>
         EMV ACTIVE
       </Badge>
     ),

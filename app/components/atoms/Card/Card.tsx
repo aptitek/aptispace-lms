@@ -14,7 +14,20 @@ import { css, cx } from "styled-system/css";
 import { card } from "styled-system/recipes";
 
 export type CardVariant =
-  "solid" | "outline" | "matte" | "glass" | "blueprint" | "chip-slot";
+  | "elevated"
+  | "filled"
+  | "outlined"
+  | "solid"
+  | "outline"
+  | "acrylic"
+  | "blank"
+  | "matte"
+  | "glossy"
+  | "glass"
+  | "transparent"
+  | "blueprint"
+  | "embossed"
+  | "chip-slot";
 
 export type CardRatio = "id-1" | "tcg" | "video" | "square" | "none";
 export type CardOrientation = "landscape" | "portrait";
@@ -73,7 +86,21 @@ const variantClassMap: Record<CardVariant, string> = {
     borderColor: "solarized.border",
     color: "solarized.text",
   }),
+  solid: css({
+    bg: "solarized.bgHighlight",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "solarized.border",
+    color: "solarized.text",
+  }),
   outlined: css({
+    bg: "solarized.bg",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "solarized.border",
+    color: "solarized.text",
+  }),
+  outline: css({
     bg: "solarized.bg",
     borderWidth: "1px",
     borderStyle: "solid",

@@ -75,7 +75,7 @@ export const WithRequiredAndBadge: Story = {
     variant: "liquid-glass",
     leadingIcon: <KeyRound size={16} />,
     badge: (
-      <Badge shape="pill" size="xs" tone="gold" showDot pulseDot>
+      <Badge shape="pill" size="xs" tone="warning" showDot pulseDot>
         SÉCURISÉ
       </Badge>
     ),
