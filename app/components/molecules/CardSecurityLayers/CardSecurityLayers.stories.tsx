@@ -1,7 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CardSecurityLayers } from "./CardSecurityLayers";
-import { Id1Ratio } from "~/components/atoms/Id1Ratio/Id1Ratio";
+import { Card } from "~/components/atoms/Card";
 
 const meta: Meta<typeof CardSecurityLayers> = {
   title: "Molecules/CardSecurityLayers",
@@ -76,17 +76,17 @@ export const EnhancedTierWithHoloLogo: Story = {
     holoLogoPosition: "top-right",
   },
   render: (args) => (
-    <Id1Ratio size="md" className="shadow-xl bg-white dark:bg-slate-900">
+    <Card ratio="id-1" variant="blank" rounded="xl" className="w-80 shadow-xl relative overflow-hidden">
       <CardSecurityLayers {...args} />
       <div className="relative z-20 p-4 flex flex-col justify-between h-full">
-        <span className="text-xs font-mono font-bold text-neutral-800 dark:text-neutral-200">
+        <span className="text-xs font-mono font-bold text-[var(--solarized-text)]">
           ENHANCED SECURITY ID-1
         </span>
-        <span className="text-[10px] font-mono text-neutral-500">
+        <span className="text-[10px] font-mono text-[var(--solarized-base01)]">
           Guilloche + Microtext + Holo Logo
         </span>
       </div>
-    </Id1Ratio>
+    </Card>
   ),
 };
 
@@ -98,17 +98,17 @@ export const HighSecurityTierWithRefraction: Story = {
     holoLogoPosition: "top-right",
   },
   render: (args) => (
-    <Id1Ratio size="md" className="shadow-xl bg-slate-950">
+    <Card ratio="id-1" variant="blank" rounded="xl" className="w-80 shadow-xl relative overflow-hidden">
       <CardSecurityLayers {...args} />
       <div className="relative z-20 p-4 flex flex-col justify-between h-full">
-        <span className="text-xs font-mono font-bold text-white">
+        <span className="text-xs font-mono font-bold text-[var(--solarized-text)]">
           HIGH SECURITY CREDENTIAL
         </span>
-        <span className="text-[10px] font-mono text-neutral-400">
+        <span className="text-[10px] font-mono text-[var(--solarized-base01)]">
           Full Hologram Sheen + Watermark + Guilloche + OVD Logo
         </span>
       </div>
-    </Id1Ratio>
+    </Card>
   ),
 };
 
@@ -119,16 +119,16 @@ export const KinegramSecurityTier: Story = {
     holoLogoPosition: "center-right",
   },
   render: (args) => (
-    <Id1Ratio size="md" className="shadow-xl bg-slate-950">
+    <Card ratio="id-1" variant="blank" rounded="xl" className="w-80 shadow-xl relative overflow-hidden">
       <CardSecurityLayers {...args} />
       <div className="relative z-20 p-4 flex flex-col justify-between h-full">
-        <span className="text-xs font-mono font-bold text-white">
+        <span className="text-xs font-mono font-bold text-[var(--solarized-text)]">
           KINEGRAM PRISMATIC TIER
         </span>
-        <span className="text-[10px] font-mono text-neutral-400">
+        <span className="text-[10px] font-mono text-[var(--solarized-base01)]">
           Prismatic Facet Seal + Guilloche Lattice
         </span>
       </div>
-    </Id1Ratio>
+    </Card>
   ),
 };

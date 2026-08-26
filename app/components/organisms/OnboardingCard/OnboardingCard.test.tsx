@@ -28,7 +28,7 @@ describe("OnboardingCard Component", () => {
   it("configures 180 degree rotation with chip on the right", () => {
     renderOnboardingCard();
 
-    const card = screen.getByTestId("card-material");
+    const card = screen.getByTestId("onboarding-id1-card");
     expect(card).toHaveAttribute("data-rotation", "180");
     expect(card).toHaveAttribute("data-chip-side", "right");
     expect(card).toHaveAttribute("data-variant", "glass");

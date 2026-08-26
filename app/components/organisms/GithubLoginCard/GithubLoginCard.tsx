@@ -1,9 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { ShieldCheck, LogIn } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { vstack } from "styled-system/patterns";
-import { GithubAuthButton } from "~/components/molecules/GithubAuthButton";
-import { OctocatIcon } from "~/components/atoms/OctocatIcon";
+import { Card } from "~/components/atoms/Card";
+import { Button } from "~/components/atoms/Button";
 
 export interface GithubLoginCardProps {
   onLogin?: () => void;
@@ -14,21 +15,6 @@ export interface GithubLoginCardProps {
   className?: string;
   "data-testid"?: string;
 }
-
-const cardContainerStyle = css({
-  width: "full",
-  maxWidth: "md",
-  borderRadius: "2xl",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "solarized.border",
-  backgroundColor: "solarized.bg",
-  color: "solarized.text",
-  p: "6",
-  sm: { p: "8" },
-  boxShadow: "sm",
-  transition: "all 200ms ease",
-});
 
 const iconBoxStyle = css({
   width: "12",
@@ -41,7 +27,7 @@ const iconBoxStyle = css({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  color: "solarized.textEmphasized",
+  color: "solarized.cyan",
 });
 
 const guestBtnStyle = css({
@@ -78,11 +64,24 @@ export const GithubLoginCard: React.FC<GithubLoginCardProps> = ({
     );
 
   return (
-    <div data-testid={testId} className={cx(cardContainerStyle, className)}>
+    <Card
+      variant="elevated"
+      rounded="2xl"
+      data-testid={testId}
+      className={cx(
+        css({
+          width: "full",
+          maxWidth: "md",
+          p: "6",
+          sm: { p: "8" },
+        }),
+        className,
+      )}
+    >
       <div className={vstack({ gap: "6", alignItems: "center", textAlign: "center" })}>
-        {/* Minimal Brand Icon */}
+        {/* Brand Icon */}
         <div className={iconBoxStyle}>
-          <OctocatIcon size="md" />
+          <ShieldCheck size={28} />
         </div>
 
         {/* Header Text */}
@@ -116,13 +115,17 @@ export const GithubLoginCard: React.FC<GithubLoginCardProps> = ({
 
         {/* Primary Action Button */}
         <div className={cx(vstack({ gap: "3" }), css({ width: "full", pt: "1" }))}>
-          <GithubAuthButton
-            variant="primary"
+          <Button
+            variant="solid"
             size="lg"
             isLoading={isLoading}
             onClick={onLogin}
+            leftIcon={<LogIn size={18} />}
+            data-testid="github-auth-button"
             className={css({ width: "full" })}
-          />
+          >
+            {t("githubCard.buttonLabel", "Continue with GitHub")}
+          </Button>
 
           {onGuestExplore && (
             <button
@@ -136,7 +139,7 @@ export const GithubLoginCard: React.FC<GithubLoginCardProps> = ({
           )}
         </div>
 
-        {/* Subtle Security Footnote */}
+        {/* Security Footnote */}
         <div
           className={css({
             borderTopWidth: "1px",
@@ -164,6 +167,6 @@ export const GithubLoginCard: React.FC<GithubLoginCardProps> = ({
           </span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 };

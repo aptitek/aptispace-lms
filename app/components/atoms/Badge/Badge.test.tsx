@@ -1,28 +1,79 @@
-import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { Badge } from "./Badge";
+import { render, screen } from "@testing-library/react";
+import React from "react";
+import { Badge, PillBadge, SciFiAccessBadge, AcademicYearBadge } from "./Badge";
 
 describe("Badge Atom Component", () => {
-  it("renders children text correctly", () => {
-    render(<Badge>Official</Badge>);
-    expect(screen.getByText("Official")).toBeInTheDocument();
+  it("renders with default props", () => {
+    render(<Badge>Verified</Badge>);
+    const badge = screen.getByTestId("badge");
+    expect(badge).toBeInTheDocument();
+    expect(badge).toHaveTextContent("Verified");
   });
 
-  it("applies variant styles (default, gold, success, outline)", () => {
-    const { container: gold } = render(<Badge variant="gold">Gold Badge</Badge>);
-    expect(gold.firstChild).toBeInTheDocument();
-
-    const { container: outline } = render(<Badge variant="outline">Outline Badge</Badge>);
-    expect(outline.firstChild).toBeInTheDocument();
-  });
-
-  it("supports icon and custom className", () => {
+  it("renders with standard variants and tones", () => {
     render(
-      <Badge icon={<span data-testid="badge-icon">★</span>} className="custom-badge">
-        Star
+      <Badge variant="scifi" tone="cyan" showDot pulseDot data-testid="scifi-badge">
+        STUDENT ID
       </Badge>,
     );
-    expect(screen.getByTestId("badge-icon")).toBeInTheDocument();
-    expect(screen.getByText("Star").parentElement).toHaveClass("custom-badge");
+    const badge = screen.getByTestId("scifi-badge");
+    expect(badge).toBeInTheDocument();
+    expect(badge).toHaveAttribute("data-variant", "scifi");
+    expect(badge).toHaveAttribute("data-tone", "cyan");
+    expect(screen.getByTestId("badge-dot")).toHaveClass("animate-pulse");
+  });
+
+  it("renders backward-compatible PillBadge and AcademicYearBadge", () => {
+    render(<PillBadge variant="gold">2026-2027</PillBadge>);
+    expect(screen.getByTestId("badge")).toHaveTextContent("2026-2027");
+
+    render(<SciFiAccessBadge variant="green">SECURE</SciFiAccessBadge>);
+    expect(screen.getByText("SECURE")).toBeInTheDocument();
+
+    render(<AcademicYearBadge year="2025/2026" />);
+    expect(screen.getByTestId("academic-year-badge")).toHaveTextContent("2025/2026");
+  });
+
+  it("renders with link and image capabilities", () => {
+    render(
+      <Badge
+        href="https://aptitek.io"
+        target="_blank"
+        imageSrc="/aptitek-logo.svg"
+        imageAlt="Aptitek Logo"
+        imagePosition="right"
+        data-testid="link-badge"
+      >
+        Crafted by
+      </Badge>,
+    );
+
+    const link = screen.getByRole("link");
+    expect(link).toBeInTheDocument();
+    expect(link).toHaveAttribute("href", "https://aptitek.io");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+
+    const img = screen.getByAltText("Aptitek Logo");
+    expect(img).toBeInTheDocument();
+    expect(img).toHaveAttribute("src", "/aptitek-logo.svg");
+  });
+
+  it("renders image in left position", () => {
+    render(
+      <Badge
+        imageSrc="/icon.svg"
+        imageAlt="Left Icon"
+        imagePosition="left"
+        data-testid="left-img-badge"
+      >
+        Badge Text
+      </Badge>,
+    );
+
+    const img = screen.getByAltText("Left Icon");
+    expect(img).toBeInTheDocument();
   });
 });
+

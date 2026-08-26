@@ -1,17 +1,7 @@
 import React, { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  GuillocheBackground,
-  type GuillocheVariant,
-} from "~/components/molecules/GuillocheBackground";
-import {
-  HoloSecurityLogo,
-  type HoloSecurityLogoProps,
-} from "~/components/atoms/HoloSecurityLogo";
-import {
-  HoloOverlay,
-  type HoloPatternProps,
-} from "~/components/atoms/HoloOverlay";
+import { Guilloche, type GuillocheVariant } from "~/components/atoms/Guilloche";
+import { HoloSticker } from "~/components/atoms/HoloSticker";
 
 export type SecurityPreset = "standard" | "enhanced" | "high-security" | "kinegram" | "custom";
 export type HoloLogoPosition = "top-right" | "top-left" | "bottom-right" | "bottom-left" | "center-right" | "center";
@@ -58,10 +48,6 @@ export interface CardSecurityLayersProps {
    */
   holoLogoPosition?: HoloLogoPosition;
   /**
-   * Custom props forwarded to the HoloSecurityLogo component.
-   */
-  holoLogoProps?: Partial<HoloSecurityLogoProps>;
-  /**
    * Whether to display the full holographic optical refraction sheen & specular spotlight overlay.
    */
   showHoloOverlay?: boolean;
@@ -70,10 +56,6 @@ export interface CardSecurityLayersProps {
    * @default 1
    */
   holoStrength?: number;
-  /**
-   * Custom pattern texture/mask configuration for the holographic overlay.
-   */
-  holoPattern?: Omit<HoloPatternProps, "children">;
   /**
    * Whether to trigger the entry glare light sweep animation.
    * @default true
@@ -120,10 +102,8 @@ export const CardSecurityLayers: React.FC<CardSecurityLayersProps> = ({
   showWatermark,
   showHoloLogo,
   holoLogoPosition = "top-right",
-  holoLogoProps,
   showHoloOverlay,
   holoStrength = 1,
-  holoPattern,
   showGlare = true,
   children,
   className = "",
@@ -164,7 +144,7 @@ export const CardSecurityLayers: React.FC<CardSecurityLayersProps> = ({
     >
       {/* 1. Anti-Counterfeit Guilloche Spirograph Background Layer */}
       {resolvedGuilloche && (
-        <GuillocheBackground
+        <Guilloche
           variant={guillocheVariant}
           opacityClassName={guillocheOpacity}
           data-testid={`${dataTestId}-guilloche`}
@@ -211,22 +191,29 @@ export const CardSecurityLayers: React.FC<CardSecurityLayersProps> = ({
           data-testid={`${dataTestId}-logo-container`}
           className={`absolute z-20 pointer-events-none select-none ${positionClass}`.trim()}
         >
-          <HoloSecurityLogo
-            size="sm"
-            variant={preset === "kinegram" ? "kinegram" : "crest"}
-            finish={preset === "kinegram" ? "prismatic" : "hologram-rainbow"}
-            {...holoLogoProps}
+          <HoloSticker
+            className="w-7 h-7 sm:w-8 sm:h-8"
+            roundedClassName="rounded-full"
+            refractionStrength={1.5}
+            spotlightIntensity={1.2}
             data-testid={`${dataTestId}-holo-logo`}
-          />
+          >
+            <div className="w-full h-full rounded-full bg-gradient-to-br from-[var(--solarized-yellow)] via-[var(--solarized-orange)] to-[var(--solarized-red)] flex items-center justify-center border border-white/30 shadow-sm">
+              <span className="text-[6px] font-mono font-bold text-[var(--solarized-base03)]">
+                OVD
+              </span>
+            </div>
+          </HoloSticker>
         </div>
       )}
 
       {/* 5. Holographic Optical Sheen & Refraction Sheen Overlay */}
       {resolvedHoloOverlay && (
-        <HoloOverlay
-          holoStrength={holoStrength}
-          pattern={holoPattern}
+        <HoloSticker
+          refractionStrength={holoStrength}
+          tilt={false}
           showGlare={showGlare}
+          className="absolute inset-0 w-full h-full pointer-events-none"
           data-testid={`${dataTestId}-holo-overlay`}
         />
       )}

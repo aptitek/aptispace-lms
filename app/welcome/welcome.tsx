@@ -1,17 +1,15 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, Shield, GraduationCap, Sparkles, LogOut, UserCheck } from "lucide-react";
+import { AlertCircle, Shield, GraduationCap, Sparkles, LogOut, UserCheck, LogIn } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { Card } from "~/components/atoms/Card/Card";
 import { Ribbon } from "~/components/atoms/Ribbon/Ribbon";
 import { AntigravityBackground } from "~/components/atoms/AntigravityBackground/AntigravityBackground";
-import { OctocatIcon } from "~/components/atoms/OctocatIcon/OctocatIcon";
-import { ZenithThemeToggle } from "~/components/atoms/ZenithThemeToggle/ZenithThemeToggle";
-import { LanguageToggle } from "~/components/molecules/LanguageToggle/LanguageToggle";
+import { ZenithThemeToggle, LanguageToggle } from "~/components/atoms/Toggle/Toggle";
 import { Footer } from "~/components/molecules/Footer/Footer";
 import type { AuthSession } from "~/lib/auth.server";
 
-const ICON_SIZE_OCTOCAT = 20;
+const ICON_SIZE_LOGIN = 20;
 const ICON_SIZE_ALERT = 16;
 const ICON_SIZE_SPARKLES = 12;
 const ICON_SIZE_PERSONA = 18;
@@ -258,7 +256,7 @@ export function Welcome({
                 className="group motion-tactile auth-page__sso-button"
               >
                 <span className="inline-flex shrink-0 motion-tactile__icon-nudge">
-                  <OctocatIcon size={ICON_SIZE_OCTOCAT} />
+                  <LogIn size={ICON_SIZE_LOGIN} />
                 </span>
                 <span>
                   {isGithubAuthenticating

@@ -9,7 +9,7 @@ describe("GithubAuthButton", () => {
     render(<GithubAuthButton />);
     const button = screen.getByTestId("github-auth-button");
     expect(button).toBeInTheDocument();
-    expect(screen.getByTestId("octocat-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("github-auth-icon")).toBeInTheDocument();
   });
 
   it("handles custom click callback", async () => {

@@ -1,9 +1,8 @@
 import React, { type ButtonHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
+import { Loader2, LogIn } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { button } from "styled-system/recipes";
-import { OctocatIcon } from "~/components/atoms/OctocatIcon";
 
 export type GithubAuthButtonVariant = "primary" | "secondary" | "outline";
 export type GithubAuthButtonSize = "sm" | "md" | "lg";
@@ -55,10 +54,10 @@ const customVariantStyles: Record<GithubAuthButtonVariant, string> = {
   }),
 };
 
-const iconSizes: Record<GithubAuthButtonSize, "sm" | "md" | "lg"> = {
-  sm: "sm",
-  md: "md",
-  lg: "lg",
+const iconSizes: Record<GithubAuthButtonSize, number> = {
+  sm: 14,
+  md: 18,
+  lg: 22,
 };
 
 export const GithubAuthButton = React.forwardRef<
@@ -129,7 +128,8 @@ export const GithubAuthButton = React.forwardRef<
           />
         ) : (
           <span className={css({ display: "inline-flex", flexShrink: 0 })}>
-            <OctocatIcon
+            <LogIn
+              data-testid="github-auth-icon"
               size={iconSizes[size]}
               className={css({ flexShrink: 0 })}
             />

@@ -6,7 +6,6 @@ import React, {
   useCallback,
   useEffect,
 } from "react";
-import { HoloPattern, type HoloPatternProps } from "~/components/atoms/HoloOverlay";
 
 export interface HoloCardProps {
   /**
@@ -26,7 +25,7 @@ export interface HoloCardProps {
   /**
    * Optional custom pattern configuration (texture URL, mask URL, mix blend mode, opacity).
    */
-  pattern?: Omit<HoloPatternProps, "children">;
+  pattern?: { patternUrl?: string; maskUrl?: string; opacity?: string };
   /**
    * Whether to enable interactive 3D perspective tilt on pointer movement.
    * @default true
@@ -82,7 +81,6 @@ export const HoloCard: React.FC<HoloCardProps> = ({
   children,
   holoStrength = DEFAULT_HOLO_STRENGTH,
   spotlightIntensity = DEFAULT_SPOTLIGHT_INTENSITY,
-  pattern,
   tilt = true,
   showRefraction = true,
   showSpotlight = true,
@@ -176,14 +174,8 @@ export const HoloCard: React.FC<HoloCardProps> = ({
             {children}
           </div>
 
-          {/* Pattern Layer with Refraction, or Direct Refraction */}
-          {pattern ? (
-            <HoloPattern {...pattern} data-testid={`${dataTestId}-pattern`}>
-              {refractionElement}
-            </HoloPattern>
-          ) : (
-            refractionElement
-          )}
+          {/* Holographic Refraction Layer */}
+          {refractionElement}
 
           {/* Holographic Specular Spotlight Sheen */}
           {showSpotlight && (

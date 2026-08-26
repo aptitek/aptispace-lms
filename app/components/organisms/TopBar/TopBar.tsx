@@ -4,8 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LogOut, UserCheck } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { hstack, vstack } from "styled-system/patterns";
-import { LanguageToggle } from "~/components/molecules/LanguageToggle/LanguageToggle";
-import { ZenithThemeToggle } from "~/components/atoms/ZenithThemeToggle/ZenithThemeToggle";
+import { LanguageToggle, ZenithThemeToggle } from "~/components/atoms/Toggle/Toggle";
 import type { AuthSession } from "~/lib/auth.server";
 
 export interface TopBarProps {

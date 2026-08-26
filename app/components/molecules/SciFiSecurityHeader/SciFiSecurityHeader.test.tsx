@@ -18,7 +18,7 @@ describe("SciFiSecurityHeader", () => {
         terminalId="TERMINAL // CUSTOM-01"
         nodeInfo="CUSTOM-NODE // TEST"
         gatewayStatus="TEST ONLINE"
-      />
+      />,
     );
     expect(screen.getByText("TERMINAL // CUSTOM-01")).toBeInTheDocument();
     expect(screen.getByText("CUSTOM-NODE // TEST")).toBeInTheDocument();
@@ -28,6 +28,7 @@ describe("SciFiSecurityHeader", () => {
   it("handles offline standby state", () => {
     render(<SciFiSecurityHeader isOnline={false} />);
     const badge = screen.getByTestId("security-header-badge");
-    expect(badge).toHaveClass("text-[var(--solarized-yellow)]");
+    expect(badge).toHaveAttribute("data-tone", "gold");
+    expect(badge).toHaveTextContent("STANDBY");
   });
 });

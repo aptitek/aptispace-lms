@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { SciFiAccessBadge } from "~/components/atoms/SciFiAccessBadge";
+import { Badge } from "~/components/atoms/Badge";
 
 export interface SciFiSecurityHeaderProps {
   terminalId?: string;
@@ -51,15 +51,16 @@ export const SciFiSecurityHeader: React.FC<SciFiSecurityHeaderProps> = ({
         </span>
       </div>
 
-      <SciFiAccessBadge
-        variant={isOnline ? "green" : "yellow"}
+      <Badge
+        variant="scifi"
+        tone={isOnline ? "green" : "gold"}
         size="xs"
         showDot
         pulseDot={isOnline}
         data-testid="security-header-badge"
       >
         {resolvedStatus}
-      </SciFiAccessBadge>
+      </Badge>
     </div>
   );
 };
