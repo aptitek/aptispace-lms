@@ -3,24 +3,15 @@ import { Popover } from "@ark-ui/react/popover";
 import { useTranslation } from "react-i18next";
 import {
   Activity,
-  Wifi,
-  WifiOff,
-  Server,
-  CheckCircle2,
-  AlertTriangle,
-  AlertCircle,
-  Info,
+  Terminal,
   Copy,
   Check,
   Trash2,
   RefreshCw,
-  ChevronDown,
-  ChevronRight,
   Bug,
-  ShieldCheck,
 } from "lucide-react";
 import { css, cx } from "styled-system/css";
-import { hstack, vstack } from "styled-system/patterns";
+import { hstack } from "styled-system/patterns";
 import {
   useStatusCenter,
   type StatusSeverity,
@@ -29,9 +20,30 @@ import {
   type OverallHealth,
 } from "~/context/StatusCenterContext";
 
-const COPIED_FEEDBACK_DURATION_MS = 2000;
+const COPIED_TIMEOUT_MS = 2000;
+const ISSUE_THRESHOLD_HIGH = 2;
+const ISSUE_THRESHOLD_CRITICAL = 3;
+const MAX_VISIBLE_RECENT_LOGS = 3;
 
-const triggerButtonStyle = css({
+/**
+ * Smooth, rounded Material-style ECG Bezier waveforms.
+ * The horizontal sweep rate stays constant; the pulses get closer together as error stress rises.
+ */
+const ECG_NOMINAL_PATH =
+  "M 0,12 L 80,12 C 85,12 90,5 95,5 C 100,5 103,19 107,19 C 111,19 114,2 118,2 C 122,2 125,22 129,22 C 133,22 138,12 145,12 L 260,12 C 265,12 270,5 275,5 C 280,5 283,19 287,19 C 291,19 294,2 298,2 C 302,2 305,22 309,22 C 313,22 318,12 325,12 L 400,12";
+
+const ECG_ELEVATED_PATH =
+  "M 0,12 L 30,12 C 35,12 40,5 45,5 C 50,5 53,19 57,19 C 61,19 64,2 68,2 C 72,2 75,22 79,22 C 83,22 88,12 95,12 L 130,12 C 135,12 140,5 145,5 C 150,5 153,19 157,19 C 161,19 164,2 168,2 C 172,2 175,22 179,22 C 183,22 188,12 195,12 L 230,12 C 235,12 240,5 245,5 C 250,5 253,19 257,19 C 261,19 264,2 268,2 C 272,2 275,22 279,22 C 283,22 288,12 295,12 L 330,12 C 335,12 340,5 345,5 C 350,5 353,19 357,19 C 361,19 364,2 368,2 C 372,2 375,22 379,22 C 383,22 388,12 395,12 L 400,12";
+
+const ECG_HIGH_PATH =
+  "M 0,12 L 15,12 C 20,12 24,5 28,5 C 32,5 35,19 38,19 C 41,19 44,2 47,2 C 50,2 53,22 56,22 C 60,22 64,12 70,12 L 85,12 C 90,12 94,5 98,5 C 102,5 105,19 108,19 C 111,19 114,2 117,2 C 120,2 123,22 126,22 C 130,22 134,12 140,12 L 155,12 C 160,12 164,5 168,5 C 172,5 175,19 178,19 C 181,19 184,2 187,2 C 190,2 193,22 196,22 C 200,22 204,12 210,12 L 225,12 C 230,12 234,5 238,5 C 242,5 245,19 248,19 C 251,19 254,2 257,2 C 260,2 263,22 266,22 C 270,22 274,12 280,12 L 295,12 C 300,12 304,5 308,5 C 312,5 315,19 318,19 C 321,19 324,2 327,2 C 330,2 333,22 336,22 C 340,22 344,12 350,12 L 365,12 C 370,12 374,5 378,5 C 382,5 385,19 388,19 C 391,19 394,2 397,2 L 400,12";
+
+const ECG_CRITICAL_PATH =
+  "M 0,12 L 8,12 C 12,12 15,5 18,5 C 21,5 23,19 26,19 C 29,19 31,2 34,2 C 37,2 39,22 42,22 C 45,22 48,12 52,12 L 58,12 C 62,12 65,5 68,5 C 71,5 73,19 76,19 C 79,19 81,2 84,2 C 87,2 89,22 92,22 C 95,22 98,12 102,12 L 108,12 C 112,12 115,5 118,5 C 121,5 123,19 126,19 C 129,19 131,2 134,2 C 137,2 139,22 142,22 C 145,22 148,12 152,12 L 158,12 C 162,12 165,5 168,5 C 171,5 173,19 176,19 C 179,19 181,2 184,2 C 187,2 189,22 192,22 C 195,22 198,12 202,12 L 208,12 C 212,12 215,5 218,5 C 221,5 223,19 226,19 C 229,19 231,2 234,2 C 237,2 239,22 242,22 C 245,22 248,12 252,12 L 258,12 C 262,12 265,5 268,5 C 271,5 273,19 276,19 C 279,19 281,2 284,2 C 287,2 289,22 292,22 C 295,22 298,12 302,12 L 308,12 C 312,12 315,5 318,5 C 321,5 323,19 326,19 C 329,19 331,2 334,2 C 337,2 339,22 342,22 C 345,22 348,12 352,12 L 358,12 C 362,12 365,5 368,5 C 371,5 373,19 376,19 C 379,19 381,2 384,2 C 387,2 389,22 392,22 L 400,12";
+
+const ECG_FLATLINE_PATH = "M 0,12 L 400,12";
+
+const triggerBtnStyle = css({
   position: "relative",
   display: "inline-flex",
   alignItems: "center",
@@ -61,7 +73,7 @@ const triggerButtonStyle = css({
   },
 });
 
-const beaconDotBase = css({
+const beaconDotStyle = css({
   width: "2.5",
   height: "2.5",
   borderRadius: "full",
@@ -69,90 +81,92 @@ const beaconDotBase = css({
   transition: "all 300ms ease",
 });
 
-const beaconHealthy = css({
-  backgroundColor: "status.success.fg",
-  boxShadow: "0 0 8px var(--colors-status-success-fg)",
-});
-
-const beaconWarning = css({
-  backgroundColor: "status.warning.fg",
-  boxShadow: "0 0 8px var(--colors-status-warning-fg)",
-  animation: "pulse 2s infinite ease-in-out",
-});
-
-const beaconError = css({
-  backgroundColor: "status.error.fg",
-  boxShadow: "0 0 10px var(--colors-status-error-fg)",
-  animation: "pulse 1.5s infinite ease-in-out",
-});
-
-const beaconOffline = css({
-  backgroundColor: "fg.muted",
-  boxShadow: "none",
-});
-
-const badgeCounterStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  px: "1.5",
-  py: "0.5",
-  fontSize: "2xs",
-  fontWeight: "bold",
-  lineHeight: "1",
-  borderRadius: "full",
-  backgroundColor: "status.error.bg",
-  color: "status.error.fg",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "status.error.border",
-});
-
-const popoverContentStyle = css({
+const terminalWindowStyle = css({
   zIndex: "100",
-  width: { base: "320px", sm: "420px" },
+  width: { base: "280px", sm: "320px" },
   maxWidth: "calc(100vw - 32px)",
-  maxHeight: "85vh",
   display: "flex",
   flexDirection: "column",
-  backgroundColor: "caelestia.glassBg",
-  backdropFilter: "blur(24px)",
+  backgroundColor: "bg.canvas",
   borderWidth: "1px",
   borderStyle: "solid",
-  borderColor: "caelestia.glassBorder",
-  borderRadius: "2xl",
-  p: "4",
+  borderColor: "border.default",
+  borderRadius: "xl",
   boxShadow: "2xl",
+  fontFamily: "var(--font-mono)",
   color: "fg.default",
   outline: "none",
   overflow: "hidden",
 });
 
-const serviceCardStyle = css({
-  flex: "1",
-  minWidth: "0",
+const terminalTitlebarStyle = css({
+  px: "3",
+  py: "1.5",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  backgroundColor: "bg.surface",
+  borderBottomWidth: "1px",
+  borderBottomStyle: "solid",
+  borderBottomColor: "border.default",
+  fontSize: "2xs",
+});
+
+const terminalDotRed = css({
+  width: "2",
+  height: "2",
+  borderRadius: "full",
+  backgroundColor: "status.error.fg",
+});
+
+const terminalDotYellow = css({
+  width: "2",
+  height: "2",
+  borderRadius: "full",
+  backgroundColor: "status.warning.fg",
+});
+
+const terminalDotGreen = css({
+  width: "2",
+  height: "2",
+  borderRadius: "full",
+  backgroundColor: "status.success.fg",
+});
+
+const terminalBodyStyle = css({
   p: "2.5",
-  borderRadius: "xl",
-  backgroundColor: "bg.canvas",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "border.default",
+  display: "flex",
+  flexDirection: "column",
+  gap: "2",
+  fontSize: "2xs",
+  lineHeight: "1.3",
+});
+
+const logsStreamContainerStyle = css({
+  maxHeight: "90px",
+  overflowY: "auto",
   display: "flex",
   flexDirection: "column",
   gap: "1",
+  p: "1.5",
+  borderRadius: "md",
+  backgroundColor: "bg.surface",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderColor: "border.default",
 });
 
-const actionBtnStyle = css({
+const terminalBtnStyle = css({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: "1.5",
-  px: "2.5",
-  py: "1.5",
+  gap: "1",
+  px: "2",
+  py: "1",
   borderRadius: "md",
-  fontSize: "xs",
-  fontWeight: "medium",
-  backgroundColor: "bg.canvas",
+  fontSize: "2xs",
+  fontFamily: "var(--font-mono)",
+  backgroundColor: "bg.surface",
   borderWidth: "1px",
   borderStyle: "solid",
   borderColor: "border.default",
@@ -160,8 +174,7 @@ const actionBtnStyle = css({
   cursor: "pointer",
   transition: "all 150ms ease",
   _hover: {
-    backgroundColor: "bg.surface",
-    borderColor: "border.default",
+    borderColor: "border.focus",
     transform: "translateY(-1px)",
   },
   _active: {
@@ -173,275 +186,171 @@ const actionBtnStyle = css({
   },
 });
 
-const logItemStyle = css({
-  p: "2.5",
-  borderRadius: "lg",
-  backgroundColor: "bg.canvas",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "border.default",
-  transition: "background-color 150ms ease",
-});
-
-const clickableRowStyle = css({
-  cursor: "pointer",
-});
-
-function getBeaconClass(health: OverallHealth): string {
-  switch (health) {
-    case "error":
-      return beaconError;
-    case "warning":
-      return beaconWarning;
-    case "offline":
-      return beaconOffline;
-    case "healthy":
-    default:
-      return beaconHealthy;
+function getBeaconColorClass(health: OverallHealth): string {
+  if (health === "error") {
+    return css({
+      backgroundColor: "status.error.fg",
+      boxShadow: "0 0 8px var(--colors-status-error-fg)",
+    });
   }
+  if (health === "warning") {
+    return css({
+      backgroundColor: "status.warning.fg",
+      boxShadow: "0 0 8px var(--colors-status-warning-fg)",
+    });
+  }
+  if (health === "offline") {
+    return css({ backgroundColor: "fg.muted" });
+  }
+  return css({
+    backgroundColor: "status.success.fg",
+    boxShadow: "0 0 8px var(--colors-status-success-fg)",
+  });
 }
 
-function getBackendStatusColorClass(status: BackendStatus): string {
-  if (status === "healthy") {
-    return css({ color: "status.success.fg" });
+function getEcgColorClass(isFlatline: boolean, health: OverallHealth): string {
+  if (isFlatline || health === "error" || health === "offline") {
+    return css({ color: "status.error.fg" });
   }
-  if (status === "degraded") {
+  if (health === "warning") {
     return css({ color: "status.warning.fg" });
   }
-  if (status === "checking") {
-    return css({ color: "status.info.fg" });
-  }
-  return css({ color: "status.error.fg" });
+  return css({ color: "status.success.fg" });
 }
 
-function renderSeverityIcon(severity: StatusSeverity) {
+function getEcgPath(isFlatline: boolean, activeIssueCount: number): string {
+  if (isFlatline) {
+    return ECG_FLATLINE_PATH;
+  }
+  if (activeIssueCount >= ISSUE_THRESHOLD_CRITICAL) {
+    return ECG_CRITICAL_PATH;
+  }
+  if (activeIssueCount === ISSUE_THRESHOLD_HIGH) {
+    return ECG_HIGH_PATH;
+  }
+  if (activeIssueCount === 1) {
+    return ECG_ELEVATED_PATH;
+  }
+  return ECG_NOMINAL_PATH;
+}
+
+function getSeverityBadge(severity: StatusSeverity): string {
   switch (severity) {
     case "error":
-      return (
-        <AlertCircle size={14} className={css({ color: "status.error.fg" })} />
-      );
+      return "[ERR]";
     case "warning":
-      return (
-        <AlertTriangle
-          size={14}
-          className={css({ color: "status.warning.fg" })}
-        />
-      );
+      return "[WARN]";
     case "success":
-      return (
-        <CheckCircle2
-          size={14}
-          className={css({ color: "status.success.fg" })}
-        />
-      );
+      return "[OK]";
     case "info":
     default:
-      return <Info size={14} className={css({ color: "status.info.fg" })} />;
+      return "[INFO]";
   }
 }
 
-interface TelemetryCardsProps {
+function getSeverityColor(severity: StatusSeverity): string {
+  switch (severity) {
+    case "error":
+      return css({ color: "status.error.fg" });
+    case "warning":
+      return css({ color: "status.warning.fg" });
+    case "success":
+      return css({ color: "status.success.fg" });
+    case "info":
+    default:
+      return css({ color: "status.info.fg" });
+  }
+}
+
+interface TelemetryStreamProps {
   isOnline: boolean;
   backendStatus: BackendStatus;
   backendLatency: number | null;
+  activeIssueCount: number;
 }
 
-const TelemetryCards: React.FC<TelemetryCardsProps> = ({
+const TelemetryStream: React.FC<TelemetryStreamProps> = ({
   isOnline,
   backendStatus,
   backendLatency,
+  activeIssueCount,
 }) => {
   const { t } = useTranslation("common");
-  const backendColorClass = getBackendStatusColorClass(backendStatus);
+
+  const isDisconnected = !isOnline || backendStatus === "unreachable";
+  const isDegraded = backendStatus === "degraded";
+
+  const networkText = isDisconnected
+    ? t("statusCenter.networkOffline", "OFFLINE")
+    : t("statusCenter.networkOnline", "ONLINE");
+
+  let edgeStatusText = backendStatus.toUpperCase();
+  if (isDisconnected) {
+    edgeStatusText = t("statusCenter.unavailable", "DISCONNECTED");
+  } else if (backendLatency !== null) {
+    edgeStatusText = `${backendLatency}ms`;
+  }
+
+  let edgeColorClass = css({
+    color: "status.success.fg",
+    fontWeight: "semibold",
+  });
+  if (isDisconnected) {
+    edgeColorClass = css({
+      color: "status.error.fg",
+      fontWeight: "semibold",
+    });
+  } else if (isDegraded) {
+    edgeColorClass = css({
+      color: "status.warning.fg",
+      fontWeight: "semibold",
+    });
+  }
+
+  const issueText =
+    activeIssueCount > 0
+      ? t("statusCenter.errShort", {
+          count: activeIssueCount,
+          defaultValue: `${activeIssueCount} ERR`,
+        })
+      : t("statusCenter.nominal", "NOMINAL");
 
   return (
-    <div className={hstack({ gap: "2", py: "3" })}>
-      <div className={serviceCardStyle}>
-        <div className={hstack({ justify: "space-between" })}>
-          <span className={css({ fontSize: "2xs", color: "fg.muted" })}>
-            {t("statusCenter.networkStatus", "Network")}
-          </span>
-          {isOnline ? (
-            <Wifi size={13} className={css({ color: "status.success.fg" })} />
-          ) : (
-            <WifiOff size={13} className={css({ color: "status.error.fg" })} />
-          )}
-        </div>
+    <div
+      className={hstack({
+        justify: "space-between",
+        alignItems: "center",
+        fontSize: "2xs",
+        px: "0.5",
+      })}
+    >
+      <div className={hstack({ gap: "2" })}>
         <span
-          className={cx(
-            css({ fontSize: "xs", fontWeight: "semibold" }),
-            isOnline
-              ? css({ color: "status.success.fg" })
-              : css({ color: "status.error.fg" }),
-          )}
+          className={
+            isDisconnected
+              ? css({ color: "status.error.fg", fontWeight: "semibold" })
+              : css({ color: "status.success.fg", fontWeight: "semibold" })
+          }
         >
-          {isOnline
-            ? t("statusCenter.networkOnline", "Online")
-            : t("statusCenter.networkOffline", "Offline")}
+          {networkText}
+        </span>
+        <span className={css({ color: "border.default" })}>
+          {t("statusCenter.separator", "|")}
+        </span>
+        <span className={edgeColorClass}>
+          {t("statusCenter.edge", "EDGE")} {edgeStatusText}
         </span>
       </div>
 
-      <div className={serviceCardStyle}>
-        <div className={hstack({ justify: "space-between" })}>
-          <span className={css({ fontSize: "2xs", color: "fg.muted" })}>
-            {t("statusCenter.edgeStatus", "Edge API")}
-          </span>
-          <Server size={13} className={backendColorClass} />
-        </div>
-        <div
-          className={hstack({
-            justify: "space-between",
-            alignItems: "baseline",
-          })}
-        >
-          <span
-            className={cx(
-              css({
-                fontSize: "xs",
-                fontWeight: "semibold",
-                textTransform: "capitalize",
-              }),
-              backendColorClass,
-            )}
-          >
-            {backendStatus}
-          </span>
-          {backendLatency !== null && (
-            <span
-              className={css({
-                fontSize: "2xs",
-                color: "fg.muted",
-                fontFamily: "var(--font-mono)",
-              })}
-            >
-              {t("statusCenter.latency", { ms: backendLatency })}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-interface LogItemRowProps {
-  log: StatusLogEntry;
-  isExpanded: boolean;
-  onToggle: () => void;
-}
-
-const LogItemRow: React.FC<LogItemRowProps> = ({
-  log,
-  isExpanded,
-  onToggle,
-}) => {
-  return (
-    <div className={logItemStyle}>
-      <div
-        className={cx(
-          hstack({
-            justify: "space-between",
-            alignItems: "flex-start",
-            gap: "2",
-          }),
-          clickableRowStyle,
-        )}
-        onClick={onToggle}
+      <span
+        className={
+          activeIssueCount > 0
+            ? css({ color: "status.error.fg", fontWeight: "bold" })
+            : css({ color: "status.success.fg", fontWeight: "semibold" })
+        }
       >
-        <div
-          className={hstack({
-            gap: "2",
-            alignItems: "flex-start",
-            flex: "1",
-            minWidth: "0",
-          })}
-        >
-          <span className={css({ mt: "0.5" })}>
-            {renderSeverityIcon(log.severity)}
-          </span>
-          <div
-            className={vstack({
-              alignItems: "flex-start",
-              gap: "0",
-              flex: "1",
-              minWidth: "0",
-            })}
-          >
-            <span
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                color: "fg.emphasized",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-                width: "full",
-              })}
-            >
-              {log.title}
-            </span>
-            {log.description && (
-              <span
-                className={css({
-                  fontSize: "2xs",
-                  color: "fg.muted",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                  width: "full",
-                })}
-              >
-                {log.description}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className={hstack({ gap: "1" })}>
-          <span
-            className={css({
-              fontSize: "2xs",
-              color: "fg.muted",
-              fontFamily: "var(--font-mono)",
-            })}
-          >
-            {new Date(log.timestamp).toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            })}
-          </span>
-          {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-        </div>
-      </div>
-
-      {isExpanded && log.details && (
-        <div
-          className={css({
-            mt: "2",
-            pt: "2",
-            borderTopWidth: "1px",
-            borderTopStyle: "solid",
-            borderTopColor: "border.default",
-          })}
-        >
-          <pre
-            className={css({
-              fontSize: "2xs",
-              fontFamily: "var(--font-mono)",
-              backgroundColor: "bg.surface",
-              p: "2",
-              borderRadius: "md",
-              overflowX: "auto",
-              color: "fg.muted",
-              maxHeight: "100px",
-            })}
-          >
-            {typeof log.details === "string"
-              ? log.details
-              : JSON.stringify(log.details, null, 2)}
-          </pre>
-        </div>
-      )}
+        {issueText}
+      </span>
     </div>
   );
 };
@@ -466,28 +375,31 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
     isOpen,
     setIsOpen,
     reportError,
-    reportSuccess,
     clearLogs,
     checkBackendHealth,
     getDiagnosticsReport,
   } = useStatusCenter();
 
-  const [expandedLogId, setExpandedLogId] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [isChecking, setIsChecking] = useState<boolean>(false);
 
-  const handleCopyDiagnostics = () => {
+  const handleCopy = () => {
     const report = getDiagnosticsReport();
     void navigator.clipboard.writeText(report);
     setCopied(true);
-    setTimeout(() => setCopied(false), COPIED_FEEDBACK_DURATION_MS);
+    setTimeout(() => setCopied(false), COPIED_TIMEOUT_MS);
   };
 
-  const handlePingBackend = async () => {
+  const handlePing = async () => {
     setIsChecking(true);
     await checkBackendHealth();
     setIsChecking(false);
   };
+
+  const isFlatline = !isOnline || backendStatus === "unreachable";
+  const beaconColor = getBeaconColorClass(overallHealth);
+  const ecgColor = getEcgColorClass(isFlatline, overallHealth);
+  const ecgPath = getEcgPath(isFlatline, activeIssueCount);
 
   return (
     <Popover.Root
@@ -496,7 +408,7 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
       positioning={{ placement: "bottom-end", gutter: 8 }}
     >
       <Popover.Trigger
-        className={cx(triggerButtonStyle, className)}
+        className={cx(triggerBtnStyle, className)}
         data-testid={`${dataTestId}-trigger`}
         title={
           activeIssueCount > 0
@@ -505,62 +417,64 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
         }
         aria-label={t("statusCenter.triggerAria", "System Status Center")}
       >
-        <span className={cx(beaconDotBase, getBeaconClass(overallHealth))} />
+        <span className={cx(beaconDotStyle, beaconColor)} />
         <Activity size={14} className={css({ color: "fg.muted" })} />
         {activeIssueCount > 0 && (
-          <span className={badgeCounterStyle}>{activeIssueCount}</span>
+          <span
+            className={css({
+              px: "1.5",
+              py: "0.5",
+              fontSize: "2xs",
+              fontWeight: "bold",
+              borderRadius: "full",
+              backgroundColor: "status.error.bg",
+              color: "status.error.fg",
+              borderWidth: "1px",
+              borderStyle: "solid",
+              borderColor: "status.error.border",
+            })}
+          >
+            {activeIssueCount}
+          </span>
         )}
       </Popover.Trigger>
 
       <Popover.Positioner>
         <Popover.Content
-          className={popoverContentStyle}
+          className={terminalWindowStyle}
           data-testid={`${dataTestId}-popover`}
         >
-          {/* Header */}
-          <div
-            className={hstack({
-              justify: "space-between",
-              pb: "3",
-              borderBottomWidth: "1px",
-              borderBottomStyle: "solid",
-              borderBottomColor: "border.default",
-            })}
-          >
-            <div className={vstack({ alignItems: "flex-start", gap: "0.5" })}>
-              <div className={hstack({ gap: "1.5" })}>
-                <ShieldCheck
-                  size={16}
-                  className={css({ color: "status.success.fg" })}
-                />
-                <h3
-                  className={css({
-                    fontSize: "sm",
-                    fontWeight: "semibold",
-                    color: "fg.emphasized",
-                  })}
-                >
-                  {t("statusCenter.title", "System Status & Diagnostics")}
-                </h3>
-              </div>
-              <p className={css({ fontSize: "2xs", color: "fg.muted" })}>
-                {t(
-                  "statusCenter.subtitle",
-                  "Live telemetry & notification nexus",
-                )}
-              </p>
+          {/* Terminal Titlebar */}
+          <div className={terminalTitlebarStyle}>
+            <div className={hstack({ gap: "1.5" })}>
+              <span className={terminalDotRed} />
+              <span className={terminalDotYellow} />
+              <span className={terminalDotGreen} />
+            </div>
+
+            <div className={hstack({ gap: "1" })}>
+              <Terminal size={11} className={css({ color: "fg.muted" })} />
+              <span
+                className={css({
+                  color: "fg.emphasized",
+                  fontWeight: "semibold",
+                  fontSize: "2xs",
+                })}
+              >
+                {t("statusCenter.telemetry", "telemetry")}
+              </span>
             </div>
 
             <button
               type="button"
-              onClick={handlePingBackend}
+              onClick={handlePing}
               disabled={isChecking}
-              className={actionBtnStyle}
+              className={terminalBtnStyle}
               title={t("statusCenter.pingBackend", "Ping Backend")}
               data-testid="status-ping-btn"
             >
               <RefreshCw
-                size={12}
+                size={10}
                 className={
                   isChecking
                     ? css({ animation: "spin 1s linear infinite" })
@@ -570,169 +484,179 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
             </button>
           </div>
 
-          {/* Telemetry Matrix */}
-          <TelemetryCards
-            isOnline={isOnline}
-            backendStatus={backendStatus}
-            backendLatency={backendLatency}
-          />
+          {/* Terminal Body */}
+          <div className={terminalBodyStyle}>
+            <TelemetryStream
+              isOnline={isOnline}
+              backendStatus={backendStatus}
+              backendLatency={backendLatency}
+              activeIssueCount={activeIssueCount}
+            />
 
-          {/* Log History Header */}
-          <div
-            className={hstack({ justify: "space-between", pt: "2", pb: "1.5" })}
-          >
-            <span
-              className={css({
-                fontSize: "xs",
-                fontWeight: "semibold",
-                color: "fg.emphasized",
-              })}
-            >
-              {t("statusCenter.recentLogs", "Recent Logs")} ({logs.length})
-            </span>
+            {/* Recent Alerts (Shown when errors/logs exist) */}
             {logs.length > 0 && (
-              <button
-                type="button"
-                onClick={clearLogs}
-                className={cx(
-                  actionBtnStyle,
-                  css({ px: "1.5", py: "0.5", fontSize: "2xs" }),
-                )}
-                title={t("statusCenter.clearLogs", "Clear Logs")}
-                data-testid="status-clear-logs-btn"
-              >
-                <Trash2 size={11} />
-                <span>{t("statusCenter.clearLogs", "Clear")}</span>
-              </button>
-            )}
-          </div>
-
-          {/* Logs List */}
-          <div
-            className={vstack({
-              gap: "2",
-              alignItems: "stretch",
-              maxHeight: "220px",
-              overflowY: "auto",
-              py: "1",
-              pr: "1",
-            })}
-          >
-            {logs.length === 0 ? (
-              <div
-                className={css({
-                  p: "4",
-                  textAlign: "center",
-                  borderRadius: "lg",
-                  backgroundColor: "bg.canvas",
-                  borderWidth: "1px",
-                  borderStyle: "dashed",
-                  borderColor: "border.default",
-                })}
-              >
-                <CheckCircle2
-                  size={24}
-                  className={css({
-                    color: "status.success.fg",
-                    mx: "auto",
-                    mb: "1.5",
-                  })}
-                />
-                <p className={css({ fontSize: "xs", color: "fg.muted" })}>
-                  {t(
-                    "statusCenter.noIssues",
-                    "No errors reported. System healthy.",
-                  )}
-                </p>
+              <div className={logsStreamContainerStyle}>
+                {logs
+                  .slice(0, MAX_VISIBLE_RECENT_LOGS)
+                  .map((log: StatusLogEntry) => (
+                    <div
+                      key={log.id}
+                      className={hstack({
+                        justify: "space-between",
+                        gap: "1.5",
+                        fontSize: "2xs",
+                        overflow: "hidden",
+                      })}
+                    >
+                      <div
+                        className={hstack({
+                          gap: "1",
+                          overflow: "hidden",
+                          flex: "1",
+                          minWidth: "0",
+                        })}
+                      >
+                        <span
+                          className={cx(
+                            getSeverityColor(log.severity),
+                            css({ fontWeight: "bold", flexShrink: 0 }),
+                          )}
+                        >
+                          {getSeverityBadge(log.severity)}
+                        </span>
+                        <span
+                          className={css({
+                            color: "fg.default",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          })}
+                        >
+                          {log.title}
+                        </span>
+                      </div>
+                      <span
+                        className={css({
+                          color: "fg.muted",
+                          flexShrink: 0,
+                          fontSize: "2xs",
+                        })}
+                      >
+                        {new Date(log.timestamp).toLocaleTimeString([], {
+                          minute: "2-digit",
+                          second: "2-digit",
+                        })}
+                      </span>
+                    </div>
+                  ))}
               </div>
-            ) : (
-              logs.map((log: StatusLogEntry) => (
-                <LogItemRow
-                  key={log.id}
-                  log={log}
-                  isExpanded={expandedLogId === log.id}
-                  onToggle={() =>
-                    setExpandedLogId(expandedLogId === log.id ? null : log.id)
+            )}
+
+            {/* Round Material Design ECG Sensor Wave (Continuous Phosphor Redraw Sweep) */}
+            <div
+              className={cx(
+                ecgColor,
+                css({
+                  py: "0.5",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }),
+              )}
+            >
+              <svg
+                viewBox="0 0 400 24"
+                className={css({ width: "full", height: "6" })}
+                aria-hidden="true"
+              >
+                {/* Faint Phosphor Trail */}
+                <path
+                  d={ecgPath}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity="0.2"
+                />
+                {/* Active Sweeping / Redrawing Beam */}
+                <path
+                  data-testid="ecg-sensor-path"
+                  d={ecgPath}
+                  pathLength="100"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={
+                    isFlatline ? "ecg-sensor-flatline" : "ecg-sensor-line"
                   }
                 />
-              ))
-            )}
-          </div>
+              </svg>
+            </div>
 
-          {/* Action Footer */}
-          <div
-            className={hstack({
-              justify: "space-between",
-              pt: "3",
-              mt: "2",
-              borderTopWidth: "1px",
-              borderTopStyle: "solid",
-              borderTopColor: "border.default",
-              gap: "2",
-            })}
-          >
-            <button
-              type="button"
-              onClick={handleCopyDiagnostics}
-              className={actionBtnStyle}
-              data-testid="status-copy-diagnostics-btn"
+            {/* Minimal Actions Footer */}
+            <div
+              className={hstack({
+                justify: "space-between",
+                pt: "1",
+                borderTopWidth: "1px",
+                borderTopStyle: "solid",
+                borderTopColor: "border.subtle",
+              })}
             >
-              {copied ? <Check size={12} /> : <Copy size={12} />}
-              <span>
-                {copied
-                  ? t("statusCenter.copied", "Copied!")
-                  : t("statusCenter.copyDiagnostics", "Copy Diagnostics")}
-              </span>
-            </button>
-
-            <div className={hstack({ gap: "1.5" })}>
               <button
                 type="button"
-                onClick={() =>
-                  reportError(
-                    t("errors.generic", "Simulated Diagnostic Error"),
-                    {
-                      description: "Handled error probe with stack trace",
-                      details: {
-                        code: "ERR_PROBE_TEST",
-                        timestamp: Date.now(),
+                onClick={handleCopy}
+                className={terminalBtnStyle}
+                data-testid="status-copy-diagnostics-btn"
+                title={t(
+                  "statusCenter.copyDiagnostics",
+                  "Copy Diagnostic Report",
+                )}
+              >
+                {copied ? <Check size={10} /> : <Copy size={10} />}
+                <span>
+                  {copied
+                    ? t("statusCenter.copied", "Copied")
+                    : t("statusCenter.copyDiagnostics", "Report")}
+                </span>
+              </button>
+
+              <div className={hstack({ gap: "1" })}>
+                {logs.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearLogs}
+                    className={terminalBtnStyle}
+                    data-testid="status-clear-logs-btn"
+                    title={t("statusCenter.clearLogs", "Clear")}
+                  >
+                    <Trash2 size={10} />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    reportError(
+                      t("errors.generic", "Simulated Diagnostic Error"),
+                      {
+                        description: "Telemetry anomaly",
                       },
-                    },
-                  )
-                }
-                className={cx(
-                  actionBtnStyle,
-                  css({
-                    color: "status.error.fg",
-                    borderColor: "status.error.border",
-                  }),
-                )}
-                title={t("statusCenter.testToast", "Test Error Toast")}
-                data-testid="status-test-error-btn"
-              >
-                <Bug size={12} />
-                <span>{t("status.error", "Error")}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  reportSuccess(t("status.success", "Operation Succeeded"), {
-                    description: "Diagnostic telemetry probe verified",
-                  })
-                }
-                className={cx(
-                  actionBtnStyle,
-                  css({
-                    color: "status.success.fg",
-                    borderColor: "status.success.border",
-                  }),
-                )}
-                title={t("statusCenter.testToastSuccess", "Test Success Toast")}
-                data-testid="status-test-success-btn"
-              >
-                <CheckCircle2 size={12} />
-              </button>
+                    )
+                  }
+                  className={cx(
+                    terminalBtnStyle,
+                    css({ color: "status.error.fg" }),
+                  )}
+                  data-testid="status-test-error-btn"
+                  title="Simulate Error"
+                >
+                  <Bug size={10} />
+                </button>
+              </div>
             </div>
           </div>
         </Popover.Content>

@@ -214,3 +214,29 @@
   transform: rotateX(180deg);
   -webkit-transform: rotateX(180deg);
 }
+
+/* ----------------------------------------------------------------------------
+ * Real-Life Oscilloscope / ECG Phosphor Redraw Sweep Animation
+ * ---------------------------------------------------------------------------- */
+@keyframes ecg-radar-sweep {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ecg-sensor-line {
+  stroke-dasharray: 85 15;
+  stroke-dashoffset: 100;
+  animation: ecg-radar-sweep 2.8s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.ecg-sensor-flatline {
+  stroke-dasharray: 85 15;
+  stroke-dashoffset: 100;
+  animation: ecg-radar-sweep 2.8s linear infinite;
+  will-change: stroke-dashoffset;
+}

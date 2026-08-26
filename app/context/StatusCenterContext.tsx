@@ -79,41 +79,6 @@ export const StatusCenterProvider: React.FC<StatusCenterProviderProps> = ({
   const [backendLatency, setBackendLatency] = useState<number | null>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  // Monitor network connectivity
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    const handleOnline = () => {
-      setIsOnline(true);
-      toast.success(t("statusCenter.networkOnline", "Online"), {
-        description: t(
-          "statusCenter.allOperational",
-          "All systems operational",
-        ),
-      });
-    };
-
-    const handleOffline = () => {
-      setIsOnline(false);
-      toast.error(t("statusCenter.networkOffline", "Offline"), {
-        description: t(
-          "statusCenter.networkStatus",
-          "Browser network disconnected",
-        ),
-      });
-    };
-
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
-
-    return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
-    };
-  }, [t]);
-
   // Ping backend health check
   const checkBackendHealth = useCallback(async () => {
     setBackendStatus("checking");
@@ -145,6 +110,50 @@ export const StatusCenterProvider: React.FC<StatusCenterProviderProps> = ({
       setBackendLatency(null);
     }
   }, []);
+
+  // Monitor network connectivity
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const handleOnline = () => {
+      setIsOnline(true);
+      void checkBackendHealth();
+      toast.success(t("statusCenter.networkOnline", "Online"), {
+        description: t(
+          "statusCenter.allOperational",
+          "All systems operational",
+        ),
+      });
+    };
+
+    const handleOffline = () => {
+      setIsOnline(false);
+      setBackendStatus("unreachable");
+      setBackendLatency(null);
+      toast.error(t("statusCenter.networkOffline", "Offline"), {
+        description: t(
+          "statusCenter.networkStatus",
+          "Browser network disconnected",
+        ),
+      });
+    };
+
+    const handleFocus = () => {
+      void checkBackendHealth();
+    };
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+    window.addEventListener("focus", handleFocus);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [t, checkBackendHealth]);
 
   // Initial check on mount
   useEffect(() => {

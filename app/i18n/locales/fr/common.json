@@ -199,6 +199,9 @@
     "toastViewDetails": "Inspecter",
     "timeAgo": "il y a {{time}}",
     "details": "Détails",
-    "stackTrace": "Trace de la pile"
+    "stackTrace": "Trace de la pile",
+    "telemetry": "télémétrie",
+    "nominal": "NOMINAL",
+    "errShort": "{{count}} ERR"
   }
 }

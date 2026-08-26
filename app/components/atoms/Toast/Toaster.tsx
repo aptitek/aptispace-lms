@@ -6,6 +6,8 @@ import {
 import { css, cx } from "styled-system/css";
 import { useTheme } from "~/context/ThemeContext";
 
+const TOAST_DURATION_MS = 6000;
+
 export interface ToasterProps extends SonnerProps {
   "data-testid"?: string;
 }
@@ -92,6 +94,7 @@ export const Toaster: React.FC<ToasterProps> = ({
   return (
     <SonnerToaster
       theme={resolvedColorMode}
+      duration={TOAST_DURATION_MS}
       className={cx(toasterStyle, className)}
       toastOptions={{
         classNames: {

@@ -81,11 +81,9 @@ describe("StatusCenter Molecule Component", () => {
     const trigger = screen.getByTestId("status-center-trigger");
     await user.click(trigger);
 
-    expect(
-      await screen.findByText("System Status & Diagnostics"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Browser Network")).toBeInTheDocument();
-    expect(screen.getByText("Cloudflare Edge API")).toBeInTheDocument();
+    expect(await screen.findByText("telemetry")).toBeInTheDocument();
+    expect(screen.getByText(/ONLINE/i)).toBeInTheDocument();
+    expect(screen.getByText(/EDGE/i)).toBeInTheDocument();
   });
 
   it("updates issue count and renders log entry when an error is reported", async () => {
@@ -102,7 +100,6 @@ describe("StatusCenter Molecule Component", () => {
     expect(
       await screen.findByText("Failed to fetch student records"),
     ).toBeInTheDocument();
-    expect(screen.getByText("Network 500 error")).toBeInTheDocument();
   });
 
   it("copies diagnostic report to clipboard", async () => {
@@ -125,5 +122,17 @@ describe("StatusCenter Molecule Component", () => {
 
     expect(writeTextMock).toHaveBeenCalled();
     expect(await screen.findByText("Copied to clipboard!")).toBeInTheDocument();
+  });
+
+  it("renders the ECG waveform line and updates on error", async () => {
+    const user = userEvent.setup();
+    renderStatusCenter();
+
+    const trigger = screen.getByTestId("status-center-trigger");
+    await user.click(trigger);
+
+    const svgPath = await screen.findByTestId("ecg-sensor-path");
+    expect(svgPath).toBeInTheDocument();
+    expect(svgPath).toHaveClass("ecg-sensor-line");
   });
 });

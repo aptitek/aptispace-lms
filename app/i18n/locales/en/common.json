@@ -199,6 +199,9 @@
     "toastViewDetails": "Inspect",
     "timeAgo": "{{time}} ago",
     "details": "Details",
-    "stackTrace": "Stack Trace"
+    "stackTrace": "Stack Trace",
+    "telemetry": "telemetry",
+    "nominal": "NOMINAL",
+    "errShort": "{{count}} ERR"
   }
 }
