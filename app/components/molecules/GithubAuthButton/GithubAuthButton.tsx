@@ -1,8 +1,9 @@
 import React, { type ButtonHTMLAttributes } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, LogIn } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { button } from "styled-system/recipes";
+import { IconBrandGithub } from "@tabler/icons-react";
 
 export type GithubAuthButtonVariant = "primary" | "secondary" | "outline";
 export type GithubAuthButtonSize = "sm" | "md" | "lg";
@@ -128,7 +129,7 @@ export const GithubAuthButton = React.forwardRef<
           />
         ) : (
           <span className={css({ display: "inline-flex", flexShrink: 0 })}>
-            <LogIn
+            <IconBrandGithub
               data-testid="github-auth-icon"
               size={iconSizes[size]}
               className={css({ flexShrink: 0 })}
