@@ -101,7 +101,7 @@ export const SciFiAccessBadge: React.FC<SciFiAccessBadgeProps> = ({
   return (
     <span
       data-testid={testId}
-      className={`inline-flex items-center font-mono font-medium tracking-wider uppercase border select-none transition-colors duration-200 ${currentVariant.container} ${currentSize.badge} ${className}`.trim()}
+      className={`inline-flex items-center font-mono font-medium tracking-wider uppercase border select-none motion-tactile transition-all duration-200 ${currentVariant.container} ${currentSize.badge} ${className}`.trim()}
     >
       {showDot && (
         <span
@@ -116,3 +116,4 @@ export const SciFiAccessBadge: React.FC<SciFiAccessBadgeProps> = ({
     </span>
   );
 };
+

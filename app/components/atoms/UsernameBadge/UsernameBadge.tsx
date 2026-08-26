@@ -2,6 +2,8 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { css, cx } from "styled-system/css";
 import { vstack } from "styled-system/patterns";
+import { FieldLabel } from "../FieldLabel/FieldLabel";
+import { PillBadge } from "../PillBadge/PillBadge";
 
 export interface UsernameBadgeProps {
   surname: string;
@@ -30,6 +32,7 @@ export const UsernameBadge: React.FC<UsernameBadgeProps> = ({
             letterSpacing: "wider",
             textTransform: "uppercase",
             color: "solarized.textEmphasized",
+            fontFamily: "var(--font-casual)",
           })}
         >
           {surname}
@@ -49,19 +52,19 @@ export const UsernameBadge: React.FC<UsernameBadgeProps> = ({
         className={css({
           display: "flex",
           alignItems: "center",
-          gap: "2",
+          gap: "1.5",
           fontSize: "10px",
           fontFamily: "var(--font-mono)",
           color: "solarized.text",
-          opacity: "0.8",
+          mt: "0.5",
         })}
       >
-        <span className={css({ fontWeight: "semibold", textTransform: "uppercase", letterSpacing: "wider" })}>
-          {t("card.studentId")}:
-        </span>
-        <span className={css({ letterSpacing: "widest", fontWeight: "bold", color: "solarized.textEmphasized" })}>
+        <FieldLabel size="xs" variant="mono">
+          {t("card.studentId", "ID")}:
+        </FieldLabel>
+        <PillBadge size="xs" variant="cyan">
           {studentId}
-        </span>
+        </PillBadge>
       </div>
 
       {program && (
@@ -83,3 +86,4 @@ export const UsernameBadge: React.FC<UsernameBadgeProps> = ({
     </div>
   );
 };
+

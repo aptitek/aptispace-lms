@@ -1,0 +1,476 @@
+/**
+ * ============================================================================
+ * APTISPACE LMS — STANDARDIZED FIELDS, LABELS & LIQUID GLASS FORM CONTROLS
+ * ============================================================================
+ * Visual Identity: Caelestia Shell / MD3 / Android + Liquid Glass
+ * Strict Solarized Palettes, concentric rounded curves, dynamic specular sheen
+ * ============================================================================
+ */
+
+/* ----------------------------------------------------------------------------
+ * 1. Standard Field Wrapper
+ * ---------------------------------------------------------------------------- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  position: relative;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Field Label Hierarchy & Styling
+ * ---------------------------------------------------------------------------- */
+.field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-casual);
+  font-variation-settings: "CASL" 0.6, "CRSV" 0.5, "MONO" 0;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--field-label-color);
+  user-select: none;
+  line-height: 1.2;
+  transition: color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.field-label--xs {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.field-label--sm {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.field-label--md {
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+}
+
+/* Label Variants */
+.field-label--mono {
+  font-family: var(--font-mono);
+  font-variation-settings: "MONO" 1, "CASL" 0;
+  letter-spacing: 0.08em;
+}
+
+.field-label--scifi {
+  font-family: var(--font-mono);
+  font-variation-settings: "MONO" 1;
+  color: var(--solarized-cyan);
+  text-shadow: 0 0 8px rgba(42, 161, 152, 0.4);
+}
+
+.field-label--glass {
+  color: var(--solarized-base01);
+}
+
+.dark .field-label--glass,
+[data-theme="dark"] .field-label--glass {
+  color: var(--solarized-base1);
+}
+
+/* Required Indicator with animated glow */
+.field-label__required-star {
+  color: var(--solarized-magenta);
+  font-size: 0.85em;
+  line-height: 1;
+  display: inline-block;
+  transform-origin: center;
+  transition: transform var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.field-group:focus-within .field-label__required-star {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 4px rgba(211, 54, 130, 0.6));
+}
+
+.field-label__badge {
+  margin-left: auto;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Liquid Glass Input Container & Interactive States
+ * ---------------------------------------------------------------------------- */
+.field-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: var(--md-shape-full);
+  transition:
+    transform var(--md-duration-short) var(--md-motion-spring-fast),
+    box-shadow var(--md-duration-medium) var(--md-sys-motion-easing-standard),
+    border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    background var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.field-input-wrapper--rounded-xl {
+  border-radius: var(--md-shape-xl);
+}
+
+.field-input-wrapper--rounded-lg {
+  border-radius: var(--md-shape-lg);
+}
+
+/* Liquid Glass Variant */
+.field-input-wrapper--liquid-glass {
+  background: var(--caelestia-liquid-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  border: 1.5px solid var(--caelestia-liquid-glass-border);
+  box-shadow: var(--caelestia-liquid-glass-shadow);
+  overflow: hidden;
+}
+
+.field-input-wrapper--liquid-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--caelestia-liquid-glass-sheen);
+  pointer-events: none;
+  opacity: 0.7;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  transition: opacity var(--md-duration-short) ease;
+}
+
+.field-input-wrapper--liquid-glass:hover {
+  border-color: var(--solarized-cyan);
+  transform: translateY(-1px);
+  box-shadow: var(--caelestia-liquid-glass-shadow), 0 0 16px rgba(42, 161, 152, 0.25);
+}
+
+.field-input-wrapper--liquid-glass:hover::before {
+  opacity: 1;
+}
+
+.field-input-wrapper--liquid-glass:focus-within {
+  border-color: var(--solarized-cyan);
+  transform: translateY(-1.5px) scale(1.005);
+  box-shadow: var(--field-ring-focus), var(--caelestia-liquid-glass-shadow);
+}
+
+/* Outlined & Filled Variants */
+.field-input-wrapper--outlined {
+  background-color: var(--md-sys-color-surface);
+  border: 1.5px solid var(--md-sys-color-outline);
+}
+
+.field-input-wrapper--outlined:hover {
+  border-color: var(--solarized-blue);
+}
+
+.field-input-wrapper--outlined:focus-within {
+  border-color: var(--solarized-cyan);
+  box-shadow: var(--field-ring-focus);
+}
+
+.field-input-wrapper--filled {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+}
+
+.field-input-wrapper--filled:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--solarized-cyan);
+}
+
+.field-input-wrapper--filled:focus-within {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border-color: var(--solarized-cyan);
+  box-shadow: var(--field-ring-focus);
+}
+
+/* Error & Disabled States */
+.field-input-wrapper--error {
+  border-color: var(--solarized-red) !important;
+  box-shadow: 0 0 0 3px rgba(220, 50, 47, 0.25), 0 0 12px rgba(220, 50, 47, 0.3) !important;
+}
+
+.field-input-wrapper--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+}
+
+/* Native Input / Textarea Core */
+.field-native-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--field-text-color);
+  font-family: var(--font-sans);
+  font-size: 0.925rem;
+  line-height: 1.4;
+  padding: 0.65rem 1rem;
+  z-index: 1;
+}
+
+.field-native-input::placeholder {
+  color: var(--solarized-base01);
+  opacity: 0.65;
+}
+
+.dark .field-native-input::placeholder,
+[data-theme="dark"] .field-native-input::placeholder {
+  color: var(--solarized-base0);
+  opacity: 0.65;
+}
+
+.field-native-input--sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.825rem;
+}
+
+.field-native-input--lg {
+  padding: 0.85rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+/* Slot Icons */
+.field-slot-leading,
+.field-slot-trailing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--solarized-base01);
+  flex-shrink: 0;
+  z-index: 1;
+  transition: color var(--md-duration-short) ease, transform var(--md-duration-short) var(--md-motion-spring-fast);
+}
+
+.dark .field-slot-leading,
+.dark .field-slot-trailing,
+[data-theme="dark"] .field-slot-leading,
+[data-theme="dark"] .field-slot-trailing {
+  color: var(--solarized-base0);
+}
+
+.field-slot-leading {
+  padding-left: 0.95rem;
+}
+
+.field-slot-trailing {
+  padding-right: 0.95rem;
+}
+
+.field-input-wrapper:focus-within .field-slot-leading,
+.field-input-wrapper:focus-within .field-slot-trailing {
+  color: var(--solarized-cyan);
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Helper Text & Validation Microcopy
+ * ---------------------------------------------------------------------------- */
+.field-helper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  line-height: 1.3;
+  padding: 0 0.5rem;
+  color: var(--solarized-base00);
+  transition: color var(--md-duration-short) ease;
+}
+
+.dark .field-helper,
+[data-theme="dark"] .field-helper {
+  color: var(--solarized-base0);
+}
+
+.field-helper--error {
+  color: var(--solarized-red) !important;
+  font-weight: 600;
+}
+
+.field-helper--success {
+  color: var(--solarized-green) !important;
+  font-weight: 600;
+}
+
+.field-helper--info {
+  color: var(--solarized-blue) !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Liquid Glass Pill Badges
+ * ---------------------------------------------------------------------------- */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: var(--md-shape-full);
+  font-family: var(--font-casual);
+  font-variation-settings: "CASL" 0.5, "CRSV" 0.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  user-select: none;
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--md-duration-short) var(--md-motion-spring-fast),
+    box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
+    border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
+    background var(--md-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.pill-badge--interactive {
+  cursor: pointer;
+}
+
+.pill-badge--interactive:hover {
+  transform: translateY(-1.5px) scale(1.04);
+}
+
+.pill-badge--interactive:active {
+  transform: translateY(0.5px) scale(0.98);
+}
+
+/* Pill Badge Sizes */
+.pill-badge--xs {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.55rem;
+  gap: 0.25rem;
+}
+
+.pill-badge--sm {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.75rem;
+  gap: 0.35rem;
+}
+
+.pill-badge--md {
+  font-size: 0.82rem;
+  padding: 0.4rem 0.95rem;
+  gap: 0.45rem;
+}
+
+/* Pill Badge Color Variants (Solarized Palettes + Liquid Glass Sheen) */
+.pill-badge--cyan {
+  background: linear-gradient(135deg, rgba(42, 161, 152, 0.22) 0%, rgba(38, 139, 210, 0.15) 100%);
+  color: var(--solarized-cyan);
+  border: 1px solid rgba(42, 161, 152, 0.4);
+  box-shadow: 0 2px 8px rgba(42, 161, 152, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.pill-badge--cyan.pill-badge--interactive:hover {
+  box-shadow: 0 0 14px rgba(42, 161, 152, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: var(--solarized-cyan);
+}
+
+.pill-badge--blue {
+  background: linear-gradient(135deg, rgba(38, 139, 210, 0.22) 0%, rgba(108, 113, 196, 0.15) 100%);
+  color: var(--solarized-blue);
+  border: 1px solid rgba(38, 139, 210, 0.4);
+  box-shadow: 0 2px 8px rgba(38, 139, 210, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.pill-badge--blue.pill-badge--interactive:hover {
+  box-shadow: 0 0 14px rgba(38, 139, 210, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: var(--solarized-blue);
+}
+
+.pill-badge--gold {
+  background: linear-gradient(135deg, rgba(181, 137, 0, 0.22) 0%, rgba(203, 75, 22, 0.15) 100%);
+  color: var(--solarized-yellow);
+  border: 1px solid rgba(181, 137, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(181, 137, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.pill-badge--gold.pill-badge--interactive:hover {
+  box-shadow: 0 0 14px rgba(181, 137, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: var(--solarized-yellow);
+}
+
+.pill-badge--green {
+  background: linear-gradient(135deg, rgba(133, 153, 0, 0.22) 0%, rgba(42, 161, 152, 0.15) 100%);
+  color: var(--solarized-green);
+  border: 1px solid rgba(133, 153, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(133, 153, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.pill-badge--green.pill-badge--interactive:hover {
+  box-shadow: 0 0 14px rgba(133, 153, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: var(--solarized-green);
+}
+
+.pill-badge--magenta {
+  background: linear-gradient(135deg, rgba(211, 54, 130, 0.22) 0%, rgba(220, 50, 47, 0.15) 100%);
+  color: var(--solarized-magenta);
+  border: 1px solid rgba(211, 54, 130, 0.45);
+  box-shadow: 0 2px 8px rgba(211, 54, 130, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.pill-badge--magenta.pill-badge--interactive:hover {
+  box-shadow: 0 0 14px rgba(211, 54, 130, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: var(--solarized-magenta);
+}
+
+.pill-badge--violet {
+  background: linear-gradient(135deg, rgba(108, 113, 196, 0.22) 0%, rgba(211, 54, 130, 0.15) 100%);
+  color: var(--solarized-violet);
+  border: 1px solid rgba(108, 113, 196, 0.45);
+  box-shadow: 0 2px 8px rgba(108, 113, 196, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.pill-badge--violet.pill-badge--interactive:hover {
+  box-shadow: 0 0 14px rgba(108, 113, 196, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-color: var(--solarized-violet);
+}
+
+.pill-badge--glass {
+  background: var(--caelestia-liquid-glass-bg);
+  backdrop-filter: var(--caelestia-blur);
+  -webkit-backdrop-filter: var(--caelestia-blur);
+  color: var(--solarized-base03);
+  border: 1px solid var(--caelestia-liquid-glass-border);
+  box-shadow: var(--caelestia-liquid-glass-shadow);
+}
+
+.dark .pill-badge--glass,
+[data-theme="dark"] .pill-badge--glass {
+  color: var(--solarized-base3);
+}
+
+.pill-badge--glass.pill-badge--interactive:hover {
+  border-color: var(--solarized-cyan);
+  box-shadow: var(--caelestia-liquid-glass-shadow), 0 0 12px rgba(42, 161, 152, 0.3);
+}
+
+/* Pulsing Status Indicator Dot */
+.pill-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.pill-badge__dot--pulse {
+  animation: pill-badge-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pill-badge-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}

@@ -9,7 +9,8 @@ describe("AcademicYearBadge Atom", () => {
   });
 
   it("shows active status indicator", () => {
-    const { container } = render(<AcademicYearBadge year="2025 - 2026" isActive />);
-    expect(container.querySelector('[data-testid="active-dot"]')).toBeInTheDocument();
+    render(<AcademicYearBadge year="2025 - 2026" isActive />);
+    expect(screen.getByTestId("pill-badge-dot")).toBeInTheDocument();
   });
 });
+

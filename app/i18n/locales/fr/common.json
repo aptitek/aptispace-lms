@@ -37,6 +37,13 @@
     "loading": "Chargement...",
     "confirm": "Confirmer"
   },
+  "fields": {
+    "required": "Requis",
+    "optional": "Optionnel",
+    "search": "Rechercher...",
+    "invalidInput": "Saisie invalide",
+    "verified": "Vérifié"
+  },
   "theme": {
     "toggleAria": "Basculer le thème de couleur (Clair / Sombre)",
     "lightMode": "Mode clair",

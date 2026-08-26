@@ -37,6 +37,13 @@
     "loading": "Loading...",
     "confirm": "Confirm"
   },
+  "fields": {
+    "required": "Required",
+    "optional": "Optional",
+    "search": "Search...",
+    "invalidInput": "Invalid input",
+    "verified": "Verified"
+  },
   "theme": {
     "toggleAria": "Toggle color theme (Light / Dark)",
     "lightMode": "Light mode",

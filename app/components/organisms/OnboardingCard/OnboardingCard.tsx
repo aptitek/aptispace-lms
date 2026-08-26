@@ -4,6 +4,8 @@ import { css, cx } from "styled-system/css";
 import { GenericIdCard } from "~/components/molecules/GenericIdCard/GenericIdCard";
 import { InstitutionBadge } from "~/components/atoms/InstitutionBadge/InstitutionBadge";
 import { CardAvatar } from "~/components/atoms/CardAvatar/CardAvatar";
+import { FieldLabel } from "~/components/atoms/FieldLabel/FieldLabel";
+import { PillBadge } from "~/components/atoms/PillBadge/PillBadge";
 import type { AuthSession } from "~/lib/auth.server";
 
 export interface OnboardingCardProps {
@@ -148,9 +150,9 @@ export const OnboardingCard: React.FC<OnboardingCardProps> = ({
                 subTitle={resolvedSchoolLocation}
               />
               <div className="flex items-center gap-1.5">
-                <span className="text-[8px] sm:text-[9px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--solarized-base2)]/80 dark:bg-[var(--solarized-base02)]/80 text-[var(--solarized-cyan)] border border-[var(--solarized-base1)]/30 dark:border-[var(--solarized-base01)]/30">
+                <PillBadge size="xs" variant="glass" className="font-mono font-bold tracking-wider">
                   2026-2027
-                </span>
+                </PillBadge>
               </div>
             </div>
 
@@ -171,9 +173,9 @@ export const OnboardingCard: React.FC<OnboardingCardProps> = ({
               <div className="flex flex-col justify-between h-full min-w-0 flex-1 pr-14 sm:pr-16 py-0.5">
                 {/* NOM / Surname */}
                 <div>
-                  <span className="text-[7.5px] sm:text-[8px] font-mono uppercase tracking-wider text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] block leading-none">
+                  <FieldLabel size="xs" variant="mono">
                     {t("common:card.studentName", "NOM / Surname")}
-                  </span>
+                  </FieldLabel>
                   <span className="text-xs sm:text-sm font-bold text-[var(--solarized-base03)] dark:text-[var(--solarized-base3)] uppercase tracking-tight truncate block font-[var(--font-casual)] mt-0.5">
                     {surname}
                   </span>
@@ -181,9 +183,9 @@ export const OnboardingCard: React.FC<OnboardingCardProps> = ({
 
                 {/* PRÉNOMS / Given names */}
                 <div>
-                  <span className="text-[7.5px] sm:text-[8px] font-mono uppercase tracking-wider text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] block leading-none">
+                  <FieldLabel size="xs" variant="mono">
                     {t("common:card.givenNames", "PRÉNOMS / Given names")}
-                  </span>
+                  </FieldLabel>
                   <span className="text-[11px] sm:text-xs font-semibold text-[var(--solarized-base02)] dark:text-[var(--solarized-base2)] truncate block mt-0.5">
                     {givenNames}
                   </span>
@@ -192,17 +194,17 @@ export const OnboardingCard: React.FC<OnboardingCardProps> = ({
                 {/* Grid for Program / Track & Student ID */}
                 <div className="grid grid-cols-2 gap-2 pt-0.5">
                   <div>
-                    <span className="text-[7px] sm:text-[7.5px] font-mono uppercase tracking-wider text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] block leading-none">
+                    <FieldLabel size="xs" variant="mono">
                       {t("common:card.studentId", "N° ÉTUDIANT / ID")}
-                    </span>
+                    </FieldLabel>
                     <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[var(--solarized-cyan)] truncate block mt-0.5">
                       {studentId}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[7px] sm:text-[7.5px] font-mono uppercase tracking-wider text-[var(--solarized-base01)] dark:text-[var(--solarized-base0)] block leading-none">
+                    <FieldLabel size="xs" variant="mono">
                       {t("common:card.program", "FILIÈRE / Program")}
-                    </span>
+                    </FieldLabel>
                     <span className="text-[8.5px] sm:text-[9.5px] font-medium text-[var(--solarized-base00)] dark:text-[var(--solarized-base1)] truncate block mt-0.5">
                       {resolvedAcademicTrack}
                     </span>
