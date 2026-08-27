@@ -1,8 +1,8 @@
 import React, { type ReactNode } from "react";
-import { Shield, GraduationCap } from "lucide-react";
 import { styled } from "styled-system/jsx";
 import { css, cx } from "styled-system/css";
 import { Badge } from "~/components/atoms/Badge";
+import { Icon } from "~/components/atoms/Icon";
 
 export interface PersonaButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   name: string;
@@ -104,9 +104,9 @@ export const PersonaButton: React.FC<PersonaButtonProps> = ({
 }) => {
   const isAdmin = iconType === "admin";
   const defaultIcon = isAdmin ? (
-    <Shield size={18} />
+    <Icon name="Shield" size="md" />
   ) : (
-    <GraduationCap size={18} />
+    <Icon name="GraduationCap" size="md" />
   );
 
   return (
@@ -138,7 +138,7 @@ export const PersonaButton: React.FC<PersonaButtonProps> = ({
 
       <Badge
         size="xs"
-        tone={isAdmin ? "warning" : "secondary"}
+        color={isAdmin ? "warning" : "secondary"}
         shape="pill"
         className="motion-tactile__badge-nudge uppercase tracking-wider font-semibold shrink-0"
       >

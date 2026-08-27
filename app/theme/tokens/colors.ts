@@ -1,4 +1,7 @@
 export const colors = {
+  transparent: { value: "transparent" },
+  current: { value: "currentColor" },
+  inherit: { value: "inherit" },
   // ----------------------------------------------------
   // SOLARIZED PRIMITIVE PALETTE (Ethan Schoonover Spec)
   // ----------------------------------------------------

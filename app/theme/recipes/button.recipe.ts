@@ -1,5 +1,25 @@
 import { defineRecipe } from "@pandacss/dev";
 
+const BUTTON_COLORS = [
+  "primary",
+  "secondary",
+  "success",
+  "info",
+  "warning",
+  "error",
+  "debug",
+  "gray",
+  "yellow",
+  "orange",
+  "red",
+  "magenta",
+  "pink",
+  "violet",
+  "blue",
+  "cyan",
+  "green",
+] as const;
+
 export const buttonRecipe = defineRecipe({
   className: "button",
   description:
@@ -12,7 +32,6 @@ export const buttonRecipe = defineRecipe({
     cursor: "pointer",
     userSelect: "none",
     fontFamily: "var(--font-casual)",
-    borderRadius: "md",
     transition:
       "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 150ms ease, border-color 150ms ease",
     _hover: {
@@ -34,7 +53,21 @@ export const buttonRecipe = defineRecipe({
     },
   },
   variants: {
-    variant: {
+    shape: {
+      rounded: {
+        borderRadius: "md",
+      },
+      pill: {
+        borderRadius: "full",
+      },
+      square: {
+        borderRadius: "none",
+      },
+      squircle: {
+        borderRadius: "xl",
+      },
+    },
+    material: {
       solid: {
         bg: "accent.default",
         color: "accent.fg",
@@ -44,42 +77,61 @@ export const buttonRecipe = defineRecipe({
           boxShadow: "md",
         },
       },
-      outline: {
-        bg: "transparent",
-        color: "fg.default",
+      glass: {
+        bg: "caelestia.glassBg",
+        backdropFilter: "blur(16px)",
+        color: "fg.emphasized",
         borderWidth: "1px",
         borderStyle: "solid",
-        borderColor: "border.default",
+        borderColor: "caelestia.glassBorder",
+        boxShadow: "sm",
         _hover: {
-          bg: "bg.subtle",
           borderColor: "border.focus",
+          boxShadow: "caelestiaGlow",
         },
       },
-      ghost: {
-        bg: "transparent",
-        color: "fg.default",
-        _hover: {
-          bg: "bg.subtle",
-        },
-      },
-      subtle: {
-        bg: "bg.subtle",
+      holo: {
+        bg: "caelestia.glassBg",
+        backdropFilter: "blur(12px)",
         color: "fg.emphasized",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor: "caelestia.glassBorder",
+        boxShadow: "caelestiaGlow",
+        _hover: {
+          boxShadow: "glow",
+        },
+      },
+      paper: {
+        bg: "bg.canvas",
+        color: "fg.default",
         borderWidth: "1px",
         borderStyle: "solid",
         borderColor: "border.subtle",
         _hover: {
-          bg: "bg.muted",
+          borderColor: "border.default",
         },
       },
-      link: {
-        bg: "transparent",
-        color: "accent.default",
-        textDecoration: "underline",
-        _hover: {
-          color: "fg.emphasized",
-        },
-      },
+    },
+    color: {
+      default: {},
+      primary: {},
+      secondary: {},
+      success: {},
+      info: {},
+      warning: {},
+      error: {},
+      debug: {},
+      gray: {},
+      yellow: {},
+      orange: {},
+      red: {},
+      magenta: {},
+      pink: {},
+      violet: {},
+      blue: {},
+      cyan: {},
+      green: {},
     },
     size: {
       xs: {
@@ -126,8 +178,62 @@ export const buttonRecipe = defineRecipe({
       },
     },
   },
+  compoundVariants: [
+    // Solid buttons with specific color
+    ...BUTTON_COLORS.map((c) => ({
+      material: "solid" as const,
+      color: c,
+      css: {
+        bg: `status.${c}.fg`,
+        color: "fg.inverted",
+        borderColor: "transparent",
+        _hover: {
+          boxShadow: "md",
+          opacity: 0.9,
+        },
+      },
+    })),
+
+    // Glass buttons with specific color
+    ...BUTTON_COLORS.map((c) => ({
+      material: "glass" as const,
+      color: c,
+      css: {
+        color: `status.${c}.fg`,
+        borderColor: `status.${c}.border`,
+        _hover: {
+          borderColor: `status.${c}.fg`,
+        },
+      },
+    })),
+
+    // Holo buttons with specific color
+    ...BUTTON_COLORS.map((c) => ({
+      material: "holo" as const,
+      color: c,
+      css: {
+        color: `status.${c}.fg`,
+        borderColor: `status.${c}.border`,
+      },
+    })),
+
+    // Paper buttons with specific color
+    ...BUTTON_COLORS.map((c) => ({
+      material: "paper" as const,
+      color: c,
+      css: {
+        color: `status.${c}.fg`,
+        borderColor: `status.${c}.border`,
+        _hover: {
+          borderColor: `status.${c}.fg`,
+        },
+      },
+    })),
+  ],
   defaultVariants: {
-    variant: "solid",
+    shape: "rounded",
+    material: "solid",
+    color: "default",
     size: "md",
   },
 });

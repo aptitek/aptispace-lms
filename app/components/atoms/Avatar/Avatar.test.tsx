@@ -3,12 +3,25 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import React from "react";
 import { Avatar, CardAvatar } from "./Avatar";
 
-describe("Avatar Molecule Component", () => {
+describe("Avatar Atom Component", () => {
   it("renders with default props and placeholder", () => {
     render(<Avatar data-testid="test-avatar" />);
     const avatar = screen.getByTestId("test-avatar");
     expect(avatar).toBeInTheDocument();
     expect(avatar).toHaveAttribute("data-shape", "rounded");
+  });
+
+  it("renders image with non-stretching object-cover class", () => {
+    render(
+      <Avatar
+        src="https://example.com/photo.jpg"
+        alt="User portrait"
+        data-testid="img-avatar"
+      />,
+    );
+    const img = screen.getByTestId("avatar-image");
+    expect(img).toBeInTheDocument();
+    expect(img.className).toContain("avatar__image");
   });
 
   it("renders with MD3 shapes (squircle, clover, burst, hexagon)", () => {

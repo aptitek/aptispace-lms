@@ -10,44 +10,21 @@ import React, {
   type KeyboardEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { css, cx } from "styled-system/css";
-import { card } from "styled-system/recipes";
+import { cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
+import { card, type CardVariantProps } from "styled-system/recipes";
 
-export type CardVariant =
-  | "elevated"
-  | "filled"
-  | "outlined"
-  | "solid"
-  | "outline"
-  | "acrylic"
-  | "blank"
-  | "matte"
-  | "glossy"
-  | "glass"
-  | "transparent"
-  | "blueprint"
-  | "embossed"
-  | "chip-slot";
+export type CardMaterial = NonNullable<CardVariantProps["material"]>;
+export type CardRatio = NonNullable<CardVariantProps["ratio"]>;
+export type CardOrientation = NonNullable<CardVariantProps["orientation"]>;
+export type CardFlipDirection = NonNullable<CardVariantProps["flipDirection"]>;
+export type CardFlipTrigger = NonNullable<CardVariantProps["flipTrigger"]>;
 
-export type CardRatio = "id-1" | "tcg" | "video" | "square" | "none";
-export type CardOrientation = "landscape" | "portrait";
-export type CardFlipDirection = "horizontal" | "vertical";
-export type CardFlipTrigger = "click" | "hover" | "controlled" | "none";
-
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  variant?: CardVariant;
-  ratio?: CardRatio;
-  orientation?: CardOrientation;
-  rounded?:
-    "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full" | boolean;
-  interactive?: boolean;
+export interface CardProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "color">, CardVariantProps {
   refraction?: boolean;
   spotlight?: boolean;
   flip?: boolean;
-  isFlipped?: boolean;
-  defaultFlipped?: boolean;
-  flipDirection?: CardFlipDirection;
-  flipTrigger?: CardFlipTrigger;
   onFlip?: (flipped: boolean) => void;
   front?: ReactNode;
   back?: ReactNode;
@@ -56,180 +33,33 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   "data-testid"?: string;
 }
 
-const roundedMap: Record<string, string> = {
-  none: css({ borderRadius: "none" }),
-  sm: css({ borderRadius: "sm" }),
-  md: css({ borderRadius: "md" }),
-  lg: css({ borderRadius: "lg" }),
-  xl: css({ borderRadius: "xl" }),
-  "2xl": css({ borderRadius: "2xl" }),
-  "3xl": css({ borderRadius: "3xl" }),
-  full: css({ borderRadius: "full" }),
-};
-
-const variantClassMap: Record<CardVariant, string> = {
-  elevated: css({
-    bg: "bg.surface",
-    boxShadow: "caelestiaShadow",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-  }),
-  filled: css({
-    bg: "bg.surface",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-  }),
-  solid: css({
-    bg: "bg.surface",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-  }),
-  outlined: css({
-    bg: "bg.canvas",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-  }),
-  outline: css({
-    bg: "bg.canvas",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-  }),
-  acrylic: css({
-    bg: "bg.surface",
-    backdropFilter: "blur(24px)",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-  }),
-  blank: css({
-    bg: "bg.canvas",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-    boxShadow: "sm",
-  }),
-  matte: css({
-    bg: "bg.canvas",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-    boxShadow: "sm",
-  }),
-  glossy: css({
-    bg: "bg.surface",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-    boxShadow: "md",
-  }),
-  glass: css({
-    bg: "caelestia.glassBg",
-    backdropFilter: "blur(16px)",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "caelestia.glassBorder",
-    color: "fg.default",
-    boxShadow: "caelestiaShadow",
-  }),
-  transparent: css({
-    bg: "caelestia.glassBg",
-    backdropFilter: "blur(20px)",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "caelestia.glassBorder",
-    color: "fg.default",
-  }),
-  blueprint: css({
-    bg: "bg.surface",
-    color: "accent.default",
-    fontFamily: "var(--font-mono)",
-    borderWidth: "2px",
-    borderStyle: "dashed",
-    borderColor: "accent.default",
-    boxShadow: "sm",
-  }),
-  embossed: css({
-    bg: "bg.surface",
-    borderWidth: "2px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-    boxShadow: "md",
-  }),
-  "chip-slot": css({
-    bg: "bg.canvas",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "border.default",
-    color: "fg.default",
-    boxShadow: "sm",
-  }),
-};
-
-const ratioClassMap: Record<CardRatio, Record<CardOrientation, string>> = {
-  "id-1": {
-    landscape: css({
-      aspectRatio: "85.6 / 53.98",
-      width: "full",
-      maxWidth: "856px",
-    }),
-    portrait: css({
-      aspectRatio: "53.98 / 85.6",
-      width: "full",
-      maxWidth: "540px",
-    }),
-  },
-  tcg: {
-    portrait: css({
-      aspectRatio: "2.5 / 3.5",
-      width: "full",
-      maxWidth: "630px",
-    }),
-    landscape: css({
-      aspectRatio: "3.5 / 2.5",
-      width: "full",
-      maxWidth: "880px",
-    }),
-  },
-  video: {
-    landscape: css({ aspectRatio: "16 / 9", width: "full" }),
-    portrait: css({ aspectRatio: "9 / 16", width: "full" }),
-  },
-  square: {
-    landscape: css({ aspectRatio: "1 / 1", width: "full" }),
-    portrait: css({ aspectRatio: "1 / 1", width: "full" }),
-  },
-  none: {
-    landscape: "",
-    portrait: "",
-  },
-};
-
 const POINTER_OFFSET = 0.5;
 const POINTER_FACTOR = 2;
 const POINTER_PRECISION = 3;
 const BOUND_MIN = -1;
 const BOUND_MAX = 1;
 
-function resolveRoundingClass(rounded: CardProps["rounded"]): string {
-  if (typeof rounded === "string") return roundedMap[rounded] || "";
-  if (rounded) return roundedMap.xl;
-  return "";
-}
+const StyledCardContainer = styled("div", {
+  base: {
+    position: "relative",
+    overflow: "hidden",
+  },
+});
+
+const StyledFlipContainer = styled("div", {
+  base: {
+    position: "relative",
+    userSelect: "none",
+  },
+});
+
+const StyledFlipFace = styled("div", {
+  base: {
+    width: "full",
+    height: "full",
+    borderRadius: "inherit",
+  },
+});
 
 function resolveFlipperClass(
   flipDirection: CardFlipDirection,
@@ -253,12 +83,11 @@ function resolveBackFaceClass(flipDirection: CardFlipDirection): string {
 const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
   (
     {
-      variant = "acrylic",
+      material = "solid",
+      color = "default",
       ratio = "none",
       orientation = "landscape",
       rounded = "xl",
-      isFlipped: controlledFlipped,
-      defaultFlipped = false,
       flipDirection = "horizontal",
       flipTrigger = "click",
       onFlip,
@@ -275,20 +104,20 @@ const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
     ref,
   ) => {
     const { t } = useTranslation();
-    const isControlled = controlledFlipped !== undefined;
-    const [internalFlipped, setInternalFlipped] = useState(defaultFlipped);
-    const isCardFlipped = isControlled ? controlledFlipped : internalFlipped;
+    const [isFlipped, setIsFlipped] = useState(false);
 
     const handleToggleFlip = useCallback(() => {
-      if (flipTrigger === "controlled" || flipTrigger === "none") return;
-      const nextState = !isCardFlipped;
-      if (!isControlled) setInternalFlipped(nextState);
-      onFlip?.(nextState);
-    }, [flipTrigger, isCardFlipped, isControlled, onFlip]);
+      if (flipTrigger === "none") return;
+      setIsFlipped((prev) => {
+        const next = !prev;
+        onFlip?.(next);
+        return next;
+      });
+    }, [flipTrigger, onFlip]);
 
     const handleKeyDown = useCallback(
       (e: KeyboardEvent<HTMLDivElement>) => {
-        if (flipTrigger === "controlled" || flipTrigger === "none") return;
+        if (flipTrigger === "none") return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           handleToggleFlip();
@@ -297,8 +126,17 @@ const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
       [flipTrigger, handleToggleFlip],
     );
 
-    const roundingClass = resolveRoundingClass(rounded);
-    const ratioCss = ratioClassMap[ratio]?.[orientation] || "";
+    /* eslint-disable @pandacss/no-dynamic-styling */
+    const cardSlots = card({
+      material,
+      color,
+      ratio,
+      orientation,
+      rounded,
+      flipDirection,
+      flipTrigger,
+    });
+    /* eslint-enable @pandacss/no-dynamic-styling */
 
     let frontContent = front;
     let backContent = back;
@@ -308,17 +146,20 @@ const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
       backContent = arr[1];
     }
 
-    const flipperClass = resolveFlipperClass(flipDirection, isCardFlipped);
+    const flipperClass = resolveFlipperClass(flipDirection, isFlipped);
     const backFaceClass = resolveBackFaceClass(flipDirection);
 
     return (
-      <div
+      <StyledFlipContainer
         ref={ref}
         data-testid={dataTestId}
-        data-flipped={isCardFlipped}
+        data-material={material}
+        data-color={color}
+        data-ratio={ratio}
+        data-flipped={isFlipped}
         data-direction={flipDirection}
         role={flipTrigger === "click" ? "button" : "region"}
-        aria-label={isCardFlipped ? t("card.verso") : t("card.recto")}
+        aria-label={isFlipped ? t("card.verso") : t("card.recto")}
         tabIndex={flipTrigger === "click" ? 0 : undefined}
         onClick={flipTrigger === "click" ? handleToggleFlip : undefined}
         onKeyDown={flipTrigger === "click" ? handleKeyDown : undefined}
@@ -326,9 +167,8 @@ const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         className={cx(
-          "flip-card relative select-none",
-          ratioCss,
-          roundingClass,
+          cardSlots.root,
+          "flip-card border-none! bg-transparent! shadow-none! overflow-visible!",
           flipTrigger === "click" &&
             "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--solarized-cyan)]",
           className,
@@ -337,36 +177,34 @@ const FlipCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
       >
         <div
           data-testid={`${dataTestId}-flipper`}
-          className={cx(flipperClass, roundingClass, "w-full h-full")}
+          className={cx(flipperClass, "w-full h-full rounded-[inherit]")}
         >
-          <div
+          <StyledFlipFace
             data-testid={`${dataTestId}-front`}
             data-face="recto"
             className={cx(
-              "flip-card__face--front w-full h-full",
-              roundingClass,
-              variantClassMap[variant],
-              isCardFlipped && "pointer-events-none",
+              cardSlots.root,
+              "flip-card__face--front overflow-hidden",
+              isFlipped && "pointer-events-none",
             )}
           >
             {frontContent}
-          </div>
+          </StyledFlipFace>
 
-          <div
+          <StyledFlipFace
             data-testid={`${dataTestId}-back`}
             data-face="verso"
             className={cx(
+              cardSlots.root,
               backFaceClass,
-              "w-full h-full",
-              roundingClass,
-              variantClassMap[variant],
-              !isCardFlipped && "pointer-events-none",
+              "overflow-hidden",
+              !isFlipped && "pointer-events-none",
             )}
           >
             {backContent}
-          </div>
+          </StyledFlipFace>
         </div>
-      </div>
+      </StyledFlipContainer>
     );
   },
 );
@@ -375,10 +213,13 @@ FlipCardView.displayName = "FlipCardView";
 const StandardCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
   (
     {
-      variant = "acrylic",
+      material = "solid",
+      color = "default",
       ratio = "none",
       orientation = "landscape",
       rounded = "xl",
+      flipDirection,
+      flipTrigger,
       interactive = false,
       refraction = false,
       spotlight = false,
@@ -455,34 +296,30 @@ const StandardCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
       [interactive, onPointerLeave],
     );
 
-    const roundingClass = resolveRoundingClass(rounded);
-    const cardSlots = card();
-    const ratioCss = ratioClassMap[ratio]?.[orientation] || "";
+    /* eslint-disable @pandacss/no-dynamic-styling */
+    const cardSlots = card({
+      material,
+      color,
+      ratio,
+      orientation,
+      rounded,
+      flipDirection,
+      flipTrigger,
+      interactive,
+    });
+    /* eslint-enable @pandacss/no-dynamic-styling */
 
     return (
-      <div
+      <StyledCardContainer
         ref={internalRef}
         data-testid={dataTestId}
-        data-variant={variant}
+        data-material={material}
+        data-color={color}
         data-ratio={ratio}
         onPointerMove={handlePointerMove}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
-        className={cx(
-          cardSlots.root,
-          "motion-container-transform relative overflow-hidden",
-          roundingClass,
-          ratioCss,
-          variantClassMap[variant],
-          interactive &&
-            css({
-              cursor: "pointer",
-              transition: "transform 200ms ease, box-shadow 200ms ease",
-              _hover: { transform: "translateY(-2px)", boxShadow: "lg" },
-              _active: { transform: "translateY(0)" },
-            }),
-          className,
-        )}
+        className={cx(cardSlots.root, "motion-container-transform", className)}
         {...props}
       >
         {children}
@@ -506,7 +343,7 @@ const StandardCardView = forwardRef<HTMLDivElement, Omit<CardProps, "flip">>(
             }`}
           />
         )}
-      </div>
+      </StyledCardContainer>
     );
   },
 );

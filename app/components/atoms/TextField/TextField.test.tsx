@@ -18,10 +18,10 @@ describe("TextField Atom Component", () => {
     ).toBeInTheDocument();
   });
 
-  it("applies liquid-glass variant and rounded-full styles by default", () => {
+  it("applies glass material and rounded-full styles by default", () => {
     render(<TextField data-testid="test-input" />);
     const wrapper = screen.getByTestId("test-input-wrapper");
-    expect(wrapper).toHaveAttribute("data-variant", "liquid-glass");
+    expect(wrapper).toHaveAttribute("data-material", "glass");
     expect(wrapper).toHaveAttribute("data-rounding", "full");
   });
 
@@ -50,5 +50,17 @@ describe("TextField Atom Component", () => {
     );
     expect(screen.getByTestId("lead-icon")).toBeInTheDocument();
     expect(screen.getByTestId("trail-icon")).toBeInTheDocument();
+  });
+
+  it("renders leading and trailing icons by icon ID name", () => {
+    const { container } = render(
+      <TextField
+        leadingIcon="Search"
+        trailingIcon="UserCheck"
+        data-testid="icon-id-input"
+      />,
+    );
+    const svgs = container.querySelectorAll("svg");
+    expect(svgs).toHaveLength(2);
   });
 });

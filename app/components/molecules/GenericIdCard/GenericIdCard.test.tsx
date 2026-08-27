@@ -65,7 +65,7 @@ describe("GenericIdCard Component", () => {
   });
 
   it("passes chipSide right to NFC circuit when rotated 180", () => {
-    render(<GenericIdCard variant="transparent" rotation={180} />);
+    render(<GenericIdCard showNfcCircuit rotation={180} />);
 
     const nfcCircuit = screen.getByTestId("card-nfc-circuit");
     expect(nfcCircuit).toHaveAttribute("data-chip-side", "right");
@@ -87,8 +87,8 @@ describe("GenericIdCard Component", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("renders NFC circuit when variant is transparent", () => {
-    render(<GenericIdCard variant="transparent" />);
+  it("renders NFC circuit when showNfcCircuit is true", () => {
+    render(<GenericIdCard showNfcCircuit />);
 
     const nfcCircuit = screen.getByTestId("card-nfc-circuit");
     expect(nfcCircuit).toBeInTheDocument();

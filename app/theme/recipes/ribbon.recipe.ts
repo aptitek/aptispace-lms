@@ -47,79 +47,28 @@ export const ribbonRecipe = defineRecipe({
         paddingBottom: "0.35rem",
       },
     },
-    variant: {
-      pink: {
-        background:
-          "linear-gradient(135deg, rgba(225, 48, 133, 0.92), rgba(211, 54, 130, 0.95))",
-        color: "solarized.base3",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 16px rgba(211, 54, 130, 0.6)",
+    material: {
+      solid: {},
+      glass: {
+        background: "caelestia.glassBg",
+        backdropFilter: "blur(16px)",
+        borderColor: "caelestia.glassBorder",
+        boxShadow: "caelestiaGlow",
       },
-      cyan: {
-        background:
-          "linear-gradient(135deg, rgba(42, 161, 152, 0.95), rgba(38, 139, 210, 0.95))",
-        color: "solarized.base03",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(42, 161, 152, 0.5)",
+      holo: {
+        background: "caelestia.glassBg",
+        backdropFilter: "blur(12px)",
+        boxShadow: "caelestiaGlow",
       },
-      blue: {
-        background:
-          "linear-gradient(135deg, rgba(38, 139, 210, 0.95), rgba(108, 113, 196, 0.95))",
-        color: "solarized.base3",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(38, 139, 210, 0.5)",
-      },
-      yellow: {
-        background:
-          "linear-gradient(135deg, rgba(181, 137, 0, 0.95), rgba(203, 75, 22, 0.95))",
-        color: "solarized.base03",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(181, 137, 0, 0.5)",
-      },
-      violet: {
-        background:
-          "linear-gradient(135deg, rgba(108, 113, 196, 0.95), rgba(211, 54, 130, 0.95))",
-        color: "solarized.base3",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(108, 113, 196, 0.5)",
-      },
-      primary: {
-        background:
-          "linear-gradient(135deg, rgba(42, 161, 152, 0.95), rgba(38, 139, 210, 0.95))",
-        color: "solarized.base03",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(42, 161, 152, 0.5)",
-      },
-      secondary: {
-        background:
-          "linear-gradient(135deg, rgba(225, 48, 133, 0.92), rgba(211, 54, 130, 0.95))",
-        color: "solarized.base3",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 16px rgba(211, 54, 130, 0.6)",
-      },
-      success: {
-        background:
-          "linear-gradient(135deg, rgba(133, 153, 0, 0.95), rgba(42, 161, 152, 0.95))",
-        color: "solarized.base3",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(133, 153, 0, 0.5)",
-      },
-      warning: {
-        background:
-          "linear-gradient(135deg, rgba(181, 137, 0, 0.95), rgba(203, 75, 22, 0.95))",
-        color: "solarized.base03",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(181, 137, 0, 0.5)",
-      },
-      error: {
-        background:
-          "linear-gradient(135deg, rgba(220, 50, 47, 0.95), rgba(211, 54, 130, 0.95))",
-        color: "solarized.base3",
-        boxShadow:
-          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(220, 50, 47, 0.5)",
+      paper: {
+        background: "bg.canvas",
+        color: "fg.default",
+        borderColor: "border.subtle",
+        boxShadow: "none",
       },
     },
-    tone: {
+    color: {
+      default: {},
       pink: {
         background:
           "linear-gradient(135deg, rgba(225, 48, 133, 0.92), rgba(211, 54, 130, 0.95))",
@@ -189,6 +138,55 @@ export const ribbonRecipe = defineRecipe({
         color: "solarized.base3",
         boxShadow:
           "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(220, 50, 47, 0.5)",
+      },
+      info: {
+        background:
+          "linear-gradient(135deg, rgba(38, 139, 210, 0.95), rgba(42, 161, 152, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(38, 139, 210, 0.5)",
+      },
+      debug: {
+        background:
+          "linear-gradient(135deg, rgba(88, 110, 117, 0.95), rgba(101, 123, 131, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(88, 110, 117, 0.5)",
+      },
+      gray: {
+        background:
+          "linear-gradient(135deg, rgba(88, 110, 117, 0.95), rgba(101, 123, 131, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(88, 110, 117, 0.5)",
+      },
+      orange: {
+        background:
+          "linear-gradient(135deg, rgba(203, 75, 22, 0.95), rgba(220, 50, 47, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(203, 75, 22, 0.5)",
+      },
+      red: {
+        background:
+          "linear-gradient(135deg, rgba(220, 50, 47, 0.95), rgba(211, 54, 130, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(220, 50, 47, 0.5)",
+      },
+      magenta: {
+        background:
+          "linear-gradient(135deg, rgba(211, 54, 130, 0.95), rgba(108, 113, 196, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 16px rgba(211, 54, 130, 0.6)",
+      },
+      green: {
+        background:
+          "linear-gradient(135deg, rgba(133, 153, 0, 0.95), rgba(42, 161, 152, 0.95))",
+        color: "solarized.base3",
+        boxShadow:
+          "0 3px 10px rgba(0, 20, 26, 0.35), 0 0 14px rgba(133, 153, 0, 0.5)",
       },
     },
   },
@@ -321,6 +319,7 @@ export const ribbonRecipe = defineRecipe({
   defaultVariants: {
     position: "top-right",
     size: "md",
-    variant: "pink",
+    material: "solid",
+    color: "pink",
   },
 });

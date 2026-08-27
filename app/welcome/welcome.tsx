@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Sparkles, LogOut, UserCheck } from "lucide-react";
-import { IconBrandGithub } from "@tabler/icons-react";
 import { css, cx } from "styled-system/css";
+import { Icon } from "~/components/atoms/Icon";
 import { Card } from "~/components/atoms/Card";
 import { Ribbon } from "~/components/atoms/Ribbon";
 import { Divider } from "~/components/atoms/Divider";
@@ -35,7 +34,6 @@ export interface WelcomeProps {
 
 const PARTICLE_COUNT = 45;
 const PARTICLE_SPEED = 0.35;
-const ICON_SIZE_SPARKLES = 12;
 
 export function Welcome({
   session,
@@ -77,11 +75,11 @@ export function Welcome({
 
       {/* Main Glassmorphic Security Credentials Card */}
       <div className="auth-page__card-wrapper">
-        <Card variant="acrylic" className="auth-page__card-surface">
+        <Card material="glass" className="auth-page__card-surface">
           {/* Pink Alpha Ribbon in Corner */}
           <Ribbon
             text={t("common:alpha", "ALPHA")}
-            variant="pink"
+            color="pink"
             position="top-right"
           />
 
@@ -122,7 +120,7 @@ export function Welcome({
                   })}
                 >
                   <div className="flex items-center gap-2">
-                    <UserCheck size={16} />
+                    <Icon name="UserCheck" size="sm" />
                     <span>
                       {t("auth:impersonatingBanner", {
                         name: session.displayName,
@@ -164,7 +162,9 @@ export function Welcome({
                 displayName={session.displayName}
                 email={session.email}
                 role={session.role}
-                badgeTone={session.role === "student" ? "secondary" : "warning"}
+                badgeColor={
+                  session.role === "student" ? "secondary" : "warning"
+                }
               />
 
               {/* Enter Campus / Dashboard Link */}
@@ -240,7 +240,7 @@ export function Welcome({
                   <span
                     className={css({ display: "inline-flex", flexShrink: 0 })}
                   >
-                    <LogOut size={16} />
+                    <Icon name="LogOut" size="sm" />
                   </span>
                   <span>{t("auth:signOut", "Sign Out")}</span>
                 </button>
@@ -269,7 +269,7 @@ export function Welcome({
                   className="group motion-tactile auth-page__github-btn"
                 >
                   <span className="auth-page__github-icon">
-                    <IconBrandGithub size={20} />
+                    <Icon name="IconBrandGithub" size="lg" />
                   </span>
                   <span>
                     {isGithubAuthenticating
@@ -283,8 +283,9 @@ export function Welcome({
               {hasDevPersonas && (
                 <div className="auth-page__dev-section">
                   <Divider data-testid="persona-divider">
-                    <Sparkles
-                      size={ICON_SIZE_SPARKLES}
+                    <Icon
+                      name="Sparkles"
+                      size="xs"
                       className={css({ color: "status.warning.fg" })}
                     />
                     <span>{t("auth:orDivider", "OR INSTANT PERSONAS")}</span>

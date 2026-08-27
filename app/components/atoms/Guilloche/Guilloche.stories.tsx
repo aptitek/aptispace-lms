@@ -33,9 +33,9 @@ Anti-counterfeit mathematical engraving pattern overlay:
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[var(--md-sys-color-surface-container)] rounded-2xl flex items-center justify-center">
+      <div className="p-8 bg-[var(--colors-bg-surface)] rounded-2xl flex items-center justify-center">
         <Card
-          variant="blank"
+          material="paper"
           ratio="id-1"
           rounded="xl"
           className="w-full max-w-[430px] relative overflow-hidden"
@@ -85,7 +85,7 @@ export const AllVariants: Story = {
       {(["blue-gold", "emerald", "violet", "slate"] as const).map((v) => (
         <div key={v} className="flex flex-col items-center gap-1">
           <Card
-            variant="blank"
+            material="paper"
             ratio="none"
             rounded="lg"
             className="w-48 h-28 relative overflow-hidden"

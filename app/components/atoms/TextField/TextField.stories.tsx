@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { fieldInput } from "styled-system/recipes";
 import { TextField } from "./TextField";
-import { Search, Lock, Mail, UserCheck, KeyRound } from "lucide-react";
 import { Badge } from "../Badge/Badge";
 
 const meta: Meta<typeof TextField> = {
@@ -14,7 +14,7 @@ const meta: Meta<typeof TextField> = {
 **TextField Atom Component**
 
 State-of-the-art interactive input field combining Caelestia Shell liquid glass, MD3 geometry, and smooth spring-tactile animations:
-- **Variants**: \`liquid-glass\` (frosted acrylic sheen), \`filled\`, \`outlined\`
+- **Variants**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
 - **Geometry**: Concentric pill rounding (\`rounding="full"\`), \`rounding="xl"\`, \`rounding="lg"\`
 - **Slots**: Integrated \`leadingIcon\`, \`trailingIcon\`, \`FieldLabel\`, and \`FieldHelperText\`
 - **Interactive**: Dynamic focus ring with Solarized Cyan/Blue glow and specular reflection highlight
@@ -24,21 +24,21 @@ State-of-the-art interactive input field combining Caelestia Shell liquid glass,
     layout: "centered",
   },
   argTypes: {
-    variant: {
+    material: {
       control: "select",
-      options: ["liquid-glass", "filled", "outlined"],
+      options: fieldInput.variantMap.material,
     },
     size: {
       control: "select",
-      options: ["sm", "md", "lg"],
+      options: fieldInput.variantMap.size,
     },
     rounding: {
       control: "select",
-      options: ["full", "xl", "lg"],
+      options: fieldInput.variantMap.rounding,
     },
     status: {
       control: "select",
-      options: ["idle", "error", "success", "info"],
+      options: fieldInput.variantMap.status,
     },
     label: { control: "text" },
     placeholder: { control: "text" },
@@ -56,9 +56,9 @@ export const LiquidGlassPill: Story = {
     label: "Identifiant Étudiant",
     placeholder: "ex: STD-2026-8560",
     helperText: "Format officiel de matricule universitaire",
-    variant: "liquid-glass",
+    material: "glass",
     rounding: "full",
-    leadingIcon: <Search size={16} />,
+    leadingIcon: "Search",
   },
   render: (args) => (
     <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">
@@ -72,10 +72,10 @@ export const WithRequiredAndBadge: Story = {
     label: "Clé Cryptographique EMV",
     required: true,
     placeholder: "Entrez votre clé de session",
-    variant: "liquid-glass",
-    leadingIcon: <KeyRound size={16} />,
+    material: "glass",
+    leadingIcon: "KeyRound",
     badge: (
-      <Badge shape="pill" size="xs" tone="warning" showDot pulseDot>
+      <Badge shape="pill" size="xs" color="warning" showDot pulseDot>
         SÉCURISÉ
       </Badge>
     ),
@@ -94,8 +94,8 @@ export const ValidationErrorState: Story = {
     defaultValue: "invalid.email@domain",
     status: "error",
     helperText: "Veuillez fournir une adresse email @aptispace.edu valide.",
-    variant: "liquid-glass",
-    leadingIcon: <Mail size={16} />,
+    material: "glass",
+    leadingIcon: "Mail",
   },
   render: (args) => (
     <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">
@@ -110,11 +110,9 @@ export const SuccessState: Story = {
     defaultValue: "cf_token_89421a8d0092",
     status: "success",
     helperText: "Jeton vérifié par le runtime Edge avec succès.",
-    variant: "liquid-glass",
-    leadingIcon: <Lock size={16} />,
-    trailingIcon: (
-      <UserCheck size={16} className="text-[var(--solarized-green)]" />
-    ),
+    material: "glass",
+    leadingIcon: "Lock",
+    trailingIcon: "UserCheck",
   },
   render: (args) => (
     <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">
@@ -128,15 +126,15 @@ export const OutlinedAndFilledStyles: Story = {
     <div className="w-[380px] p-6 bg-slate-900 rounded-3xl space-y-4">
       <TextField
         label="Outlined Field"
-        variant="outlined"
+        material="solid"
         placeholder="Outlined style placeholder"
-        leadingIcon={<Mail size={16} />}
+        leadingIcon="Mail"
       />
       <TextField
         label="Filled Field"
-        variant="filled"
+        material="paper"
         placeholder="Filled style placeholder"
-        leadingIcon={<Lock size={16} />}
+        leadingIcon="Lock"
       />
     </div>
   ),

@@ -1,5 +1,25 @@
 import { defineRecipe } from "@pandacss/dev";
 
+const BADGE_COLORS = [
+  "primary",
+  "secondary",
+  "success",
+  "info",
+  "warning",
+  "error",
+  "debug",
+  "gray",
+  "yellow",
+  "orange",
+  "red",
+  "magenta",
+  "violet",
+  "blue",
+  "cyan",
+  "green",
+  "pink",
+] as const;
+
 export const badgeRecipe = defineRecipe({
   className: "badge",
   description:
@@ -18,12 +38,8 @@ export const badgeRecipe = defineRecipe({
     transition: "all 150ms cubic-bezier(0.2, 0, 0, 1)",
   },
   variants: {
-    variant: {
+    material: {
       solid: {},
-      outline: {
-        bg: "transparent",
-      },
-      subtle: {},
       glass: {
         bg: "caelestia.glassBg",
         backdropFilter: "blur(16px)",
@@ -36,8 +52,13 @@ export const badgeRecipe = defineRecipe({
         backdropFilter: "blur(12px)",
         boxShadow: "caelestiaGlow",
       },
+      paper: {
+        bg: "bg.canvas",
+        color: "fg.default",
+        borderColor: "border.subtle",
+      },
     },
-    tone: {
+    color: {
       primary: {},
       secondary: {},
       success: {},
@@ -45,6 +66,16 @@ export const badgeRecipe = defineRecipe({
       warning: {},
       error: {},
       debug: {},
+      gray: {},
+      yellow: {},
+      orange: {},
+      red: {},
+      magenta: {},
+      violet: {},
+      blue: {},
+      cyan: {},
+      green: {},
+      pink: {},
     },
     size: {
       xs: {
@@ -101,262 +132,51 @@ export const badgeRecipe = defineRecipe({
     },
   },
   compoundVariants: [
-    // Subtle variants for each tone
-    {
-      variant: "subtle",
-      tone: "primary",
+    // Solid materials for each color
+    ...BADGE_COLORS.map((c) => ({
+      material: "solid" as const,
+      color: c,
       css: {
-        bg: "status.primary.bg",
-        color: "status.primary.fg",
-        borderColor: "status.primary.border",
+        bg: `status.${c}.fg`,
+        color: "fg.inverted",
+        borderColor: "transparent",
       },
-    },
-    {
-      variant: "subtle",
-      tone: "secondary",
-      css: {
-        bg: "status.secondary.bg",
-        color: "status.secondary.fg",
-        borderColor: "status.secondary.border",
-      },
-    },
-    {
-      variant: "subtle",
-      tone: "success",
-      css: {
-        bg: "status.success.bg",
-        color: "status.success.fg",
-        borderColor: "status.success.border",
-      },
-    },
-    {
-      variant: "subtle",
-      tone: "info",
-      css: {
-        bg: "status.info.bg",
-        color: "status.info.fg",
-        borderColor: "status.info.border",
-      },
-    },
-    {
-      variant: "subtle",
-      tone: "warning",
-      css: {
-        bg: "status.warning.bg",
-        color: "status.warning.fg",
-        borderColor: "status.warning.border",
-      },
-    },
-    {
-      variant: "subtle",
-      tone: "error",
-      css: {
-        bg: "status.error.bg",
-        color: "status.error.fg",
-        borderColor: "status.error.border",
-      },
-    },
-    {
-      variant: "subtle",
-      tone: "debug",
-      css: {
-        bg: "status.debug.bg",
-        color: "status.debug.fg",
-        borderColor: "status.debug.border",
-      },
-    },
+    })),
 
-    // Outline variants for each tone
-    {
-      variant: "outline",
-      tone: "primary",
+    // Glass materials for each color
+    ...BADGE_COLORS.map((c) => ({
+      material: "glass" as const,
+      color: c,
       css: {
-        bg: "transparent",
-        color: "status.primary.fg",
-        borderColor: "status.primary.border",
+        color: `status.${c}.fg`,
+        borderColor: `status.${c}.border`,
       },
-    },
-    {
-      variant: "outline",
-      tone: "secondary",
-      css: {
-        bg: "transparent",
-        color: "status.secondary.fg",
-        borderColor: "status.secondary.border",
-      },
-    },
-    {
-      variant: "outline",
-      tone: "success",
-      css: {
-        bg: "transparent",
-        color: "status.success.fg",
-        borderColor: "status.success.border",
-      },
-    },
-    {
-      variant: "outline",
-      tone: "info",
-      css: {
-        bg: "transparent",
-        color: "status.info.fg",
-        borderColor: "status.info.border",
-      },
-    },
-    {
-      variant: "outline",
-      tone: "warning",
-      css: {
-        bg: "transparent",
-        color: "status.warning.fg",
-        borderColor: "status.warning.border",
-      },
-    },
-    {
-      variant: "outline",
-      tone: "error",
-      css: {
-        bg: "transparent",
-        color: "status.error.fg",
-        borderColor: "status.error.border",
-      },
-    },
-    {
-      variant: "outline",
-      tone: "debug",
-      css: {
-        bg: "transparent",
-        color: "status.debug.fg",
-        borderColor: "status.debug.border",
-      },
-    },
+    })),
 
-    // Solid variants for each tone
-    {
-      variant: "solid",
-      tone: "primary",
+    // Holo materials with color
+    ...BADGE_COLORS.map((c) => ({
+      material: "holo" as const,
+      color: c,
       css: {
-        bg: "status.primary.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
+        color: `status.${c}.fg`,
+        borderColor: `status.${c}.border`,
       },
-    },
-    {
-      variant: "solid",
-      tone: "secondary",
-      css: {
-        bg: "status.secondary.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
-      },
-    },
-    {
-      variant: "solid",
-      tone: "success",
-      css: {
-        bg: "status.success.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
-      },
-    },
-    {
-      variant: "solid",
-      tone: "info",
-      css: {
-        bg: "status.info.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
-      },
-    },
-    {
-      variant: "solid",
-      tone: "warning",
-      css: {
-        bg: "status.warning.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
-      },
-    },
-    {
-      variant: "solid",
-      tone: "error",
-      css: {
-        bg: "status.error.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
-      },
-    },
-    {
-      variant: "solid",
-      tone: "debug",
-      css: {
-        bg: "status.debug.fg",
-        color: "fg.inverted",
-        borderColor: "transparent",
-      },
-    },
+    })),
 
-    // Holo variants with tone
-    {
-      variant: "holo",
-      tone: "primary",
+    // Paper materials with color
+    ...BADGE_COLORS.map((c) => ({
+      material: "paper" as const,
+      color: c,
       css: {
-        color: "status.primary.fg",
-        borderColor: "status.primary.border",
+        bg: "bg.canvas",
+        color: `status.${c}.fg`,
+        borderColor: `status.${c}.border`,
       },
-    },
-    {
-      variant: "holo",
-      tone: "secondary",
-      css: {
-        color: "status.secondary.fg",
-        borderColor: "status.secondary.border",
-      },
-    },
-    {
-      variant: "holo",
-      tone: "success",
-      css: {
-        color: "status.success.fg",
-        borderColor: "status.success.border",
-      },
-    },
-    {
-      variant: "holo",
-      tone: "info",
-      css: {
-        color: "status.info.fg",
-        borderColor: "status.info.border",
-      },
-    },
-    {
-      variant: "holo",
-      tone: "warning",
-      css: {
-        color: "status.warning.fg",
-        borderColor: "status.warning.border",
-      },
-    },
-    {
-      variant: "holo",
-      tone: "error",
-      css: {
-        color: "status.error.fg",
-        borderColor: "status.error.border",
-      },
-    },
-    {
-      variant: "holo",
-      tone: "debug",
-      css: {
-        color: "status.debug.fg",
-        borderColor: "status.debug.border",
-      },
-    },
+    })),
   ],
   defaultVariants: {
-    variant: "subtle",
-    tone: "primary",
+    material: "solid",
+    color: "primary",
     size: "sm",
     shape: "rounded",
     interactive: false,

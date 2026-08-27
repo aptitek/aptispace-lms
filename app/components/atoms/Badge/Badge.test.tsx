@@ -14,8 +14,8 @@ describe("Badge Atom Component", () => {
   it("renders with standard variants and tones", () => {
     render(
       <Badge
-        variant="solid"
-        tone="secondary"
+        material="solid"
+        color="secondary"
         showDot
         pulseDot
         data-testid="solid-badge"
@@ -25,14 +25,14 @@ describe("Badge Atom Component", () => {
     );
     const badge = screen.getByTestId("solid-badge");
     expect(badge).toBeInTheDocument();
-    expect(badge).toHaveAttribute("data-variant", "solid");
-    expect(badge).toHaveAttribute("data-tone", "secondary");
+    expect(badge).toHaveAttribute("data-material", "solid");
+    expect(badge).toHaveAttribute("data-color", "secondary");
     expect(screen.getByTestId("badge-dot")).toHaveClass("animate-pulse");
   });
 
   it("renders with shapes including pill, square, and squircle", () => {
     const { unmount } = render(
-      <Badge shape="pill" tone="warning" data-testid="pill-badge">
+      <Badge shape="pill" color="warning" data-testid="pill-badge">
         2026-2027
       </Badge>,
     );
@@ -40,7 +40,7 @@ describe("Badge Atom Component", () => {
     unmount();
 
     render(
-      <Badge shape="squircle" tone="debug" data-testid="squircle-badge">
+      <Badge shape="squircle" color="debug" data-testid="squircle-badge">
         SQUIRCLE
       </Badge>,
     );
@@ -97,6 +97,13 @@ describe("Badge Atom Component", () => {
     expect(screen.getByTestId("custom-icon")).toBeInTheDocument();
   });
 
+  it("renders icon by icon ID name", () => {
+    const { container } = render(<Badge icon="Shield">Shield Badge</Badge>);
+    expect(screen.getByTestId("badge-icon")).toBeInTheDocument();
+    const svg = container.querySelector("svg");
+    expect(svg).toBeInTheDocument();
+  });
+
   it("supports ref forwarding for both span and anchor", () => {
     const spanRef = createRef<HTMLElement>();
     const { unmount } = render(<Badge ref={spanRef}>Span Badge</Badge>);
@@ -114,23 +121,23 @@ describe("Badge Atom Component", () => {
 
   it("renders glass and holo variants correctly", () => {
     const { unmount } = render(
-      <Badge variant="glass" tone="info" data-testid="glass-badge">
+      <Badge material="glass" color="info" data-testid="glass-badge">
         Glass
       </Badge>,
     );
     expect(screen.getByTestId("glass-badge")).toHaveAttribute(
-      "data-variant",
+      "data-material",
       "glass",
     );
     unmount();
 
     render(
-      <Badge variant="holo" tone="secondary" data-testid="holo-badge">
+      <Badge material="holo" color="secondary" data-testid="holo-badge">
         Holo
       </Badge>,
     );
     expect(screen.getByTestId("holo-badge")).toHaveAttribute(
-      "data-variant",
+      "data-material",
       "holo",
     );
   });

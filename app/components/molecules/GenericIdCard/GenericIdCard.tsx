@@ -1,10 +1,10 @@
 import React, { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { CreditCard } from "lucide-react";
 import { css, cx } from "styled-system/css";
+import { Icon } from "~/components/atoms/Icon";
 import {
   Card,
-  type CardVariant,
+  type CardMaterial,
   type CardOrientation,
 } from "~/components/atoms/Card";
 import {
@@ -17,7 +17,7 @@ import { HoloSticker } from "~/components/atoms/HoloSticker";
 import { IcaoMrzZone } from "~/components/atoms/IcaoMrzZone/IcaoMrzZone";
 import { type Td1MrzData } from "~/lib/icao9303";
 
-export type GenericIdCardVariant = CardVariant | "chip-slot";
+export type GenericIdCardVariant = CardMaterial;
 export type GenericIdCardFace = "recto" | "verso";
 export type GenericIdCardChipType =
   "empty-cavity" | "security-chip" | "blueprint";
@@ -113,7 +113,7 @@ function resolveChipPositionClass(
 }
 
 export const GenericIdCard: React.FC<GenericIdCardProps> = ({
-  variant = "blank",
+  variant = "solid",
   orientation = "landscape",
   face = "recto",
   showChipSlot = false,
@@ -154,9 +154,9 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
   const resolvedChipSide: GenericIdCardChipSide =
     chipSide === "right" || rotation === ROTATION_180 ? "right" : "left";
 
-  const isBlueprintMode = variant === "blueprint" || showDimensionsGuide;
+  const isBlueprintMode = showDimensionsGuide;
   const isChipSlotActive = showChipSlot || isBlueprintMode;
-  const isNfcActive = variant === "transparent" || showNfcCircuit;
+  const isNfcActive = showNfcCircuit;
   const isMrzActive =
     showMrzSlot || Boolean(mrzData) || Boolean(mrzLines) || Boolean(mrzSlot);
   const chipPositionClass = resolveChipPositionClass(
@@ -168,7 +168,7 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
     <Card
       ratio="id-1"
       orientation={orientation}
-      variant={variant}
+      material={variant}
       rounded={rounded ? "xl" : "none"}
       role="region"
       aria-label={resolvedAlt}
@@ -405,9 +405,10 @@ export const GenericIdCard: React.FC<GenericIdCardProps> = ({
             data-testid="empty-card-placeholder"
             className="w-full h-full flex flex-col items-center justify-center p-4 text-center opacity-40 hover:opacity-75 transition-opacity"
           >
-            <CreditCard
-              className={cx("w-8 h-8 mb-2", css({ color: "fg.muted" }))}
-              aria-hidden="true"
+            <Icon
+              name="CreditCard"
+              size="2xl"
+              className={cx("mb-2", css({ color: "fg.muted" }))}
             />
             <span
               className={cx(

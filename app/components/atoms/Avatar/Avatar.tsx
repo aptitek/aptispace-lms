@@ -7,38 +7,17 @@ import React, {
   type ClipboardEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  User,
-  Camera,
-  Upload,
-  Link,
-  Clipboard,
-  RotateCcw,
-  X,
-} from "lucide-react";
-import { css, cx } from "styled-system/css";
+import { cx } from "styled-system/css";
+import { avatar, type AvatarVariantProps } from "styled-system/recipes";
+import { Icon } from "~/components/atoms/Icon";
 
-export type AvatarShape =
-  | "circle"
-  | "square"
-  | "rounded"
-  | "squircle"
-  | "hexagon"
-  | "clover"
-  | "burst"
-  | "diamond"
-  | "pentagon"
-  | "pill"
-  | "id-photo";
+export type AvatarShape = NonNullable<AvatarVariantProps["shape"]>;
+export type AvatarSize = NonNullable<AvatarVariantProps["size"]>;
 
-export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "cnie";
-
-export interface AvatarProps {
+export interface AvatarProps extends AvatarVariantProps {
   src?: string;
   alt?: string;
   fallback?: ReactNode;
-  shape?: AvatarShape;
-  size?: AvatarSize;
   isGhost?: boolean;
   hasFramingGuides?: boolean;
   editable?: boolean;
@@ -48,43 +27,6 @@ export interface AvatarProps {
   className?: string;
   "data-testid"?: string;
 }
-
-const shapeClipMap: Record<AvatarShape, string> = {
-  circle: css({ borderRadius: "full" }),
-  square: css({ borderRadius: "none" }),
-  rounded: css({ borderRadius: "xl" }),
-  squircle: css({ borderRadius: "2xl" }),
-  pill: css({ borderRadius: "full", aspectRatio: "3/4" }),
-  "id-photo": css({ borderRadius: "md", aspectRatio: "3/4" }),
-  hexagon: css({
-    clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-  }),
-  clover: css({
-    borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%",
-  }),
-  burst: css({
-    clipPath:
-      "polygon(50% 0%, 65% 15%, 85% 15%, 85% 35%, 100% 50%, 85% 65%, 85% 85%, 65% 85%, 50% 100%, 35% 85%, 15% 85%, 15% 65%, 0% 50%, 15% 35%, 15% 15%, 35% 15%)",
-  }),
-  diamond: css({
-    clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
-  }),
-  pentagon: css({
-    clipPath: "polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)",
-  }),
-};
-
-const sizeMap: Record<AvatarSize, string> = {
-  xs: css({ width: "6", height: "6", fontSize: "xs" }),
-  sm: css({ width: "8", height: "8", fontSize: "sm" }),
-  md: css({ width: "12", height: "12", fontSize: "md" }),
-  lg: css({ width: "16", height: "16", fontSize: "lg" }),
-  xl: css({ width: "24", height: "24", fontSize: "xl" }),
-  cnie: css({ width: "20", height: "26", sm: { width: "24", height: "32" } }),
-};
-
-const CAMERA_ICON_SM = 14;
-const CAMERA_ICON_MD = 18;
 
 export const Avatar: React.FC<AvatarProps> = ({
   src,
@@ -107,6 +49,7 @@ export const Avatar: React.FC<AvatarProps> = ({
   const [urlInput, setUrlInput] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const slots = avatar({ shape, size });
   const resolvedAlt =
     alt || t("card.avatarAlt", "Biometric Identification Portrait");
 
@@ -159,7 +102,6 @@ export const Avatar: React.FC<AvatarProps> = ({
   };
 
   const isIdCardFormat = shape === "id-photo" || size === "cnie";
-  const cameraIconSize = size === "sm" ? CAMERA_ICON_SM : CAMERA_ICON_MD;
 
   const renderAvatarGraphic = () => {
     if (currentSrc) {
@@ -168,17 +110,17 @@ export const Avatar: React.FC<AvatarProps> = ({
           data-testid="avatar-image"
           src={currentSrc}
           alt={resolvedAlt}
-          className="w-full h-full object-cover object-center"
+          className={slots.image}
           loading="eager"
         />
       );
     }
     if (fallback) {
-      return fallback;
+      return <div className={slots.fallback}>{fallback}</div>;
     }
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-2 text-[var(--solarized-text)] opacity-70">
-        <User className="w-1/2 h-1/2" aria-hidden="true" />
+      <div className={slots.fallback}>
+        <Icon name="User" className="w-1/2 h-1/2" />
         {isIdCardFormat && (
           <span className="text-[8px] font-mono tracking-tighter uppercase mt-1 opacity-70 text-center leading-none">
             {t("card.icaoStandardBadge", "ICAO 9303")}
@@ -198,9 +140,7 @@ export const Avatar: React.FC<AvatarProps> = ({
         data-shape={shape}
         data-size={size}
         className={cx(
-          "relative overflow-hidden bg-[var(--solarized-bg-highlight)] border border-[var(--solarized-border)] flex items-center justify-center select-none shadow-inner transition-transform",
-          shapeClipMap[shape],
-          sizeMap[size],
+          slots.root,
           isGhost &&
             "opacity-35 grayscale contrast-125 mix-blend-multiply dark:mix-blend-screen",
           className,
@@ -212,15 +152,15 @@ export const Avatar: React.FC<AvatarProps> = ({
         {hasFramingGuides && (
           <div
             data-testid="biometric-guides"
-            className="absolute inset-0 pointer-events-none border border-dashed border-[var(--solarized-cyan)]/40 p-1 flex flex-col justify-between"
+            className="absolute inset-0 pointer-events-none border border-dashed border-[var(--colors-accent-default)]/40 p-1 flex flex-col justify-between"
           >
             <div className="flex justify-between w-full">
-              <span className="w-1.5 h-1.5 border-t border-l border-[var(--solarized-cyan)]" />
-              <span className="w-1.5 h-1.5 border-t border-r border-[var(--solarized-cyan)]" />
+              <span className="w-1.5 h-1.5 border-t border-l border-[var(--colors-accent-default)]" />
+              <span className="w-1.5 h-1.5 border-t border-r border-[var(--colors-accent-default)]" />
             </div>
             <div className="flex justify-between w-full">
-              <span className="w-1.5 h-1.5 border-b border-l border-[var(--solarized-cyan)]" />
-              <span className="w-1.5 h-1.5 border-b border-r border-[var(--solarized-cyan)]" />
+              <span className="w-1.5 h-1.5 border-b border-l border-[var(--colors-accent-default)]" />
+              <span className="w-1.5 h-1.5 border-b border-r border-[var(--colors-accent-default)]" />
             </div>
           </div>
         )}
@@ -234,7 +174,7 @@ export const Avatar: React.FC<AvatarProps> = ({
             className="absolute inset-0 bg-black/50 text-white opacity-0 hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 cursor-pointer"
             aria-label="Edit Avatar Photo"
           >
-            <Camera size={cameraIconSize} />
+            <Icon name="Camera" size={size === "sm" ? "sm" : "md"} />
           </button>
         )}
       </div>
@@ -247,7 +187,7 @@ export const Avatar: React.FC<AvatarProps> = ({
           tabIndex={0}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
         >
-          <div className="w-full max-w-sm rounded-2xl bg-[var(--solarized-base3)] dark:bg-[var(--solarized-base03)] border border-[var(--solarized-base1)] dark:border-[var(--solarized-base01)] p-5 shadow-2xl flex flex-col gap-4 text-[var(--solarized-base00)] dark:text-[var(--solarized-base0)] animate-in fade-in zoom-in-95">
+          <div className="w-full max-w-sm rounded-2xl bg-[var(--colors-bg-surface)] border border-[var(--colors-border-default)] p-5 shadow-2xl flex flex-col gap-4 text-[var(--colors-fg-default)] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm tracking-wide uppercase font-mono">
                 {t("card.editPhoto", "Update Photo")}
@@ -255,17 +195,17 @@ export const Avatar: React.FC<AvatarProps> = ({
               <button
                 type="button"
                 onClick={() => setIsEditorOpen(false)}
-                className="p-1 hover:opacity-80 rounded-md text-[var(--solarized-base01)] dark:text-[var(--solarized-base1)]"
+                className="p-1 hover:opacity-80 rounded-md text-[var(--colors-fg-muted)]"
                 aria-label="Close"
               >
-                <X size={16} />
+                <Icon name="X" size="sm" />
               </button>
             </div>
 
             {/* Source 1: Direct URL Input */}
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-medium flex items-center gap-1">
-                <Link size={12} />
+                <Icon name="Link" size="xs" />
                 <span>{t("card.imageUrl", "Image URL")}</span>
               </label>
               <div className="flex gap-2">
@@ -275,14 +215,14 @@ export const Avatar: React.FC<AvatarProps> = ({
                   placeholder="https://..."
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
-                  className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[var(--solarized-base1)] dark:border-[var(--solarized-base01)] bg-[var(--solarized-base2)] dark:bg-[var(--solarized-base02)] font-mono outline-none focus:ring-1 focus:ring-[var(--solarized-cyan)]"
+                  className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-[var(--colors-border-default)] bg-[var(--colors-bg-canvas)] font-mono outline-none focus:ring-1 focus:ring-[var(--colors-accent-default)]"
                 />
                 <button
                   type="button"
                   data-testid="avatar-url-submit"
                   disabled={!urlInput}
                   onClick={() => urlInput && handleUpdate(urlInput)}
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--solarized-cyan)] text-white disabled:opacity-50"
+                  className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--colors-accent-default)] text-white disabled:opacity-50"
                 >
                   {t("common.apply", "Apply")}
                 </button>
@@ -293,7 +233,7 @@ export const Avatar: React.FC<AvatarProps> = ({
             <div
               data-testid="avatar-dropzone"
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-[var(--solarized-cyan)]/60 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--solarized-cyan)]/5 transition-colors text-center"
+              className="border-2 border-dashed border-[var(--colors-accent-default)]/60 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--colors-accent-default)]/5 transition-colors text-center"
             >
               <input
                 ref={fileInputRef}
@@ -303,9 +243,9 @@ export const Avatar: React.FC<AvatarProps> = ({
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <div className="flex items-center gap-3 text-[var(--solarized-cyan)]">
-                <Upload size={20} />
-                <Clipboard size={20} />
+              <div className="flex items-center gap-3 text-[var(--colors-accent-default)]">
+                <Icon name="Upload" size="lg" />
+                <Icon name="Clipboard" size="lg" />
               </div>
               <span className="text-xs font-medium">
                 {t(
@@ -319,20 +259,20 @@ export const Avatar: React.FC<AvatarProps> = ({
             </div>
 
             {/* Action Bar with Reset Button */}
-            <div className="flex items-center justify-between pt-2 border-t border-[var(--solarized-base2)] dark:border-[var(--solarized-base02)]">
+            <div className="flex items-center justify-between pt-2 border-t border-[var(--colors-border-default)]">
               <button
                 type="button"
                 data-testid="avatar-reset-btn"
                 onClick={handleReset}
-                className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--solarized-red)] hover:bg-[var(--solarized-red)]/10 flex items-center gap-1.5 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--colors-status-error-fg)] hover:bg-[var(--colors-status-error-bg)] flex items-center gap-1.5 transition-colors"
               >
-                <RotateCcw size={12} />
+                <Icon name="RotateCcw" size="xs" />
                 <span>{t("common.reset", "Reset")}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setIsEditorOpen(false)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--solarized-base2)] dark:bg-[var(--solarized-base02)] hover:opacity-80"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--colors-bg-canvas)] hover:opacity-80"
               >
                 {t("common.cancel", "Cancel")}
               </button>

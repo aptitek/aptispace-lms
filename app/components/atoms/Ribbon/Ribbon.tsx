@@ -2,33 +2,13 @@ import React, { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { css, cx } from "styled-system/css";
 import { ribbon, type RibbonVariantProps } from "styled-system/recipes";
 
-export type RibbonPosition =
-  "top-right" | "top-left" | "bottom-right" | "bottom-left";
-
-export type RibbonVariant =
-  | "pink"
-  | "cyan"
-  | "blue"
-  | "yellow"
-  | "violet"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "error";
-
-export type RibbonSize = "sm" | "md" | "lg";
+export type RibbonPosition = NonNullable<RibbonVariantProps["position"]>;
+export type RibbonSize = NonNullable<RibbonVariantProps["size"]>;
 
 export interface RibbonProps
-  extends
-    Omit<HTMLAttributes<HTMLDivElement>, "color">,
-    Omit<RibbonVariantProps, "position" | "variant" | "size" | "tone"> {
+  extends Omit<HTMLAttributes<HTMLDivElement>, "color">, RibbonVariantProps {
   children?: ReactNode;
   text?: string;
-  position?: RibbonPosition;
-  variant?: RibbonVariant;
-  tone?: RibbonVariant;
-  size?: RibbonSize;
   bannerClassName?: string;
   "data-testid"?: string;
 }
@@ -68,8 +48,8 @@ export const Ribbon = forwardRef<HTMLDivElement, RibbonProps>(
       children,
       text = "ALPHA",
       position = "top-right",
-      variant = "pink",
-      tone,
+      material = "solid",
+      color = "pink",
       size = "md",
       className,
       bannerClassName,
@@ -82,15 +62,14 @@ export const Ribbon = forwardRef<HTMLDivElement, RibbonProps>(
     /* eslint-disable @pandacss/no-dynamic-styling */
     const bannerRecipeClass = ribbon({
       position,
-      variant,
-      tone,
+      material,
+      color,
       size,
     });
     /* eslint-enable @pandacss/no-dynamic-styling */
 
     const labelText = typeof text === "string" ? text : "Status ribbon";
     const resolvedAriaLabel = ariaLabel || `Status: ${labelText}`;
-    const activeVisualVariant = tone ?? variant;
 
     return (
       <div
@@ -98,7 +77,8 @@ export const Ribbon = forwardRef<HTMLDivElement, RibbonProps>(
         aria-label={resolvedAriaLabel}
         data-testid={dataTestId}
         data-position={position}
-        data-variant={activeVisualVariant}
+        data-material={material}
+        data-color={color}
         data-size={size}
         className={cx(
           wrapperBaseStyle,

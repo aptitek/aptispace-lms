@@ -175,7 +175,7 @@ export const HoloSticker = forwardRef<HTMLDivElement, HoloStickerProps>(
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent [transform:translateX(130%)_skewX(-25deg)] animate-[glareSwipe_0.85s_ease-in-out_0.2s_forwards]" />
+                <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent transform-[translateX(130%)_skewX(-25deg)] animate-[glareSwipe_0.85s_ease-in-out_0.2s_forwards]" />
               </div>
             )}
           </div>

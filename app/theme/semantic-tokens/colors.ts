@@ -428,6 +428,296 @@ export const colors = {
         },
       },
     },
+    gray: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.base01}",
+          _solarizedDark: "{colors.solarized.base1}",
+          _devTheme: "{colors.dev.neonYellow}",
+          _light: "{colors.solarized.base01}",
+          _dark: "{colors.solarized.base1}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "{colors.solarized.base2}",
+          _solarizedDark: "{colors.solarized.base02}",
+          _devTheme: "{colors.dev.surfaceDark}",
+          _light: "{colors.solarized.base2}",
+          _dark: "{colors.solarized.base02}",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "{colors.solarized.base1}",
+          _solarizedDark: "{colors.solarized.base01}",
+          _devTheme: "{colors.dev.neonYellow}",
+          _light: "{colors.solarized.base1}",
+          _dark: "{colors.solarized.base01}",
+        },
+      },
+    },
+    yellow: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.yellow}",
+          _solarizedDark: "{colors.solarized.yellow}",
+          _devTheme: "{colors.dev.neonYellow}",
+          _light: "{colors.solarized.yellow}",
+          _dark: "{colors.solarized.yellow}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(181, 137, 0, 0.12)",
+          _solarizedDark: "rgba(181, 137, 0, 0.18)",
+          _devTheme: "rgba(255, 238, 0, 0.35)",
+          _light: "rgba(181, 137, 0, 0.12)",
+          _dark: "rgba(181, 137, 0, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(181, 137, 0, 0.4)",
+          _solarizedDark: "rgba(181, 137, 0, 0.5)",
+          _devTheme: "{colors.dev.neonYellow}",
+          _light: "rgba(181, 137, 0, 0.4)",
+          _dark: "rgba(181, 137, 0, 0.5)",
+        },
+      },
+    },
+    orange: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.orange}",
+          _solarizedDark: "{colors.solarized.orange}",
+          _devTheme: "{colors.dev.neonOrange}",
+          _light: "{colors.solarized.orange}",
+          _dark: "{colors.solarized.orange}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(203, 75, 22, 0.12)",
+          _solarizedDark: "rgba(203, 75, 22, 0.18)",
+          _devTheme: "rgba(255, 85, 0, 0.35)",
+          _light: "rgba(203, 75, 22, 0.12)",
+          _dark: "rgba(203, 75, 22, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(203, 75, 22, 0.4)",
+          _solarizedDark: "rgba(203, 75, 22, 0.5)",
+          _devTheme: "{colors.dev.neonOrange}",
+          _light: "rgba(203, 75, 22, 0.4)",
+          _dark: "rgba(203, 75, 22, 0.5)",
+        },
+      },
+    },
+    red: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.red}",
+          _solarizedDark: "{colors.solarized.red}",
+          _devTheme: "{colors.dev.neonOrange}",
+          _light: "{colors.solarized.red}",
+          _dark: "{colors.solarized.red}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(220, 50, 47, 0.12)",
+          _solarizedDark: "rgba(220, 50, 47, 0.2)",
+          _devTheme: "rgba(255, 85, 0, 0.35)",
+          _light: "rgba(220, 50, 47, 0.12)",
+          _dark: "rgba(220, 50, 47, 0.2)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(220, 50, 47, 0.35)",
+          _solarizedDark: "rgba(220, 50, 47, 0.5)",
+          _devTheme: "{colors.dev.neonOrange}",
+          _light: "rgba(220, 50, 47, 0.35)",
+          _dark: "rgba(220, 50, 47, 0.5)",
+        },
+      },
+    },
+    magenta: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.magenta}",
+          _solarizedDark: "{colors.solarized.magenta}",
+          _devTheme: "{colors.dev.neonPink}",
+          _light: "{colors.solarized.magenta}",
+          _dark: "{colors.solarized.magenta}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(211, 54, 130, 0.12)",
+          _solarizedDark: "rgba(211, 54, 130, 0.18)",
+          _devTheme: "rgba(255, 0, 127, 0.35)",
+          _light: "rgba(211, 54, 130, 0.12)",
+          _dark: "rgba(211, 54, 130, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(211, 54, 130, 0.4)",
+          _solarizedDark: "rgba(211, 54, 130, 0.5)",
+          _devTheme: "{colors.dev.neonPink}",
+          _light: "rgba(211, 54, 130, 0.4)",
+          _dark: "rgba(211, 54, 130, 0.5)",
+        },
+      },
+    },
+    pink: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.magenta}",
+          _solarizedDark: "{colors.solarized.magenta}",
+          _devTheme: "{colors.dev.neonPink}",
+          _light: "{colors.solarized.magenta}",
+          _dark: "{colors.solarized.magenta}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(211, 54, 130, 0.12)",
+          _solarizedDark: "rgba(211, 54, 130, 0.18)",
+          _devTheme: "rgba(255, 0, 127, 0.35)",
+          _light: "rgba(211, 54, 130, 0.12)",
+          _dark: "rgba(211, 54, 130, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(211, 54, 130, 0.4)",
+          _solarizedDark: "rgba(211, 54, 130, 0.5)",
+          _devTheme: "{colors.dev.neonPink}",
+          _light: "rgba(211, 54, 130, 0.4)",
+          _dark: "rgba(211, 54, 130, 0.5)",
+        },
+      },
+    },
+    violet: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.violet}",
+          _solarizedDark: "{colors.solarized.violet}",
+          _devTheme: "{colors.dev.neonPurple}",
+          _light: "{colors.solarized.violet}",
+          _dark: "{colors.solarized.violet}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(108, 113, 196, 0.12)",
+          _solarizedDark: "rgba(108, 113, 196, 0.18)",
+          _devTheme: "rgba(153, 0, 255, 0.35)",
+          _light: "rgba(108, 113, 196, 0.12)",
+          _dark: "rgba(108, 113, 196, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(108, 113, 196, 0.4)",
+          _solarizedDark: "rgba(108, 113, 196, 0.5)",
+          _devTheme: "{colors.dev.neonPurple}",
+          _light: "rgba(108, 113, 196, 0.4)",
+          _dark: "rgba(108, 113, 196, 0.5)",
+        },
+      },
+    },
+    blue: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.blue}",
+          _solarizedDark: "{colors.solarized.blue}",
+          _devTheme: "{colors.dev.neonCyan}",
+          _light: "{colors.solarized.blue}",
+          _dark: "{colors.solarized.blue}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(38, 139, 210, 0.08)",
+          _solarizedDark: "rgba(38, 139, 210, 0.14)",
+          _devTheme: "rgba(0, 255, 255, 0.3)",
+          _light: "rgba(38, 139, 210, 0.08)",
+          _dark: "rgba(38, 139, 210, 0.14)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(38, 139, 210, 0.3)",
+          _solarizedDark: "rgba(38, 139, 210, 0.4)",
+          _devTheme: "{colors.dev.neonCyan}",
+          _light: "rgba(38, 139, 210, 0.3)",
+          _dark: "rgba(38, 139, 210, 0.4)",
+        },
+      },
+    },
+    cyan: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.cyan}",
+          _solarizedDark: "{colors.solarized.cyan}",
+          _devTheme: "{colors.dev.neonCyan}",
+          _light: "{colors.solarized.cyan}",
+          _dark: "{colors.solarized.cyan}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(42, 161, 152, 0.1)",
+          _solarizedDark: "rgba(42, 161, 152, 0.18)",
+          _devTheme: "rgba(0, 255, 255, 0.35)",
+          _light: "rgba(42, 161, 152, 0.1)",
+          _dark: "rgba(42, 161, 152, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(42, 161, 152, 0.4)",
+          _solarizedDark: "rgba(42, 161, 152, 0.5)",
+          _devTheme: "{colors.dev.neonCyan}",
+          _light: "rgba(42, 161, 152, 0.4)",
+          _dark: "rgba(42, 161, 152, 0.5)",
+        },
+      },
+    },
+    green: {
+      fg: {
+        value: {
+          _solarizedLight: "{colors.solarized.green}",
+          _solarizedDark: "{colors.solarized.green}",
+          _devTheme: "{colors.dev.neonGreen}",
+          _light: "{colors.solarized.green}",
+          _dark: "{colors.solarized.green}",
+        },
+      },
+      bg: {
+        value: {
+          _solarizedLight: "rgba(133, 153, 0, 0.12)",
+          _solarizedDark: "rgba(133, 153, 0, 0.18)",
+          _devTheme: "rgba(0, 255, 102, 0.35)",
+          _light: "rgba(133, 153, 0, 0.12)",
+          _dark: "rgba(133, 153, 0, 0.18)",
+        },
+      },
+      border: {
+        value: {
+          _solarizedLight: "rgba(133, 153, 0, 0.4)",
+          _solarizedDark: "rgba(133, 153, 0, 0.5)",
+          _devTheme: "{colors.dev.neonGreen}",
+          _light: "rgba(133, 153, 0, 0.4)",
+          _dark: "rgba(133, 153, 0, 0.5)",
+        },
+      },
+    },
   },
 
   // ----------------------------------------------------

@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { LogOut, UserCheck } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { hstack, vstack } from "styled-system/patterns";
+import { Icon } from "~/components/atoms/Icon";
 import { TopBarActions } from "./TopBarActions";
 import type { AuthSession } from "~/lib/auth.server";
 
@@ -162,7 +162,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       gap: "0.5",
                     })}
                   >
-                    <UserCheck size={9} />
+                    <Icon name="UserCheck" size="xs" />
                     {t("auth:adminRoleBadge", "IMPERSONATING")}
                   </span>
                 )}
@@ -180,7 +180,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 <span
                   className={css({ display: "inline-flex", flexShrink: 0 })}
                 >
-                  <LogOut size={16} />
+                  <Icon name="LogOut" size="sm" />
                 </span>
               </button>
             </form>

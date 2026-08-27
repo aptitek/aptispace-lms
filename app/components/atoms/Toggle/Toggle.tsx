@@ -4,9 +4,10 @@ import React, {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Sun, Moon, Check, Zap, Terminal, Palette } from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
+import { toggle } from "styled-system/recipes";
+import { Icon } from "~/components/atoms/Icon";
 import { useTheme } from "~/context/ThemeContext";
 
 export type ToggleVariant = "switch" | "zenith" | "meridian" | "cyber" | "dev";
@@ -187,10 +188,6 @@ export const DEFAULT_MERIDIAN_OPTIONS: ToggleOption[] = [
   },
 ];
 
-const ICON_SIZE_SM = 14;
-const ICON_SIZE_MD = 18;
-const ICON_SIZE_LG = 22;
-
 const SVG_W_SM = 56;
 const SVG_W_MD = 72;
 const SVG_W_LG = 88;
@@ -206,27 +203,17 @@ const FLAG_SIZE_SM = 18;
 const FLAG_SIZE_MD = 24;
 const FLAG_SIZE_LG = 30;
 
-const CYBER_ICON_SM = 10;
-const CYBER_ICON_MD = 12;
-
-const SWITCH_ICON_SM = 8;
-const SWITCH_ICON_MD = 10;
-
-const DEV_ICON_SM = 12;
-const DEV_ICON_MD = 14;
-const DEV_ICON_LG = 16;
-
-function getDevIconSize(size: ToggleSize): number {
-  if (size === "sm") return DEV_ICON_SM;
-  if (size === "lg") return DEV_ICON_LG;
-  return DEV_ICON_MD;
+function getDevIconSize(size: ToggleSize): "xs" | "sm" | "md" {
+  if (size === "sm") return "xs";
+  if (size === "lg") return "md";
+  return "sm";
 }
 
 function getZenithDimensions(size: ToggleSize) {
   if (size === "sm") {
     return {
       trackClass: "zenith-toggle__track--sm",
-      iconSize: ICON_SIZE_SM,
+      iconSize: "xs" as const,
       svgW: SVG_W_SM,
       svgH: SVG_H_SM,
     };
@@ -234,14 +221,14 @@ function getZenithDimensions(size: ToggleSize) {
   if (size === "lg") {
     return {
       trackClass: "zenith-toggle__track--lg",
-      iconSize: ICON_SIZE_LG,
+      iconSize: "md" as const,
       svgW: SVG_W_LG,
       svgH: SVG_H_LG,
     };
   }
   return {
     trackClass: "zenith-toggle__track--md",
-    iconSize: ICON_SIZE_MD,
+    iconSize: "sm" as const,
     svgW: SVG_W_MD,
     svgH: SVG_H_MD,
   };
@@ -393,7 +380,7 @@ const ZenithToggleView = forwardRef<HTMLButtonElement, ZenithToggleProps>(
           )}
           aria-hidden="true"
         >
-          <Sun size={dim.iconSize} />
+          <Icon name="Sun" size={dim.iconSize} />
         </div>
         <div
           className={cx(
@@ -404,7 +391,7 @@ const ZenithToggleView = forwardRef<HTMLButtonElement, ZenithToggleProps>(
           )}
           aria-hidden="true"
         >
-          <Moon size={dim.iconSize} />
+          <Icon name="Moon" size={dim.iconSize} />
         </div>
         {showLabels && (
           <span className="sr-only">
@@ -648,7 +635,7 @@ const CyberToggleView = forwardRef<HTMLButtonElement, CyberToggleProps>(
           checked={isChecked}
           className={thumbTranslate}
         >
-          <Zap size={size === "sm" ? CYBER_ICON_SM : CYBER_ICON_MD} />
+          <Icon name="Zap" size="xs" />
         </StyledCyberThumb>
       </StyledCyberTrack>
     );
@@ -656,69 +643,7 @@ const CyberToggleView = forwardRef<HTMLButtonElement, CyberToggleProps>(
 );
 CyberToggleView.displayName = "CyberToggleView";
 
-const StyledSwitchTrack = styled("button", {
-  base: {
-    position: "relative",
-    display: "inline-flex",
-    alignItems: "center",
-    borderRadius: "full",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    cursor: "pointer",
-    userSelect: "none",
-    transition: "all 200ms ease",
-    _focusVisible: {
-      outline: "none",
-      ringWidth: "2px",
-      ringColor: "border.focus",
-    },
-  },
-  variants: {
-    size: {
-      sm: { width: "10", height: "5" },
-      md: { width: "12", height: "6" },
-      lg: { width: "14", height: "7" },
-    },
-    checked: {
-      true: {
-        bg: "accent.default",
-        borderColor: "accent.default",
-      },
-      false: {
-        bg: "bg.surface",
-        borderColor: "border.default",
-      },
-    },
-  },
-  defaultVariants: {
-    size: "md",
-    checked: false,
-  },
-});
-
-const StyledSwitchThumb = styled("span", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: "full",
-    bg: "bg.canvas",
-    boxShadow: "sm",
-    transition: "transform 200ms ease",
-  },
-  variants: {
-    size: {
-      sm: { width: "3.5", height: "3.5" },
-      md: { width: "4.5", height: "4.5" },
-      lg: { width: "5.5", height: "5.5" },
-    },
-  },
-  defaultVariants: {
-    size: "md",
-  },
-});
-
-// 4. Standard Switch Toggle Implementation
+// 4. Standard Switch Toggle Implementation (Standard Park UI Switch)
 const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
   (
     {
@@ -739,9 +664,10 @@ const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
       isChecked,
     );
     const { thumbTranslate } = resolveSwitchDimensions(size, isChecked);
+    const slots = toggle({ variant: "switch", size, checked: isChecked });
 
     return (
-      <StyledSwitchTrack
+      <button
         ref={ref}
         type="button"
         role="switch"
@@ -750,20 +676,19 @@ const SwitchToggleView = forwardRef<HTMLButtonElement, SwitchToggleProps>(
         onClick={handleSwitchPress}
         data-testid={dataTestId}
         data-variant="switch"
-        size={size}
-        checked={isChecked}
-        className={className}
+        className={cx(slots.control, className)}
         {...buttonProps}
       >
-        <StyledSwitchThumb size={size} className={thumbTranslate}>
+        <span className={cx(slots.thumb, thumbTranslate)}>
           {isChecked && (
-            <Check
-              size={size === "sm" ? SWITCH_ICON_SM : SWITCH_ICON_MD}
+            <Icon
+              name="Check"
+              size="xs"
               className={css({ color: "accent.default" })}
             />
           )}
-        </StyledSwitchThumb>
-      </StyledSwitchTrack>
+        </span>
+      </button>
     );
   },
 );
@@ -928,9 +853,9 @@ const DevToggleView = forwardRef<HTMLButtonElement, DevToggleProps>(
       >
         <StyledDevBadge size={size} active={isDevTheme}>
           {isDevTheme ? (
-            <Terminal size={iconSize} />
+            <Icon name="Terminal" size={iconSize} />
           ) : (
-            <Palette size={iconSize} />
+            <Icon name="Palette" size={iconSize} />
           )}
         </StyledDevBadge>
         <StyledDevLabel size={size}>

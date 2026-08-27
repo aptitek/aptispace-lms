@@ -1,47 +1,17 @@
 import React, { useMemo } from "react";
-import { css, cx } from "styled-system/css";
+import { cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
+import { guilloche, type GuillocheVariantProps } from "styled-system/recipes";
 
-export type GuillocheVariant = "blue-gold" | "emerald" | "violet" | "slate";
+export type GuillocheVariant = NonNullable<GuillocheVariantProps["variant"]>;
 
-export interface GuillocheProps {
-  variant?: GuillocheVariant;
+export interface GuillocheProps extends GuillocheVariantProps {
   opacityClassName?: string;
   className?: string;
   "data-testid"?: string;
 }
 
-const variantStyles: Record<
-  GuillocheVariant,
-  {
-    primaryStroke: string;
-    secondaryStroke: string;
-    accentStroke: string;
-  }
-> = {
-  "blue-gold": {
-    primaryStroke:
-      "var(--colors-status-primary-fg, var(--colors-accent-default))",
-    secondaryStroke: "var(--colors-status-warning-fg)",
-    accentStroke:
-      "var(--colors-status-secondary-fg, var(--colors-accent-default))",
-  },
-  emerald: {
-    primaryStroke: "var(--colors-status-success-fg)",
-    secondaryStroke:
-      "var(--colors-status-secondary-fg, var(--colors-accent-default))",
-    accentStroke: "var(--colors-status-warning-fg)",
-  },
-  violet: {
-    primaryStroke: "var(--colors-status-primary-fg)",
-    secondaryStroke: "var(--colors-status-error-fg)",
-    accentStroke: "var(--colors-accent-default)",
-  },
-  slate: {
-    primaryStroke: "var(--colors-fg-muted)",
-    secondaryStroke: "var(--colors-fg-subtle, var(--colors-fg-muted))",
-    accentStroke: "var(--colors-border-default)",
-  },
-};
+const StyledGuillocheRoot = styled("div");
 
 const DEFAULT_STEPS = 300;
 const WAVE_STEPS = 80;
@@ -133,7 +103,7 @@ export const Guilloche: React.FC<GuillocheProps> = ({
   className = "",
   "data-testid": dataTestId = "guilloche-background",
 }) => {
-  const theme = variantStyles[variant];
+  const slots = guilloche({ variant });
 
   const { rosette1, rosette2, rosette3, wavesTop, wavesBottom } =
     useMemo(() => {
@@ -180,47 +150,35 @@ export const Guilloche: React.FC<GuillocheProps> = ({
     }, []);
 
   return (
-    <div
+    <StyledGuillocheRoot
       data-testid={dataTestId}
       data-variant={variant}
-      className={cx(
-        css({
-          position: "absolute",
-          inset: "0",
-          pointerEvents: "none",
-          overflow: "hidden",
-          borderRadius: "inherit",
-          backgroundImage:
-            "linear-gradient(135deg, {colors.bg.canvas} 0%, {colors.bg.surface} 50%, {colors.bg.canvas} 100%)",
-        }),
-        opacityClassName,
-        className,
-      )}
+      className={cx(slots.root, opacityClassName, className)}
     >
       <svg
         viewBox={`0 0 ${CARD_VIEW_WIDTH} ${CARD_VIEW_HEIGHT}`}
-        className={css({
-          width: "full",
-          height: "full",
-          objectFit: "cover",
-        })}
+        className={slots.svg}
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <g strokeWidth="0.85" fill="none" opacity={0.65}>
+        <g className={slots.pattern}>
           {wavesTop.map((d, idx) => (
-            <path key={`wt-${idx}`} d={d} stroke={theme.secondaryStroke} />
+            <path key={`wt-${idx}`} d={d} className={slots.secondaryStroke} />
           ))}
           {wavesBottom.map((d, idx) => (
-            <path key={`wb-${idx}`} d={d} stroke={theme.accentStroke} />
+            <path key={`wb-${idx}`} d={d} className={slots.accentStroke} />
           ))}
-          <path d={rosette1} stroke={theme.primaryStroke} strokeWidth="1" />
-          <path d={rosette2} stroke={theme.secondaryStroke} strokeWidth="0.8" />
-          <path d={rosette3} stroke={theme.accentStroke} strokeWidth="0.8" />
+          <path d={rosette1} className={slots.primaryStroke} strokeWidth="1" />
+          <path
+            d={rosette2}
+            className={slots.secondaryStroke}
+            strokeWidth="0.8"
+          />
+          <path d={rosette3} className={slots.accentStroke} strokeWidth="0.8" />
         </g>
       </svg>
-    </div>
+    </StyledGuillocheRoot>
   );
 };
 

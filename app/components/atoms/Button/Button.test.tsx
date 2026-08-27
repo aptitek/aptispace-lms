@@ -71,4 +71,67 @@ describe("Button component", () => {
 
     expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();
   });
+
+  it("renders leftIcon and rightIcon by icon ID name", () => {
+    const { container } = render(
+      <Button leftIcon="Sparkles" rightIcon="LogOut">
+        With Icons
+      </Button>,
+    );
+
+    const svgs = container.querySelectorAll("svg");
+    expect(svgs).toHaveLength(2);
+  });
+
+  it("renders custom ReactNode icons properly", () => {
+    render(
+      <Button leftIcon={<span data-testid="custom-left-icon">★</span>}>
+        Custom Left
+      </Button>,
+    );
+
+    expect(screen.getByTestId("custom-left-icon")).toBeInTheDocument();
+  });
+
+  it("renders all Material Design 3 expressive shapes (rounded, pill, square, squircle)", () => {
+    const { rerender } = render(
+      <Button shape="rounded" data-testid="btn-shape">
+        Rounded
+      </Button>,
+    );
+    expect(screen.getByTestId("btn-shape")).toHaveAttribute(
+      "data-shape",
+      "rounded",
+    );
+
+    rerender(
+      <Button shape="pill" data-testid="btn-shape">
+        Pill
+      </Button>,
+    );
+    expect(screen.getByTestId("btn-shape")).toHaveAttribute(
+      "data-shape",
+      "pill",
+    );
+
+    rerender(
+      <Button shape="square" data-testid="btn-shape">
+        Square
+      </Button>,
+    );
+    expect(screen.getByTestId("btn-shape")).toHaveAttribute(
+      "data-shape",
+      "square",
+    );
+
+    rerender(
+      <Button shape="squircle" data-testid="btn-shape">
+        Squircle
+      </Button>,
+    );
+    expect(screen.getByTestId("btn-shape")).toHaveAttribute(
+      "data-shape",
+      "squircle",
+    );
+  });
 });

@@ -6,19 +6,19 @@ import React, {
   type KeyboardEvent,
   type LabelHTMLAttributes,
 } from "react";
-import { Check, X, Pencil, AlertCircle } from "lucide-react";
 import { css, cx } from "styled-system/css";
+import { label, type LabelVariantProps } from "styled-system/recipes";
+import { Icon } from "~/components/atoms/Icon";
 
-export type LabelSize = "xs" | "sm" | "md" | "lg";
-export type LabelVariant = "default" | "mono" | "scifi" | "glass";
+export type LabelSize = NonNullable<LabelVariantProps["size"]>;
+export type LabelVariant = NonNullable<LabelVariantProps["variant"]>;
 
-export interface LabelProps extends Omit<
-  LabelHTMLAttributes<HTMLLabelElement>,
-  "onChange"
-> {
+export interface LabelProps
+  extends
+    Omit<LabelHTMLAttributes<HTMLLabelElement>, "onChange">,
+    LabelVariantProps {
   children?: ReactNode;
   value?: string;
-  isEditable?: boolean;
   onSave?: (newValue: string) => void;
   onChange?: (value: string) => void;
   helperText?: ReactNode;
@@ -27,46 +27,106 @@ export interface LabelProps extends Omit<
   requiredIndicator?: ReactNode;
   badge?: ReactNode;
   icon?: ReactNode;
-  variant?: LabelVariant;
-  size?: LabelSize;
   editTrigger?: "click" | "double-click" | "icon";
   className?: string;
   "data-testid"?: string;
 }
 
-const sizeClassMap: Record<LabelSize, string> = {
-  xs: css({ fontSize: "xs", lineHeight: "tight" }),
-  sm: css({ fontSize: "sm", lineHeight: "normal" }),
-  md: css({ fontSize: "md", lineHeight: "normal" }),
-  lg: css({ fontSize: "lg", lineHeight: "normal" }),
-};
-
-const variantStyleMap: Record<LabelVariant, string> = {
-  default: css({
-    fontFamily: "var(--font-casual)",
-    color: "fg.default",
-  }),
-  mono: css({
-    fontFamily: "var(--font-mono)",
-    letterSpacing: "wider",
-    color: "fg.emphasized",
-  }),
-  scifi: css({
-    fontFamily: "var(--font-mono)",
-    textTransform: "uppercase",
-    letterSpacing: "widest",
-    color: "accent.default",
-  }),
-  glass: css({
-    fontFamily: "var(--font-casual)",
-    color: "fg.emphasized",
-  }),
-};
-
 function resolveInitialText(value?: string, children?: ReactNode): string {
   if (typeof value === "string") return value;
   if (typeof children === "string") return children;
   return "";
+}
+
+function EditableLabelInput({
+  draft,
+  setDraft,
+  onChange,
+  onSave,
+  onCancel,
+  dataTestId,
+}: {
+  draft: string;
+  setDraft: (v: string) => void;
+  onChange?: (v: string) => void;
+  onSave: () => void;
+  onCancel: () => void;
+  dataTestId: string;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+      inputRef.current.select();
+    }
+  }, []);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      onSave();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      onCancel();
+    }
+  };
+
+  return (
+    <div className="inline-flex items-center gap-1">
+      <input
+        ref={inputRef}
+        data-testid={`${dataTestId}-edit-input`}
+        type="text"
+        value={draft}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          onChange?.(e.target.value);
+        }}
+        onKeyDown={handleKeyDown}
+        onBlur={onSave}
+        className={cx(
+          css({
+            px: "1.5",
+            py: "0.5",
+            borderRadius: "sm",
+            borderWidth: "1px",
+            borderStyle: "solid",
+            borderColor: "border.focus",
+            bg: "bg.surface",
+            color: "fg.default",
+            outline: "none",
+            fontFamily: "var(--font-mono)",
+            fontSize: "sm",
+          }),
+        )}
+      />
+      <button
+        type="button"
+        data-testid={`${dataTestId}-save-btn`}
+        onClick={onSave}
+        className={cx(
+          "p-0.5 hover:opacity-80 transition-opacity",
+          css({ color: "status.success.fg" }),
+        )}
+        aria-label="Save edit"
+      >
+        <Icon name="Check" size="sm" />
+      </button>
+      <button
+        type="button"
+        data-testid={`${dataTestId}-cancel-btn`}
+        onClick={onCancel}
+        className={cx(
+          "p-0.5 hover:opacity-80 transition-opacity",
+          css({ color: "status.error.fg" }),
+        )}
+        aria-label="Cancel edit"
+      >
+        <Icon name="X" size="sm" />
+      </button>
+    </div>
+  );
 }
 
 export const Label: React.FC<LabelProps> = ({
@@ -91,20 +151,12 @@ export const Label: React.FC<LabelProps> = ({
   const initialText = resolveInitialText(value, children);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(initialText);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (typeof value === "string") {
       setDraft(value);
     }
   }, [value]);
-
-  useEffect(() => {
-    if (editing && inputRef.current) {
-      inputRef.current.focus();
-      inputRef.current.select();
-    }
-  }, [editing]);
 
   const handleStartEdit = () => {
     if (!isEditable) return;
@@ -122,17 +174,9 @@ export const Label: React.FC<LabelProps> = ({
     setDraft(initialText);
   };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleSave();
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      handleCancel();
-    }
-  };
-
   const displayContent = typeof value === "string" ? value : children;
+  const isClickTriggered = isEditable && editTrigger === "click";
+  const isDoubleClickTriggered = isEditable && editTrigger === "double-click";
 
   return (
     <div
@@ -147,83 +191,20 @@ export const Label: React.FC<LabelProps> = ({
         )}
 
         {editing ? (
-          <div className="inline-flex items-center gap-1">
-            <input
-              ref={inputRef}
-              data-testid={`${dataTestId}-edit-input`}
-              type="text"
-              value={draft}
-              onChange={(e) => {
-                setDraft(e.target.value);
-                onChange?.(e.target.value);
-              }}
-              onKeyDown={handleKeyDown}
-              onBlur={handleSave}
-              className={cx(
-                css({
-                  px: "1.5",
-                  py: "0.5",
-                  borderRadius: "sm",
-                  borderWidth: "1px",
-                  borderStyle: "solid",
-                  borderColor: "border.focus",
-                  bg: "bg.surface",
-                  color: "fg.default",
-                  outline: "none",
-                  fontFamily: "var(--font-mono)",
-                }),
-                sizeClassMap[size],
-              )}
-            />
-            <button
-              type="button"
-              data-testid={`${dataTestId}-save-btn`}
-              onClick={handleSave}
-              className={cx(
-                "p-0.5 hover:opacity-80 transition-opacity",
-                css({ color: "status.success.fg" }),
-              )}
-              aria-label="Save label"
-            >
-              <Check size={14} />
-            </button>
-            <button
-              type="button"
-              data-testid={`${dataTestId}-cancel-btn`}
-              onClick={handleCancel}
-              className={cx(
-                "p-0.5 hover:opacity-80 transition-opacity",
-                css({ color: "status.error.fg" }),
-              )}
-              aria-label="Cancel edit"
-            >
-              <X size={14} />
-            </button>
-          </div>
+          <EditableLabelInput
+            draft={draft}
+            setDraft={setDraft}
+            onChange={onChange}
+            onSave={handleSave}
+            onCancel={handleCancel}
+            dataTestId={dataTestId}
+          />
         ) : (
           <label
             data-testid={dataTestId}
-            onClick={
-              editTrigger === "click" && isEditable
-                ? handleStartEdit
-                : undefined
-            }
-            onDoubleClick={
-              editTrigger === "double-click" && isEditable
-                ? handleStartEdit
-                : undefined
-            }
-            className={cx(
-              "inline-flex items-center gap-1 font-semibold select-none transition-colors",
-              sizeClassMap[size],
-              variantStyleMap[variant],
-              isEditable &&
-                cx(
-                  "cursor-pointer group inline-flex items-center gap-1.5",
-                  css({ _hover: { color: "accent.default" } }),
-                ),
-              className,
-            )}
+            onClick={isClickTriggered ? handleStartEdit : undefined}
+            onDoubleClick={isDoubleClickTriggered ? handleStartEdit : undefined}
+            className={cx(label({ variant, size, isEditable }), className)}
             {...props}
           >
             <span>{displayContent}</span>
@@ -240,13 +221,13 @@ export const Label: React.FC<LabelProps> = ({
               </span>
             )}
             {isEditable && (
-              <Pencil
-                size={12}
+              <Icon
+                name="Pencil"
+                size="xs"
                 className={cx(
                   "opacity-0 group-hover:opacity-80 transition-opacity shrink-0",
                   css({ color: "accent.default" }),
                 )}
-                aria-hidden="true"
               />
             )}
           </label>
@@ -264,7 +245,7 @@ export const Label: React.FC<LabelProps> = ({
             css({ color: "status.error.fg" }),
           )}
         >
-          <AlertCircle size={12} className="shrink-0" aria-hidden="true" />
+          <Icon name="AlertCircle" size="xs" className="shrink-0" />
           <span>{errorText}</span>
         </div>
       )}

@@ -115,7 +115,8 @@ export interface ElectronicsProps {
   "data-testid"?: string;
 }
 
-// Color Theme Palettes strictly using Solarized CSS Variables
+// Color Theme Palettes strictly using Panda CSS Semantic Theme Tokens
+// Using light reflection highlights (bg.elevated / fg.inverted / specular) and crisp dark trace lines (fg.emphasized / fg.default / border.default)
 const finishThemes: Record<
   ElectronicsFinish,
   {
@@ -123,6 +124,7 @@ const finishThemes: Record<
     gradientMid: string;
     gradientEnd: string;
     strokeColor: string;
+    antennaStroke: string;
     glowColor: string;
     viaColor: string;
     chipColor: string;
@@ -131,59 +133,64 @@ const finishThemes: Record<
   }
 > = {
   gold: {
-    gradientStart: "var(--solarized-yellow)",
-    gradientMid: "var(--solarized-orange)",
-    gradientEnd: "var(--solarized-yellow)",
-    strokeColor: "url(#elec-grad-gold)",
-    glowColor: "rgba(181, 137, 0, 0.3)",
-    viaColor: "var(--solarized-yellow)",
-    chipColor: "var(--solarized-base03)",
-    dieColor: "var(--solarized-yellow)",
-    grooveColor: "var(--solarized-base02)",
+    gradientStart: "var(--colors-status-yellow-fg)",
+    gradientMid: "var(--colors-bg-elevated)", // Light specular reflection
+    gradientEnd: "var(--colors-status-yellow-fg)",
+    strokeColor: "var(--colors-status-yellow-fg)",
+    antennaStroke: "var(--colors-status-yellow-fg)",
+    glowColor: "var(--colors-status-yellow-bg)",
+    viaColor: "var(--colors-status-yellow-fg)",
+    chipColor: "var(--colors-bg-surface)",
+    dieColor: "var(--colors-status-yellow-fg)",
+    grooveColor: "var(--colors-fg-emphasized)", // Crisp dark trace grooves
   },
   copper: {
-    gradientStart: "var(--solarized-orange)",
-    gradientMid: "var(--solarized-yellow)",
-    gradientEnd: "var(--solarized-orange)",
-    strokeColor: "url(#elec-grad-copper)",
-    glowColor: "rgba(203, 75, 22, 0.3)",
-    viaColor: "var(--solarized-orange)",
-    chipColor: "var(--solarized-base03)",
-    dieColor: "var(--solarized-orange)",
-    grooveColor: "var(--solarized-base02)",
+    gradientStart: "var(--colors-status-orange-fg)",
+    gradientMid: "var(--colors-bg-elevated)", // Light specular reflection
+    gradientEnd: "var(--colors-status-orange-fg)",
+    strokeColor: "var(--colors-status-orange-fg)",
+    antennaStroke: "var(--colors-status-orange-fg)",
+    glowColor: "var(--colors-status-orange-bg)",
+    viaColor: "var(--colors-status-orange-fg)",
+    chipColor: "var(--colors-bg-surface)",
+    dieColor: "var(--colors-status-orange-fg)",
+    grooveColor: "var(--colors-fg-emphasized)", // Crisp dark trace grooves
   },
   silver: {
-    gradientStart: "var(--solarized-base2)",
-    gradientMid: "var(--solarized-base1)",
-    gradientEnd: "var(--solarized-base0)",
-    strokeColor: "url(#elec-grad-silver)",
-    glowColor: "rgba(147, 161, 161, 0.25)",
-    viaColor: "var(--solarized-base1)",
-    chipColor: "var(--solarized-base03)",
-    dieColor: "var(--solarized-base1)",
-    grooveColor: "var(--solarized-base02)",
+    gradientStart: "var(--colors-fg-muted)",
+    gradientMid: "var(--colors-bg-elevated)", // Light specular reflection
+    gradientEnd: "var(--colors-fg-subtle)",
+    strokeColor: "var(--colors-fg-emphasized)",
+    antennaStroke: "var(--colors-fg-emphasized)",
+    glowColor: "var(--colors-caelestia-glass-border)",
+    viaColor: "var(--colors-fg-default)",
+    chipColor: "var(--colors-bg-surface)",
+    dieColor: "var(--colors-fg-default)",
+    grooveColor: "var(--colors-fg-emphasized)", // Crisp dark trace grooves
   },
   bronze: {
-    gradientStart: "var(--solarized-orange)",
-    gradientMid: "var(--solarized-red)",
-    gradientEnd: "var(--solarized-yellow)",
-    strokeColor: "url(#elec-grad-bronze)",
-    glowColor: "rgba(220, 50, 47, 0.25)",
-    viaColor: "var(--solarized-orange)",
-    chipColor: "var(--solarized-base03)",
-    dieColor: "var(--solarized-orange)",
-    grooveColor: "var(--solarized-base02)",
+    gradientStart: "var(--colors-status-orange-fg)",
+    gradientMid: "var(--colors-bg-elevated)", // Light specular reflection
+    gradientEnd: "var(--colors-status-yellow-fg)",
+    strokeColor: "var(--colors-status-orange-fg)",
+    antennaStroke: "var(--colors-status-orange-fg)",
+    glowColor: "var(--colors-status-red-bg)",
+    viaColor: "var(--colors-status-orange-fg)",
+    chipColor: "var(--colors-bg-surface)",
+    dieColor: "var(--colors-status-orange-fg)",
+    grooveColor: "var(--colors-fg-emphasized)", // Crisp dark trace grooves
   },
   "cyan-laser": {
-    gradientStart: "var(--solarized-cyan)",
-    gradientMid: "var(--solarized-blue)",
-    gradientEnd: "var(--solarized-cyan)",
-    strokeColor: "url(#elec-grad-cyan-laser)",
-    glowColor: "rgba(42, 161, 152, 0.4)",
-    viaColor: "var(--solarized-cyan)",
-    chipColor: "var(--solarized-base03)",
-    dieColor: "var(--solarized-cyan)",
-    grooveColor: "var(--solarized-base02)",
+    gradientStart: "var(--colors-status-cyan-fg)",
+    gradientMid: "var(--colors-bg-elevated)", // Light specular reflection
+    gradientEnd: "var(--colors-status-cyan-fg)",
+    strokeColor: "var(--colors-status-cyan-fg)",
+    antennaStroke: "var(--colors-status-cyan-fg)",
+    glowColor: "var(--colors-status-cyan-bg)",
+    viaColor: "var(--colors-status-cyan-fg)",
+    chipColor: "var(--colors-bg-surface)",
+    dieColor: "var(--colors-status-cyan-fg)",
+    grooveColor: "var(--colors-fg-emphasized)", // Crisp dark trace grooves
   },
 };
 
@@ -232,6 +239,7 @@ const PIN_OFFSET_INNER_Y = 8;
 const PIN_OFFSET_Y = 23;
 const PIN_OCT_X = 3;
 const PIN_OCT_Y = 14;
+
 const DEFAULT_CONNECTOR_STROKE = 1.6;
 const CONNECTOR_CURVE_OFFSET = 20;
 const CONNECTOR_LABEL_OFFSET = 4;
@@ -293,11 +301,24 @@ function generateSpiralCoilPath(
   return commands.join(" ");
 }
 
+const PERCENT_MAX = 100;
+
 function resolveAnchorPosition(
   anchor: ElectronicAnchor | ElectronicPoint,
   chipCenterX: number,
 ): ElectronicPoint {
-  if (typeof anchor === "object") return anchor;
+  if (typeof anchor === "object") {
+    // If given as percentage (0-100 or 0-1), scale to card canvas viewbox (856 x 540)
+    const rawX = anchor.x <= 1 ? anchor.x * PERCENT_MAX : anchor.x;
+    const rawY = anchor.y <= 1 ? anchor.y * PERCENT_MAX : anchor.y;
+
+    const scaledX =
+      rawX <= PERCENT_MAX ? (rawX / PERCENT_MAX) * VIEW_W : anchor.x;
+    const scaledY =
+      rawY <= PERCENT_MAX ? (rawY / PERCENT_MAX) * VIEW_H : anchor.y;
+
+    return { x: scaledX, y: scaledY };
+  }
 
   switch (anchor) {
     case "chip-C1":
@@ -367,6 +388,7 @@ export const Electronics: React.FC<ElectronicsProps> = ({
   hasChipDie = true,
   showBridgeJumper = true,
   connectors = [],
+  size = "full",
   opacityClassName = "opacity-90",
   className = "",
   alt,
@@ -416,6 +438,24 @@ export const Electronics: React.FC<ElectronicsProps> = ({
   const jumperY1 = CHIP_CENTER_Y - JUMPER_SPAN_Y;
   const jumperY2 = CHIP_CENTER_Y + JUMPER_SPAN_Y;
 
+  const isStandalone = size !== "full" && type === "chip";
+  const sizeClasses: Record<string, string> = {
+    sm: "w-9 h-7",
+    md: "w-12 h-9",
+    lg: "w-14 h-11",
+    full: "w-full h-full",
+  };
+
+  const containerClasses = isStandalone
+    ? `relative inline-block ${sizeClasses[size] || sizeClasses.md} select-none ${opacityClassName} ${className}`.trim()
+    : `absolute inset-0 pointer-events-none overflow-hidden select-none isolate ${opacityClassName} ${className}`.trim();
+
+  const viewBox = isStandalone ? "0 0 60 48" : `0 0 ${VIEW_W} ${VIEW_H}`;
+  const effectiveChipCenterX = isStandalone ? CHIP_FRAME_OFFSET_X : chipCenterX;
+  const effectiveChipCenterY = isStandalone
+    ? CHIP_FRAME_OFFSET_Y
+    : CHIP_CENTER_Y;
+
   return (
     <div
       data-testid={dataTestId}
@@ -424,11 +464,11 @@ export const Electronics: React.FC<ElectronicsProps> = ({
       data-variant={finish}
       data-chip-side={chipSide}
       aria-label={alt || t("card.securityChip")}
-      className={`absolute inset-0 pointer-events-none overflow-hidden select-none isolate ${opacityClassName} ${className}`.trim()}
+      className={containerClasses}
     >
       <svg
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        className="w-full h-full object-cover"
+        viewBox={viewBox}
+        className="w-full h-full block"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
@@ -497,7 +537,7 @@ export const Electronics: React.FC<ElectronicsProps> = ({
               width="36"
               height={jumperY2 - jumperY1 - JUMPER_RECT_INSET_H}
               rx="4"
-              fill="var(--solarized-base03)"
+              fill="var(--colors-bg-canvas)"
               fillOpacity="0.6"
               stroke={theme.viaColor}
               strokeWidth="0.8"
@@ -522,8 +562,8 @@ export const Electronics: React.FC<ElectronicsProps> = ({
           <g data-testid="electronics-chip-plate">
             {/* Outer Chip Frame */}
             <rect
-              x={chipCenterX - CHIP_FRAME_OFFSET_X}
-              y={CHIP_CENTER_Y - CHIP_FRAME_OFFSET_Y}
+              x={effectiveChipCenterX - CHIP_FRAME_OFFSET_X}
+              y={effectiveChipCenterY - CHIP_FRAME_OFFSET_Y}
               width="60"
               height="48"
               rx="4"
@@ -531,76 +571,89 @@ export const Electronics: React.FC<ElectronicsProps> = ({
               stroke={theme.grooveColor}
               strokeWidth="1.2"
             />
-            {/* Contact Grooves */}
+            {/* Contact Grooves Pattern */}
             {pinCount === PIN_COUNT_8 ? (
               <g stroke={theme.grooveColor} strokeWidth="1.4" fill="none">
+                {/* Horizontal isolation grooves */}
                 <line
-                  x1={chipCenterX - PIN_OFFSET_X}
-                  y1={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
-                  x2={chipCenterX - PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
+                  x1={effectiveChipCenterX - PIN_OFFSET_X}
+                  y1={effectiveChipCenterY - PIN_OFFSET_INNER_Y}
+                  x2={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY - PIN_OFFSET_INNER_Y}
                 />
                 <line
-                  x1={chipCenterX + PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
-                  x2={chipCenterX + PIN_OFFSET_X}
-                  y2={CHIP_CENTER_Y - PIN_OFFSET_INNER_Y}
+                  x1={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY - PIN_OFFSET_INNER_Y}
+                  x2={effectiveChipCenterX + PIN_OFFSET_X}
+                  y2={effectiveChipCenterY - PIN_OFFSET_INNER_Y}
                 />
                 <line
-                  x1={chipCenterX - PIN_OFFSET_X}
-                  y1={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
-                  x2={chipCenterX - PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
+                  x1={effectiveChipCenterX - PIN_OFFSET_X}
+                  y1={effectiveChipCenterY + PIN_OFFSET_INNER_Y}
+                  x2={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY + PIN_OFFSET_INNER_Y}
                 />
                 <line
-                  x1={chipCenterX + PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
-                  x2={chipCenterX + PIN_OFFSET_X}
-                  y2={CHIP_CENTER_Y + PIN_OFFSET_INNER_Y}
+                  x1={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY + PIN_OFFSET_INNER_Y}
+                  x2={effectiveChipCenterX + PIN_OFFSET_X}
+                  y2={effectiveChipCenterY + PIN_OFFSET_INNER_Y}
+                />
+                {/* Vertical isolation grooves */}
+                <line
+                  x1={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY - PIN_OFFSET_Y}
+                  x2={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY + PIN_OFFSET_Y}
                 />
                 <line
-                  x1={chipCenterX - PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
-                  x2={chipCenterX - PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                  x1={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY - PIN_OFFSET_Y}
+                  x2={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY + PIN_OFFSET_Y}
                 />
-                <line
-                  x1={chipCenterX + PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
-                  x2={chipCenterX + PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
-                />
-                <path
-                  d={`M${chipCenterX - PIN_OFFSET_INNER_X},${CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} L${chipCenterX - PIN_OCT_X},${CHIP_CENTER_Y - PIN_OCT_Y} L${chipCenterX + PIN_OCT_X},${CHIP_CENTER_Y - PIN_OCT_Y} L${chipCenterX + PIN_OFFSET_INNER_X},${CHIP_CENTER_Y - PIN_OFFSET_INNER_Y} L${chipCenterX + PIN_OFFSET_INNER_X},${CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} L${chipCenterX + PIN_OCT_X},${CHIP_CENTER_Y + PIN_OCT_Y} L${chipCenterX - PIN_OCT_X},${CHIP_CENTER_Y + PIN_OCT_Y} L${chipCenterX - PIN_OFFSET_INNER_X},${CHIP_CENTER_Y + PIN_OFFSET_INNER_Y} Z`}
+                {/* Center Fuse Capsule / Die Inset */}
+                <polygon
+                  points={`
+                    ${effectiveChipCenterX - PIN_OFFSET_INNER_X},${effectiveChipCenterY - PIN_OFFSET_INNER_Y}
+                    ${effectiveChipCenterX - PIN_OCT_X},${effectiveChipCenterY - PIN_OCT_Y}
+                    ${effectiveChipCenterX + PIN_OCT_X},${effectiveChipCenterY - PIN_OCT_Y}
+                    ${effectiveChipCenterX + PIN_OFFSET_INNER_X},${effectiveChipCenterY - PIN_OFFSET_INNER_Y}
+                    ${effectiveChipCenterX + PIN_OFFSET_INNER_X},${effectiveChipCenterY + PIN_OFFSET_INNER_Y}
+                    ${effectiveChipCenterX + PIN_OCT_X},${effectiveChipCenterY + PIN_OCT_Y}
+                    ${effectiveChipCenterX - PIN_OCT_X},${effectiveChipCenterY + PIN_OCT_Y}
+                    ${effectiveChipCenterX - PIN_OFFSET_INNER_X},${effectiveChipCenterY + PIN_OFFSET_INNER_Y}
+                  `}
                   fill={theme.dieColor}
-                  fillOpacity="0.2"
+                  fillOpacity="0.25"
                 />
               </g>
             ) : (
               <g stroke={theme.grooveColor} strokeWidth="1.4" fill="none">
+                {/* 6-Pin Contact Grooves */}
                 <line
-                  x1={chipCenterX - PIN_OFFSET_X}
-                  y1={CHIP_CENTER_Y}
-                  x2={chipCenterX - PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y}
+                  x1={effectiveChipCenterX - PIN_OFFSET_X}
+                  y1={effectiveChipCenterY}
+                  x2={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY}
                 />
                 <line
-                  x1={chipCenterX + PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y}
-                  x2={chipCenterX + PIN_OFFSET_X}
-                  y2={CHIP_CENTER_Y}
+                  x1={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY}
+                  x2={effectiveChipCenterX + PIN_OFFSET_X}
+                  y2={effectiveChipCenterY}
                 />
                 <line
-                  x1={chipCenterX - PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
-                  x2={chipCenterX - PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                  x1={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY - PIN_OFFSET_Y}
+                  x2={effectiveChipCenterX - PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY + PIN_OFFSET_Y}
                 />
                 <line
-                  x1={chipCenterX + PIN_OFFSET_INNER_X}
-                  y1={CHIP_CENTER_Y - PIN_OFFSET_Y}
-                  x2={chipCenterX + PIN_OFFSET_INNER_X}
-                  y2={CHIP_CENTER_Y + PIN_OFFSET_Y}
+                  x1={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y1={effectiveChipCenterY - PIN_OFFSET_Y}
+                  x2={effectiveChipCenterX + PIN_OFFSET_INNER_X}
+                  y2={effectiveChipCenterY + PIN_OFFSET_Y}
                 />
               </g>
             )}
@@ -618,7 +671,7 @@ export const Electronics: React.FC<ElectronicsProps> = ({
               rx="5"
               fill={theme.chipColor}
               fillOpacity="0.95"
-              stroke={theme.viaColor}
+              stroke={theme.strokeColor}
               strokeWidth="1"
             />
             <rect
@@ -627,8 +680,9 @@ export const Electronics: React.FC<ElectronicsProps> = ({
               width={SILICON_DIE_W}
               height={SILICON_DIE_H}
               rx="2"
-              fill="var(--solarized-base02)"
-              stroke={theme.viaColor}
+              fill={theme.dieColor}
+              fillOpacity="0.3"
+              stroke={theme.strokeColor}
               strokeWidth="0.8"
             />
             <text
@@ -636,7 +690,7 @@ export const Electronics: React.FC<ElectronicsProps> = ({
               y={CHIP_CENTER_Y}
               textAnchor="middle"
               dominantBaseline="central"
-              fill={theme.viaColor}
+              fill={theme.dieColor}
               fontSize="6.5"
               fontFamily="monospace"
               fontWeight="bold"

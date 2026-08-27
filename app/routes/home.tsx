@@ -108,7 +108,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           })}
         >
           <GenericIdCard
-            variant="matte"
+            variant="solid"
             showChipSlot
             chipType="security-chip"
             chipFinish="gold"
@@ -139,8 +139,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 })}
               >
                 <Badge
-                  variant="subtle"
-                  tone="secondary"
+                  material="glass"
+                  color="secondary"
                   size="xs"
                   className={css({
                     fontFamily: "var(--font-mono)",
@@ -153,7 +153,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 <Badge
                   shape="pill"
                   size="xs"
-                  tone={isStudent ? "secondary" : "warning"}
+                  color={isStudent ? "secondary" : "warning"}
                   showDot
                   pulseDot
                 >

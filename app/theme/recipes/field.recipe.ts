@@ -12,8 +12,18 @@ export const fieldInputRecipe = defineRecipe({
     color: "fg.default",
   },
   variants: {
-    variant: {
-      "liquid-glass": {
+    material: {
+      solid: {
+        bg: "bg.surface",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor: "border.default",
+        _focusWithin: {
+          borderColor: "border.focus",
+          boxShadow: "sm",
+        },
+      },
+      glass: {
         bg: "caelestia.glassBg",
         backdropFilter: "blur(16px)",
         borderWidth: "1px",
@@ -25,17 +35,19 @@ export const fieldInputRecipe = defineRecipe({
           boxShadow: "caelestiaGlow",
         },
       },
-      filled: {
-        bg: "bg.surface",
+      holo: {
+        bg: "caelestia.glassBg",
+        backdropFilter: "blur(12px)",
         borderWidth: "1px",
         borderStyle: "solid",
-        borderColor: "border.default",
+        borderColor: "caelestia.glassBorder",
+        boxShadow: "caelestiaGlow",
         _focusWithin: {
-          borderColor: "border.focus",
-          boxShadow: "sm",
+          borderColor: "accent.default",
+          boxShadow: "glow",
         },
       },
-      outlined: {
+      paper: {
         bg: "bg.canvas",
         borderWidth: "1px",
         borderStyle: "solid",
@@ -47,47 +59,61 @@ export const fieldInputRecipe = defineRecipe({
       },
     },
     rounding: {
-      full: { borderRadius: "full" },
-      xl: { borderRadius: "xl" },
-      lg: { borderRadius: "lg" },
-      md: { borderRadius: "md" },
+      full: {
+        borderRadius: "full",
+      },
+      xl: {
+        borderRadius: "xl",
+      },
+      lg: {
+        borderRadius: "lg",
+      },
+      md: {
+        borderRadius: "md",
+      },
     },
     size: {
       sm: {
+        height: "9",
         px: "3",
-        py: "1.5",
-        fontSize: "xs",
-        height: "8",
+        fontSize: "sm",
+        gap: "2",
       },
       md: {
+        height: "11",
         px: "4",
-        py: "2",
-        fontSize: "sm",
-        height: "10",
+        fontSize: "md",
+        gap: "2.5",
       },
       lg: {
+        height: "13",
         px: "5",
-        py: "2.5",
-        fontSize: "md",
-        height: "12",
+        fontSize: "lg",
+        gap: "3",
       },
     },
     status: {
       idle: {},
       error: {
-        borderColor: "status.error.fg",
+        borderColor: "status.error.border",
         _focusWithin: {
           borderColor: "status.error.fg",
+          boxShadow: "0 0 0 1px var(--colors-status-error-fg)",
         },
       },
       success: {
-        borderColor: "status.success.fg",
+        borderColor: "status.success.border",
         _focusWithin: {
           borderColor: "status.success.fg",
+          boxShadow: "0 0 0 1px var(--colors-status-success-fg)",
         },
       },
       info: {
-        borderColor: "status.info.fg",
+        borderColor: "status.info.border",
+        _focusWithin: {
+          borderColor: "status.info.fg",
+          boxShadow: "0 0 0 1px var(--colors-status-info-fg)",
+        },
       },
     },
     disabled: {
@@ -99,7 +125,7 @@ export const fieldInputRecipe = defineRecipe({
     },
   },
   defaultVariants: {
-    variant: "liquid-glass",
+    material: "glass",
     rounding: "full",
     size: "md",
     status: "idle",

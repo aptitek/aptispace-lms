@@ -1,7 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { badge } from "styled-system/recipes";
 import { Badge } from "./Badge";
-import { Sparkles, Shield, Cpu, Zap, Star } from "lucide-react";
 
 const meta: Meta<typeof Badge> = {
   title: "Atoms/Badge",
@@ -14,8 +14,8 @@ const meta: Meta<typeof Badge> = {
 **Badge Atom Component**
 
 Unified semantic badge for states, categories, role tags, linked actions, and image branding:
-- **Variants**: \`solid\`, \`outline\`, \`subtle\`, \`glass\`, \`holo\`
-- **Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`
+- **Variants**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
+- **Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`, \`gray\`, \`yellow\`, \`orange\`, \`red\`, \`magenta\`, \`pink\`, \`violet\`, \`blue\`, \`cyan\`, \`green\`
 - **Shapes**: \`rounded\`, \`pill\`, \`square\`, \`squircle\`
 - **Link**: Supply \`href\` to render as an accessible \`<a>\` tag with tactile hover
 - **Image**: Supply \`imageSrc\` with \`imagePosition="left"|"right"\` for inline brand logos
@@ -26,29 +26,21 @@ Unified semantic badge for states, categories, role tags, linked actions, and im
     layout: "centered",
   },
   argTypes: {
-    variant: {
+    material: {
       control: "select",
-      options: ["solid", "outline", "subtle", "glass", "holo"],
+      options: badge.variantMap.material,
     },
-    tone: {
+    color: {
       control: "select",
-      options: [
-        "primary",
-        "secondary",
-        "success",
-        "info",
-        "warning",
-        "error",
-        "debug",
-      ],
+      options: badge.variantMap.color,
     },
     size: {
       control: "select",
-      options: ["xs", "sm", "md", "lg"],
+      options: badge.variantMap.size,
     },
     shape: {
       control: "select",
-      options: ["rounded", "pill", "square", "squircle"],
+      options: badge.variantMap.shape,
     },
     showDot: { control: "boolean" },
     pulseDot: { control: "boolean" },
@@ -71,8 +63,8 @@ type Story = StoryObj<typeof Badge>;
 export const Default: Story = {
   args: {
     children: "Badge",
-    variant: "subtle",
-    tone: "primary",
+    material: "solid",
+    color: "primary",
     size: "sm",
     shape: "rounded",
   },
@@ -81,9 +73,9 @@ export const Default: Story = {
 export const WarningAdmin: Story = {
   args: {
     children: "Administrator",
-    variant: "subtle",
-    tone: "warning",
-    icon: <Shield size={12} />,
+    material: "solid",
+    color: "warning",
+    icon: "Shield",
     shape: "pill",
   },
 };
@@ -91,9 +83,9 @@ export const WarningAdmin: Story = {
 export const LiquidGlass: Story = {
   args: {
     children: "Verified ID",
-    variant: "glass",
-    tone: "secondary",
-    icon: <Cpu size={12} />,
+    material: "glass",
+    color: "secondary",
+    icon: "Cpu",
     shape: "pill",
   },
 };
@@ -101,9 +93,9 @@ export const LiquidGlass: Story = {
 export const HoloBadge: Story = {
   args: {
     children: "Holographic",
-    variant: "holo",
-    tone: "debug",
-    icon: <Sparkles size={12} />,
+    material: "holo",
+    color: "debug",
+    icon: "Sparkles",
     shape: "pill",
   },
 };
@@ -111,8 +103,8 @@ export const HoloBadge: Story = {
 export const SquircleBadge: Story = {
   args: {
     children: "Squircle Badge",
-    variant: "subtle",
-    tone: "debug",
+    material: "paper",
+    color: "debug",
     shape: "squircle",
   },
 };
@@ -120,9 +112,9 @@ export const SquircleBadge: Story = {
 export const SecondaryStudent: Story = {
   args: {
     children: "Student Cadet",
-    variant: "subtle",
-    tone: "secondary",
-    icon: <Sparkles size={12} />,
+    material: "glass",
+    color: "secondary",
+    icon: "Sparkles",
     showDot: true,
     pulseDot: true,
   },
@@ -149,60 +141,60 @@ export const ImageLeft: Story = {
     imageSrc: "/aptitek-logo.svg",
     imageAlt: "Logo",
     imagePosition: "left",
-    variant: "subtle",
-    tone: "secondary",
+    material: "paper",
+    color: "secondary",
     shape: "pill",
     size: "md",
   },
 };
 
 export const ToneCollection: Story = {
-  name: "All Tones & Variants",
+  name: "All Colors & Materials",
   render: () => (
     <div className="flex flex-wrap items-center gap-3 p-6 rounded-2xl bg-[var(--md-sys-color-surface-container)]">
-      <Badge shape="pill" tone="secondary" size="sm" showDot pulseDot>
+      <Badge shape="pill" color="secondary" size="sm" showDot pulseDot>
         SECONDARY
       </Badge>
-      <Badge shape="pill" tone="warning" size="sm" icon={<Shield size={12} />}>
+      <Badge shape="pill" color="warning" size="sm" icon="Shield">
         WARNING
       </Badge>
-      <Badge shape="pill" tone="success" size="sm" icon={<Star size={12} />}>
+      <Badge shape="pill" color="success" size="sm" icon="Star">
         SUCCESS
       </Badge>
-      <Badge shape="pill" tone="info" size="sm" icon={<Sparkles size={12} />}>
+      <Badge shape="pill" color="info" size="sm" icon="Sparkles">
         INFO
       </Badge>
-      <Badge shape="pill" tone="debug" size="sm" icon={<Zap size={12} />}>
+      <Badge shape="pill" color="debug" size="sm" icon="Zap">
         DEBUG
       </Badge>
       <Badge
         shape="pill"
-        variant="glass"
-        tone="secondary"
+        material="glass"
+        color="secondary"
         size="sm"
         interactive
       >
         GLASS
       </Badge>
-      <Badge shape="pill" variant="holo" tone="debug" size="sm" interactive>
+      <Badge shape="pill" material="holo" color="debug" size="sm" interactive>
         HOLO
       </Badge>
-      <Badge variant="solid" tone="success" showDot pulseDot>
+      <Badge material="solid" color="success" showDot pulseDot>
         GATEWAY ONLINE
       </Badge>
-      <Badge variant="outline" tone="secondary">
+      <Badge material="paper" color="secondary">
         SEC-LVL-04
       </Badge>
       <Badge
         shape="pill"
-        variant="subtle"
-        tone="secondary"
+        material="glass"
+        color="secondary"
         size="xs"
         className="font-mono font-bold tracking-widest"
       >
         2026/2027
       </Badge>
-      <Badge variant="subtle" tone="primary" size="xs" className="font-mono">
+      <Badge material="glass" color="primary" size="xs" className="font-mono">
         jean.dupont
       </Badge>
     </div>

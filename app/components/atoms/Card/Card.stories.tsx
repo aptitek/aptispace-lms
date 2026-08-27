@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { card } from "styled-system/recipes";
 import { Card } from "./Card";
 
 const meta: Meta<typeof Card> = {
@@ -13,7 +14,8 @@ const meta: Meta<typeof Card> = {
 **Card Atom Component**
 
 Unified card substrate combining materials, ratios, 3D flip, and interactive refraction:
-- **Variants**: \`elevated\`, \`filled\`, \`outlined\`, \`acrylic\`, \`blank\`, \`matte\`, \`glossy\`, \`glass\`, \`transparent\`, \`blueprint\`, \`embossed\`, \`chip-slot\`
+- **Variants**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
+- **Colors & Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`, \`gray\`, \`yellow\`, \`orange\`, \`red\`, \`magenta\`, \`pink\`, \`violet\`, \`blue\`, \`cyan\`, \`green\`
 - **Ratios**: \`id-1\` (ISO 7810), \`tcg\` (Trading Card Game), \`video\` (16:9), \`square\`, \`none\`
 - **Flip**: 3D hardware-accelerated flip with \`front\` / \`back\` children, keyboard accessible
 - **Interactive**: Spotlight refraction following pointer for premium feel
@@ -23,45 +25,36 @@ Unified card substrate combining materials, ratios, 3D flip, and interactive ref
     layout: "centered",
   },
   argTypes: {
-    variant: {
+    material: {
       control: "select",
-      options: [
-        "elevated",
-        "filled",
-        "outlined",
-        "acrylic",
-        "blank",
-        "matte",
-        "glossy",
-        "glass",
-        "transparent",
-        "blueprint",
-        "embossed",
-        "chip-slot",
-      ],
+      options: card.variantMap.material,
+    },
+    color: {
+      control: "select",
+      options: card.variantMap.color,
     },
     ratio: {
       control: "select",
-      options: ["id-1", "tcg", "video", "square", "none"],
+      options: card.variantMap.ratio,
     },
     orientation: {
       control: "radio",
-      options: ["landscape", "portrait"],
+      options: card.variantMap.orientation,
     },
     rounded: {
       control: "select",
-      options: ["none", "sm", "md", "lg", "xl", "2xl", "3xl"],
+      options: card.variantMap.rounded,
     },
     interactive: { control: "boolean" },
     refraction: { control: "boolean" },
     flip: { control: "boolean" },
     flipDirection: {
       control: "radio",
-      options: ["horizontal", "vertical"],
+      options: card.variantMap.flipDirection,
     },
     flipTrigger: {
       control: "radio",
-      options: ["click", "hover", "controlled", "none"],
+      options: card.variantMap.flipTrigger,
     },
   },
 };
@@ -69,9 +62,9 @@ Unified card substrate combining materials, ratios, 3D flip, and interactive ref
 export default meta;
 type Story = StoryObj<typeof Card>;
 
-export const ElevatedId1: Story = {
+export const SolidId1: Story = {
+  name: "Solid ID-1 Ratio",
   args: {
-    variant: "elevated",
     ratio: "id-1",
     rounded: "xl",
     interactive: true,
@@ -91,7 +84,7 @@ export const ElevatedId1: Story = {
         </div>
         <div className="text-center">
           <span className="text-sm font-bold text-[var(--solarized-text)]">
-            Elevated Material Finish
+            Solid Material Finish
           </span>
         </div>
         <div className="text-[9px] font-mono text-[var(--solarized-base01)] text-right">
@@ -102,10 +95,10 @@ export const ElevatedId1: Story = {
   ),
 };
 
-export const BlueprintTcg: Story = {
-  name: "Blueprint TCG Ratio",
+export const PaperTcg: Story = {
+  name: "Paper TCG Ratio",
   args: {
-    variant: "blueprint",
+    material: "paper",
     ratio: "tcg",
     rounded: "lg",
     interactive: true,
@@ -114,15 +107,15 @@ export const BlueprintTcg: Story = {
   render: (args) => (
     <Card {...args}>
       <div className="p-3 flex flex-col justify-between h-full">
-        <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-[var(--solarized-base3)]">
-          Blueprint TCG
+        <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-[var(--solarized-cyan)]">
+          Paper TCG
         </span>
         <div className="text-center">
-          <span className="text-xs text-[var(--solarized-base3)] opacity-70">
+          <span className="text-xs text-[var(--solarized-text)] opacity-70">
             Trading Card Game ratio
           </span>
         </div>
-        <span className="text-[8px] font-mono text-[var(--solarized-base3)] opacity-50 text-right">
+        <span className="text-[8px] font-mono text-[var(--solarized-base01)] opacity-50 text-right">
           63mm × 88mm
         </span>
       </div>
@@ -137,7 +130,7 @@ export const FlipCard: Story = {
     flipDirection: "horizontal",
     flipTrigger: "click",
     ratio: "id-1",
-    variant: "matte",
+    material: "solid",
     rounded: "xl",
     className: "w-full max-w-[430px]",
   },
@@ -179,71 +172,16 @@ export const FlipCard: Story = {
   ),
 };
 
-export const ControlledFlip: Story = {
-  name: "Controlled Flip (Button)",
-  render: () => {
-    const [flipped, setFlipped] = useState(false);
-    return (
-      <div className="flex flex-col items-center gap-4">
-        <button
-          type="button"
-          onClick={() => setFlipped((prev) => !prev)}
-          className="px-4 py-2 text-xs font-mono font-semibold uppercase tracking-wider bg-[var(--solarized-cyan)] text-[var(--solarized-base03)] rounded-lg cursor-pointer"
-        >
-          {flipped ? "Show Front" : "Show Back"}
-        </button>
-        <Card
-          flip
-          isFlipped={flipped}
-          onFlip={setFlipped}
-          flipTrigger="controlled"
-          ratio="id-1"
-          variant="glossy"
-          rounded="xl"
-          className="w-full max-w-[430px]"
-          front={
-            <div className="p-4 h-full flex items-center justify-center bg-[var(--md-sys-color-surface-container)]">
-              <span className="font-bold text-[var(--solarized-text)]">
-                Glossy Front
-              </span>
-            </div>
-          }
-          back={
-            <div className="p-4 h-full flex items-center justify-center bg-[var(--md-sys-color-surface-container-high)]">
-              <span className="font-bold text-[var(--solarized-text)]">
-                Glossy Back
-              </span>
-            </div>
-          }
-        />
-      </div>
-    );
-  },
-};
-
 export const MaterialGallery: Story = {
   name: "Material Finish Gallery",
   render: () => {
-    const variants = [
-      "elevated",
-      "filled",
-      "outlined",
-      "acrylic",
-      "blank",
-      "matte",
-      "glossy",
-      "glass",
-      "transparent",
-      "blueprint",
-      "embossed",
-      "chip-slot",
-    ] as const;
+    const materials = ["solid", "glass", "holo", "paper"] as const;
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4">
-        {variants.map((v) => (
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4">
+        {materials.map((m) => (
           <Card
-            key={v}
-            variant={v}
+            key={m}
+            material={m}
             ratio="none"
             rounded="lg"
             interactive
@@ -251,7 +189,7 @@ export const MaterialGallery: Story = {
           >
             <div className="p-3 flex items-center justify-center h-full">
               <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
-                {v}
+                {m}
               </span>
             </div>
           </Card>
@@ -266,7 +204,7 @@ export const GlassOnGradient: Story = {
   render: () => (
     <div className="p-10 bg-gradient-to-tr from-[var(--solarized-violet)] via-[var(--solarized-blue)] to-[var(--solarized-cyan)] rounded-3xl flex items-center justify-center">
       <Card
-        variant="glass"
+        material="glass"
         ratio="id-1"
         rounded="xl"
         refraction

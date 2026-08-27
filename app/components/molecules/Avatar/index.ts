@@ -1,1 +1,1 @@
-export * from "./Avatar";
+export * from "~/components/atoms/Avatar";

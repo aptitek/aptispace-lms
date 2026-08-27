@@ -4,23 +4,23 @@ import React from "react";
 import { Card, FlipCard } from "./Card";
 
 describe("Card Atom Component", () => {
-  it("renders with default acrylic variant", () => {
+  it("renders with default solid variant", () => {
     render(<Card data-testid="card-test">Card Content</Card>);
     const card = screen.getByTestId("card-test");
     expect(card).toBeInTheDocument();
-    expect(card).toHaveAttribute("data-variant", "acrylic");
+    expect(card).toHaveAttribute("data-material", "solid");
     expect(card).toHaveTextContent("Card Content");
   });
 
-  it("renders with TCG playing card ratio and blueprint finish", () => {
+  it("renders with TCG playing card ratio and paper finish", () => {
     render(
-      <Card ratio="tcg" variant="blueprint" data-testid="tcg-blueprint">
+      <Card ratio="tcg" material="paper" data-testid="tcg-paper">
         Trading Card
       </Card>,
     );
-    const card = screen.getByTestId("tcg-blueprint");
+    const card = screen.getByTestId("tcg-paper");
     expect(card).toBeInTheDocument();
-    expect(card).toHaveAttribute("data-variant", "blueprint");
+    expect(card).toHaveAttribute("data-material", "paper");
   });
 
   it("handles 3D flip trigger on click", () => {

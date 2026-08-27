@@ -30,17 +30,12 @@ Conforms to physical standards:
   argTypes: {
     variant: {
       control: "select",
-      options: [
-        "blank",
-        "chip-slot",
-        "blueprint",
-        "embossed",
-        "matte",
-        "glossy",
-        "glass",
-        "transparent",
-      ],
-      description: "Card finish or technical blueprint mode",
+      options: ["solid", "glass", "holo", "paper"],
+      description: "Unified substrate material finish",
+    },
+    showChipSlot: {
+      control: "boolean",
+      description: "Enable ISO 7816-2 smart card contact chip slot feature",
     },
     showNfcCircuit: {
       control: "boolean",
@@ -63,10 +58,6 @@ Conforms to physical standards:
     showMrzValidation: {
       control: "boolean",
       description: "Display live ICAO 9303 checksum validation badge",
-    },
-    showChipSlot: {
-      control: "boolean",
-      description: "Display ISO/IEC 7816-2 chip slot on any variant",
     },
     chipSide: {
       control: "radio",
@@ -125,7 +116,7 @@ type Story = StoryObj<typeof GenericIdCard>;
 
 export const BlankEmptyCard: Story = {
   args: {
-    variant: "blank",
+    variant: "paper",
     orientation: "landscape",
     size: "md",
     face: "recto",
@@ -135,7 +126,8 @@ export const BlankEmptyCard: Story = {
 
 export const ChipSlotEmptyCavity: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "paper",
+    showChipSlot: true,
     chipType: "empty-cavity",
     orientation: "landscape",
     size: "md",
@@ -146,7 +138,8 @@ export const ChipSlotEmptyCavity: Story = {
 
 export const ChipSlotWithGoldChip: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "solid",
+    showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "gold",
     chipPinCount: 8,
@@ -159,7 +152,8 @@ export const ChipSlotWithGoldChip: Story = {
 
 export const ChipSlotWithSilverChip: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "solid",
+    showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "silver",
     chipPinCount: 6,
@@ -172,7 +166,9 @@ export const ChipSlotWithSilverChip: Story = {
 
 export const TechnicalBlueprintWithChipSpec: Story = {
   args: {
-    variant: "blueprint",
+    variant: "paper",
+    showDimensionsGuide: true,
+    showChipSlot: true,
     chipType: "blueprint",
     orientation: "landscape",
     size: "md",
@@ -182,7 +178,8 @@ export const TechnicalBlueprintWithChipSpec: Story = {
 
 export const ChipRotated180OnRight: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "solid",
+    showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "gold",
     chipPinCount: 8,
@@ -196,7 +193,8 @@ export const ChipRotated180OnRight: Story = {
 
 export const TransparentWithNfcRotated180: Story = {
   args: {
-    variant: "transparent",
+    variant: "glass",
+    showNfcCircuit: true,
     nfcVariant: "copper",
     nfcTurns: 4,
     showChipSlot: true,
@@ -216,7 +214,7 @@ export const TransparentWithNfcRotated180: Story = {
 
 export const BlankWithDimensionsGuide: Story = {
   args: {
-    variant: "blank",
+    variant: "paper",
     showDimensionsGuide: true,
     showChipSlot: true,
     chipType: "empty-cavity",
@@ -228,7 +226,7 @@ export const BlankWithDimensionsGuide: Story = {
 
 export const EmbossedWithChipSlot: Story = {
   args: {
-    variant: "embossed",
+    variant: "solid",
     showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "gold",
@@ -240,7 +238,7 @@ export const EmbossedWithChipSlot: Story = {
 
 export const MatteFinish: Story = {
   args: {
-    variant: "matte",
+    variant: "solid",
     showChipSlot: true,
     chipType: "empty-cavity",
     orientation: "landscape",
@@ -251,7 +249,7 @@ export const MatteFinish: Story = {
 
 export const GlossyPolycarbonate: Story = {
   args: {
-    variant: "glossy",
+    variant: "solid",
     showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "gold",
@@ -280,7 +278,7 @@ export const GlassmorphismSubstrate: Story = {
 
 export const TransparentContactlessCard: Story = {
   args: {
-    variant: "transparent",
+    variant: "glass",
     nfcVariant: "copper",
     nfcTurns: 4,
     showChipSlot: false,
@@ -297,7 +295,7 @@ export const TransparentContactlessCard: Story = {
 
 export const TransparentWithGoldNfcAndChip: Story = {
   args: {
-    variant: "transparent",
+    variant: "glass",
     nfcVariant: "gold",
     nfcTurns: 4,
     showChipSlot: true,
@@ -316,7 +314,7 @@ export const TransparentWithGoldNfcAndChip: Story = {
 
 export const Td1Type1MrzSlot: Story = {
   args: {
-    variant: "blank",
+    variant: "paper",
     showMrzSlot: true,
     orientation: "landscape",
     size: "md",
@@ -327,7 +325,7 @@ export const Td1Type1MrzSlot: Story = {
 
 export const Td1MrzWithValidation: Story = {
   args: {
-    variant: "blank",
+    variant: "paper",
     showMrzSlot: true,
     showMrzValidation: true,
     mrzLines: [
@@ -344,7 +342,7 @@ export const Td1MrzWithValidation: Story = {
 
 export const Td1MrzWithChipAndNfc: Story = {
   args: {
-    variant: "transparent",
+    variant: "glass",
     nfcVariant: "copper",
     nfcTurns: 4,
     showChipSlot: true,
@@ -370,7 +368,7 @@ export const Td1MrzWithChipAndNfc: Story = {
 
 export const Td1MrzTechnicalBlueprint: Story = {
   args: {
-    variant: "blueprint",
+    variant: "holo",
     showChipSlot: true,
     chipType: "blueprint",
     showMrzSlot: true,
@@ -387,7 +385,8 @@ export const Td1MrzTechnicalBlueprint: Story = {
 
 export const PhysicalMillimeterScale: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "paper",
+    showChipSlot: true,
     chipType: "empty-cavity",
     orientation: "landscape",
     size: "physical",
@@ -406,7 +405,8 @@ export const PhysicalMillimeterScale: Story = {
 
 export const SlottedCredentialExample: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "solid",
+    showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "gold",
     orientation: "landscape",
@@ -420,8 +420,8 @@ export const SlottedCredentialExample: Story = {
         {/* Top Header */}
         <div className="flex items-center justify-between">
           <Badge
-            variant="subtle"
-            tone="secondary"
+            material="glass"
+            color="secondary"
             size="xs"
             className="font-mono font-bold tracking-wider"
           >
@@ -471,7 +471,8 @@ export const SlottedCredentialExample: Story = {
 
 export const HighSecurityWithHoloLogoAndGuilloche: Story = {
   args: {
-    variant: "chip-slot",
+    variant: "solid",
+    showChipSlot: true,
     chipType: "security-chip",
     chipFinish: "gold",
     showSecurityLayers: true,
@@ -488,8 +489,8 @@ export const HighSecurityWithHoloLogoAndGuilloche: Story = {
       <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <Badge
-            variant="subtle"
-            tone="secondary"
+            material="glass"
+            color="secondary"
             size="xs"
             className="font-mono font-bold tracking-wider"
           >
@@ -526,7 +527,7 @@ export const HighSecurityWithHoloLogoAndGuilloche: Story = {
 
 export const KinegramPrismaticCard: Story = {
   args: {
-    variant: "glossy",
+    variant: "solid",
     showSecurityLayers: true,
     securityPreset: "kinegram",
     guillocheVariant: "violet",
@@ -541,8 +542,8 @@ export const KinegramPrismaticCard: Story = {
         <div className="relative z-20 w-full h-full p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <Badge
-              variant="subtle"
-              tone="info"
+              material="glass"
+              color="info"
               size="xs"
               className="font-mono font-bold tracking-wider"
             >

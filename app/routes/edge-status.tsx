@@ -1,16 +1,9 @@
 import type { Route } from "./+types/edge-status";
 import type { R2Bucket, R2Object } from "@cloudflare/workers-types";
-import { Form } from "react-router";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import {
-  Database as DatabaseIcon,
-  HardDrive,
-  FileText,
-  Activity,
-  Server,
-  AlertTriangle,
-  CheckCircle2,
-} from "lucide-react";
+import { Form } from "react-router";
+import { Icon } from "~/components/atoms/Icon";
 import { getDb, users, type Database } from "~/db";
 import { uploadToR2, listFromR2 } from "~/storage/r2.server";
 import { requireUser, getAppContext } from "~/lib/auth.server";
@@ -138,8 +131,6 @@ export async function action({ request, context }: Route.ActionArgs) {
   return { success: false, error: "Unknown intent" };
 }
 
-import type { TFunction } from "i18next";
-
 function getServiceStatusLabel(status: string, t: TFunction): string {
   if (status === "connected") {
     return t("edgeStatus.connected");
@@ -198,7 +189,11 @@ export default function EdgeStatus({
                   : "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-400 border border-amber-300 dark:border-amber-800"
               }`}
             >
-              {isCloudflare ? <Activity size={14} /> : <Server size={14} />}
+              {isCloudflare ? (
+                <Icon name="Activity" size="sm" />
+              ) : (
+                <Icon name="Server" size="sm" />
+              )}
               {isCloudflare
                 ? t("edgeStatus.edgeActive")
                 : t("edgeStatus.standardMode")}
@@ -218,9 +213,9 @@ export default function EdgeStatus({
             }`}
           >
             {actionData?.success ? (
-              <CheckCircle2 size={18} />
+              <Icon name="CheckCircle2" size="md" />
             ) : (
-              <AlertTriangle size={18} />
+              <Icon name="AlertTriangle" size="md" />
             )}
             <span>{actionFeedback}</span>
           </div>
@@ -231,7 +226,7 @@ export default function EdgeStatus({
           <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold flex items-center gap-2 text-amber-600 dark:text-amber-400">
-                <DatabaseIcon size={20} />
+                <Icon name="Database" size="lg" />
                 {t("edgeStatus.d1Title")}
               </h2>
               <span
@@ -275,7 +270,7 @@ export default function EdgeStatus({
           <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
-                <HardDrive size={20} />
+                <Icon name="HardDrive" size="lg" />
                 {t("edgeStatus.r2Title")}
               </h2>
               <span
@@ -303,7 +298,11 @@ export default function EdgeStatus({
                       key={file}
                       className="truncate flex items-center gap-1.5"
                     >
-                      <FileText size={12} className="shrink-0 text-cyan-500" />
+                      <Icon
+                        name="FileText"
+                        size="xs"
+                        className="shrink-0 text-cyan-500"
+                      />
                       <span>{file}</span>
                     </li>
                   ))}

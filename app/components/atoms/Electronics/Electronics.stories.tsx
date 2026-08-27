@@ -59,12 +59,12 @@ Unified electronic hardware rendering for smart card interfaces:
   },
   decorators: [
     (Story) => (
-      <div className="p-8 bg-[var(--md-sys-color-surface-container)] rounded-2xl flex items-center justify-center">
+      <div className="p-8 bg-[var(--md-sys-color-surface-container)] rounded-2xl flex items-center justify-center min-h-[300px]">
         <Card
-          variant="blank"
+          material="paper"
           ratio="id-1"
           rounded="xl"
-          className="w-full max-w-[430px] relative"
+          className="w-full max-w-[430px] h-[270px] relative"
         >
           <Story />
         </Card>

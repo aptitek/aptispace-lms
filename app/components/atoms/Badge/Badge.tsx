@@ -2,26 +2,12 @@ import React, { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { badge, type BadgeVariantProps } from "styled-system/recipes";
-import { STANDARD_SIZES, type StandardSize } from "~/types/sizes";
-
-export type BadgeVariant = "solid" | "outline" | "subtle" | "glass" | "holo";
-
-export type BadgeTone =
-  "primary" | "secondary" | "success" | "info" | "warning" | "error" | "debug";
-
-export const BADGE_SIZES = STANDARD_SIZES;
-export type BadgeSize = StandardSize;
-export type BadgeShape = "rounded" | "pill" | "square" | "squircle";
+import type { StandardSize } from "~/types/sizes";
+import { Icon, type IconName } from "~/components/atoms/Icon";
 
 export interface BadgeProps
-  extends
-    Omit<HTMLAttributes<HTMLElement>, "color">,
-    Omit<BadgeVariantProps, "size" | "shape" | "tone" | "variant"> {
-  variant?: BadgeVariant;
-  tone?: BadgeTone;
-  size?: BadgeSize;
-  shape?: BadgeShape;
-  icon?: ReactNode;
+  extends Omit<HTMLAttributes<HTMLElement>, "color">, BadgeVariantProps {
+  icon?: IconName | ReactNode;
   imageSrc?: string;
   imageAlt?: string;
   imagePosition?: "left" | "right";
@@ -30,20 +16,19 @@ export interface BadgeProps
   rel?: string;
   showDot?: boolean;
   pulseDot?: boolean;
-  interactive?: boolean;
   children?: ReactNode;
   className?: string;
   "data-testid"?: string;
 }
 
-const dotSizeMap: Record<BadgeSize, string> = {
+const dotSizeMap: Record<StandardSize, string> = {
   xs: css({ width: "1.5", height: "1.5" }),
   sm: css({ width: "2", height: "2" }),
   md: css({ width: "2.5", height: "2.5" }),
   lg: css({ width: "3", height: "3" }),
 };
 
-const imageSizeMap: Record<BadgeSize, string> = {
+const imageSizeMap: Record<StandardSize, string> = {
   xs: css({ height: "2.5", maxHeight: "2.5", width: "auto" }),
   sm: css({ height: "3.5", maxHeight: "3.5", width: "auto" }),
   md: css({ height: "4", maxHeight: "4", width: "auto" }),
@@ -58,7 +43,7 @@ const StyledDot = styled("span", {
     display: "inline-block",
     borderRadius: "full",
     flexShrink: 0,
-    bg: "fg.default",
+    bg: "current",
   },
 });
 
@@ -77,6 +62,7 @@ const StyledIcon = styled("span", {
     alignItems: "center",
     justifyContent: "center",
     flexShrink: 0,
+    color: "current",
   },
 });
 
@@ -91,14 +77,14 @@ const StyledText = styled("span", {
 export const Badge = forwardRef<HTMLElement, BadgeProps>(
   (
     {
-      variant = "subtle",
-      tone = "primary",
+      material = "solid",
+      color = "primary",
       size = "sm",
       shape = "rounded",
       icon,
       imageSrc,
-      imageAlt,
-      imagePosition = "right",
+      imageAlt = "",
+      imagePosition = "left",
       href,
       target,
       rel,
@@ -112,15 +98,15 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
     },
     ref,
   ) => {
-    const isInteractive = interactive || Boolean(href);
-
-    const recipeClass = badge({
-      variant,
-      tone,
+    /* eslint-disable @pandacss/no-dynamic-styling */
+    const badgeClasses = badge({
+      material,
+      color,
       size,
       shape,
-      interactive: isInteractive,
+      interactive: interactive || Boolean(href),
     });
+    /* eslint-enable @pandacss/no-dynamic-styling */
 
     const imageElement = imageSrc ? (
       <StyledImage
@@ -131,6 +117,18 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
       />
     ) : null;
 
+    const renderBadgeIcon = () => {
+      if (!icon) return null;
+      if (typeof icon === "string") {
+        return (
+          <StyledIcon data-testid="badge-icon">
+            <Icon name={icon} size={size} />
+          </StyledIcon>
+        );
+      }
+      return <StyledIcon data-testid="badge-icon">{icon}</StyledIcon>;
+    };
+
     const content = (
       <>
         {showDot && (
@@ -140,14 +138,14 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
             aria-hidden="true"
           />
         )}
-        {icon && <StyledIcon data-testid="badge-icon">{icon}</StyledIcon>}
+        {renderBadgeIcon()}
         {imagePosition === "left" && imageElement}
         {children && <StyledText>{children}</StyledText>}
         {imagePosition === "right" && imageElement}
       </>
     );
 
-    const combinedClassName = cx(recipeClass, className);
+    const combinedClassName = cx(badgeClasses, className);
 
     if (href) {
       const resolvedRel =
@@ -159,8 +157,8 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
           target={target}
           rel={resolvedRel}
           data-testid={dataTestId}
-          data-variant={variant}
-          data-tone={tone}
+          data-material={material}
+          data-color={color}
           data-size={size}
           className={combinedClassName}
           {...(props as HTMLAttributes<HTMLAnchorElement>)}
@@ -174,8 +172,8 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(
       <StyledBadgeSpan
         ref={ref as React.Ref<HTMLSpanElement>}
         data-testid={dataTestId}
-        data-variant={variant}
-        data-tone={tone}
+        data-material={material}
+        data-color={color}
         data-size={size}
         className={combinedClassName}
         {...props}

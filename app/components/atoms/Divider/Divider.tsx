@@ -1,93 +1,26 @@
 import React, { type ReactNode } from "react";
+import { cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
-import { css } from "styled-system/css";
+import {
+  dividerSlot,
+  type DividerSlotVariantProps,
+} from "styled-system/recipes";
 
 export type DividerOrientation = "horizontal" | "vertical";
-export type DividerVariant = "solid" | "dashed" | "subtle";
+export type DividerVariant = NonNullable<DividerSlotVariantProps["variant"]>;
 
-export interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface DividerProps
+  extends
+    Omit<React.HTMLAttributes<HTMLDivElement>, "color">,
+    DividerSlotVariantProps {
   children?: ReactNode;
-  orientation?: DividerOrientation;
-  variant?: DividerVariant;
   className?: string;
   "data-testid"?: string;
 }
 
-const StyledDividerRoot = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    width: "full",
-    color: "fg.muted",
-  },
-  variants: {
-    orientation: {
-      horizontal: {
-        flexDirection: "row",
-        my: "4",
-      },
-      vertical: {
-        flexDirection: "column",
-        height: "full",
-        mx: "4",
-      },
-    },
-  },
-  defaultVariants: {
-    orientation: "horizontal",
-  },
-});
-
-const StyledDividerLine = styled("div", {
-  base: {
-    flex: "1 1 0%",
-    borderColor: "border.default",
-    borderWidth: "0",
-  },
-  variants: {
-    orientation: {
-      horizontal: {
-        borderTopWidth: "1px",
-      },
-      vertical: {
-        borderLeftWidth: "1px",
-        height: "full",
-      },
-    },
-    variant: {
-      solid: {
-        borderStyle: "solid",
-        opacity: "1",
-      },
-      dashed: {
-        borderStyle: "dashed",
-        opacity: "1",
-      },
-      subtle: {
-        borderStyle: "solid",
-        opacity: "0.5",
-      },
-    },
-  },
-  defaultVariants: {
-    orientation: "horizontal",
-    variant: "solid",
-  },
-});
-
-const textStyle = css({
-  px: "3",
-  fontSize: "2xs",
-  fontFamily: "var(--font-mono)",
-  fontWeight: "bold",
-  letterSpacing: "widest",
-  textTransform: "uppercase",
-  color: "fg.muted",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "1.5",
-  flexShrink: 0,
-});
+const StyledDividerRoot = styled("div");
+const StyledDividerLine = styled("div");
+const StyledDividerLabel = styled("span");
 
 export const Divider: React.FC<DividerProps> = ({
   children,
@@ -97,17 +30,20 @@ export const Divider: React.FC<DividerProps> = ({
   "data-testid": dataTestId = "divider",
   ...props
 }) => {
+  const slots = dividerSlot({ orientation, variant });
+
   if (!children) {
     return (
       <StyledDividerRoot
         role="separator"
-        aria-orientation={orientation}
-        orientation={orientation}
+        aria-orientation={
+          orientation === "vertical" ? "vertical" : "horizontal"
+        }
         data-testid={dataTestId}
-        className={className}
+        className={cx(slots.root, className)}
         {...props}
       >
-        <StyledDividerLine orientation={orientation} variant={variant} />
+        <StyledDividerLine className={slots.line} />
       </StyledDividerRoot>
     );
   }
@@ -115,17 +51,19 @@ export const Divider: React.FC<DividerProps> = ({
   return (
     <StyledDividerRoot
       role="separator"
-      aria-orientation={orientation}
-      orientation={orientation}
+      aria-orientation={orientation === "vertical" ? "vertical" : "horizontal"}
       data-testid={dataTestId}
-      className={className}
+      className={cx(slots.root, className)}
       {...props}
     >
-      <StyledDividerLine orientation={orientation} variant={variant} />
-      <span data-testid={`${dataTestId}-content`} className={textStyle}>
+      <StyledDividerLine className={slots.line} />
+      <StyledDividerLabel
+        data-testid={`${dataTestId}-content`}
+        className={slots.label}
+      >
         {children}
-      </span>
-      <StyledDividerLine orientation={orientation} variant={variant} />
+      </StyledDividerLabel>
+      <StyledDividerLine className={slots.line} />
     </StyledDividerRoot>
   );
 };

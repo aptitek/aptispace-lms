@@ -1,6 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { css } from "styled-system/css";
+import { ribbon } from "styled-system/recipes";
 import { Ribbon } from "./Ribbon";
 
 const containerStyle = css({
@@ -34,8 +35,9 @@ const meta: Meta<typeof Ribbon> = {
 **Ribbon Atom Component**
 
 Corner status ribbon badge used for cards, badges, and promotional headers:
+- **Materials**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
+- **Colors**: \`primary\`, \`secondary\`, \`success\`, \`warning\`, \`error\`, \`info\`, \`debug\`, named spectrum colors
 - **Positions**: \`top-right\`, \`top-left\`, \`bottom-right\`, \`bottom-left\`
-- **Variants**: \`pink\`, \`cyan\`, \`blue\`, \`yellow\`, \`violet\`, \`primary\`, \`secondary\`, \`success\`, \`warning\`, \`error\`
 - **Sizes**: \`sm\`, \`md\`, \`lg\`
 - **Accessibility**: Built-in ARIA label for screen-readers
         `,
@@ -44,28 +46,21 @@ Corner status ribbon badge used for cards, badges, and promotional headers:
     layout: "centered",
   },
   argTypes: {
-    variant: {
+    material: {
       control: "select",
-      options: [
-        "pink",
-        "cyan",
-        "blue",
-        "yellow",
-        "violet",
-        "primary",
-        "secondary",
-        "success",
-        "warning",
-        "error",
-      ],
+      options: ribbon.variantMap.material,
+    },
+    color: {
+      control: "select",
+      options: ribbon.variantMap.color,
     },
     position: {
       control: "select",
-      options: ["top-right", "top-left", "bottom-right", "bottom-left"],
+      options: ribbon.variantMap.position,
     },
     size: {
       control: "select",
-      options: ["sm", "md", "lg"],
+      options: ribbon.variantMap.size,
     },
   },
 };
@@ -76,7 +71,7 @@ type Story = StoryObj<typeof Ribbon>;
 export const Default: Story = {
   args: {
     text: "ALPHA",
-    variant: "pink",
+    color: "pink",
     position: "top-right",
     size: "md",
   },
@@ -91,7 +86,7 @@ export const Default: Story = {
 export const CyanTopLeft: Story = {
   args: {
     text: "BETA",
-    variant: "cyan",
+    color: "cyan",
     position: "top-left",
     size: "sm",
   },
@@ -106,7 +101,7 @@ export const CyanTopLeft: Story = {
 export const SuccessBottomRight: Story = {
   args: {
     text: "STABLE",
-    variant: "success",
+    color: "success",
     position: "bottom-right",
     size: "md",
   },

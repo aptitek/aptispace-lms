@@ -231,6 +231,7 @@
  * 4. Card Material Substrates & Semantic Themes
  * ---------------------------------------------------------------------------- */
 /* Glass Substrate */
+[data-material="glass"],
 [data-variant="glass"] {
   background-color: var(--colors-caelestia-glass-bg, var(--caelestia-glass-bg));
   backdrop-filter: var(--caelestia-blur);
@@ -241,6 +242,7 @@
 }
 
 /* Transparent Substrate */
+[data-material="transparent"],
 [data-variant="transparent"] {
   background-color: var(--colors-caelestia-glass-bg, rgba(253, 246, 227, 0.3));
   backdrop-filter: blur(20px) saturate(180%);

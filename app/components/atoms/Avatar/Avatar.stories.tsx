@@ -3,16 +3,16 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Avatar } from "./Avatar";
 
 const meta: Meta<typeof Avatar> = {
-  title: "Molecules/Avatar",
+  title: "Atoms/Avatar",
   component: Avatar,
   tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
         component: `
-**Avatar Molecule Component**
+**Avatar Atom Component**
 
-Multi-shape avatar with editable image management:
+Multi-shape avatar with editable image management and non-stretching portrait rendering:
 - **Shapes**: \`circle\`, \`square\`, \`rounded\`, \`squircle\`, \`hexagon\`, \`clover\`, \`burst\`, \`diamond\`, \`pentagon\`, \`pill\`, \`id-photo\`
 - **Sizes**: \`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, \`cnie\`
 - **Editable**: URL input, file browse, clipboard paste, and reset — opt-in via \`editable\` prop
@@ -126,7 +126,7 @@ export const ShapeGallery: Story = {
       "id-photo",
     ] as const;
     return (
-      <div className="flex flex-wrap items-end gap-4 p-6 bg-[var(--md-sys-color-surface-container)] rounded-2xl">
+      <div className="flex flex-wrap items-end gap-4 p-6 bg-[var(--colors-bg-surface)] rounded-2xl border border-[var(--colors-border-default)]">
         {shapes.map((shape) => (
           <div key={shape} className="flex flex-col items-center gap-1">
             <Avatar
@@ -135,7 +135,7 @@ export const ShapeGallery: Story = {
               shape={shape}
               size="md"
             />
-            <span className="text-[8px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
+            <span className="text-[8px] font-mono font-bold tracking-wider uppercase text-[var(--colors-fg-muted)]">
               {shape}
             </span>
           </div>
@@ -146,10 +146,11 @@ export const ShapeGallery: Story = {
 };
 
 export const SizeComparison: Story = {
+  name: "All Sizes",
   render: () => {
     const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
     return (
-      <div className="flex items-end gap-4 p-6 bg-[var(--md-sys-color-surface-container)] rounded-2xl">
+      <div className="flex items-end gap-4 p-6 bg-[var(--colors-bg-surface)] rounded-2xl border border-[var(--colors-border-default)]">
         {sizes.map((size) => (
           <div key={size} className="flex flex-col items-center gap-1">
             <Avatar
@@ -158,7 +159,7 @@ export const SizeComparison: Story = {
               shape="rounded"
               size={size}
             />
-            <span className="text-[8px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
+            <span className="text-[8px] font-mono font-bold tracking-wider uppercase text-[var(--colors-fg-muted)]">
               {size}
             </span>
           </div>

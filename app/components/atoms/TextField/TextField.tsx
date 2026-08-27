@@ -6,27 +6,19 @@ import React, {
 } from "react";
 import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
-import { fieldInput } from "styled-system/recipes";
+import { fieldInput, type FieldInputVariantProps } from "styled-system/recipes";
+import { Icon, type IconName } from "~/components/atoms/Icon";
 import { Label, type LabelVariant } from "../Label/Label";
 
-export type TextFieldVariant = "liquid-glass" | "filled" | "outlined";
-export type TextFieldSize = "sm" | "md" | "lg";
-export type TextFieldRounding = "full" | "xl" | "lg" | "md";
-export type TextFieldStatus = "idle" | "error" | "success" | "info";
-
-export interface TextFieldProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "size"
-> {
+export interface TextFieldProps
+  extends
+    Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "disabled">,
+    FieldInputVariantProps {
   label?: ReactNode;
   labelVariant?: LabelVariant;
   helperText?: ReactNode;
-  status?: TextFieldStatus;
-  variant?: TextFieldVariant;
-  size?: TextFieldSize;
-  rounding?: TextFieldRounding;
-  leadingIcon?: ReactNode;
-  trailingIcon?: ReactNode;
+  leadingIcon?: IconName | ReactNode;
+  trailingIcon?: IconName | ReactNode;
   badge?: ReactNode;
   className?: string;
   wrapperClassName?: string;
@@ -80,7 +72,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       labelVariant = "default",
       helperText,
       status = "idle",
-      variant = "liquid-glass",
+      material = "glass",
       size = "md",
       rounding = "full",
       leadingIcon,
@@ -100,12 +92,19 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const isError = status === "error";
 
     const recipeClass = fieldInput({
-      variant,
+      material,
       rounding,
       size,
       status,
       disabled,
     });
+
+    const renderSlotIcon = (icon: IconName | ReactNode) => {
+      if (typeof icon === "string") {
+        return <Icon name={icon} size={size} />;
+      }
+      return icon;
+    };
 
     return (
       <StyledGroup className={className} data-testid={`${dataTestId}-group`}>
@@ -124,7 +123,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         <StyledInputWrapper
           className={cx(recipeClass, wrapperClassName)}
           data-testid={`${dataTestId}-wrapper`}
-          data-variant={variant}
+          data-material={material}
           data-status={status}
           data-rounding={rounding}
           data-size={size}
@@ -134,14 +133,14 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
               className={css({ mr: "2" })}
               data-testid={`${dataTestId}-leading-icon`}
             >
-              {leadingIcon}
+              {renderSlotIcon(leadingIcon)}
             </StyledSlot>
           )}
 
           <StyledNativeInput
             ref={ref}
             id={inputId}
-            disabled={disabled}
+            disabled={Boolean(disabled)}
             required={required}
             aria-invalid={isError ? "true" : undefined}
             data-testid={dataTestId}
@@ -153,7 +152,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
               className={css({ ml: "2" })}
               data-testid={`${dataTestId}-trailing-icon`}
             >
-              {trailingIcon}
+              {renderSlotIcon(trailingIcon)}
             </StyledSlot>
           )}
         </StyledInputWrapper>

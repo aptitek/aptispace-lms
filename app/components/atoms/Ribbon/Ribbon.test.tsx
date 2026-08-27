@@ -9,15 +9,17 @@ describe("Ribbon Atom", () => {
     expect(screen.getByLabelText("Status: ALPHA")).toBeInTheDocument();
     const ribbonEl = screen.getByTestId("ribbon");
     expect(ribbonEl).toHaveAttribute("data-position", "top-right");
-    expect(ribbonEl).toHaveAttribute("data-variant", "pink");
+    expect(ribbonEl).toHaveAttribute("data-material", "solid");
+    expect(ribbonEl).toHaveAttribute("data-color", "pink");
     expect(ribbonEl).toHaveAttribute("data-size", "md");
   });
 
-  it("renders custom text, variant, and position correctly", () => {
+  it("renders custom text, material, color, and position correctly", () => {
     render(
       <Ribbon
         text="BETA"
-        variant="cyan"
+        material="solid"
+        color="cyan"
         position="top-left"
         size="sm"
         data-testid="beta-ribbon"
@@ -26,7 +28,8 @@ describe("Ribbon Atom", () => {
     expect(screen.getByText("BETA")).toBeInTheDocument();
     const ribbonEl = screen.getByTestId("beta-ribbon");
     expect(ribbonEl).toHaveAttribute("data-position", "top-left");
-    expect(ribbonEl).toHaveAttribute("data-variant", "cyan");
+    expect(ribbonEl).toHaveAttribute("data-material", "solid");
+    expect(ribbonEl).toHaveAttribute("data-color", "cyan");
     expect(ribbonEl).toHaveAttribute("data-size", "sm");
   });
 
@@ -39,10 +42,10 @@ describe("Ribbon Atom", () => {
     expect(screen.getByText("CUSTOM BADGE")).toBeInTheDocument();
   });
 
-  it("supports tone alias for variant", () => {
-    render(<Ribbon text="STABLE" tone="success" size="lg" />);
+  it("supports color prop", () => {
+    render(<Ribbon text="STABLE" color="success" size="lg" />);
     const ribbonEl = screen.getByTestId("ribbon");
-    expect(ribbonEl).toHaveAttribute("data-variant", "success");
+    expect(ribbonEl).toHaveAttribute("data-color", "success");
     expect(ribbonEl).toHaveAttribute("data-size", "lg");
   });
 

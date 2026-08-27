@@ -9,7 +9,7 @@ export interface UserCardProps extends React.HTMLAttributes<HTMLDivElement> {
   email?: string;
   role?: string;
   avatarSrc?: string;
-  badgeTone?: "primary" | "secondary" | "warning" | "error" | "info";
+  badgeColor?: "primary" | "secondary" | "warning" | "error" | "info";
   subtext?: ReactNode;
   action?: ReactNode;
   variant?: "default" | "compact" | "glass";
@@ -101,7 +101,7 @@ export const UserCard: React.FC<UserCardProps> = ({
   email,
   role,
   avatarSrc,
-  badgeTone = "secondary",
+  badgeColor = "secondary",
   subtext,
   action,
   variant = "default",
@@ -123,7 +123,6 @@ export const UserCard: React.FC<UserCardProps> = ({
           src={avatarSrc}
           alt={displayName}
           size={variant === "compact" ? "sm" : "md"}
-          shape="rounded"
         />
       ) : (
         <div
@@ -148,7 +147,7 @@ export const UserCard: React.FC<UserCardProps> = ({
           <div className={css({ mt: "1" })}>
             <Badge
               size="xs"
-              tone={badgeTone}
+              color={badgeColor}
               shape="pill"
               className="uppercase tracking-wider font-semibold"
             >
@@ -169,3 +168,5 @@ export const UserCard: React.FC<UserCardProps> = ({
     </StyledCardRoot>
   );
 };
+
+UserCard.displayName = "UserCard";

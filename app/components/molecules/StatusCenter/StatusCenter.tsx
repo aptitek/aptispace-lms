@@ -1,17 +1,9 @@
 import React, { useState } from "react";
 import { Popover } from "@ark-ui/react/popover";
 import { useTranslation } from "react-i18next";
-import {
-  Activity,
-  Terminal,
-  Copy,
-  Check,
-  Trash2,
-  RefreshCw,
-  Bug,
-} from "lucide-react";
 import { css, cx } from "styled-system/css";
 import { hstack } from "styled-system/patterns";
+import { Icon } from "~/components/atoms/Icon";
 import {
   useStatusCenter,
   type StatusSeverity,
@@ -418,7 +410,11 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
         aria-label={t("statusCenter.triggerAria", "System Status Center")}
       >
         <span className={cx(beaconDotStyle, beaconColor)} />
-        <Activity size={14} className={css({ color: "fg.muted" })} />
+        <Icon
+          name="Activity"
+          size="sm"
+          className={css({ color: "fg.muted" })}
+        />
         {activeIssueCount > 0 && (
           <span
             className={css({
@@ -453,7 +449,11 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
             </div>
 
             <div className={hstack({ gap: "1" })}>
-              <Terminal size={11} className={css({ color: "fg.muted" })} />
+              <Icon
+                name="Terminal"
+                size="xs"
+                className={css({ color: "fg.muted" })}
+              />
               <span
                 className={css({
                   color: "fg.emphasized",
@@ -473,8 +473,9 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
               title={t("statusCenter.pingBackend", "Ping Backend")}
               data-testid="status-ping-btn"
             >
-              <RefreshCw
-                size={10}
+              <Icon
+                name="RefreshCw"
+                size="xs"
                 className={
                   isChecking
                     ? css({ animation: "spin 1s linear infinite" })
@@ -538,8 +539,9 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                       <span
                         className={css({
                           color: "fg.muted",
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "3xs",
                           flexShrink: 0,
-                          fontSize: "2xs",
                         })}
                       >
                         {new Date(log.timestamp).toLocaleTimeString([], {
@@ -616,7 +618,11 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                   "Copy Diagnostic Report",
                 )}
               >
-                {copied ? <Check size={10} /> : <Copy size={10} />}
+                {copied ? (
+                  <Icon name="Check" size="xs" />
+                ) : (
+                  <Icon name="Copy" size="xs" />
+                )}
                 <span>
                   {copied
                     ? t("statusCenter.copied", "Copied")
@@ -633,7 +639,7 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                     data-testid="status-clear-logs-btn"
                     title={t("statusCenter.clearLogs", "Clear")}
                   >
-                    <Trash2 size={10} />
+                    <Icon name="Trash2" size="xs" />
                   </button>
                 )}
 
@@ -657,7 +663,7 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                   data-testid="status-test-error-btn"
                   title={t("statusCenter.simulateError", "Simulate Error")}
                 >
-                  <Bug size={10} />
+                  <Icon name="Bug" size="xs" />
                 </button>
               </div>
             </div>

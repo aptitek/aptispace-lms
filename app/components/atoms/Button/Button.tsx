@@ -1,66 +1,79 @@
 import React, { type ButtonHTMLAttributes, type ReactNode } from "react";
-import { css, cx } from "styled-system/css";
+import { cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
 import { button, type ButtonVariantProps } from "styled-system/recipes";
 
-export type ButtonVariant = "solid" | "outline" | "ghost" | "link" | "subtle";
-export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+import { Icon, type IconName } from "~/components/atoms/Icon";
 
 export interface ButtonProps
   extends
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">,
     ButtonVariantProps {
   isLoading?: boolean;
-  leftIcon?: ReactNode;
-  rightIcon?: ReactNode;
+  leftIcon?: IconName | ReactNode;
+  rightIcon?: IconName | ReactNode;
   children: ReactNode;
 }
 
-const springTactile = css({
-  cursor: "pointer",
-  userSelect: "none",
-  fontFamily: "var(--font-casual)",
-  transition:
-    "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-  _hover: {
-    transform: "translateY(-2px)",
-  },
-  _active: {
-    transform: "translateY(1px) scale(0.97)",
-  },
-  _disabled: {
-    opacity: 0.5,
-    cursor: "not-allowed",
-    pointerEvents: "none",
-    transform: "none",
+const StyledButton = styled("button", {
+  base: {
+    cursor: "pointer",
+    userSelect: "none",
+    fontFamily: "var(--font-casual)",
+    transition:
+      "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+    _hover: {
+      transform: "translateY(-2px)",
+    },
+    _active: {
+      transform: "translateY(1px) scale(0.97)",
+    },
+    _disabled: {
+      opacity: 0.5,
+      cursor: "not-allowed",
+      pointerEvents: "none",
+      transform: "none",
+    },
+    _focusVisible: {
+      outline: "none",
+      ringWidth: "2px",
+      ringColor: "border.focus",
+    },
   },
 });
 
-const spinnerStyle = css({
-  display: "inline-block",
-  animation: "spin 1s linear infinite",
-  width: "1rem",
-  height: "1rem",
-  borderWidth: "2px",
-  borderStyle: "solid",
-  borderColor: "fg.default",
-  borderTopColor: "transparent",
-  borderRadius: "full",
-  flexShrink: 0,
+const StyledSpinner = styled("span", {
+  base: {
+    animation: "spin 1s linear infinite",
+    display: "inline-block",
+    width: "1rem",
+    height: "1rem",
+    borderWidth: "2px",
+    borderStyle: "solid",
+    borderColor: "fg.default",
+    borderTopColor: "transparent",
+    borderRadius: "full",
+    flexShrink: 0,
+  },
 });
 
-const iconWrap = css({
-  display: "inline-flex",
-  flexShrink: 0,
-  transition: "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-  _groupHover: {
-    transform: "scale(1.08)",
+const StyledIconWrap = styled("span", {
+  base: {
+    display: "inline-flex",
+    flexShrink: 0,
+    transition: "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+    _groupHover: {
+      transform: "scale(1.08)",
+    },
   },
 });
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      variant = "solid",
+      shape = "rounded",
+      material,
+      color,
       size = "md",
       isLoading = false,
       leftIcon,
@@ -72,36 +85,54 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const buttonClasses = button({ variant, size });
+    /* eslint-disable @pandacss/no-dynamic-styling */
+    const buttonClasses = button({
+      shape,
+      material,
+      color,
+      size,
+    });
+    /* eslint-enable @pandacss/no-dynamic-styling */
+
+    const renderIconContent = (icon: IconName | ReactNode) => {
+      if (typeof icon === "string") {
+        return <Icon name={icon} size={size} />;
+      }
+      return icon;
+    };
 
     const renderLeading = () => {
       if (isLoading) {
-        return <span className={spinnerStyle} />;
+        return <StyledSpinner />;
       }
       if (leftIcon) {
-        return <span className={iconWrap}>{leftIcon}</span>;
+        return <StyledIconWrap>{renderIconContent(leftIcon)}</StyledIconWrap>;
       }
       return null;
     };
 
     const renderTrailing = () => {
       if (!isLoading && rightIcon) {
-        return <span className={iconWrap}>{rightIcon}</span>;
+        return <StyledIconWrap>{renderIconContent(rightIcon)}</StyledIconWrap>;
       }
       return null;
     };
 
     return (
-      <button
+      <StyledButton
         ref={ref}
         disabled={disabled || isLoading}
-        className={cx(buttonClasses, springTactile, className)}
+        data-shape={shape}
+        data-material={material}
+        data-color={color}
+        data-size={size}
+        className={cx(buttonClasses, className)}
         {...props}
       >
         {renderLeading()}
         <span>{children}</span>
         {renderTrailing()}
-      </button>
+      </StyledButton>
     );
   },
 );
