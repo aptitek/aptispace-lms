@@ -24,6 +24,8 @@ export const avatarSlotRecipe = defineSlotRecipe({
     image: {
       width: "full",
       height: "full",
+      maxWidth: "full",
+      maxHeight: "full",
       objectFit: "cover",
       objectPosition: "center",
       display: "block",

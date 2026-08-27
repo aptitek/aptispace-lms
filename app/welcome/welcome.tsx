@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { css, cx } from "styled-system/css";
+import { styled } from "styled-system/jsx";
+import { css } from "styled-system/css";
+import { Button } from "~/components/atoms/Button";
 import { Icon } from "~/components/atoms/Icon";
 import { Card } from "~/components/atoms/Card";
 import { Ribbon } from "~/components/atoms/Ribbon";
@@ -35,6 +37,159 @@ export interface WelcomeProps {
 const PARTICLE_COUNT = 45;
 const PARTICLE_SPEED = 0.35;
 
+const StyledAuthContainer = styled("div", {
+  base: {
+    minHeight: "100vh",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    bg: "bg.canvas",
+    p: "8 4",
+    position: "relative",
+  },
+});
+
+const StyledControls = styled("div", {
+  base: {
+    position: "absolute",
+    top: "6",
+    right: "6",
+    zIndex: 10,
+    display: "flex",
+    alignItems: "center",
+    gap: "3",
+  },
+});
+
+const StyledCardWrapper = styled("div", {
+  base: {
+    maxWidth: "480px",
+    width: "full",
+    position: "relative",
+  },
+});
+
+const StyledCard = styled(Card, {
+  base: {
+    p: "8 6",
+    textAlign: "center",
+    borderColor: "border.default",
+    boxShadow: "caelestiaShadow",
+    position: "relative",
+    overflow: "hidden",
+  },
+});
+
+const StyledBrandLogo = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "center",
+    mb: "5",
+  },
+});
+
+const StyledLogoImg = styled("img", {
+  base: {
+    height: "16",
+    maxWidth: "full",
+    objectFit: "contain",
+  },
+});
+
+const StyledTitle = styled("h1", {
+  base: {
+    fontSize: "xl",
+    fontWeight: "bold",
+    letterSpacing: "tight",
+    color: "fg.emphasized",
+    mb: "2",
+  },
+});
+
+const StyledSubtitle = styled("p", {
+  base: {
+    color: "fg.muted",
+    fontSize: "sm",
+    lineHeight: "normal",
+    mb: "6",
+  },
+});
+
+const StyledSession = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4",
+  },
+});
+
+const StyledImpersonationNotice = styled("div", {
+  base: {
+    p: "3",
+    bg: "status.warning.bg",
+    color: "status.warning.fg",
+    borderRadius: "xl",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "status.warning.border",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "3",
+    fontSize: "xs",
+  },
+});
+
+const StyledEnterCampusLink = styled("a", {
+  base: {
+    width: "full",
+    py: "3",
+    px: "4",
+    borderRadius: "xl",
+    bg: "accent.default",
+    color: "accent.fg",
+    fontWeight: "bold",
+    fontSize: "sm",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "2",
+    boxShadow: "md",
+    cursor: "pointer",
+    textDecoration: "none",
+    position: "relative",
+    overflow: "hidden",
+    transition:
+      "transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease",
+    _hover: {
+      boxShadow: "lg",
+      opacity: 0.95,
+    },
+    _active: {
+      transform: "scale(0.96)",
+      transition: "transform 100ms cubic-bezier(0.2, 0, 0, 1)",
+    },
+  },
+});
+
+const StyledDevSection = styled("div", {
+  base: {
+    mt: "6",
+    display: "flex",
+    flexDirection: "column",
+    gap: "4",
+  },
+});
+
+const StyledPersonas = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "3",
+  },
+});
+
 export function Welcome({
   session,
   authError,
@@ -61,7 +216,7 @@ export function Welcome({
   const hasDevPersonas = isDev && devPersonas.length > 0;
 
   return (
-    <div className="auth-page">
+    <StyledAuthContainer>
       {/* 4-Point Star Antigravity Physics Background */}
       <AntigravityBackground
         particleCount={PARTICLE_COUNT}
@@ -69,13 +224,13 @@ export function Welcome({
       />
 
       {/* Top Floating Controls */}
-      <div className="auth-page__controls">
+      <StyledControls>
         <TopBarActions />
-      </div>
+      </StyledControls>
 
       {/* Main Glassmorphic Security Credentials Card */}
-      <div className="auth-page__card-wrapper">
-        <Card material="glass" className="auth-page__card-surface">
+      <StyledCardWrapper>
+        <StyledCard material="glass">
           {/* Pink Alpha Ribbon in Corner */}
           <Ribbon
             text={t("common:alpha", "ALPHA")}
@@ -84,41 +239,24 @@ export function Welcome({
           />
 
           {/* AptiSpace Brand Logo */}
-          <div className="auth-page__brand-logo">
-            <img
+          <StyledBrandLogo>
+            <StyledLogoImg
               src="/aptispace-logo.svg"
               alt={t("common:appName", "Aptispace LMS")}
-              className="auth-page__logo-img"
             />
-          </div>
+          </StyledBrandLogo>
 
           {/* Card Headline */}
-          <h1 className="auth-page__title">
+          <StyledTitle>
             {t("auth:portalTitle", "Academic Access Portal")}
-          </h1>
+          </StyledTitle>
 
           {/* Conditional Session State: Authenticated vs Unauthenticated */}
           {session ? (
             /* Authenticated state */
-            <div className="auth-page__session">
+            <StyledSession>
               {session.isImpersonating && (
-                <div
-                  data-testid="impersonation-notice"
-                  className={css({
-                    p: "3",
-                    bg: "status.warning.bg",
-                    color: "status.warning.fg",
-                    borderRadius: "xl",
-                    borderWidth: "1px",
-                    borderStyle: "solid",
-                    borderColor: "status.warning.border",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "3",
-                    fontSize: "xs",
-                  })}
-                >
+                <StyledImpersonationNotice data-testid="impersonation-notice">
                   <div className="flex items-center gap-2">
                     <Icon name="UserCheck" size="sm" />
                     <span>
@@ -129,33 +267,17 @@ export function Welcome({
                     </span>
                   </div>
                   <form method="post" action="/auth/stop-impersonating">
-                    <button
+                    <Button
                       type="submit"
-                      className={cx(
-                        "motion-tactile",
-                        css({
-                          px: "2.5",
-                          py: "1",
-                          bg: "status.warning.bg",
-                          color: "status.warning.fg",
-                          fontWeight: "semibold",
-                          fontSize: "xs",
-                          borderRadius: "lg",
-                          cursor: "pointer",
-                          borderWidth: "1px",
-                          borderStyle: "solid",
-                          borderColor: "status.warning.border",
-                          transition: "all 150ms ease",
-                          _hover: {
-                            bg: "status.warning.border",
-                          },
-                        }),
-                      )}
+                      material="solid"
+                      color="warning"
+                      size="xs"
+                      shape="rounded"
                     >
                       {t("auth:stopImpersonating", "Stop")}
-                    </button>
+                    </Button>
                   </form>
-                </div>
+                </StyledImpersonationNotice>
               )}
 
               <UserCard
@@ -175,86 +297,35 @@ export function Welcome({
                   gap: "2",
                 })}
               >
-                <a
-                  href="/home"
-                  className={cx(
-                    "group motion-tactile",
-                    css({
-                      width: "full",
-                      py: "3",
-                      px: "4",
-                      borderRadius: "xl",
-                      backgroundColor: "accent.default",
-                      color: "accent.fg",
-                      fontWeight: "bold",
-                      fontSize: "sm",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "2",
-                      boxShadow: "md",
-                      cursor: "pointer",
-                      textDecoration: "none",
-                      transition: "all 150ms ease",
-                      _hover: {
-                        transform: "translateY(-1px)",
-                        boxShadow: "lg",
-                      },
-                    }),
-                  )}
-                >
+                <StyledEnterCampusLink href="/home">
                   <span>{t("auth:enterCampus", "Enter Campus")}</span>
-                </a>
+                </StyledEnterCampusLink>
               </div>
 
               {/* Sign Out Button */}
               <form method="post" action="/auth/logout">
-                <button
+                <Button
                   type="submit"
-                  className={cx(
-                    "group motion-tactile",
-                    css({
-                      width: "full",
-                      py: "2.5",
-                      px: "4",
-                      borderRadius: "xl",
-                      backgroundColor: "status.error.bg",
-                      color: "status.error.fg",
-                      borderWidth: "1px",
-                      borderStyle: "solid",
-                      borderColor: "status.error.border",
-                      fontWeight: "medium",
-                      fontSize: "sm",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "2",
-                      cursor: "pointer",
-                      transition: "all 150ms ease",
-                      _hover: {
-                        borderColor: "status.error.fg",
-                      },
-                    }),
-                  )}
+                  material="paper"
+                  color="error"
+                  size="md"
+                  shape="rounded"
+                  leftIcon="LogOut"
+                  className={css({ width: "full", py: "2.5" })}
                 >
-                  <span
-                    className={css({ display: "inline-flex", flexShrink: 0 })}
-                  >
-                    <Icon name="LogOut" size="sm" />
-                  </span>
-                  <span>{t("auth:signOut", "Sign Out")}</span>
-                </button>
+                  {t("auth:signOut", "Sign Out")}
+                </Button>
               </form>
-            </div>
+            </StyledSession>
           ) : (
             /* Unauthenticated state */
             <>
-              <p className="auth-page__subtitle">
+              <StyledSubtitle>
                 {t(
                   "auth:signInSubtitle",
                   "Sign in with your GitHub account to continue.",
                 )}
-              </p>
+              </StyledSubtitle>
 
               {/* Primary GitHub SSO Button */}
               <form
@@ -262,26 +333,27 @@ export function Welcome({
                 action="/auth/github"
                 onSubmit={() => setIsGithubAuthenticating(true)}
               >
-                <button
+                <Button
                   type="submit"
+                  material="solid"
+                  color="primary"
+                  size="lg"
+                  shape="pill"
                   disabled={isGithubAuthenticating}
+                  isLoading={isGithubAuthenticating}
+                  leftIcon="IconBrandGithub"
                   aria-label={t("auth:signInWithGithub", "Sign in with GitHub")}
-                  className="group motion-tactile auth-page__github-btn"
+                  className={css({ width: "full", py: "3" })}
                 >
-                  <span className="auth-page__github-icon">
-                    <Icon name="IconBrandGithub" size="lg" />
-                  </span>
-                  <span>
-                    {isGithubAuthenticating
-                      ? t("common:actions.loading", "Loading...")
-                      : t("auth:signInWithGithub", "Sign in with GitHub")}
-                  </span>
-                </button>
+                  {isGithubAuthenticating
+                    ? t("common:actions.loading", "Loading...")
+                    : t("auth:signInWithGithub", "Sign in with GitHub")}
+                </Button>
               </form>
 
               {/* Developer Instant Persona Switcher Section */}
               {hasDevPersonas && (
-                <div className="auth-page__dev-section">
+                <StyledDevSection>
                   <Divider data-testid="persona-divider">
                     <Icon
                       name="Sparkles"
@@ -291,7 +363,7 @@ export function Welcome({
                     <span>{t("auth:orDivider", "OR INSTANT PERSONAS")}</span>
                   </Divider>
 
-                  <div className="auth-page__personas">
+                  <StyledPersonas>
                     {devPersonas.map((persona) => (
                       <form
                         key={persona.key}
@@ -316,16 +388,16 @@ export function Welcome({
                         />
                       </form>
                     ))}
-                  </div>
-                </div>
+                  </StyledPersonas>
+                </StyledDevSection>
               )}
             </>
           )}
-        </Card>
-      </div>
+        </StyledCard>
+      </StyledCardWrapper>
 
       {/* Footer Branding */}
-      <Footer className="mt-8" />
-    </div>
+      <Footer className={css({ mt: "8" })} />
+    </StyledAuthContainer>
   );
 }

@@ -35,179 +35,265 @@ const ECG_CRITICAL_PATH =
 
 const ECG_FLATLINE_PATH = "M 0,12 L 400,12";
 
-const triggerBtnStyle = css({
-  position: "relative",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "1.5",
-  height: "8",
-  px: "2.5",
-  borderRadius: "lg",
-  backgroundColor: "caelestia.glassBg",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "caelestia.glassBorder",
-  color: "fg.default",
-  fontSize: "xs",
-  fontWeight: "medium",
-  cursor: "pointer",
-  backdropFilter: "blur(12px)",
-  transition: "all 150ms ease",
-  _hover: {
+import { styled } from "styled-system/jsx";
+
+const StyledTrigger = styled(Popover.Trigger, {
+  base: {
+    position: "relative",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "1.5",
+    height: "8",
+    px: "2.5",
+    borderRadius: "lg",
+    bg: "caelestia.glassBg",
+    borderWidth: "1px",
+    borderStyle: "solid",
     borderColor: "caelestia.glassBorder",
-    transform: "translateY(-1px)",
+    color: "fg.default",
+    fontSize: "xs",
+    fontWeight: "medium",
+    cursor: "pointer",
+    backdropFilter: "blur(12px)",
+    overflow: "hidden",
+    transition:
+      "transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, background-color 200ms ease",
+    _hover: {
+      borderColor: "border.focus",
+      boxShadow: "sm",
+      opacity: 0.95,
+    },
+    _active: {
+      transform: "scale(0.96)",
+      transition: "transform 100ms cubic-bezier(0.2, 0, 0, 1)",
+    },
+    _focusVisible: {
+      outline: "none",
+      ringWidth: "2px",
+      ringColor: "border.focus",
+    },
   },
-  _focusVisible: {
+});
+
+const StyledBeaconDot = styled("span", {
+  base: {
+    width: "2.5",
+    height: "2.5",
+    borderRadius: "full",
+    flexShrink: 0,
+    transition: "all 300ms ease",
+  },
+  variants: {
+    health: {
+      nominal: {
+        bg: "status.success.fg",
+      },
+      warning: {
+        bg: "status.warning.fg",
+      },
+      error: {
+        bg: "status.error.fg",
+      },
+      offline: {
+        bg: "fg.muted",
+      },
+    },
+  },
+  defaultVariants: {
+    health: "nominal",
+  },
+});
+
+const StyledIssueCount = styled("span", {
+  base: {
+    px: "1.5",
+    py: "0.5",
+    fontSize: "2xs",
+    fontWeight: "bold",
+    borderRadius: "full",
+    bg: "status.error.bg",
+    color: "status.error.fg",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "status.error.border",
+  },
+});
+
+const StyledTerminalWindow = styled(Popover.Content, {
+  base: {
+    zIndex: "100",
+    width: { base: "280px", sm: "320px" },
+    maxWidth: "calc(100vw - 32px)",
+    display: "flex",
+    flexDirection: "column",
+    bg: "bg.canvas",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    borderRadius: "xl",
+    boxShadow: "2xl",
+    fontFamily: "var(--font-mono)",
+    color: "fg.default",
     outline: "none",
-    ringWidth: "2px",
-    ringColor: "border.focus",
+    overflow: "hidden",
   },
 });
 
-const beaconDotStyle = css({
-  width: "2.5",
-  height: "2.5",
-  borderRadius: "full",
-  flexShrink: 0,
-  transition: "all 300ms ease",
-});
-
-const terminalWindowStyle = css({
-  zIndex: "100",
-  width: { base: "280px", sm: "320px" },
-  maxWidth: "calc(100vw - 32px)",
-  display: "flex",
-  flexDirection: "column",
-  backgroundColor: "bg.canvas",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "border.default",
-  borderRadius: "xl",
-  boxShadow: "2xl",
-  fontFamily: "var(--font-mono)",
-  color: "fg.default",
-  outline: "none",
-  overflow: "hidden",
-});
-
-const terminalTitlebarStyle = css({
-  px: "3",
-  py: "1.5",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  backgroundColor: "bg.surface",
-  borderBottomWidth: "1px",
-  borderBottomStyle: "solid",
-  borderBottomColor: "border.default",
-  fontSize: "2xs",
-});
-
-const terminalDotRed = css({
-  width: "2",
-  height: "2",
-  borderRadius: "full",
-  backgroundColor: "status.error.fg",
-});
-
-const terminalDotYellow = css({
-  width: "2",
-  height: "2",
-  borderRadius: "full",
-  backgroundColor: "status.warning.fg",
-});
-
-const terminalDotGreen = css({
-  width: "2",
-  height: "2",
-  borderRadius: "full",
-  backgroundColor: "status.success.fg",
-});
-
-const terminalBodyStyle = css({
-  p: "2.5",
-  display: "flex",
-  flexDirection: "column",
-  gap: "2",
-  fontSize: "2xs",
-  lineHeight: "1.3",
-});
-
-const logsStreamContainerStyle = css({
-  maxHeight: "90px",
-  overflowY: "auto",
-  display: "flex",
-  flexDirection: "column",
-  gap: "1",
-  p: "1.5",
-  borderRadius: "md",
-  backgroundColor: "bg.surface",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "border.default",
-});
-
-const terminalBtnStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "1",
-  px: "2",
-  py: "1",
-  borderRadius: "md",
-  fontSize: "2xs",
-  fontFamily: "var(--font-mono)",
-  backgroundColor: "bg.surface",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "border.default",
-  color: "fg.default",
-  cursor: "pointer",
-  transition: "all 150ms ease",
-  _hover: {
-    borderColor: "border.focus",
-    transform: "translateY(-1px)",
-  },
-  _active: {
-    transform: "translateY(0)",
-  },
-  _disabled: {
-    opacity: 0.5,
-    cursor: "not-allowed",
+const StyledTerminalTitlebar = styled("div", {
+  base: {
+    px: "3",
+    py: "1.5",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    bg: "bg.surface",
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
+    borderBottomColor: "border.default",
+    fontSize: "2xs",
   },
 });
 
-function getBeaconColorClass(health: OverallHealth): string {
-  if (health === "error") {
-    return css({
-      backgroundColor: "status.error.fg",
-      boxShadow: "0 0 8px var(--colors-status-error-fg)",
-    });
-  }
-  if (health === "warning") {
-    return css({
-      backgroundColor: "status.warning.fg",
-      boxShadow: "0 0 8px var(--colors-status-warning-fg)",
-    });
-  }
-  if (health === "offline") {
-    return css({ backgroundColor: "fg.muted" });
-  }
-  return css({
-    backgroundColor: "status.success.fg",
-    boxShadow: "0 0 8px var(--colors-status-success-fg)",
-  });
+const StyledTerminalDot = styled("span", {
+  base: {
+    width: "2",
+    height: "2",
+    borderRadius: "full",
+  },
+  variants: {
+    status: {
+      error: { bg: "status.error.fg" },
+      warning: { bg: "status.warning.fg" },
+      success: { bg: "status.success.fg" },
+    },
+  },
+  defaultVariants: {
+    status: "success",
+  },
+});
+
+const StyledTerminalBody = styled("div", {
+  base: {
+    p: "2.5",
+    display: "flex",
+    flexDirection: "column",
+    gap: "2",
+    fontSize: "2xs",
+    lineHeight: "1.3",
+  },
+});
+
+const StyledLogsStream = styled("div", {
+  base: {
+    maxHeight: "90px",
+    overflowY: "auto",
+    display: "flex",
+    flexDirection: "column",
+    gap: "1",
+    p: "1.5",
+    borderRadius: "md",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledTerminalBtn = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "1",
+    px: "2",
+    py: "1",
+    borderRadius: "md",
+    fontSize: "2xs",
+    fontFamily: "var(--font-mono)",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    color: "fg.default",
+    cursor: "pointer",
+    position: "relative",
+    overflow: "hidden",
+    transition:
+      "transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, box-shadow 150ms ease",
+    _hover: {
+      borderColor: "border.focus",
+      boxShadow: "sm",
+    },
+    _active: {
+      transform: "scale(0.96)",
+    },
+    _disabled: {
+      opacity: 0.5,
+      cursor: "not-allowed",
+    },
+  },
+  variants: {
+    tone: {
+      default: {
+        color: "fg.default",
+      },
+      error: {
+        color: "status.error.fg",
+      },
+    },
+  },
+  defaultVariants: {
+    tone: "default",
+  },
+});
+
+const StyledEcgContainer = styled("div", {
+  base: {
+    py: "0.5",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  variants: {
+    health: {
+      nominal: { color: "status.success.fg" },
+      warning: { color: "status.warning.fg" },
+      error: { color: "status.error.fg" },
+    },
+  },
+  defaultVariants: {
+    health: "nominal",
+  },
+});
+
+const StyledEcgSvg = styled("svg", {
+  base: {
+    width: "full",
+    height: "6",
+  },
+});
+
+function resolveBeaconHealth(
+  health: OverallHealth,
+): "nominal" | "warning" | "error" | "offline" {
+  if (health === "error") return "error";
+  if (health === "warning") return "warning";
+  if (health === "offline") return "offline";
+  return "nominal";
 }
 
-function getEcgColorClass(isFlatline: boolean, health: OverallHealth): string {
+function resolveEcgHealth(
+  isFlatline: boolean,
+  health: OverallHealth,
+): "nominal" | "warning" | "error" {
   if (isFlatline || health === "error" || health === "offline") {
-    return css({ color: "status.error.fg" });
+    return "error";
   }
   if (health === "warning") {
-    return css({ color: "status.warning.fg" });
+    return "warning";
   }
-  return css({ color: "status.success.fg" });
+  return "nominal";
 }
 
 function getEcgPath(isFlatline: boolean, activeIssueCount: number): string {
@@ -389,8 +475,6 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
   };
 
   const isFlatline = !isOnline || backendStatus === "unreachable";
-  const beaconColor = getBeaconColorClass(overallHealth);
-  const ecgColor = getEcgColorClass(isFlatline, overallHealth);
   const ecgPath = getEcgPath(isFlatline, activeIssueCount);
 
   return (
@@ -399,8 +483,8 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
       onOpenChange={(details) => setIsOpen(details.open)}
       positioning={{ placement: "bottom-end", gutter: 8 }}
     >
-      <Popover.Trigger
-        className={cx(triggerBtnStyle, className)}
+      <StyledTrigger
+        className={className}
         data-testid={`${dataTestId}-trigger`}
         title={
           activeIssueCount > 0
@@ -409,43 +493,25 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
         }
         aria-label={t("statusCenter.triggerAria", "System Status Center")}
       >
-        <span className={cx(beaconDotStyle, beaconColor)} />
+        <StyledBeaconDot health={resolveBeaconHealth(overallHealth)} />
         <Icon
           name="Activity"
           size="sm"
           className={css({ color: "fg.muted" })}
         />
         {activeIssueCount > 0 && (
-          <span
-            className={css({
-              px: "1.5",
-              py: "0.5",
-              fontSize: "2xs",
-              fontWeight: "bold",
-              borderRadius: "full",
-              backgroundColor: "status.error.bg",
-              color: "status.error.fg",
-              borderWidth: "1px",
-              borderStyle: "solid",
-              borderColor: "status.error.border",
-            })}
-          >
-            {activeIssueCount}
-          </span>
+          <StyledIssueCount>{activeIssueCount}</StyledIssueCount>
         )}
-      </Popover.Trigger>
+      </StyledTrigger>
 
       <Popover.Positioner>
-        <Popover.Content
-          className={terminalWindowStyle}
-          data-testid={`${dataTestId}-popover`}
-        >
+        <StyledTerminalWindow data-testid={`${dataTestId}-popover`}>
           {/* Terminal Titlebar */}
-          <div className={terminalTitlebarStyle}>
+          <StyledTerminalTitlebar>
             <div className={hstack({ gap: "1.5" })}>
-              <span className={terminalDotRed} />
-              <span className={terminalDotYellow} />
-              <span className={terminalDotGreen} />
+              <StyledTerminalDot status="error" />
+              <StyledTerminalDot status="warning" />
+              <StyledTerminalDot status="success" />
             </div>
 
             <div className={hstack({ gap: "1" })}>
@@ -465,11 +531,10 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
               </span>
             </div>
 
-            <button
+            <StyledTerminalBtn
               type="button"
               onClick={handlePing}
               disabled={isChecking}
-              className={terminalBtnStyle}
               title={t("statusCenter.pingBackend", "Ping Backend")}
               data-testid="status-ping-btn"
             >
@@ -482,11 +547,11 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                     : undefined
                 }
               />
-            </button>
-          </div>
+            </StyledTerminalBtn>
+          </StyledTerminalTitlebar>
 
           {/* Terminal Body */}
-          <div className={terminalBodyStyle}>
+          <StyledTerminalBody>
             <TelemetryStream
               isOnline={isOnline}
               backendStatus={backendStatus}
@@ -496,7 +561,7 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
 
             {/* Recent Alerts (Shown when errors/logs exist) */}
             {logs.length > 0 && (
-              <div className={logsStreamContainerStyle}>
+              <StyledLogsStream>
                 {logs
                   .slice(0, MAX_VISIBLE_RECENT_LOGS)
                   .map((log: StatusLogEntry) => (
@@ -551,26 +616,14 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                       </span>
                     </div>
                   ))}
-              </div>
+              </StyledLogsStream>
             )}
 
             {/* Round Material Design ECG Sensor Wave (Continuous Phosphor Redraw Sweep) */}
-            <div
-              className={cx(
-                ecgColor,
-                css({
-                  py: "0.5",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }),
-              )}
+            <StyledEcgContainer
+              health={resolveEcgHealth(isFlatline, overallHealth)}
             >
-              <svg
-                viewBox="0 0 400 24"
-                className={css({ width: "full", height: "6" })}
-                aria-hidden="true"
-              >
+              <StyledEcgSvg viewBox="0 0 400 24" aria-hidden="true">
                 {/* Faint Phosphor Trail */}
                 <path
                   d={ecgPath}
@@ -595,8 +648,8 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                     isFlatline ? "ecg-sensor-flatline" : "ecg-sensor-line"
                   }
                 />
-              </svg>
-            </div>
+              </StyledEcgSvg>
+            </StyledEcgContainer>
 
             {/* Minimal Actions Footer */}
             <div
@@ -608,10 +661,9 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                 borderTopColor: "border.subtle",
               })}
             >
-              <button
+              <StyledTerminalBtn
                 type="button"
                 onClick={handleCopy}
-                className={terminalBtnStyle}
                 data-testid="status-copy-diagnostics-btn"
                 title={t(
                   "statusCenter.copyDiagnostics",
@@ -625,26 +677,26 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                 )}
                 <span>
                   {copied
-                    ? t("statusCenter.copied", "Copied")
+                    ? t("statusCenter.copied", "Copied to clipboard!")
                     : t("statusCenter.copyDiagnostics", "Report")}
                 </span>
-              </button>
+              </StyledTerminalBtn>
 
               <div className={hstack({ gap: "1" })}>
                 {logs.length > 0 && (
-                  <button
+                  <StyledTerminalBtn
                     type="button"
                     onClick={clearLogs}
-                    className={terminalBtnStyle}
                     data-testid="status-clear-logs-btn"
                     title={t("statusCenter.clearLogs", "Clear")}
                   >
                     <Icon name="Trash2" size="xs" />
-                  </button>
+                  </StyledTerminalBtn>
                 )}
 
-                <button
+                <StyledTerminalBtn
                   type="button"
+                  tone="error"
                   onClick={() =>
                     reportError(
                       t("errors.simulated", "Simulated Diagnostic Error"),
@@ -656,19 +708,15 @@ export const StatusCenter: React.FC<StatusCenterProps> = ({
                       },
                     )
                   }
-                  className={cx(
-                    terminalBtnStyle,
-                    css({ color: "status.error.fg" }),
-                  )}
                   data-testid="status-test-error-btn"
                   title={t("statusCenter.simulateError", "Simulate Error")}
                 >
                   <Icon name="Bug" size="xs" />
-                </button>
+                </StyledTerminalBtn>
               </div>
             </div>
-          </div>
-        </Popover.Content>
+          </StyledTerminalBody>
+        </StyledTerminalWindow>
       </Popover.Positioner>
     </Popover.Root>
   );

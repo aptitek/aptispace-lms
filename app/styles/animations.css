@@ -48,35 +48,67 @@
 }
 
 /* ----------------------------------------------------------------------------
- * Spring Tactile Interactive System (Unified Hover, Glow & Micro-motion)
+ * Spring Tactile Interactive System (Unified Hover Radial Sheen & MD3 Expressive Compression)
  * ---------------------------------------------------------------------------- */
 .motion-tactile {
+  position: relative;
+  overflow: hidden;
   transition:
-    transform var(--md-duration-short) var(--md-motion-spring-fast),
-    box-shadow var(--md-duration-short) var(--md-motion-spring-fast),
-    border-color var(--md-duration-short) var(--md-sys-motion-easing-standard),
-    background-color var(--md-duration-short)
-      var(--md-sys-motion-easing-standard),
-    color var(--md-duration-short) var(--md-sys-motion-easing-standard);
+    transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 200ms var(--md-sys-motion-easing-standard),
+    background-color 200ms var(--md-sys-motion-easing-standard),
+    color 200ms var(--md-sys-motion-easing-standard);
   will-change: transform;
 }
 
+.motion-tactile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 250ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .motion-tactile:hover {
-  transform: translateY(-2px);
   box-shadow:
-    0 0 12px rgba(42, 161, 152, 0.25),
+    0 0 14px rgba(42, 161, 152, 0.25),
     0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.motion-tactile:hover::before {
+  opacity: 1;
 }
 
 .dark .motion-tactile:hover,
 [data-theme="dark"] .motion-tactile:hover {
   box-shadow:
-    0 0 16px rgba(42, 161, 152, 0.35),
+    0 0 18px rgba(42, 161, 152, 0.35),
     0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .motion-tactile:active {
-  transform: translateY(1px) scale(0.97);
+  transform: scale(0.95);
+  transition: transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.motion-tactile:active::before {
+  opacity: 1;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 60%,
+    transparent 80%
+  );
 }
 
 /* Micro-movement helpers for compound clickable elements */

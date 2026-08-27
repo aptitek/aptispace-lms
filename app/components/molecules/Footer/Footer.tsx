@@ -40,7 +40,6 @@ export const Footer: React.FC<FooterProps> = ({
         imageSrc="/aptitek-logo.svg"
         imageAlt="aptitek.io"
         imagePosition="right"
-        className="auth-page__footer-badge"
         data-testid="footer-badge"
       >
         {t("footer.madeBy", "Crafted by")}

@@ -29,11 +29,17 @@ const StyledPersonaButton = styled("button", {
     color: "fg.default",
     cursor: "pointer",
     textAlign: "left",
-    transition: "all 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+    position: "relative",
+    overflow: "hidden",
+    transition:
+      "transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, background-color 200ms ease",
     _hover: {
       borderColor: "border.focus",
-      transform: "translateY(-1px)",
       boxShadow: "sm",
+    },
+    _active: {
+      transform: "scale(0.97)",
+      transition: "transform 100ms cubic-bezier(0.2, 0, 0, 1)",
     },
     _focusVisible: {
       outline: "none",

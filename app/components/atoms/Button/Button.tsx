@@ -20,14 +20,6 @@ const StyledButton = styled("button", {
     cursor: "pointer",
     userSelect: "none",
     fontFamily: "var(--font-casual)",
-    transition:
-      "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-    _hover: {
-      transform: "translateY(-2px)",
-    },
-    _active: {
-      transform: "translateY(1px) scale(0.97)",
-    },
     _disabled: {
       opacity: 0.5,
       cursor: "not-allowed",
@@ -44,6 +36,8 @@ const StyledButton = styled("button", {
 
 const StyledSpinner = styled("span", {
   base: {
+    position: "relative",
+    zIndex: 2,
     animation: "spin 1s linear infinite",
     display: "inline-block",
     width: "1rem",
@@ -59,12 +53,24 @@ const StyledSpinner = styled("span", {
 
 const StyledIconWrap = styled("span", {
   base: {
+    position: "relative",
+    zIndex: 2,
     display: "inline-flex",
     flexShrink: 0,
-    transition: "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+    transition: "transform 200ms cubic-bezier(0.2, 0, 0, 1)",
     _groupHover: {
-      transform: "scale(1.08)",
+      transform: "scale(1.06)",
     },
+  },
+});
+
+const StyledButtonContent = styled("span", {
+  base: {
+    position: "relative",
+    zIndex: 2,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "inherit",
   },
 });
 
@@ -72,8 +78,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       shape = "rounded",
-      material,
-      color,
+      material = "solid",
+      color = "default",
       size = "md",
       isLoading = false,
       leftIcon,
@@ -130,7 +136,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {renderLeading()}
-        <span>{children}</span>
+        <StyledButtonContent>{children}</StyledButtonContent>
         {renderTrailing()}
       </StyledButton>
     );

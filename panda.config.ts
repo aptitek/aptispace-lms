@@ -88,6 +88,23 @@ export default defineConfig({
     },
   },
 
+  // Static CSS generation for design system recipes & slot recipes (Storybook & runtime variants)
+  staticCss: {
+    recipes: {
+      avatar: ["*"],
+      badge: ["*"],
+      button: ["*"],
+      card: ["*"],
+      divider: ["*"],
+      fieldInput: ["*"],
+      guilloche: ["*"],
+      icon: ["*"],
+      label: ["*"],
+      ribbon: ["*"],
+      toggle: ["*"],
+    },
+  },
+
   // The output directory for your css system
   outdir: "styled-system",
 });

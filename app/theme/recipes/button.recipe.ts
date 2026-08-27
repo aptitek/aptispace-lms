@@ -25,26 +25,51 @@ export const buttonRecipe = defineRecipe({
   description:
     "A button recipe integrating tactile springs and semantic tokens",
   base: {
+    position: "relative",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     fontWeight: "semibold",
     cursor: "pointer",
     userSelect: "none",
+    overflow: "hidden",
     fontFamily: "var(--font-casual)",
     transition:
-      "transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 150ms ease, border-color 150ms ease",
+      "transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease, border-color 200ms ease, opacity 200ms ease",
+    _before: {
+      content: '""',
+      position: "absolute",
+      inset: "0",
+      borderRadius: "inherit",
+      background:
+        "radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 75%)",
+      opacity: 0,
+      transition: "opacity 250ms cubic-bezier(0.2, 0, 0, 1)",
+      pointerEvents: "none",
+      zIndex: 1,
+    },
     _hover: {
-      transform: "translateY(-2px)",
+      _before: {
+        opacity: 1,
+      },
     },
     _active: {
-      transform: "translateY(1px) scale(0.97)",
+      transform: "scale(0.95)",
+      transition: "transform 100ms cubic-bezier(0.2, 0, 0, 1)",
+      _before: {
+        opacity: 1,
+        background:
+          "radial-gradient(circle at center, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.15) 60%, transparent 80%)",
+      },
     },
     _disabled: {
       opacity: 0.5,
       cursor: "not-allowed",
       pointerEvents: "none",
       transform: "none",
+      _before: {
+        display: "none",
+      },
     },
     _focusVisible: {
       outline: "none",
