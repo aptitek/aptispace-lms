@@ -221,9 +221,9 @@ export default function EdgeStatus({
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 m3-shared-axis-y">
           {/* D1 Section */}
-          <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4 transition-all duration-300">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold flex items-center gap-2 text-amber-600 dark:text-amber-400">
                 <Icon name="Database" size="lg" />
@@ -259,7 +259,7 @@ export default function EdgeStatus({
               <button
                 type="submit"
                 disabled={d1.status !== "connected"}
-                className="w-full py-2 px-4 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer"
+                className="w-full py-2 px-4 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium text-sm m3-state-layer transition-all disabled:opacity-50 cursor-pointer"
               >
                 {t("edgeStatus.d1SeedBtn")}
               </button>
@@ -267,7 +267,7 @@ export default function EdgeStatus({
           </div>
 
           {/* R2 Section */}
-          <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4 transition-all duration-300">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
                 <Icon name="HardDrive" size="lg" />
@@ -320,7 +320,7 @@ export default function EdgeStatus({
               <button
                 type="submit"
                 disabled={r2.status !== "connected"}
-                className="w-full py-2 px-4 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer"
+                className="w-full py-2 px-4 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-medium text-sm m3-state-layer transition-all disabled:opacity-50 cursor-pointer"
               >
                 {t("edgeStatus.r2UploadBtn")}
               </button>

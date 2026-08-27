@@ -229,7 +229,7 @@ export function Welcome({
       </StyledControls>
 
       {/* Main Glassmorphic Security Credentials Card */}
-      <StyledCardWrapper>
+      <StyledCardWrapper className="m3-container-transform">
         <StyledCard material="glass">
           {/* Pink Alpha Ribbon in Corner */}
           <Ribbon
@@ -254,7 +254,7 @@ export function Welcome({
           {/* Conditional Session State: Authenticated vs Unauthenticated */}
           {session ? (
             /* Authenticated state */
-            <StyledSession>
+            <StyledSession className="m3-fade-through">
               {session.isImpersonating && (
                 <StyledImpersonationNotice data-testid="impersonation-notice">
                   <div className="flex items-center gap-2">
@@ -297,7 +297,7 @@ export function Welcome({
                   gap: "2",
                 })}
               >
-                <StyledEnterCampusLink href="/home">
+                <StyledEnterCampusLink href="/home" className="m3-state-layer">
                   <span>{t("auth:enterCampus", "Enter Campus")}</span>
                 </StyledEnterCampusLink>
               </div>
@@ -319,7 +319,7 @@ export function Welcome({
             </StyledSession>
           ) : (
             /* Unauthenticated state */
-            <>
+            <div className="m3-fade-through">
               <StyledSubtitle>
                 {t(
                   "auth:signInSubtitle",
@@ -353,7 +353,7 @@ export function Welcome({
 
               {/* Developer Instant Persona Switcher Section */}
               {hasDevPersonas && (
-                <StyledDevSection>
+                <StyledDevSection className="m3-shared-axis-y">
                   <Divider data-testid="persona-divider">
                     <Icon
                       name="Sparkles"
@@ -391,7 +391,7 @@ export function Welcome({
                   </StyledPersonas>
                 </StyledDevSection>
               )}
-            </>
+            </div>
           )}
         </StyledCard>
       </StyledCardWrapper>

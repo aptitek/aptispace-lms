@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { css } from "styled-system/css";
+import { css, cx } from "styled-system/css";
 import type { Route } from "./+types/home";
 import { getAuthSession, getAppContext } from "~/lib/auth.server";
 import { MainLayout } from "~/components/templates/MainLayout";
@@ -98,14 +98,17 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <div className={middleWrapperStyle}>
         <section
           data-testid="onboarding-card-section"
-          className={css({
-            width: "full",
-            maxWidth: "430px",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "4",
-          })}
+          className={cx(
+            "m3-shared-axis-z",
+            css({
+              width: "full",
+              maxWidth: "430px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "4",
+            }),
+          )}
         >
           <GenericIdCard
             variant="solid"

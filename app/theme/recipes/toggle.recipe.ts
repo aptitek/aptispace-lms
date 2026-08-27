@@ -21,7 +21,7 @@ export const toggleSlotRecipe = defineSlotRecipe({
       borderWidth: "1px",
       borderStyle: "solid",
       cursor: "pointer",
-      transition: "all 200ms cubic-bezier(0.2, 0, 0, 1)",
+      transition: "all 300ms cubic-bezier(0.2, 0, 0, 1)",
       _focusVisible: {
         outline: "none",
         ringWidth: "2px",
@@ -39,7 +39,8 @@ export const toggleSlotRecipe = defineSlotRecipe({
       borderRadius: "full",
       bg: "bg.canvas",
       boxShadow: "sm",
-      transition: "transform 200ms cubic-bezier(0.2, 0, 0, 1)",
+      transition:
+        "transform 300ms cubic-bezier(0.05, 0.7, 0.1, 1), background-color 200ms cubic-bezier(0.2, 0, 0, 1), width 200ms cubic-bezier(0.2, 0, 0, 1)",
     },
     label: {
       fontSize: "sm",

@@ -137,6 +137,9 @@ const StyledTerminalWindow = styled(Popover.Content, {
     color: "fg.default",
     outline: "none",
     overflow: "hidden",
+    animation:
+      "m3ContainerTransformEnter 250ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards",
+    transformOrigin: "top right",
   },
 });
 

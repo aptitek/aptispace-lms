@@ -1,37 +1,151 @@
 /**
  * ============================================================================
- * MOTION & TACTILE ANIMATION SYSTEMS (BEM STANDARDIZED)
+ * MATERIAL DESIGN 3 MOTION & TACTILE ANIMATION SYSTEMS (BEM STANDARDIZED)
+ * Reference: https://m3.material.io/styles/motion/overview/how-it-works
  * ============================================================================
  */
 
 /* ----------------------------------------------------------------------------
- * Material 3 Container Transform & Fade Transitions
+ * 1. Material 3 Container Transform Transitions
  * ---------------------------------------------------------------------------- */
-@keyframes motion-container-transform-enter {
+@keyframes m3-container-transform-enter {
   0% {
     opacity: 0;
-    transform: scale(0.9) translateY(24px);
-    border-radius: var(--md-shape-xl);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.015) translateY(-3px);
+    transform: scale(0.92) translateY(16px);
+    border-radius: var(--md-shape-xl, 28px);
   }
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
-    border-radius: var(--md-shape-xl);
+    border-radius: var(--md-shape-xl, 28px);
   }
 }
 
+@keyframes m3-container-transform-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+}
+
+.m3-container-transform,
 .motion-container-transform {
-  animation: motion-container-transform-enter var(--md-duration-spring)
-    var(--md-motion-spring-default) forwards;
+  animation: m3-container-transform-enter
+    var(--md-sys-motion-duration-long2, 500ms)
+    var(
+      --md-sys-motion-easing-emphasized-decelerate,
+      cubic-bezier(0.05, 0.7, 0.1, 1)
+    )
+    forwards;
   transform-origin: center center;
   will-change: transform, opacity, border-radius;
 }
 
-@keyframes motion-fade-through-enter {
+.m3-container-transform-exit {
+  animation: m3-container-transform-exit
+    var(--md-sys-motion-duration-medium1, 250ms)
+    var(
+      --md-sys-motion-easing-emphasized-accelerate,
+      cubic-bezier(0.3, 0, 0.8, 0.15)
+    )
+    forwards;
+  will-change: transform, opacity;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Material 3 Shared Axis Transitions (X, Y, Z)
+ * ---------------------------------------------------------------------------- */
+@keyframes m3-shared-axis-x-forward-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes m3-shared-axis-x-backward-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes m3-shared-axis-y-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes m3-shared-axis-z-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.m3-shared-axis-x-forward {
+  animation: m3-shared-axis-x-forward-enter
+    var(--md-sys-motion-duration-medium2, 300ms)
+    var(
+      --md-sys-motion-easing-emphasized-decelerate,
+      cubic-bezier(0.05, 0.7, 0.1, 1)
+    )
+    forwards;
+}
+
+.m3-shared-axis-x-backward {
+  animation: m3-shared-axis-x-backward-enter
+    var(--md-sys-motion-duration-medium2, 300ms)
+    var(
+      --md-sys-motion-easing-emphasized-decelerate,
+      cubic-bezier(0.05, 0.7, 0.1, 1)
+    )
+    forwards;
+}
+
+.m3-shared-axis-y {
+  animation: m3-shared-axis-y-enter var(--md-sys-motion-duration-medium2, 300ms)
+    var(
+      --md-sys-motion-easing-emphasized-decelerate,
+      cubic-bezier(0.05, 0.7, 0.1, 1)
+    )
+    forwards;
+}
+
+.m3-shared-axis-z {
+  animation: m3-shared-axis-z-enter var(--md-sys-motion-duration-medium3, 350ms)
+    var(
+      --md-sys-motion-easing-emphasized-decelerate,
+      cubic-bezier(0.05, 0.7, 0.1, 1)
+    )
+    forwards;
+  transform-origin: center center;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Material 3 Fade Through Transitions (Non-spatial screen/tab navigation)
+ * ---------------------------------------------------------------------------- */
+@keyframes m3-fade-through-enter {
   0% {
     opacity: 0;
     transform: scale(0.96);
@@ -42,26 +156,79 @@
   }
 }
 
+@keyframes m3-fade-through-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.m3-fade-through,
 .motion-fade-through {
-  animation: motion-fade-through-enter var(--md-sys-motion-duration-medium2)
-    var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+  animation: m3-fade-through-enter var(--md-sys-motion-duration-medium2, 300ms)
+    var(
+      --md-sys-motion-easing-emphasized-decelerate,
+      cubic-bezier(0.05, 0.7, 0.1, 1)
+    )
+    forwards;
 }
 
 /* ----------------------------------------------------------------------------
- * Spring Tactile Interactive System (Unified Hover Radial Sheen & MD3 Expressive Compression)
+ * 4. Material 3 Standard Fade Transitions (Dialogs, Scrims, Toasts, Tooltips)
  * ---------------------------------------------------------------------------- */
+@keyframes m3-fade-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes m3-fade-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.m3-fade-enter {
+  animation: m3-fade-enter var(--md-sys-motion-duration-short3, 150ms)
+    var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)) forwards;
+}
+
+.m3-fade-exit {
+  animation: m3-fade-exit var(--md-sys-motion-duration-short2, 100ms)
+    var(--md-sys-motion-easing-standard-accelerate, cubic-bezier(0.3, 0, 1, 1))
+    forwards;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Material 3 Tactile State Layer & Spring Micro-Interaction System
+ * ---------------------------------------------------------------------------- */
+.m3-state-layer,
 .motion-tactile {
   position: relative;
   overflow: hidden;
   transition:
-    transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 200ms var(--md-sys-motion-easing-standard),
-    background-color 200ms var(--md-sys-motion-easing-standard),
-    color 200ms var(--md-sys-motion-easing-standard);
+    transform var(--md-sys-motion-duration-medium1, 250ms)
+      var(--md-motion-spring-default, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    box-shadow var(--md-sys-motion-duration-short4, 200ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--md-sys-motion-duration-short4, 200ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--md-sys-motion-duration-short4, 200ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--md-sys-motion-duration-short4, 200ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
   will-change: transform;
 }
 
+.m3-state-layer::before,
 .motion-tactile::before {
   content: "";
   position: absolute;
@@ -69,86 +236,105 @@
   border-radius: inherit;
   background: radial-gradient(
     circle at center,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
     transparent 75%
   );
   opacity: 0;
-  transition: opacity 250ms cubic-bezier(0.2, 0, 0, 1);
+  transition: opacity var(--md-sys-motion-duration-medium1, 250ms)
+    var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
   pointer-events: none;
   z-index: 1;
 }
 
+.m3-state-layer:hover,
 .motion-tactile:hover {
   box-shadow:
     0 0 14px rgba(42, 161, 152, 0.25),
     0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+.m3-state-layer:hover::before,
 .motion-tactile:hover::before {
   opacity: 1;
 }
 
+.dark .m3-state-layer:hover,
 .dark .motion-tactile:hover,
+[data-theme="dark"] .m3-state-layer:hover,
 [data-theme="dark"] .motion-tactile:hover {
   box-shadow:
     0 0 18px rgba(42, 161, 152, 0.35),
     0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
+.m3-state-layer:active,
 .motion-tactile:active {
-  transform: scale(0.95);
-  transition: transform 100ms cubic-bezier(0.2, 0, 0, 1);
+  transform: scale(0.96);
+  transition: transform var(--md-sys-motion-duration-short2, 100ms)
+    var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 
+.m3-state-layer:active::before,
 .motion-tactile:active::before {
   opacity: 1;
   background: radial-gradient(
     circle at center,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.12) 60%,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.14) 60%,
     transparent 80%
   );
 }
 
 /* Micro-movement helpers for compound clickable elements */
 .motion-tactile .motion-tactile__icon-nudge,
+.m3-state-layer .motion-tactile__icon-nudge,
 .group:hover .motion-tactile__icon-nudge {
-  transition: transform var(--md-duration-short) var(--md-motion-spring-fast);
+  transition: transform var(--md-sys-motion-duration-short3, 150ms)
+    var(--md-motion-spring-fast, cubic-bezier(0.175, 0.885, 0.32, 1.275));
 }
 
 .motion-tactile:hover .motion-tactile__icon-nudge,
+.m3-state-layer:hover .motion-tactile__icon-nudge,
 .group:hover .motion-tactile__icon-nudge {
   transform: translateX(2px) scale(1.08);
 }
 
 .motion-tactile .motion-tactile__badge-nudge,
+.m3-state-layer .motion-tactile__badge-nudge,
 .group:hover .motion-tactile__badge-nudge {
   transition:
-    transform var(--md-duration-short) var(--md-motion-spring-fast),
-    box-shadow var(--md-duration-short) var(--md-motion-spring-fast);
+    transform var(--md-sys-motion-duration-short3, 150ms)
+      var(--md-motion-spring-fast, cubic-bezier(0.175, 0.885, 0.32, 1.275)),
+    box-shadow var(--md-sys-motion-duration-short3, 150ms)
+      var(--md-motion-spring-fast, cubic-bezier(0.175, 0.885, 0.32, 1.275));
 }
 
 .motion-tactile:hover .motion-tactile__badge-nudge,
+.m3-state-layer:hover .motion-tactile__badge-nudge,
 .group:hover .motion-tactile__badge-nudge {
   transform: translateX(-2px) scale(1.04);
   box-shadow: 0 0 8px rgba(42, 161, 152, 0.3);
 }
 
 .motion-tactile .motion-tactile__text-glow,
+.m3-state-layer .motion-tactile__text-glow,
 .group:hover .motion-tactile__text-glow {
   transition:
-    color var(--md-duration-short) var(--md-sys-motion-easing-standard),
-    text-shadow var(--md-duration-short) var(--md-sys-motion-easing-standard);
+    color var(--md-sys-motion-duration-short3, 150ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    text-shadow var(--md-sys-motion-duration-short3, 150ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 
 .motion-tactile:hover .motion-tactile__text-glow,
+.m3-state-layer:hover .motion-tactile__text-glow,
 .group:hover .motion-tactile__text-glow {
   color: var(--solarized-cyan);
 }
 
 /* ----------------------------------------------------------------------------
- * Glare Swipe Animation
+ * 6. Glare Swipe & Shimmer Animation
  * ---------------------------------------------------------------------------- */
 @keyframes glareSwipe {
   0% {
@@ -165,7 +351,7 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 3D Flip Card System (BEM Structure)
+ * 7. Material 3 3D Flip Card System (BEM Structure with Emphasized Curve)
  * ---------------------------------------------------------------------------- */
 .flip-card {
   perspective: 1000px;
@@ -178,14 +364,9 @@
   height: 100%;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--md-sys-motion-duration-long2, 500ms)
+    var(--md-sys-motion-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
   will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-card__flipper {
-    transition: none !important;
-  }
 }
 
 .flip-card__flipper--flipped-h {
@@ -248,7 +429,7 @@
 }
 
 /* ----------------------------------------------------------------------------
- * Real-Life Oscilloscope / ECG Phosphor Redraw Sweep Animation
+ * 8. Real-Life Oscilloscope / ECG Phosphor Redraw Sweep Animation
  * ---------------------------------------------------------------------------- */
 @keyframes ecg-radar-sweep {
   0% {
@@ -259,16 +440,34 @@
   }
 }
 
-.ecg-sensor-line {
+.ecg-sensor-line,
+.ecg-sensor-flatline {
   stroke-dasharray: 85 15;
   stroke-dashoffset: 100;
   animation: ecg-radar-sweep 2.8s linear infinite;
   will-change: stroke-dashoffset;
 }
 
-.ecg-sensor-flatline {
-  stroke-dasharray: 85 15;
-  stroke-dashoffset: 100;
-  animation: ecg-radar-sweep 2.8s linear infinite;
-  will-change: stroke-dashoffset;
+/* ----------------------------------------------------------------------------
+ * 9. Accessibility Reduced-Motion Overrides (WCAG 2.2 / M3 Specification)
+ * ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .flip-card__flipper {
+    transition: none !important;
+  }
+
+  .ecg-sensor-line,
+  .ecg-sensor-flatline {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }

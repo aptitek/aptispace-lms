@@ -13,7 +13,7 @@ export const cardSlotRecipe = defineSlotRecipe({
       overflow: "hidden",
       color: "fg.default",
       transition:
-        "transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease",
+        "transform 250ms cubic-bezier(0.2, 0, 0, 1), box-shadow 250ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms cubic-bezier(0.2, 0, 0, 1)",
     },
     header: {
       display: "flex",
