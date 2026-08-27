@@ -1,7 +1,30 @@
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { styled } from "styled-system/jsx";
 import { fieldInput } from "styled-system/recipes";
-import { TextField } from "./TextField";
+import { TextField, type TextFieldProps } from "./TextField";
 import { Badge } from "../Badge/Badge";
+
+const StyledFieldContainer = styled("div", {
+  base: {
+    width: "full",
+    maxWidth: "360px",
+    p: "6",
+    borderRadius: "2xl",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledStack = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4",
+  },
+});
 
 const meta: Meta<typeof TextField> = {
   title: "Atoms/TextField",
@@ -17,7 +40,7 @@ State-of-the-art interactive input field combining Caelestia Shell liquid glass,
 - **Variants**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
 - **Geometry**: Concentric pill rounding (\`rounding="full"\`), \`rounding="xl"\`, \`rounding="lg"\`
 - **Slots**: Integrated \`leadingIcon\`, \`trailingIcon\`, \`FieldLabel\`, and \`FieldHelperText\`
-- **Interactive**: Dynamic focus ring with Solarized Cyan/Blue glow and specular reflection highlight
+- **Interactive**: Dynamic focus ring with Solarized glow and specular reflection highlight
         `,
       },
     },
@@ -60,10 +83,10 @@ export const LiquidGlassPill: Story = {
     rounding: "full",
     leadingIcon: "Search",
   },
-  render: (args) => (
-    <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">
+  render: (args: TextFieldProps) => (
+    <StyledFieldContainer>
       <TextField {...args} />
-    </div>
+    </StyledFieldContainer>
   ),
 };
 
@@ -81,10 +104,10 @@ export const WithRequiredAndBadge: Story = {
     ),
     helperText: "Chiffrement de bout en bout conforme ISO/IEC 7816",
   },
-  render: (args) => (
-    <div className="w-[380px] p-6 bg-slate-900 rounded-3xl">
+  render: (args: TextFieldProps) => (
+    <StyledFieldContainer>
       <TextField {...args} />
-    </div>
+    </StyledFieldContainer>
   ),
 };
 
@@ -97,10 +120,10 @@ export const ValidationErrorState: Story = {
     material: "glass",
     leadingIcon: "Mail",
   },
-  render: (args) => (
-    <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">
+  render: (args: TextFieldProps) => (
+    <StyledFieldContainer>
       <TextField {...args} />
-    </div>
+    </StyledFieldContainer>
   ),
 };
 
@@ -114,28 +137,30 @@ export const SuccessState: Story = {
     leadingIcon: "Lock",
     trailingIcon: "UserCheck",
   },
-  render: (args) => (
-    <div className="w-[360px] p-6 bg-slate-900 rounded-3xl">
+  render: (args: TextFieldProps) => (
+    <StyledFieldContainer>
       <TextField {...args} />
-    </div>
+    </StyledFieldContainer>
   ),
 };
 
 export const OutlinedAndFilledStyles: Story = {
   render: () => (
-    <div className="w-[380px] p-6 bg-slate-900 rounded-3xl space-y-4">
-      <TextField
-        label="Outlined Field"
-        material="solid"
-        placeholder="Outlined style placeholder"
-        leadingIcon="Mail"
-      />
-      <TextField
-        label="Filled Field"
-        material="paper"
-        placeholder="Filled style placeholder"
-        leadingIcon="Lock"
-      />
-    </div>
+    <StyledFieldContainer>
+      <StyledStack>
+        <TextField
+          label="Outlined Field"
+          material="solid"
+          placeholder="Outlined style placeholder"
+          leadingIcon="Mail"
+        />
+        <TextField
+          label="Filled Field"
+          material="paper"
+          placeholder="Filled style placeholder"
+          leadingIcon="Lock"
+        />
+      </StyledStack>
+    </StyledFieldContainer>
   ),
 };

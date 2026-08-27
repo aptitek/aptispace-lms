@@ -1,7 +1,24 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Label } from "./Label";
+import { styled } from "styled-system/jsx";
+import { Label, type LabelProps } from "./Label";
 import { Badge } from "~/components/atoms/Badge/Badge";
+
+const StyledLabelContainer = styled("div", {
+  base: {
+    width: "full",
+    maxWidth: "400px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "4",
+    p: "6",
+    borderRadius: "xl",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
 
 const meta: Meta<typeof Label> = {
   title: "Atoms/Label",
@@ -13,12 +30,12 @@ const meta: Meta<typeof Label> = {
         component: `
 **Label Atom Component**
 
-Unified text label with click-to-edit, helper text, and error feedback:
+Unified text label with click-to-edit, companion badges, helper text, and validation feedback:
 - **Variants**: \`default\`, \`mono\`, \`scifi\`, \`glass\`
-- **Editable**: Click-to-edit inline with confirm/cancel actions
-- **Helper & Error Text**: Built-in helper and error text slots (replaces FieldLabel + FieldHelperText)
-- **Required Indicator**: Animated star glyph for required fields
-- **Badge Slot**: Inline badge companion tag
+- **Editable**: Click-to-edit inline with confirm and cancel controls
+- **Helper & Error Text**: Integrated helper and error message slots
+- **Required Indicator**: Required field marker
+- **Badge Slot**: Inline companion badge
         `,
       },
     },
@@ -55,6 +72,11 @@ export const Default: Story = {
     size: "sm",
     variant: "default",
   },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const RequiredField: Story = {
@@ -64,6 +86,11 @@ export const RequiredField: Story = {
     size: "sm",
     variant: "default",
   },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const SciFiMonospace: Story = {
@@ -72,6 +99,11 @@ export const SciFiMonospace: Story = {
     variant: "scifi",
     size: "xs",
   },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const WithBadge: Story = {
@@ -84,6 +116,11 @@ export const WithBadge: Story = {
       </Badge>
     ),
   },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const WithHelperText: Story = {
@@ -92,6 +129,11 @@ export const WithHelperText: Story = {
     size: "sm",
     helperText: "Format requis : STD-2026-XXXX",
   },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const WithErrorText: Story = {
@@ -100,6 +142,11 @@ export const WithErrorText: Story = {
     size: "sm",
     errorText: "Le matricule est invalide ou déjà enregistré.",
   },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const EditableLabel: Story = {
@@ -112,23 +159,17 @@ export const EditableLabel: Story = {
     variant: "default",
     helperText: "Cliquez pour modifier le nom",
   },
-};
-
-export const EditableWithIcon: Story = {
-  name: "Editable (Pencil Icon)",
-  args: {
-    value: "Master Computer Science",
-    isEditable: true,
-    editTrigger: "icon",
-    size: "sm",
-    variant: "mono",
-  },
+  render: (args: LabelProps) => (
+    <StyledLabelContainer>
+      <Label {...args} />
+    </StyledLabelContainer>
+  ),
 };
 
 export const AllVariants: Story = {
   name: "Variant Comparison",
   render: () => (
-    <div className="flex flex-col gap-4 p-4 bg-[var(--md-sys-color-surface-container)] rounded-xl">
+    <StyledLabelContainer>
       <Label variant="default" size="sm">
         Default Variant
       </Label>
@@ -141,6 +182,6 @@ export const AllVariants: Story = {
       <Label variant="glass" size="sm">
         Glass Variant
       </Label>
-    </div>
+    </StyledLabelContainer>
   ),
 };

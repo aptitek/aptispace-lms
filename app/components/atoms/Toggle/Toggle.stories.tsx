@@ -1,7 +1,45 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Toggle, ZenithThemeToggle, LanguageToggle } from "./Toggle";
-import { ThemeProvider } from "~/context/ThemeContext";
+import { styled } from "styled-system/jsx";
+import {
+  Toggle,
+  ZenithThemeToggle,
+  LanguageToggle,
+  DevThemeToggle,
+} from "./Toggle";
+
+const StyledToggleBox = styled("div", {
+  base: {
+    p: "8",
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8",
+    bg: "bg.surface",
+    borderRadius: "2xl",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledToggleItem = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "2",
+  },
+});
+
+const StyledCaption = styled("span", {
+  base: {
+    fontSize: "3xs",
+    fontFamily: "var(--font-mono)",
+    color: "fg.muted",
+  },
+});
 
 const meta: Meta<typeof Toggle> = {
   title: "Atoms/Toggle",
@@ -13,30 +51,21 @@ const meta: Meta<typeof Toggle> = {
         component: `
 **Toggle Atom Component**
 
-Unified toggle switch with multiple themed variants:
-- **\`switch\`**: Material 3 standard switch with check indicator
-- **\`zenith\`**: Celestial orbital arc theme toggle (Sun/Moon with stardust)
-- **\`meridian\`**: Geographic language switcher with rotating flag pucks (FR / EN)
+Unified toggle switch supporting multiple themed variations:
+- **\`switch\`**: Material 3 standard switch with dynamic check indicator
+- **\`zenith\`**: Celestial orbital arc theme toggle (Sun/Moon with stardust trajectory)
+- **\`meridian\`**: Geographic language switcher with rotating flag pucks and country silhouettes (FR / EN)
 - **\`cyber\`**: Glowing sci-fi microswitch with zap icon
-- **Exports**: \`Toggle\`, \`ZenithThemeToggle\`, \`LanguageSwitcher\`, \`LanguageToggle\`
+- **\`dev\`**: Visual linter Dev-Theme toggle
         `,
       },
     },
     layout: "centered",
   },
-  decorators: [
-    (Story) => (
-      <ThemeProvider>
-        <div className="p-8 flex items-center justify-center bg-[var(--md-sys-color-surface)]">
-          <Story />
-        </div>
-      </ThemeProvider>
-    ),
-  ],
   argTypes: {
     variant: {
       control: "select",
-      options: ["switch", "zenith", "meridian", "cyber"],
+      options: ["switch", "zenith", "meridian", "cyber", "dev"],
     },
     size: {
       control: "select",
@@ -56,6 +85,7 @@ export const Switch: Story = {
     size: "md",
     checked: false,
   },
+  render: (args) => <Toggle {...args} />,
 };
 
 export const Zenith: Story = {
@@ -73,6 +103,11 @@ export const Meridian: Story = {
   render: () => <LanguageToggle size="md" />,
 };
 
+export const DevToggle: Story = {
+  name: "Dev (Visual Linter Switcher)",
+  render: () => <DevThemeToggle size="md" isDev={true} />,
+};
+
 export const Cyber: Story = {
   name: "Cyber (Sci-Fi)",
   args: {
@@ -80,61 +115,53 @@ export const Cyber: Story = {
     size: "md",
     checked: false,
   },
+  render: (args) => <Toggle {...args} />,
 };
 
 export const AllSizes: Story = {
-  name: "Size Comparison",
+  name: "Zenith Sizes",
   render: () => (
-    <div className="flex items-center gap-8">
-      <div className="flex flex-col items-center gap-2">
+    <StyledToggleBox>
+      <StyledToggleItem>
         <ZenithThemeToggle size="sm" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          SM
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-2">
+        <StyledCaption>SM</StyledCaption>
+      </StyledToggleItem>
+      <StyledToggleItem>
         <ZenithThemeToggle size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          MD
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-2">
+        <StyledCaption>MD</StyledCaption>
+      </StyledToggleItem>
+      <StyledToggleItem>
         <ZenithThemeToggle size="lg" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          LG
-        </span>
-      </div>
-    </div>
+        <StyledCaption>LG</StyledCaption>
+      </StyledToggleItem>
+    </StyledToggleBox>
   ),
 };
 
 export const AllVariants: Story = {
+  name: "All Toggle Variants",
   render: () => (
-    <div className="flex flex-wrap items-center gap-8 p-4 bg-[var(--md-sys-color-surface-container)] rounded-xl">
-      <div className="flex flex-col items-center gap-2">
+    <StyledToggleBox>
+      <StyledToggleItem>
         <Toggle variant="switch" size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          Switch
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-2">
+        <StyledCaption>Switch</StyledCaption>
+      </StyledToggleItem>
+      <StyledToggleItem>
         <ZenithThemeToggle size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          Zenith
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-2">
+        <StyledCaption>Zenith</StyledCaption>
+      </StyledToggleItem>
+      <StyledToggleItem>
         <LanguageToggle size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          Meridian
-        </span>
-      </div>
-      <div className="flex flex-col items-center gap-2">
+        <StyledCaption>Meridian</StyledCaption>
+      </StyledToggleItem>
+      <StyledToggleItem>
+        <DevThemeToggle size="md" isDev={true} />
+        <StyledCaption>Dev Linter</StyledCaption>
+      </StyledToggleItem>
+      <StyledToggleItem>
         <Toggle variant="cyber" size="md" />
-        <span className="text-[9px] font-mono text-[var(--solarized-base01)]">
-          Cyber
-        </span>
-      </div>
-    </div>
+        <StyledCaption>Cyber</StyledCaption>
+      </StyledToggleItem>
+    </StyledToggleBox>
   ),
 };

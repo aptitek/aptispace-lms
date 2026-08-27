@@ -1,7 +1,23 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { styled } from "styled-system/jsx";
 import { badge } from "styled-system/recipes";
-import { Badge } from "./Badge";
+import { Badge, type BadgeProps } from "./Badge";
+
+const StyledBadgeGallery = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "3",
+    p: "6",
+    borderRadius: "2xl",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
 
 const meta: Meta<typeof Badge> = {
   title: "Atoms/Badge",
@@ -14,8 +30,8 @@ const meta: Meta<typeof Badge> = {
 **Badge Atom Component**
 
 Unified semantic badge for states, categories, role tags, linked actions, and image branding:
-- **Variants**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
-- **Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`, \`gray\`, \`yellow\`, \`orange\`, \`red\`, \`magenta\`, \`pink\`, \`violet\`, \`blue\`, \`cyan\`, \`green\`
+- **Materials**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
+- **Colors**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`, \`gray\`, and spectrum colors
 - **Shapes**: \`rounded\`, \`pill\`, \`square\`, \`squircle\`
 - **Link**: Supply \`href\` to render as an accessible \`<a>\` tag with tactile hover
 - **Image**: Supply \`imageSrc\` with \`imagePosition="left"|"right"\` for inline brand logos
@@ -68,6 +84,7 @@ export const Default: Story = {
     size: "sm",
     shape: "rounded",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const WarningAdmin: Story = {
@@ -78,6 +95,7 @@ export const WarningAdmin: Story = {
     icon: "Shield",
     shape: "pill",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const LiquidGlass: Story = {
@@ -88,6 +106,7 @@ export const LiquidGlass: Story = {
     icon: "Cpu",
     shape: "pill",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const HoloBadge: Story = {
@@ -98,6 +117,7 @@ export const HoloBadge: Story = {
     icon: "Sparkles",
     shape: "pill",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const SquircleBadge: Story = {
@@ -107,6 +127,7 @@ export const SquircleBadge: Story = {
     color: "debug",
     shape: "squircle",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const SecondaryStudent: Story = {
@@ -118,6 +139,7 @@ export const SecondaryStudent: Story = {
     showDot: true,
     pulseDot: true,
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const LinkedBadge: Story = {
@@ -132,6 +154,7 @@ export const LinkedBadge: Story = {
     shape: "pill",
     size: "sm",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const ImageLeft: Story = {
@@ -146,12 +169,13 @@ export const ImageLeft: Story = {
     shape: "pill",
     size: "md",
   },
+  render: (args: BadgeProps) => <Badge {...args} />,
 };
 
 export const ToneCollection: Story = {
   name: "All Colors & Materials",
   render: () => (
-    <div className="flex flex-wrap items-center gap-3 p-6 rounded-2xl bg-[var(--md-sys-color-surface-container)]">
+    <StyledBadgeGallery>
       <Badge shape="pill" color="secondary" size="sm" showDot pulseDot>
         SECONDARY
       </Badge>
@@ -185,18 +209,12 @@ export const ToneCollection: Story = {
       <Badge material="paper" color="secondary">
         SEC-LVL-04
       </Badge>
-      <Badge
-        shape="pill"
-        material="glass"
-        color="secondary"
-        size="xs"
-        className="font-mono font-bold tracking-widest"
-      >
+      <Badge shape="pill" material="glass" color="secondary" size="xs">
         2026/2027
       </Badge>
-      <Badge material="glass" color="primary" size="xs" className="font-mono">
+      <Badge material="glass" color="primary" size="xs">
         jean.dupont
       </Badge>
-    </div>
+    </StyledBadgeGallery>
   ),
 };

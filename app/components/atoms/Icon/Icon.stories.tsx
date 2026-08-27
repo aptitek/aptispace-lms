@@ -1,12 +1,66 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { styled } from "styled-system/jsx";
 import { Icon, type IconProps } from "./Icon";
 import { ALL_COMPONENT_SIZES } from "~/types/sizes";
+
+const StyledIconRow = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "6",
+    p: "6",
+    borderRadius: "2xl",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledIconItem = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "2",
+    p: "3",
+    borderRadius: "lg",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    minWidth: "70px",
+  },
+});
+
+const StyledCaption = styled("span", {
+  base: {
+    fontSize: "3xs",
+    fontFamily: "var(--font-mono)",
+    color: "fg.muted",
+  },
+});
 
 const meta: Meta<typeof Icon> = {
   title: "Atoms/Icon",
   component: Icon,
   tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+**Icon Atom Component**
+
+Standardized Lucide icon atom integrated into the Panda CSS recipe architecture:
+- **Identifier**: Fully typed \`IconName\` prop corresponding to Lucide React glyphs
+- **Sizes**: Standard design system sizing tiers (\`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, \`2xl\`)
+- **Stroke**: Customizable stroke width and responsive color inheritance (\`currentColor\`)
+        `,
+      },
+    },
+    layout: "centered",
+  },
   argTypes: {
     name: {
       control: "text",
@@ -35,19 +89,21 @@ export const Default: Story = {
 };
 
 export const AllSizes: Story = {
+  name: "All Design System Sizes",
   render: () => (
-    <div className="flex items-center gap-4">
+    <StyledIconRow>
       {ALL_COMPONENT_SIZES.map((size) => (
-        <div key={size} className="flex flex-col items-center gap-1">
+        <StyledIconItem key={size}>
           <Icon name="Shield" size={size} />
-          <span className="text-xs font-mono">{size}</span>
-        </div>
+          <StyledCaption>{size}</StyledCaption>
+        </StyledIconItem>
       ))}
-    </div>
+    </StyledIconRow>
   ),
 };
 
 export const PopularIcons: Story = {
+  name: "Popular Icon Catalog",
   render: () => {
     const popular = [
       "Sparkles",
@@ -60,19 +116,23 @@ export const PopularIcons: Story = {
       "Terminal",
       "Check",
       "X",
+      "Activity",
+      "Sun",
+      "Moon",
+      "Globe",
+      "Cpu",
+      "Zap",
     ];
+
     return (
-      <div className="flex items-center gap-4 flex-wrap">
+      <StyledIconRow>
         {popular.map((name) => (
-          <div
-            key={name}
-            className="flex flex-col items-center p-3 border border-[var(--colors-border-default)] rounded-lg gap-2"
-          >
+          <StyledIconItem key={name}>
             <Icon name={name} size="lg" />
-            <span className="text-xs font-mono">{name}</span>
-          </div>
+            <StyledCaption>{name}</StyledCaption>
+          </StyledIconItem>
         ))}
-      </div>
+      </StyledIconRow>
     );
   },
 };

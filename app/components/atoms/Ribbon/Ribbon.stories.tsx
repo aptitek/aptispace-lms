@@ -1,27 +1,32 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { css } from "styled-system/css";
+import { styled } from "styled-system/jsx";
 import { ribbon } from "styled-system/recipes";
-import { Ribbon } from "./Ribbon";
+import { Ribbon, type RibbonProps } from "./Ribbon";
 
-const containerStyle = css({
-  position: "relative",
-  width: "300px",
-  height: "200px",
-  bg: "bg.surface",
-  borderWidth: "1px",
-  borderStyle: "solid",
-  borderColor: "border.default",
-  borderRadius: "xl",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  overflow: "hidden",
+const StyledRibbonContainer = styled("div", {
+  base: {
+    position: "relative",
+    width: "280px",
+    height: "180px",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    borderRadius: "xl",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
 });
 
-const labelStyle = css({
-  fontSize: "sm",
-  color: "fg.muted",
+const StyledCaption = styled("span", {
+  base: {
+    fontSize: "xs",
+    fontFamily: "var(--font-mono)",
+    color: "fg.muted",
+  },
 });
 
 const meta: Meta<typeof Ribbon> = {
@@ -34,12 +39,12 @@ const meta: Meta<typeof Ribbon> = {
         component: `
 **Ribbon Atom Component**
 
-Corner status ribbon badge used for cards, badges, and promotional headers:
+Corner status ribbon badge used for credential cards, badges, and promotional headers:
 - **Materials**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
 - **Colors**: \`primary\`, \`secondary\`, \`success\`, \`warning\`, \`error\`, \`info\`, \`debug\`, named spectrum colors
 - **Positions**: \`top-right\`, \`top-left\`, \`bottom-right\`, \`bottom-left\`
 - **Sizes**: \`sm\`, \`md\`, \`lg\`
-- **Accessibility**: Built-in ARIA label for screen-readers
+- **Accessibility**: ARIA label support for screen-readers
         `,
       },
     },
@@ -62,6 +67,9 @@ Corner status ribbon badge used for cards, badges, and promotional headers:
       control: "select",
       options: ribbon.variantMap.size,
     },
+    text: {
+      control: "text",
+    },
   },
 };
 
@@ -75,40 +83,42 @@ export const Default: Story = {
     position: "top-right",
     size: "md",
   },
-  render: (args) => (
-    <div className={containerStyle}>
+  render: (args: RibbonProps) => (
+    <StyledRibbonContainer>
       <Ribbon {...args} />
-      <span className={labelStyle}>Card Container</span>
-    </div>
+      <StyledCaption>Card Container</StyledCaption>
+    </StyledRibbonContainer>
   ),
 };
 
 export const CyanTopLeft: Story = {
+  name: "Cyan Top-Left Position",
   args: {
     text: "BETA",
     color: "cyan",
     position: "top-left",
     size: "sm",
   },
-  render: (args) => (
-    <div className={containerStyle}>
+  render: (args: RibbonProps) => (
+    <StyledRibbonContainer>
       <Ribbon {...args} />
-      <span className={labelStyle}>Card Container</span>
-    </div>
+      <StyledCaption>Card Container</StyledCaption>
+    </StyledRibbonContainer>
   ),
 };
 
 export const SuccessBottomRight: Story = {
+  name: "Success Bottom-Right Position",
   args: {
     text: "STABLE",
     color: "success",
     position: "bottom-right",
     size: "md",
   },
-  render: (args) => (
-    <div className={containerStyle}>
+  render: (args: RibbonProps) => (
+    <StyledRibbonContainer>
       <Ribbon {...args} />
-      <span className={labelStyle}>Card Container</span>
-    </div>
+      <StyledCaption>Card Container</StyledCaption>
+    </StyledRibbonContainer>
   ),
 };

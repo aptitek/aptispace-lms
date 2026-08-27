@@ -1,6 +1,42 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Avatar } from "./Avatar";
+import { styled } from "styled-system/jsx";
+import { Avatar, type AvatarProps } from "./Avatar";
+
+const StyledShapeGallery = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "flex-end",
+    gap: "4",
+    p: "6",
+    bg: "bg.surface",
+    borderRadius: "2xl",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledShapeItem = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "1.5",
+  },
+});
+
+const StyledCaption = styled("span", {
+  base: {
+    fontSize: "3xs",
+    fontFamily: "var(--font-mono)",
+    fontWeight: "bold",
+    letterSpacing: "wider",
+    textTransform: "uppercase",
+    color: "fg.muted",
+  },
+});
 
 const meta: Meta<typeof Avatar> = {
   title: "Atoms/Avatar",
@@ -12,10 +48,10 @@ const meta: Meta<typeof Avatar> = {
         component: `
 **Avatar Atom Component**
 
-Multi-shape avatar with editable image management and non-stretching portrait rendering:
+Multi-shape avatar with editable image management, crosshair framing guides, and non-stretching portrait rendering:
 - **Shapes**: \`circle\`, \`square\`, \`rounded\`, \`squircle\`, \`hexagon\`, \`clover\`, \`burst\`, \`diamond\`, \`pentagon\`, \`pill\`, \`id-photo\`
 - **Sizes**: \`xs\`, \`sm\`, \`md\`, \`lg\`, \`xl\`, \`cnie\`
-- **Editable**: URL input, file browse, clipboard paste, and reset — opt-in via \`editable\` prop
+- **Editable**: URL input, file browse, clipboard paste, and reset via \`editable\` prop
 - **Ghost**: Semi-transparent security portrait overlay
 - **Framing Guides**: Crosshair alignment guides for ID-photo composition
         `,
@@ -64,6 +100,7 @@ export const DefaultPlaceholder: Story = {
     shape: "rounded",
     hasFramingGuides: true,
   },
+  render: (args: AvatarProps) => <Avatar {...args} />,
 };
 
 export const WithPhoto: Story = {
@@ -74,6 +111,7 @@ export const WithPhoto: Story = {
     shape: "rounded",
     hasFramingGuides: true,
   },
+  render: (args: AvatarProps) => <Avatar {...args} />,
 };
 
 export const GhostOverlay: Story = {
@@ -85,6 +123,7 @@ export const GhostOverlay: Story = {
     shape: "rounded",
     isGhost: true,
   },
+  render: (args: AvatarProps) => <Avatar {...args} />,
 };
 
 export const Editable: Story = {
@@ -96,10 +135,11 @@ export const Editable: Story = {
     shape: "rounded",
     editable: true,
   },
+  render: (args: AvatarProps) => <Avatar {...args} />,
 };
 
 export const IdPhoto: Story = {
-  name: "ID Photo Format",
+  name: "ID Photo Format (CNIE)",
   args: {
     src: samplePhoto,
     alt: "ID Photo",
@@ -107,6 +147,7 @@ export const IdPhoto: Story = {
     shape: "id-photo",
     hasFramingGuides: true,
   },
+  render: (args: AvatarProps) => <Avatar {...args} />,
 };
 
 export const ShapeGallery: Story = {
@@ -125,22 +166,21 @@ export const ShapeGallery: Story = {
       "pill",
       "id-photo",
     ] as const;
+
     return (
-      <div className="flex flex-wrap items-end gap-4 p-6 bg-[var(--colors-bg-surface)] rounded-2xl border border-[var(--colors-border-default)]">
+      <StyledShapeGallery>
         {shapes.map((shape) => (
-          <div key={shape} className="flex flex-col items-center gap-1">
+          <StyledShapeItem key={shape}>
             <Avatar
               src={samplePhoto}
               alt={`${shape} shape`}
               shape={shape}
               size="md"
             />
-            <span className="text-[8px] font-mono font-bold tracking-wider uppercase text-[var(--colors-fg-muted)]">
-              {shape}
-            </span>
-          </div>
+            <StyledCaption>{shape}</StyledCaption>
+          </StyledShapeItem>
         ))}
-      </div>
+      </StyledShapeGallery>
     );
   },
 };
@@ -149,22 +189,21 @@ export const SizeComparison: Story = {
   name: "All Sizes",
   render: () => {
     const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+
     return (
-      <div className="flex items-end gap-4 p-6 bg-[var(--colors-bg-surface)] rounded-2xl border border-[var(--colors-border-default)]">
+      <StyledShapeGallery>
         {sizes.map((size) => (
-          <div key={size} className="flex flex-col items-center gap-1">
+          <StyledShapeItem key={size}>
             <Avatar
               src={samplePhoto}
               alt={`${size} size`}
               shape="rounded"
               size={size}
             />
-            <span className="text-[8px] font-mono font-bold tracking-wider uppercase text-[var(--colors-fg-muted)]">
-              {size}
-            </span>
-          </div>
+            <StyledCaption>{size}</StyledCaption>
+          </StyledShapeItem>
         ))}
-      </div>
+      </StyledShapeGallery>
     );
   },
 };

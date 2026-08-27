@@ -1,10 +1,40 @@
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { IcaoMrzZone } from "./IcaoMrzZone";
+import { styled } from "styled-system/jsx";
+import { IcaoMrzZone, type IcaoMrzZoneProps } from "./IcaoMrzZone";
+
+const StyledMrzContainer = styled("div", {
+  base: {
+    width: "full",
+    maxWidth: "420px",
+    p: "4",
+    borderRadius: "xl",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
 
 const meta: Meta<typeof IcaoMrzZone> = {
   title: "Atoms/IcaoMrzZone",
   component: IcaoMrzZone,
   tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+**IcaoMrzZone Atom Component**
+
+ICAO 9303 Part 5 TD1 Machine Readable Zone renderer with live checksum validation:
+- **Format**: 3 lines × 30 characters in OCR-B monospace typography
+- **Validation**: Live ISO 7064 check digit verification with visual validation badge
+- **Input Modes**: Pass structured field data (\`data\`) or raw OCR lines (\`lines\`)
+        `,
+      },
+    },
+    layout: "centered",
+  },
   argTypes: {
     showValidation: {
       control: "boolean",
@@ -31,6 +61,11 @@ export const ValidStudentMRZ: Story = {
       optionalData1: "APTISPACE",
     },
   },
+  render: (args: IcaoMrzZoneProps) => (
+    <StyledMrzContainer>
+      <IcaoMrzZone {...args} />
+    </StyledMrzContainer>
+  ),
 };
 
 export const CustomRawLines: Story = {
@@ -42,4 +77,9 @@ export const CustomRawLines: Story = {
       "ALEXANDRE<<LEO<<<<<<<<<<<<<<<<",
     ],
   },
+  render: (args: IcaoMrzZoneProps) => (
+    <StyledMrzContainer>
+      <IcaoMrzZone {...args} />
+    </StyledMrzContainer>
+  ),
 };

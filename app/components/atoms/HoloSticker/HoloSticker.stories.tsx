@@ -1,6 +1,74 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { HoloSticker } from "./HoloSticker";
+import { styled } from "styled-system/jsx";
+import { HoloSticker, type HoloStickerProps } from "./HoloSticker";
+
+const StyledDefaultStickerFrame = styled("div", {
+  base: {
+    width: "130px",
+    height: "130px",
+  },
+});
+
+const StyledSealFrame = styled("div", {
+  base: {
+    width: "90px",
+    height: "90px",
+  },
+});
+
+const StyledFlatStickerFrame = styled("div", {
+  base: {
+    width: "160px",
+    height: "100px",
+  },
+});
+
+const StyledBadgeContent = styled("div", {
+  base: {
+    width: "full",
+    height: "full",
+    borderRadius: "2xl",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    bg: "accent.default",
+    color: "accent.fg",
+  },
+});
+
+const StyledSealContent = styled("div", {
+  base: {
+    width: "full",
+    height: "full",
+    borderRadius: "full",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    bg: "status.warning.fg",
+    color: "status.warning.bg",
+  },
+});
+
+const StyledText = styled("span", {
+  base: {
+    fontSize: "xs",
+    fontFamily: "var(--font-mono)",
+    fontWeight: "bold",
+    letterSpacing: "widest",
+    textTransform: "uppercase",
+  },
+});
+
+const StyledSealText = styled("span", {
+  base: {
+    fontSize: "3xs",
+    fontFamily: "var(--font-mono)",
+    fontWeight: "bold",
+    letterSpacing: "widest",
+    textTransform: "uppercase",
+  },
+});
 
 const meta: Meta<typeof HoloSticker> = {
   title: "Atoms/HoloSticker",
@@ -12,12 +80,11 @@ const meta: Meta<typeof HoloSticker> = {
         component: `
 **HoloSticker Atom Component**
 
-Lightweight wrapper around the \`holographic-sticker\` library:
-- **Refraction**: Pointer-following prismatic refraction overlay
-- **Spotlight**: Dynamic specular spotlight tracking
-- **Glare**: Frosted glare effect on hover
-- **Tilt**: Optional 3D perspective tilt on pointer move
-- **Custom Patterns**: Supply \`patternUrl\` and \`maskUrl\` for custom diffraction textures
+Diffraction grating simulation utilizing WebGL and CSS hardware acceleration:
+- **Refraction**: Dynamic prismatic refraction following cursor
+- **Spotlight**: Specular highlight tracking pointer
+- **Glare**: Micro-frosted glare reflection on hover
+- **Tilt**: 3D perspective tilt reacting to cursor coordinates
         `,
       },
     },
@@ -49,23 +116,18 @@ export const Default: Story = {
     showSpotlight: true,
     showGlare: true,
   },
-  render: (args) => (
-    <HoloSticker
-      {...args}
-      className="w-32 h-32"
-      aria-label="Holographic sticker demo"
-    >
-      <div className="w-full h-full bg-gradient-to-br from-[var(--solarized-cyan)] to-[var(--solarized-blue)] rounded-2xl flex items-center justify-center">
-        <span className="text-xs font-mono font-bold tracking-widest uppercase text-[var(--solarized-base3)]">
-          HOLO
-        </span>
-      </div>
-    </HoloSticker>
+  render: (args: HoloStickerProps) => (
+    <StyledDefaultStickerFrame>
+      <HoloSticker {...args} aria-label="Holographic sticker demo">
+        <StyledBadgeContent>
+          <StyledText>HOLO</StyledText>
+        </StyledBadgeContent>
+      </HoloSticker>
+    </StyledDefaultStickerFrame>
   ),
 };
 
 export const SecuritySeal: Story = {
-  name: "Security Seal Badge",
   args: {
     refractionStrength: 1.5,
     spotlightIntensity: 1.2,
@@ -74,41 +136,35 @@ export const SecuritySeal: Story = {
     showSpotlight: true,
     showGlare: true,
   },
-  render: (args) => (
-    <HoloSticker
-      {...args}
-      className="w-20 h-20"
-      roundedClassName="rounded-full"
-      aria-label="Security seal"
-    >
-      <div className="w-full h-full bg-gradient-to-br from-[var(--solarized-yellow)] via-[var(--solarized-orange)] to-[var(--solarized-red)] rounded-full flex items-center justify-center">
-        <span className="text-[10px] font-mono font-bold text-[var(--solarized-base03)] tracking-wider">
-          OVD
-        </span>
-      </div>
-    </HoloSticker>
+  render: (args: HoloStickerProps) => (
+    <StyledSealFrame>
+      <HoloSticker
+        {...args}
+        roundedClassName="rounded-full"
+        aria-label="Security seal"
+      >
+        <StyledSealContent>
+          <StyledSealText>OVD</StyledSealText>
+        </StyledSealContent>
+      </HoloSticker>
+    </StyledSealFrame>
   ),
 };
 
-export const NoTilt: Story = {
-  name: "Flat (No Tilt)",
+export const FlatNoTilt: Story = {
   args: {
     tilt: false,
     showRefraction: true,
     showSpotlight: true,
     showGlare: true,
   },
-  render: (args) => (
-    <HoloSticker
-      {...args}
-      className="w-40 h-24"
-      aria-label="Flat holographic sticker"
-    >
-      <div className="w-full h-full bg-gradient-to-r from-[var(--solarized-violet)] to-[var(--solarized-magenta)] rounded-2xl flex items-center justify-center">
-        <span className="text-xs font-mono font-bold text-[var(--solarized-base3)]">
-          FLAT HOLO
-        </span>
-      </div>
-    </HoloSticker>
+  render: (args: HoloStickerProps) => (
+    <StyledFlatStickerFrame>
+      <HoloSticker {...args} aria-label="Flat holographic sticker">
+        <StyledBadgeContent>
+          <StyledText>FLAT HOLO</StyledText>
+        </StyledBadgeContent>
+      </HoloSticker>
+    </StyledFlatStickerFrame>
   ),
 };

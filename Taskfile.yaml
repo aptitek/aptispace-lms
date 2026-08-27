@@ -139,3 +139,15 @@ tasks:
       - pnpm lint-staged
       - pnpm react-router typegen
       - pnpm tsc --noEmit
+
+  # --- 7. NETTOYAGE & MAINTENANCE ---
+  clean:
+    desc: "Nettoie le workspace de tous les fichiers et dossiers générés (builds, caches, styled-system, logs)"
+    cmds:
+      - rm -rf build .react-router styled-system styled-system-studio storybook-static .wrangler .wireit terminal_logs debug-storybook.log *.log
+
+  clean:all:
+    desc: "Nettoie l'intégralité du workspace (fichiers générés et node_modules)"
+    cmds:
+      - task: clean
+      - rm -rf node_modules

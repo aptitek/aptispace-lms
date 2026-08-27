@@ -1,7 +1,66 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Electronics } from "./Electronics";
+import { styled } from "styled-system/jsx";
+import { Electronics, type ElectronicsProps } from "./Electronics";
 import { Card } from "~/components/atoms/Card/Card";
+
+const StyledElectronicsWrapper = styled("div", {
+  base: {
+    p: "6",
+    bg: "bg.surface",
+    borderRadius: "2xl",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: "300px",
+  },
+});
+
+const StyledCardContainer = styled("div", {
+  base: {
+    width: "380px",
+    height: "240px",
+    position: "relative",
+  },
+});
+
+const StyledComparisonGrid = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "6",
+    p: "6",
+    bg: "bg.surface",
+    borderRadius: "2xl",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledItemColumn = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "2",
+  },
+});
+
+const StyledCaption = styled("span", {
+  base: {
+    fontSize: "3xs",
+    fontFamily: "var(--font-mono)",
+    fontWeight: "bold",
+    letterSpacing: "wider",
+    textTransform: "uppercase",
+    color: "fg.muted",
+  },
+});
 
 const meta: Meta<typeof Electronics> = {
   title: "Atoms/Electronics",
@@ -13,11 +72,10 @@ const meta: Meta<typeof Electronics> = {
         component: `
 **Electronics Atom Component**
 
-Unified electronic hardware rendering for smart card interfaces:
+Smart card hardware electronics simulator conforming to ISO/IEC 7816 contact standards and ISO/IEC 14443 contactless antenna standards:
 - **Types**: \`chip\` (ISO 7816 contact plate), \`nfc-circuit\` (resonant antenna coil), \`dual-interface\`, \`antenna\`, \`contact-plate\`, \`connector-bus\`
 - **Finishes**: \`gold\`, \`silver\`, \`bronze\`, \`copper\`, \`cyan-laser\`
-- **Connector System**: Extensible trace/bus routing between anchored pads
-- Replaces the former standalone \`SecurityChip\` and \`NfcCircuit\` atoms
+- **Routing**: Trace/bus path routing between anchored contact pads
         `,
       },
     },
@@ -57,20 +115,6 @@ Unified electronic hardware rendering for smart card interfaces:
       options: ["sm", "md", "lg", "full"],
     },
   },
-  decorators: [
-    (Story) => (
-      <div className="p-8 bg-[var(--md-sys-color-surface-container)] rounded-2xl flex items-center justify-center min-h-[300px]">
-        <Card
-          material="paper"
-          ratio="id-1"
-          rounded="xl"
-          className="w-full max-w-[430px] h-[270px] relative"
-        >
-          <Story />
-        </Card>
-      </div>
-    ),
-  ],
 };
 
 export default meta;
@@ -84,6 +128,20 @@ export const GoldChip: Story = {
     pinCount: 8,
     size: "md",
   },
+  render: (args: ElectronicsProps) => (
+    <StyledElectronicsWrapper>
+      <StyledCardContainer>
+        <Card
+          material="paper"
+          ratio="id-1"
+          rounded="xl"
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Electronics {...args} />
+        </Card>
+      </StyledCardContainer>
+    </StyledElectronicsWrapper>
+  ),
 };
 
 export const SilverChip: Story = {
@@ -94,6 +152,20 @@ export const SilverChip: Story = {
     pinCount: 8,
     size: "md",
   },
+  render: (args: ElectronicsProps) => (
+    <StyledElectronicsWrapper>
+      <StyledCardContainer>
+        <Card
+          material="paper"
+          ratio="id-1"
+          rounded="xl"
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Electronics {...args} />
+        </Card>
+      </StyledCardContainer>
+    </StyledElectronicsWrapper>
+  ),
 };
 
 export const CopperNfc: Story = {
@@ -106,6 +178,20 @@ export const CopperNfc: Story = {
     showBridgeJumper: true,
     size: "full",
   },
+  render: (args: ElectronicsProps) => (
+    <StyledElectronicsWrapper>
+      <StyledCardContainer>
+        <Card
+          material="glass"
+          ratio="id-1"
+          rounded="xl"
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Electronics {...args} />
+        </Card>
+      </StyledCardContainer>
+    </StyledElectronicsWrapper>
+  ),
 };
 
 export const CyanLaserNfc: Story = {
@@ -118,6 +204,20 @@ export const CyanLaserNfc: Story = {
     showBridgeJumper: true,
     size: "full",
   },
+  render: (args: ElectronicsProps) => (
+    <StyledElectronicsWrapper>
+      <StyledCardContainer>
+        <Card
+          material="glass"
+          ratio="id-1"
+          rounded="xl"
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Electronics {...args} />
+        </Card>
+      </StyledCardContainer>
+    </StyledElectronicsWrapper>
+  ),
 };
 
 export const DualInterface: Story = {
@@ -132,23 +232,35 @@ export const DualInterface: Story = {
     showBridgeJumper: true,
     size: "full",
   },
+  render: (args: ElectronicsProps) => (
+    <StyledElectronicsWrapper>
+      <StyledCardContainer>
+        <Card
+          material="solid"
+          ratio="id-1"
+          rounded="xl"
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Electronics {...args} />
+        </Card>
+      </StyledCardContainer>
+    </StyledElectronicsWrapper>
+  ),
 };
 
 export const AllFinishes: Story = {
   name: "Finish Comparison",
   render: () => (
-    <div className="flex flex-wrap items-center gap-6 p-6 bg-[var(--md-sys-color-surface-container)] rounded-2xl">
+    <StyledComparisonGrid>
       {(["gold", "silver", "bronze", "copper", "cyan-laser"] as const).map(
         (finish) => (
-          <div key={finish} className="flex flex-col items-center gap-1">
+          <StyledItemColumn key={finish}>
             <Electronics type="chip" finish={finish} size="lg" />
-            <span className="text-[9px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
-              {finish}
-            </span>
-          </div>
+            <StyledCaption>{finish}</StyledCaption>
+          </StyledItemColumn>
         ),
       )}
-    </div>
+    </StyledComparisonGrid>
   ),
 };
 
@@ -180,4 +292,18 @@ export const ConnectorBus: Story = {
       },
     ],
   },
+  render: (args: ElectronicsProps) => (
+    <StyledElectronicsWrapper>
+      <StyledCardContainer>
+        <Card
+          material="paper"
+          ratio="id-1"
+          rounded="xl"
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Electronics {...args} />
+        </Card>
+      </StyledCardContainer>
+    </StyledElectronicsWrapper>
+  ),
 };

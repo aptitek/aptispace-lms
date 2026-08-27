@@ -1,7 +1,125 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { styled } from "styled-system/jsx";
 import { card } from "styled-system/recipes";
-import { Card } from "./Card";
+import { Card, type CardProps } from "./Card";
+
+const StyledCardFrame = styled("div", {
+  base: {
+    width: "380px",
+  },
+});
+
+const StyledTcgFrame = styled("div", {
+  base: {
+    width: "240px",
+  },
+});
+
+const StyledMiniCardFrame = styled("div", {
+  base: {
+    height: "100px",
+  },
+});
+
+const StyledCardContent = styled("div", {
+  base: {
+    p: "4",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    height: "full",
+  },
+});
+
+const StyledCardCenterAlign = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "full",
+  },
+});
+
+const StyledHeaderRow = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+  },
+});
+
+const StyledCardTitle = styled("span", {
+  base: {
+    fontSize: "xs",
+    fontFamily: "var(--font-mono)",
+    fontWeight: "bold",
+    letterSpacing: "widest",
+    textTransform: "uppercase",
+    color: "accent.default",
+  },
+});
+
+const StyledCardSub = styled("span", {
+  base: {
+    fontSize: "2xs",
+    fontFamily: "var(--font-mono)",
+    color: "fg.muted",
+  },
+});
+
+const StyledCardCenter = styled("div", {
+  base: {
+    textAlign: "center",
+    fontSize: "sm",
+    fontWeight: "bold",
+    color: "fg.emphasized",
+  },
+});
+
+const StyledCardFooter = styled("div", {
+  base: {
+    fontSize: "3xs",
+    fontFamily: "var(--font-mono)",
+    color: "fg.muted",
+    textAlign: "right",
+  },
+});
+
+const StyledGalleryGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+    gap: "4",
+    p: "4",
+    width: "full",
+    maxWidth: "600px",
+  },
+});
+
+const StyledGradientBackground = styled("div", {
+  base: {
+    p: "8",
+    borderRadius: "3xl",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    bg: "bg.surface",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: "border.default",
+  },
+});
+
+const StyledFlipWrapper = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "2",
+  },
+});
 
 const meta: Meta<typeof Card> = {
   title: "Atoms/Card",
@@ -13,12 +131,12 @@ const meta: Meta<typeof Card> = {
         component: `
 **Card Atom Component**
 
-Unified card substrate combining materials, ratios, 3D flip, and interactive refraction:
+Unified card substrate combining materials, standardized ratios, 3D hardware-accelerated flip, and interactive refraction:
 - **Variants**: \`solid\`, \`glass\`, \`holo\`, \`paper\`
-- **Colors & Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`, \`gray\`, \`yellow\`, \`orange\`, \`red\`, \`magenta\`, \`pink\`, \`violet\`, \`blue\`, \`cyan\`, \`green\`
+- **Colors & Tones**: \`primary\`, \`secondary\`, \`success\`, \`info\`, \`warning\`, \`error\`, \`debug\`, and spectrum colors
 - **Ratios**: \`id-1\` (ISO 7810), \`tcg\` (Trading Card Game), \`video\` (16:9), \`square\`, \`none\`
 - **Flip**: 3D hardware-accelerated flip with \`front\` / \`back\` children, keyboard accessible
-- **Interactive**: Spotlight refraction following pointer for premium feel
+- **Interactive**: Spotlight refraction following pointer for premium finish
         `,
       },
     },
@@ -63,68 +181,52 @@ export default meta;
 type Story = StoryObj<typeof Card>;
 
 export const SolidId1: Story = {
-  name: "Solid ID-1 Ratio",
   args: {
     ratio: "id-1",
     rounded: "xl",
     interactive: true,
     refraction: true,
-    className: "w-full max-w-[430px]",
   },
-  render: (args) => (
-    <Card {...args}>
-      <div className="p-4 flex flex-col justify-between h-full">
-        <div className="flex justify-between items-start">
-          <span className="text-xs font-mono font-bold tracking-widest uppercase text-[var(--solarized-cyan)]">
-            AptiSpace ID
-          </span>
-          <span className="text-[10px] font-mono text-[var(--solarized-base01)]">
-            ISO 7810 ID-1
-          </span>
-        </div>
-        <div className="text-center">
-          <span className="text-sm font-bold text-[var(--solarized-text)]">
-            Solid Material Finish
-          </span>
-        </div>
-        <div className="text-[9px] font-mono text-[var(--solarized-base01)] text-right">
-          2026-2027
-        </div>
-      </div>
-    </Card>
+  render: (args: CardProps) => (
+    <StyledCardFrame>
+      <Card {...args}>
+        <StyledCardContent>
+          <StyledHeaderRow>
+            <StyledCardTitle>AptiSpace ID</StyledCardTitle>
+            <StyledCardSub>ISO 7810 ID-1</StyledCardSub>
+          </StyledHeaderRow>
+          <StyledCardCenter>Solid Material Finish</StyledCardCenter>
+          <StyledCardFooter>2026-2027</StyledCardFooter>
+        </StyledCardContent>
+      </Card>
+    </StyledCardFrame>
   ),
 };
 
 export const PaperTcg: Story = {
-  name: "Paper TCG Ratio",
   args: {
     material: "paper",
     ratio: "tcg",
     rounded: "lg",
     interactive: true,
-    className: "w-full max-w-[250px]",
   },
-  render: (args) => (
-    <Card {...args}>
-      <div className="p-3 flex flex-col justify-between h-full">
-        <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-[var(--solarized-cyan)]">
-          Paper TCG
-        </span>
-        <div className="text-center">
-          <span className="text-xs text-[var(--solarized-text)] opacity-70">
-            Trading Card Game ratio
-          </span>
-        </div>
-        <span className="text-[8px] font-mono text-[var(--solarized-base01)] opacity-50 text-right">
-          63mm × 88mm
-        </span>
-      </div>
-    </Card>
+  render: (args: CardProps) => (
+    <StyledTcgFrame>
+      <Card {...args}>
+        <StyledCardContent>
+          <StyledHeaderRow>
+            <StyledCardTitle>Paper TCG</StyledCardTitle>
+            <StyledCardSub>63mm × 88mm</StyledCardSub>
+          </StyledHeaderRow>
+          <StyledCardCenter>Trading Card Game Ratio</StyledCardCenter>
+          <StyledCardFooter>Collectible Card</StyledCardFooter>
+        </StyledCardContent>
+      </Card>
+    </StyledTcgFrame>
   ),
 };
 
 export const FlipCard: Story = {
-  name: "3D Flip Card",
   args: {
     flip: true,
     flipDirection: "horizontal",
@@ -132,97 +234,73 @@ export const FlipCard: Story = {
     ratio: "id-1",
     material: "solid",
     rounded: "xl",
-    className: "w-full max-w-[430px]",
   },
-  render: (args) => (
-    <div className="flex flex-col items-center gap-2">
-      <span className="text-xs font-mono text-[var(--solarized-base01)]">
-        Click to flip
-      </span>
-      <Card
-        {...args}
-        front={
-          <div className="p-4 flex flex-col justify-between h-full bg-[var(--md-sys-color-surface-container)]">
-            <span className="text-xs font-mono font-bold tracking-widest uppercase text-[var(--solarized-cyan)]">
-              RECTO
-            </span>
-            <span className="text-sm font-bold text-[var(--solarized-text)] text-center">
-              Front Face — Click to Flip
-            </span>
-            <span className="text-[9px] font-mono text-[var(--solarized-base01)] text-right">
-              ID-1
-            </span>
-          </div>
-        }
-        back={
-          <div className="p-4 flex flex-col justify-between h-full bg-[var(--md-sys-color-surface-container-high)]">
-            <span className="text-xs font-mono font-bold tracking-widest uppercase text-[var(--solarized-magenta)]">
-              VERSO
-            </span>
-            <span className="text-sm font-bold text-[var(--solarized-text)] text-center">
-              Back Face — MRZ Zone
-            </span>
-            <span className="text-[9px] font-mono text-[var(--solarized-base01)] text-right">
-              ICAO TD1
-            </span>
-          </div>
-        }
-      />
-    </div>
+  render: (args: CardProps) => (
+    <StyledFlipWrapper>
+      <StyledCardSub>Click card to flip</StyledCardSub>
+      <StyledCardFrame>
+        <Card
+          {...args}
+          front={
+            <StyledCardContent>
+              <StyledHeaderRow>
+                <StyledCardTitle>RECTO</StyledCardTitle>
+                <StyledCardSub>ID-1</StyledCardSub>
+              </StyledHeaderRow>
+              <StyledCardCenter>Front Face — Click to Flip</StyledCardCenter>
+              <StyledCardFooter>Smart Card Face</StyledCardFooter>
+            </StyledCardContent>
+          }
+          back={
+            <StyledCardContent>
+              <StyledHeaderRow>
+                <StyledCardTitle>VERSO</StyledCardTitle>
+                <StyledCardSub>ICAO TD1</StyledCardSub>
+              </StyledHeaderRow>
+              <StyledCardCenter>Back Face — MRZ Zone</StyledCardCenter>
+              <StyledCardFooter>Machine Readable Zone</StyledCardFooter>
+            </StyledCardContent>
+          }
+        />
+      </StyledCardFrame>
+    </StyledFlipWrapper>
   ),
 };
 
 export const MaterialGallery: Story = {
-  name: "Material Finish Gallery",
   render: () => {
     const materials = ["solid", "glass", "holo", "paper"] as const;
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4">
+      <StyledGalleryGrid>
         {materials.map((m) => (
-          <Card
-            key={m}
-            material={m}
-            ratio="none"
-            rounded="lg"
-            interactive
-            className="w-40 h-24"
-          >
-            <div className="p-3 flex items-center justify-center h-full">
-              <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-[var(--solarized-text)]">
-                {m}
-              </span>
-            </div>
-          </Card>
+          <StyledMiniCardFrame key={m}>
+            <Card material={m} ratio="none" rounded="lg" interactive>
+              <StyledCardCenterAlign>
+                <StyledCardTitle>{m}</StyledCardTitle>
+              </StyledCardCenterAlign>
+            </Card>
+          </StyledMiniCardFrame>
         ))}
-      </div>
+      </StyledGalleryGrid>
     );
   },
 };
 
-export const GlassOnGradient: Story = {
-  name: "Glass on Gradient Background",
+export const GlassOnSurface: Story = {
   render: () => (
-    <div className="p-10 bg-gradient-to-tr from-[var(--solarized-violet)] via-[var(--solarized-blue)] to-[var(--solarized-cyan)] rounded-3xl flex items-center justify-center">
-      <Card
-        material="glass"
-        ratio="id-1"
-        rounded="xl"
-        refraction
-        interactive
-        className="w-full max-w-[430px]"
-      >
-        <div className="p-4 flex flex-col justify-between h-full">
-          <span className="text-xs font-mono font-bold tracking-widest uppercase text-[var(--solarized-base3)]">
-            Glass Substrate
-          </span>
-          <span className="text-sm text-[var(--solarized-base3)] text-center opacity-80">
-            Glassmorphism translucent card
-          </span>
-          <span className="text-[9px] font-mono text-[var(--solarized-base3)] opacity-50 text-right">
-            Backdrop Blur
-          </span>
-        </div>
-      </Card>
-    </div>
+    <StyledGradientBackground>
+      <StyledCardFrame>
+        <Card material="glass" ratio="id-1" rounded="xl" refraction interactive>
+          <StyledCardContent>
+            <StyledHeaderRow>
+              <StyledCardTitle>Glass Substrate</StyledCardTitle>
+              <StyledCardSub>Backdrop Blur</StyledCardSub>
+            </StyledHeaderRow>
+            <StyledCardCenter>Glassmorphism Translucent Card</StyledCardCenter>
+            <StyledCardFooter>Caelestia Engine</StyledCardFooter>
+          </StyledCardContent>
+        </Card>
+      </StyledCardFrame>
+    </StyledGradientBackground>
   ),
 };
