@@ -1,0 +1,4 @@
+name = "aptispace-06"
+main = "src/index.ts"
+compatibility_date = "2026-03-01"
+compatibility_flags = ["nodejs_compat"]

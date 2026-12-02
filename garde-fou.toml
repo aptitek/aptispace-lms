@@ -1,0 +1,62 @@
+# Garde-fou configuration
+schema_version = 1
+
+[project]
+name = "aptispace-06"
+archetype = "software"
+languages = ["typescript", "yaml", "css", "xml", "toml", "sql"]
+features = ["git-hooks", "ci-github", "task-runner", "ui", "i18n", "tdd", "storybook", "panda-css", "m3e", "w3c"]
+frameworks = ["react", "react-router", "cloudflare-workers", "drizzle", "nodejs"]
+
+[limits]
+max_file_lines = 250
+max_function_lines = 50
+max_parameters = 4
+max_cyclomatic_complexity = 10
+max_cognitive_complexity = 10
+max_nesting_depth = 4
+max_imports_per_file = 15
+max_methods_per_type = 10
+min_clone_lines = 15
+min_clone_nodes = 40
+
+[integrity]
+require_lock = true
+
+[agents]
+sync_policy = "auto"
+remote_skills = true
+
+# [mutation] — enforced via `task mutate` / `garde check --mutants reports/mutation/mutation.json`
+# min_mutation_score = 100
+# report_path = "reports/mutation/mutation.json"
+
+[tools.typescript]
+oxlint = "auto"
+biome = "off"
+tsc = "auto"
+
+[scanners]
+secrets = "auto"
+vulns = "auto"
+
+[paths]
+ignore_paths = ["worker-configuration.d.ts", "packages/reapti/**"]
+entrypoints = ["src/index.ts", "src/App.tsx", "app/root.tsx", "app/routes/**"]
+
+[cache]
+enabled = true
+directory = ".garde-fou-cache"
+
+[domains]
+code_globs = ["src/**", "app/**", "workers/**", "db/**"]
+scripts_globs = ["scripts/**", "tools/**"]
+forme_globs = ["panda.config.*", "styles/**", "tokens/**", "app/theme/**", "app/styles/**", "app/recipes/**"]
+forme_token_globs = ["panda.config.*", "tokens/**", "styles/tokens.*", "app/theme/tokens/**"]
+texte_globs = ["locales/**", "app/locales/**"]
+contenus_globs = ["content/**", "docs/**"]
+asset_globs = ["assets/**", "public/**", "app/assets/**"]
+
+[sql]
+dialect = "d1"
+allow_destructive_migrations = false

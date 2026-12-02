@@ -1,0 +1,17 @@
+---
+version: "3"
+
+tasks:
+  check:
+    desc: Run full Garde-fou static analysis and security gates
+    cmds:
+      - garde check
+  check:staged:
+    desc: Run fast incremental check on staged Git changes
+    cmds:
+      - garde check --staged --format agent
+  mutate:
+    desc: Run mutation testing and enforce GF052 score gate
+    cmds:
+      - pnpm exec stryker run
+      - garde check --mutants reports/mutation/mutation.json

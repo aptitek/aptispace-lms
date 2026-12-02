@@ -1,0 +1,10 @@
+/* Material Design 3 Expressive Tokens (md.sys.color.primaryContainer / onSurfaceVariant) */
+:root {
+--color-bg: #0f172a;
+--color-fg: #f8fafc;
+--color-accent: #38bdf8;
+--md-sys-color-primary-container: #d3e4ff;
+--md-sys-color-on-surface-variant: #44474e;
+--space-4: 16px;
+--radius-md: 8px;
+}

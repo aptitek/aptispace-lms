@@ -1,0 +1,9 @@
+[tools]
+cf = "8.19.0"
+gh = "2.106.0"
+"github:ArchiPiXL/garde-fou" = "0.4.0"
+lefthook = "2.2.3"
+pnpm = "12.15.0"
+task = "3.54.0"
+wrangler = "4.169.0"
+

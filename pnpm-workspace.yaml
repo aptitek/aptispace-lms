@@ -1,0 +1,16 @@
+---
+packages:
+  - "."
+  - "packages/*"
+
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+  workerd: true
+
+overrides:
+  cross-spawn: "^7.1.0"
+  glob: "^14.0.2"
+  handlebars: "^4.7.10"
+  minimatch: "^11.0.1"
+  qs: "^6.16.0"

@@ -1,0 +1,7 @@
+/* Semantic component styles consuming exclusively Design Tokens */
+.app-shell {
+background-color: var(--color-bg);
+color: var(--color-fg);
+padding: var(--space-4);
+border-radius: var(--radius-md);
+}
