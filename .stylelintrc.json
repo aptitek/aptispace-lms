@@ -1,0 +1,19 @@
+{
+  "ignoreFiles": [
+    "node_modules/**",
+    "packages/reapti/**",
+    "styled-system/**",
+    "build/**",
+    "dist/**",
+    ".react-router/**",
+    ".wrangler/**",
+    "coverage/**"
+  ],
+  "rules": {
+    "block-no-empty": true,
+    "color-no-invalid-hex": true,
+    "declaration-block-no-duplicate-properties": true,
+    "declaration-no-important": true,
+    "no-duplicate-selectors": true
+  }
+}

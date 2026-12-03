@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "node_modules/**",
+    "packages/reapti/**",
+    "styled-system/**",
+    "build/**",
+    "dist/**",
+    ".react-router/**",
+    ".wrangler/**",
+    "coverage/**",
+    "worker-configuration.d.ts"
+  ]
+}

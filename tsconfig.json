@@ -12,5 +12,25 @@
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": ["src", "tests", "panda.config.ts", "drizzle.config.ts"]
+  "include": [
+    "src",
+    "app",
+    "workers",
+    "db",
+    "tests",
+    "panda.config.ts",
+    "drizzle.config.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "react-router.config.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": [
+    "packages",
+    "node_modules",
+    "styled-system",
+    "build",
+    "dist",
+    ".react-router"
+  ]
 }

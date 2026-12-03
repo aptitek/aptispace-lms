@@ -45,4 +45,7 @@ styled-system/
 # React Router
 .react-router/
 build/
+
+# Cloudflare Workers
+worker-configuration.d.ts
 # <<< garde-fou managed <<<

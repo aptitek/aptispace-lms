@@ -42,7 +42,23 @@ vulns = "auto"
 
 [paths]
 ignore_paths = ["worker-configuration.d.ts", "packages/reapti/**"]
-entrypoints = ["src/index.ts", "src/App.tsx", "app/root.tsx", "app/routes/**"]
+entrypoints = [
+  "src/index.ts",
+  "src/App.tsx",
+  "app/root.tsx",
+  "app/routes.ts",
+  "app/routes/**",
+  "workers/app.ts",
+  "vite.config.ts",
+  "vitest.config.ts",
+  "react-router.config.ts",
+  "playwright.config.ts",
+  "stryker.config.mjs",
+  "drizzle.config.ts",
+  "panda.config.ts",
+  ".storybook/main.ts",
+  ".storybook/preview.ts",
+]
 
 [cache]
 enabled = true

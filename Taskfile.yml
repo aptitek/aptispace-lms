@@ -2,16 +2,133 @@
 version: "3"
 
 tasks:
+  default:
+    desc: List all available tasks
+    silent: true
+    cmds:
+      - task --list
+
+  install:
+    desc: Install workspace dependencies with frozen lockfile
+    cmds:
+      - pnpm install --frozen-lockfile
+
+  build:reapti:
+    desc: Build the reapti workspace component library
+    cmds:
+      - pnpm --filter reapti run build:lib
+
+  codegen:panda:
+    desc: Build reapti and generate Panda CSS styled-system
+    deps: [build:reapti]
+    cmds:
+      - pnpm exec panda codegen
+
+  prepare:
+    desc: Build reapti and run Panda CSS codegen
+    deps: [codegen:panda]
+
+  typegen:
+    desc: Generate Cloudflare Worker and React Router types
+    cmds:
+      - pnpm exec wrangler types
+      - pnpm exec react-router typegen
+
+  dev:
+    desc: Start React Router development server
+    deps: [codegen:panda]
+    cmds:
+      - pnpm exec react-router dev
+
+  build:
+    desc: Build reapti and React Router Cloudflare Worker bundle
+    deps: [codegen:panda]
+    cmds:
+      - pnpm exec react-router build
+
+  storybook:
+    desc: Start Storybook component workshop on port 6006
+    deps: [codegen:panda]
+    cmds:
+      - pnpm exec storybook dev -p 6006
+
+  storybook:build:
+    desc: Build static Storybook bundle
+    deps: [codegen:panda]
+    cmds:
+      - pnpm exec storybook build
+
+  typecheck:
+    desc: Run strict TypeScript typechecking
+    deps: [codegen:panda]
+    cmds:
+      - pnpm exec tsc --noEmit
+
+  lint:
+    desc: Run oxlint and full Garde-fou governance checks
+    cmds:
+      - pnpm exec oxlint
+      - garde check --no-cache
+
   check:
     desc: Run full Garde-fou static analysis and security gates
     cmds:
-      - garde check
+      - garde check --no-cache
+
   check:staged:
     desc: Run fast incremental check on staged Git changes
     cmds:
       - garde check --staged --format agent
+
+  sync:
+    desc: Synchronize AGENTS.md, skills, and garde.lock from garde-fou.toml
+    cmds:
+      - garde sync --offline
+
+  lock:
+    desc: Seal garde-fou.toml into garde.lock
+    cmds:
+      - garde lock
+
+  test:
+    desc: Run unit test suite with Vitest
+    cmds:
+      - pnpm exec vitest run
+
+  test:watch:
+    desc: Run Vitest in interactive watch mode
+    cmds:
+      - pnpm exec vitest
+
+  test:coverage:
+    desc: Run unit tests with V8 LCOV coverage and verify GF050
+    cmds:
+      - pnpm exec vitest run --coverage
+      - garde check --lcov coverage/lcov.info --format agent
+
   mutate:
     desc: Run mutation testing and enforce GF052 score gate
     cmds:
       - pnpm exec stryker run
       - garde check --mutants reports/mutation/mutation.json
+
+  test:e2e:
+    desc: Run Playwright end-to-end tests
+    cmds:
+      - pnpm exec playwright test
+
+  db:generate:
+    desc: Generate Drizzle D1 SQL migrations
+    cmds:
+      - pnpm exec drizzle-kit generate
+
+  deploy:
+    desc: Build and deploy Cloudflare Worker via Wrangler
+    deps: [build]
+    cmds:
+      - pnpm exec wrangler deploy
+
+  clean:
+    desc: Remove build, coverage, and cache artifacts
+    cmds:
+      - rm -rf dist build .react-router styled-system storybook-static coverage reports .stryker-tmp .garde-fou-cache

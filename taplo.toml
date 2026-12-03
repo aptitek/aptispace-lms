@@ -1,0 +1,12 @@
+exclude = [
+  "packages/reapti/**",
+  "node_modules/**",
+  ".wrangler/**",
+  ".garde-fou-cache/**",
+  "styled-system/**",
+]
+
+[formatting]
+align_entries = false
+indent_string = "  "
+reorder_keys = false
