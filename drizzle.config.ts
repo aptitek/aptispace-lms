@@ -1,5 +1,5 @@
 export default {
   dialect: "sqlite",
-  schema: "./src/index.ts",
+  schema: "./src/server/db/schema/index.ts",
   out: "./migrations",
 };

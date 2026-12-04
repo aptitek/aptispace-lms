@@ -1,10 +1,22 @@
-import { ActionButton, type ActionButtonProps } from "./ActionButton";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ActionButton } from "./ActionButton";
 
-export default {
+const meta: Meta<typeof ActionButton> = {
   title: "Atoms/ActionButton",
   component: ActionButton,
+  args: {
+    label: "Synchroniser maintenant",
+    tone: "primary",
+  },
 };
 
-export const Primary: { readonly args: ActionButtonProps } = {
-  args: { label: "Primary" },
+export default meta;
+type Story = StoryObj<typeof ActionButton>;
+
+export const Primary: Story = {};
+export const Secondary: Story = {
+  args: { tone: "secondary", label: "Annuler" },
+};
+export const Danger: Story = {
+  args: { tone: "danger", label: "Révoquer les sessions" },
 };

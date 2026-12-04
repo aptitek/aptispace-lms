@@ -1,8 +1,74 @@
-export function formatTitle(raw: string): string {
-  const trimmed = raw.trim();
-  return trimmed.length > 0 ? trimmed : "Garde-fou App";
-}
-
-export function t(key: string): string {
-  return key;
-}
+export {
+  ActiveSessionSummarySchema,
+  AppErrorWireSchema,
+  createResultSchema,
+  LoginInputSchema,
+  RevokeSessionsInputSchema,
+  UserRoleSchema,
+  type ActiveSessionSummary,
+  type LoginInput,
+  type RevokeSessionsInput,
+  type UserRole,
+} from "./core/contracts/auth";
+export {
+  AppBootstrapPayloadSchema,
+  ContrastPreferenceSchema,
+  MotionPreferenceSchema,
+  PatchPreferencesInputSchema,
+  SupportedLocaleSchema,
+  SupportedThemeModeSchema,
+  SupportedThemeNameSchema,
+  UserPreferencesSchema,
+  type AppBootstrapPayload,
+  type ContrastPreference,
+  type MotionPreference,
+  type PatchPreferencesInput,
+  type SupportedLocale,
+  type SupportedThemeMode,
+  type SupportedThemeName,
+  type UserPreferences,
+} from "./core/contracts/settings";
+export {
+  BreadcrumbKindSchema,
+  MAX_BREADCRUMBS_PER_EVENT,
+  MAX_TELEMETRY_BATCH_ITEMS,
+  TelemetryBatchAckSchema,
+  TelemetryBatchRequestSchema,
+  TelemetryBreadcrumbSchema,
+  TelemetryEventPayloadSchema,
+  type BreadcrumbKind,
+  type TelemetryBatchAck,
+  type TelemetryBatchRequest,
+  type TelemetryBreadcrumb,
+  type TelemetryEventPayload,
+} from "./core/contracts/telemetry";
+export {
+  AuthenticatedUserSchema,
+  UpdateProfileInputSchema,
+  UserAffiliationSchema,
+  type AuthenticatedUser,
+  type UpdateProfileInput,
+  type UserAffiliationDto,
+} from "./core/contracts/user";
+export {
+  APP_ERROR_CODES,
+  createAppError,
+  ERROR_SEVERITIES,
+  err,
+  httpStatusForErrorCode,
+  ok,
+  type AppError,
+  type AppErrorCode,
+  type CreateAppErrorInput,
+  type ErrorContextMap,
+  type ErrorContextScalar,
+  type ErrorSeverityLevel,
+  type Result,
+} from "./core/errors/app-error";
+export {
+  computeErrorFingerprint,
+  normalizeErrorMessage,
+  normalizeRoutePath,
+  type FingerprintInput,
+} from "./core/errors/fingerprint";
+export { createTraceId, createUuidV7, isUuidV7 } from "./core/id/uuidv7";

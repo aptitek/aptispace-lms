@@ -1,4 +1,20 @@
 name = "aptispace-06"
-main = "src/index.ts"
-compatibility_date = "2026-03-01"
+main = "workers/app.ts"
+compatibility_date = "2026-12-04"
 compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aptispace-lms-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "STORAGE_BUCKET"
+bucket_name = "aptispace-storage"

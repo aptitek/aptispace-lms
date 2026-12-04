@@ -21,7 +21,14 @@ export default defineConfig({
   },
   theme: {
     breakpoints: md3Breakpoints,
-    tokens: md3Tokens,
+    tokens: {
+      ...md3Tokens,
+      sizes: {
+        ...md3Tokens.sizes,
+        touch: { value: "48px" },
+        brand: { value: "40px" },
+      },
+    },
     semanticTokens: md3SemanticTokens,
     recipes: md3Recipes,
   },

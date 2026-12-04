@@ -1,7 +1,13 @@
 /* Semantic component styles consuming exclusively Design Tokens */
-.app-shell {
-background-color: var(--color-bg);
-color: var(--color-fg);
-padding: var(--space-4);
-border-radius: var(--radius-md);
+.app-body {
+  background-color: var(--theme-background);
+  color: var(--theme-on-background);
+  margin: var(--spacing-0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-body * {
+    animation-duration: var(--motion-zero);
+    transition-duration: var(--motion-zero);
+  }
 }
