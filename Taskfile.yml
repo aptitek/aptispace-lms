@@ -131,4 +131,5 @@ tasks:
   clean:
     desc: Remove build, coverage, and cache artifacts
     cmds:
-      - rm -rf dist build .react-router styled-system storybook-static coverage reports .stryker-tmp .garde-fou-cache
+      - rm -rf dist build .react-router styled-system storybook-static
+      - rm -rf coverage reports .stryker-tmp .garde-fou-cache
