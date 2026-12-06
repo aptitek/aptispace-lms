@@ -12,13 +12,28 @@ import {
   useRouteError,
 } from "react-router";
 import { ErrorBoundaryView } from "reapti";
+import "reapti/style.css";
 import { css } from "styled-system/css";
+import { loadBrandFonts } from "../src/client/fonts/font-loader";
 import { createAppI18n } from "../src/client/i18n/instance";
 import { getBrowserClientRuntime } from "../src/client/runtime";
+import { ClientPreferencesProvider } from "../src/client/state/client-preferences-context";
 import { SystemStatusProvider } from "../src/client/state/system-status-context";
+import { ToastProvider } from "../src/client/state/toast-context";
 import { createTraceId } from "../src/core/id/uuidv7";
 import "../styles/tokens.css";
 import "../styles/app.css";
+
+export function links() {
+  return [
+    { rel: "preconnect", href: "https://fonts.googleapis.com" },
+    {
+      rel: "preconnect",
+      href: "https://fonts.gstatic.com",
+      crossOrigin: "anonymous" as const,
+    },
+  ];
+}
 
 const rootBoundaryMainStyle = css({
   minHeight: "full",
@@ -45,18 +60,26 @@ const backLinkStyle = css({
 function RouteBreadcrumbTracker() {
   const location = useLocation();
   useEffect(() => {
+    loadBrandFonts();
+  }, []);
+  useEffect(() => {
     const runtime = getBrowserClientRuntime();
     runtime.breadcrumbs.push("navigation", location.pathname);
   }, [location.pathname]);
   return null;
 }
 
+export function meta() {
+  return [{ title: createAppI18n("en").t("app.title") }];
+}
+
 export function Layout({ children }: { readonly children: ReactNode }) {
   return (
-    <html lang="fr" data-theme="solarized" data-color-mode="light">
+    <html lang="en" data-theme="solarized" data-color-mode="dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Meta />
         <Links />
       </head>
@@ -70,13 +93,17 @@ export function Layout({ children }: { readonly children: ReactNode }) {
 }
 
 export default function App() {
-  const i18n = useMemo(() => createAppI18n("fr"), []);
+  const i18n = useMemo(() => createAppI18n("en"), []);
   return (
     <I18nextProvider i18n={i18n}>
-      <SystemStatusProvider>
-        <RouteBreadcrumbTracker />
-        <Outlet />
-      </SystemStatusProvider>
+      <ClientPreferencesProvider>
+        <SystemStatusProvider>
+          <ToastProvider>
+            <RouteBreadcrumbTracker />
+            <Outlet />
+          </ToastProvider>
+        </SystemStatusProvider>
+      </ClientPreferencesProvider>
     </I18nextProvider>
   );
 }

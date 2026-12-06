@@ -1,0 +1,42 @@
+/* ICAO 9303 TD-1 Machine Readable Zone (MRZ) Styles (Token-Only) */
+
+.mrz-zone {
+  position: relative;
+  z-index: var(--z-card-content);
+  container-type: inline-size;
+  inline-size: var(--size-full);
+  box-sizing: border-box;
+  background-color: var(--onboarding-mrz-bg);
+  color: var(--onboarding-mrz-fg);
+  border-block-start: var(--border-hairline) solid var(--onboarding-mrz-border);
+  padding-block: var(--spacing-3);
+  padding-inline: var(--spacing-4);
+  user-select: all;
+  overflow: hidden;
+}
+
+.mrz-zone-pre {
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  inline-size: var(--size-full);
+  font-family: var(--onboarding-mrz-font);
+  font-size: var(--onboarding-mrz-font-size);
+  line-height: 1.45;
+  letter-spacing: var(--onboarding-mrz-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--onboarding-mrz-fg);
+}
+
+.mrz-zone-code {
+  font-family: inherit;
+  display: block;
+  inline-size: var(--size-full);
+}
+
+.mrz-zone-status {
+  position: absolute;
+  inset-block-start: var(--spacing-2);
+  inset-inline-end: var(--spacing-2);
+}

@@ -1,0 +1,208 @@
+/* Semantic Onboarding Workspace & Requirements Dock Styles (Token-Only) */
+
+.onboarding-workspace {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  inline-size: var(--size-full);
+  max-inline-size: var(--onboarding-workspace-max-width);
+  margin-inline: auto;
+  padding: var(--spacing-4);
+  box-sizing: border-box;
+}
+
+.onboarding-card-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+  inline-size: var(--size-full);
+  max-inline-size: var(--onboarding-card-max-width);
+}
+
+.onboarding-flip-button {
+  margin-block-start: var(--spacing-3);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--spacing-4);
+  padding-block: var(--spacing-2);
+  border-radius: var(--radius-full);
+  border: var(--border-hairline) solid var(--glass-border-color);
+  background-color: var(--glass-surface-bg);
+  color: var(--theme-on-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  font-size: var(--onboarding-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+}
+
+.onboarding-flip-button:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.onboarding-dock-card {
+  inline-size: var(--size-full);
+  min-inline-size: var(--onboarding-dock-min-width);
+  max-inline-size: var(--onboarding-dock-max-width);
+  background-color: var(--glass-surface-bg);
+  color: var(--theme-on-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-hairline) solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+  box-sizing: border-box;
+  contain: layout style;
+  --m3e-card-padding: var(--spacing-0);
+  --m3e-card-container-color: transparent;
+  --m3e-elevated-card-container-color: transparent;
+  --m3e-card-outline-color: transparent;
+  --m3e-elevated-card-container-elevation: var(--elevation-0);
+}
+
+.onboarding-dock-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.onboarding-dock-overline {
+  margin: var(--spacing-0);
+  font-size: var(--onboarding-font-size-xs);
+  font-weight: 800;
+  letter-spacing: var(--onboarding-badge-letter-spacing);
+  text-transform: uppercase;
+  color: var(--theme-primary);
+}
+
+.onboarding-dock-heading {
+  margin: var(--spacing-0);
+  font-size: var(--font-sizes-heading);
+  line-height: 1.2;
+  color: var(--theme-on-surface);
+}
+
+.onboarding-dock-subtitle {
+  margin: var(--spacing-0);
+  font-size: var(--onboarding-font-size-sm);
+  color: var(--theme-on-surface-variant);
+}
+
+.onboarding-requirements-list {
+  list-style: none;
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.onboarding-requirement-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--spacing-2);
+  padding-inline: var(--spacing-3);
+  border-radius: var(--radius-md);
+  font-size: var(--onboarding-font-size-sm);
+  font-weight: 600;
+  border: var(--border-hairline) solid var(--onboarding-req-pending-border);
+  background-color: var(--onboarding-req-pending-bg);
+  color: var(--theme-on-surface-variant);
+  transition:
+    background-color var(--motion-fast) var(--motion-expressive-fast-effects),
+    border-color var(--motion-fast) var(--motion-expressive-fast-effects),
+    color var(--motion-fast) var(--motion-expressive-fast-effects);
+}
+
+.onboarding-requirement-pill[data-status="complete"] {
+  background-color: var(--onboarding-req-complete-bg);
+  border-color: var(--onboarding-req-complete-border);
+  color: var(--theme-on-surface);
+}
+
+.onboarding-dock-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.onboarding-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  inline-size: var(--size-full);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--spacing-5);
+  padding-block: var(--spacing-3);
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--theme-primary);
+  color: var(--theme-on-primary);
+  font-size: var(--font-sizes-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-expressive-fast-effects),
+    transform var(--motion-spring-fast) var(--motion-expressive-fast-spatial);
+}
+
+.onboarding-submit-button:disabled {
+  background-color: var(--theme-surface-container-high);
+  color: var(--theme-on-surface-variant);
+  opacity: var(--rail-discreet-opacity);
+  cursor: not-allowed;
+}
+
+.onboarding-submit-button:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.onboarding-dock-card [data-fancy-border]:not(:hover):not(:focus-within) * {
+  animation-play-state: paused;
+}
+
+.onboarding-dev-banner {
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  background-color: var(--theme-secondary-container);
+  color: var(--theme-on-secondary-container);
+  font-size: var(--onboarding-font-size-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.onboarding-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--theme-primary);
+  font-size: var(--onboarding-font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.onboarding-back-link:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-requirement-pill,
+  .onboarding-submit-button {
+    animation-duration: var(--motion-zero);
+    transition-duration: var(--motion-zero);
+  }
+}

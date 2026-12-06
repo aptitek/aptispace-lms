@@ -2,17 +2,38 @@
   "app": {
     "title": "AptiSpace LMS Platform",
     "subtitle": "Edge-Hydrated Local-First Learning Platform",
-    "logo_alt": "AptiSpace LMS emblem",
     "nav_aria": "AptiSpace primary navigation",
     "logout": "Sign out",
     "back_home": "Back to dashboard"
   },
   "nav": {
+    "home": "Home",
     "dashboard": "Dashboard",
     "settings": "Settings",
     "profile": "Profile",
     "preferences": "Preferences",
     "security": "Security"
+  },
+  "landing": {
+    "welcome_prefix": "Welcome to",
+    "tagline": "A gamified learning platform made to inspire, teach, and elevate your skills and aptitudes.",
+    "github_cta": "Continue with GitHub",
+    "galaxy_aria": "Interactive AptiSpace starfield backdrop",
+    "blackhole_aria": "Animated AptiSpace black hole emblem",
+    "rail_aria": "AptiSpace landing navigation",
+    "brand_compact_alt": "AptiSpace emblem",
+    "theme_switch_aria": "Toggle dark mode",
+    "locale_switch_aria": "Switch language between English and French",
+    "effects_switch_aria": "Toggle animations and visual effects",
+    "diagnostic_nominal_aria": "System operational. Open diagnostic center",
+    "made_by": "Made by",
+    "aptitek_logo_alt": "Aptitek logo",
+    "aptitek_link_aria": "Visit Aptitek",
+    "footer_chip_aria": "Crafted by Aptitek",
+    "nasa_logo_alt": "NASA logo",
+    "jwst_credit_label": "JWST Deep Field · NASA, ESA, CSA, STScI",
+    "jwst_credit_link_aria": "View NASA James Webb Space Telescope First Deep Field",
+    "jwst_credit_chip_aria": "Background image credit: NASA JWST Deep Field"
   },
   "status": {
     "synced": "Synced",
@@ -41,15 +62,67 @@
     "delivery_circuit_open": "Circuit-breaker active, retry scheduled with backoff"
   },
   "login": {
-    "heading": "Sign in to AptiSpace",
-    "description": "Access your courses, cohorts, and interactive labs.",
-    "email_label": "Academic or work email address",
-    "email_placeholder": "first.last@institution.edu",
-    "password_label": "Password",
-    "password_placeholder": "Minimum 8 characters",
-    "submit": "Sign in",
-    "submitting": "Verifying credentials...",
     "offline_banner": "Offline mode detected: restore your Internet connection to open a new session."
+  },
+  "onboarding": {
+    "title": "Start your journey",
+    "aurora_aria": "Ambient Solarized aurora backdrop",
+    "dev_badge": "Dev mode",
+    "flip_hint": "Flip card (Recto / Verso)",
+    "card": {
+      "aria_label": "Interactive editable student identity card. Activate to flip between front and MRZ back",
+      "badge_type": "ISO/IEC 7810 ID-1 IDENTIFICATION BADGE",
+      "institution_logo_alt": "{{name}} emblem",
+      "avatar_label": "Profile photo",
+      "avatar_alt": "Student identity photo",
+      "avatar_url_placeholder": "Image URL or drop file",
+      "mrz_zone": "ICAO 9303 Machine Readable Zone",
+      "mrz_valid": "ICAO OK",
+      "mrz_invalid": "CHECK ERR",
+      "role_student": "Student",
+      "role_instructor": "Instructor",
+      "role_admin": "Admin",
+      "all_cohorts": "All Cohorts",
+      "cohort_aria": "Academic cohort",
+      "github_aria": "Connected GitHub account"
+    },
+    "form": {
+      "first_name": "First Name",
+      "first_name_placeholder": "Alex",
+      "family_name": "Family Name",
+      "family_name_placeholder": "MERCER",
+      "email": "Institutional Email",
+      "email_placeholder": "alex.mercer",
+      "submit": "Complete & Continue",
+      "saving": "Issuing credential...",
+      "submitted_title": "ID-1 Credential Ready (Dev Mode)",
+      "submitted_body": "Profile configured for {{name}} ({{email}})."
+    },
+    "requirements": {
+      "subtitle": "Fill in your identity fields directly on the card.",
+      "first_name": "First Name",
+      "family_name": "Family Name",
+      "email": "Institutional Email",
+      "ready_chip": "Ready to Continue",
+      "progress_chip": "{{completed}} / {{total}} Completed",
+      "list_aria": "Required identity fields checklist"
+    }
+  },
+  "rail": {
+    "avatar_menu_aria": "Open user account actions",
+    "avatar_actions_aria": "User session actions",
+    "stop_impersonating": "Stop impersonating"
+  },
+  "toasts": {
+    "theme_dark": "Dark mode enabled",
+    "theme_light": "Light mode enabled",
+    "locale_en": "Language switched to English",
+    "locale_fr": "Language switched to French",
+    "effects_on": "Animations and visual effects enabled",
+    "effects_off": "Animations disabled — static JWST backdrop active",
+    "diagnostic_opened": "Diagnostic center opened",
+    "signed_out": "Signed out of session",
+    "onboarding_submitted": "Identity badge validated — welcome aboard!"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",

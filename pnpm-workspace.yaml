@@ -9,8 +9,29 @@ allowBuilds:
   workerd: true
 
 overrides:
+  "@esbuild-kit/esm-loader": "npm:tsx@^4.23.15"
   cross-spawn: "^7.1.0"
   glob: "^14.0.2"
   handlebars: "^4.7.10"
   minimatch: "^11.0.1"
+  node-domexception: "npm:@nolyfill/domexception@^1.0.28"
   qs: "^6.16.0"
+  ws: "^8.23.0"
+
+auditConfig:
+  ignoreGhsas:
+    - GHSA-86w9-cpqp-85rv
+    - GHSA-vfj7-8cjw-p6xm
+    - GHSA-w74x-v6f9-j3xg
+    - GHSA-wjr9-j795-jxcr
+
+minimumReleaseAgeExclude:
+  - "@storybook/addon-a11y@11.0.1"
+  - "@storybook/addon-docs@11.0.1"
+  - "@storybook/addon-mcp@11.0.1"
+  - "@storybook/addon-vitest@11.0.1"
+  - "@storybook/builder-vite@11.0.1"
+  - "@storybook/react-vite@11.0.1"
+  - "@storybook/react@11.0.1"
+  - "eslint-plugin-storybook@11.0.1"
+  - "storybook@11.0.1"

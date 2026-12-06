@@ -2,17 +2,38 @@
   "app": {
     "title": "Plateforme AptiSpace LMS",
     "subtitle": "Plateforme pédagogique Edge-Hydrated Local-First",
-    "logo_alt": "Emblème AptiSpace LMS",
     "nav_aria": "Navigation principale AptiSpace",
     "logout": "Se déconnecter",
     "back_home": "Retour au tableau de bord"
   },
   "nav": {
+    "home": "Accueil",
     "dashboard": "Tableau de bord",
     "settings": "Paramètres",
     "profile": "Profil",
     "preferences": "Préférences",
     "security": "Sécurité"
+  },
+  "landing": {
+    "welcome_prefix": "Bienvenue sur",
+    "tagline": "Une plateforme pédagogique gamifiée conçue pour inspirer, enseigner et développer vos compétences et aptitudes.",
+    "github_cta": "Continuer avec GitHub",
+    "galaxy_aria": "Arrière-plan stellaire interactif AptiSpace",
+    "blackhole_aria": "Emblème trou noir animé AptiSpace",
+    "rail_aria": "Navigation d'accueil AptiSpace",
+    "brand_compact_alt": "Emblème AptiSpace",
+    "theme_switch_aria": "Basculer le mode sombre",
+    "locale_switch_aria": "Basculer la langue entre anglais et français",
+    "effects_switch_aria": "Activer ou désactiver les animations et effets visuels",
+    "diagnostic_nominal_aria": "Système opérationnel. Ouvrir le centre de diagnostic",
+    "made_by": "Créé par",
+    "aptitek_logo_alt": "Logo Aptitek",
+    "aptitek_link_aria": "Visiter Aptitek",
+    "footer_chip_aria": "Créé par Aptitek",
+    "nasa_logo_alt": "Logo de la NASA",
+    "jwst_credit_label": "Champ profond JWST · NASA, ESA, CSA, STScI",
+    "jwst_credit_link_aria": "Voir le premier champ profond du télescope spatial James-Webb de la NASA",
+    "jwst_credit_chip_aria": "Crédit image d'arrière-plan : Champ profond JWST de la NASA"
   },
   "status": {
     "synced": "Synchronisé",
@@ -41,15 +62,67 @@
     "delivery_circuit_open": "Protection anti-surcharge active, nouvel essai différé"
   },
   "login": {
-    "heading": "Connexion à AptiSpace",
-    "description": "Accédez à vos espaces de cours, cohortes et travaux dirigés.",
-    "email_label": "Adresse e-mail académique ou professionnelle",
-    "email_placeholder": "prenom.nom@etablissement.fr",
-    "password_label": "Mot de passe",
-    "password_placeholder": "Minimum 8 caractères",
-    "submit": "Se connecter",
-    "submitting": "Vérification sécurisée...",
     "offline_banner": "Mode hors-ligne détecté : rétablissez votre connexion Internet pour ouvrir une nouvelle session."
+  },
+  "onboarding": {
+    "title": "Commencez votre parcours",
+    "aurora_aria": "Arrière-plan aurore boréale Solarized ambiant",
+    "dev_badge": "Mode dev",
+    "flip_hint": "Retourner la carte (Recto / Verso)",
+    "card": {
+      "aria_label": "Carte d'identité étudiante éditable interactive. Activez pour retourner entre le recto et le verso MRZ",
+      "badge_type": "BADGE D'IDENTIFICATION ISO/IEC 7810 ID-1",
+      "institution_logo_alt": "Emblème {{name}}",
+      "avatar_label": "Photo de profil",
+      "avatar_alt": "Photo d'identité étudiante",
+      "avatar_url_placeholder": "URL d'image ou déposer",
+      "mrz_zone": "Zone de lecture automatique ICAO 9303",
+      "mrz_valid": "OACI OK",
+      "mrz_invalid": "ERR VÉRIF",
+      "role_student": "Étudiant",
+      "role_instructor": "Formateur",
+      "role_admin": "Administrateur",
+      "all_cohorts": "Toutes cohortes",
+      "cohort_aria": "Cohorte académique",
+      "github_aria": "Compte GitHub associé"
+    },
+    "form": {
+      "first_name": "Prénom",
+      "first_name_placeholder": "Camille",
+      "family_name": "Nom de famille",
+      "family_name_placeholder": "MARTIN",
+      "email": "E-mail institutionnel",
+      "email_placeholder": "camille.martin",
+      "submit": "Valider et continuer",
+      "saving": "Émission du badge...",
+      "submitted_title": "Badge ID-1 prêt (Mode dev)",
+      "submitted_body": "Profil configuré pour {{name}} ({{email}})."
+    },
+    "requirements": {
+      "subtitle": "Renseignez vos champs d'identité directement sur la carte.",
+      "first_name": "Prénom",
+      "family_name": "Nom de famille",
+      "email": "E-mail institutionnel",
+      "ready_chip": "Prêt à continuer",
+      "progress_chip": "{{completed}} / {{total}} complétés",
+      "list_aria": "Liste des champs d'identité requis"
+    }
+  },
+  "rail": {
+    "avatar_menu_aria": "Ouvrir les actions du compte utilisateur",
+    "avatar_actions_aria": "Actions de session utilisateur",
+    "stop_impersonating": "Arrêter l'impersonation"
+  },
+  "toasts": {
+    "theme_dark": "Mode sombre activé",
+    "theme_light": "Mode clair activé",
+    "locale_en": "Langue changée en anglais",
+    "locale_fr": "Langue changée en français",
+    "effects_on": "Animations et effets visuels activés",
+    "effects_off": "Animations désactivées — fond statique JWST actif",
+    "diagnostic_opened": "Centre de diagnostic ouvert",
+    "signed_out": "Session fermée",
+    "onboarding_submitted": "Badge d'identité validé — bienvenue !"
   },
   "dashboard": {
     "welcome": "Bienvenue, {{name}}",

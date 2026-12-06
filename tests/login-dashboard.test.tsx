@@ -8,6 +8,7 @@ import PublicLayout from "../app/routes/_public";
 import LoginRoute from "../app/routes/_public.login";
 import { createAppI18n } from "../src/client/i18n/instance";
 import { createBrowserClientRuntime } from "../src/client/runtime";
+import { ClientPreferencesProvider } from "../src/client/state/client-preferences-context";
 import { SystemStatusProvider } from "../src/client/state/system-status-context";
 import type { AppBootstrapPayload } from "../src/core/contracts/settings";
 
@@ -63,9 +64,13 @@ describe("Login & Dashboard views (offline detection & WCAG axe-core)", () => {
 
     const { container } = render(
       <I18nextProvider i18n={i18n}>
-        <SystemStatusProvider runtime={offlineRuntime}>
-          <Stub initialEntries={["/login"]} />
-        </SystemStatusProvider>
+        <ClientPreferencesProvider
+          env={{ storage: null, matchMedia: null, languages: ["fr-FR"] }}
+        >
+          <SystemStatusProvider runtime={offlineRuntime}>
+            <Stub initialEntries={["/login"]} />
+          </SystemStatusProvider>
+        </ClientPreferencesProvider>
       </I18nextProvider>,
     );
 

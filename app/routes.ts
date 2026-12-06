@@ -8,6 +8,8 @@ import {
 export default [
   layout("routes/_public.tsx", [
     route("login", "routes/_public.login.tsx"),
+    route("onboarding", "routes/_public.onboarding.tsx"),
+    route("auth/github", "routes/_public.auth-github.ts"),
   ]),
   route("logout", "routes/logout.ts"),
   route("api/telemetry", "routes/api.telemetry.ts"),

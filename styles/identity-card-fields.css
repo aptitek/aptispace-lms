@@ -1,0 +1,113 @@
+/* Semantic Identity Card Inline Fields & Avatar Edit Popover Styles (Token-Only) */
+
+.id-card-avatar-column[data-role-tone="primary"] .eimg_fallback {
+  background-color: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+
+.id-card-avatar-column[data-role-tone="secondary"] .eimg_fallback {
+  background-color: var(--theme-secondary);
+  color: var(--theme-on-secondary);
+}
+
+.id-card-avatar-column[data-role-tone="tertiary"] .eimg_fallback {
+  background-color: var(--theme-tertiary);
+  color: var(--theme-on-tertiary);
+}
+
+.id-card-avatar-column .eimg_pencil {
+  transform: scale(var(--onboarding-avatar-pencil-scale));
+  transform-origin: bottom right;
+}
+
+.id-card-avatar-column .eimg_popover {
+  z-index: var(--z-card-popover);
+  inline-size: var(--onboarding-avatar-popover-width);
+  inset-block-start: calc(var(--size-full) + var(--spacing-2));
+}
+
+.id-card-avatar-column .eimg_controls {
+  padding: var(--spacing-1) var(--spacing-2);
+  gap: var(--spacing-1);
+  border-radius: var(--radius-lg);
+  background-color: var(--theme-surface-container-lowest);
+  box-shadow: var(--glass-shadow);
+}
+
+.id-card-avatar-column .eimg_controls .etf_form_field {
+  --md-sys-density-scale: var(--onboarding-density-compact);
+  flex: 1 1 auto;
+  min-inline-size: var(--spacing-0);
+}
+
+.id-card-avatar-column .eimg_url_input {
+  font-size: var(--onboarding-font-size-sm);
+  padding-inline: var(--spacing-1);
+}
+
+.id-card-fields-column .etf {
+  --etf-font-size: var(--onboarding-field-font-size);
+  --etf-font-weight: 700;
+  --etf-line-height: 1.2;
+}
+
+.id-card-fields-column [data-testid="id-card-email"] {
+  --etf-font-size: var(--onboarding-field-email-font-size);
+  --etf-font-weight: 600;
+}
+
+.id-card-fields-column .etf_frame {
+  min-block-size: var(--onboarding-field-height);
+  padding-block: var(--onboarding-field-pad-y);
+  padding-inline: var(--onboarding-field-pad-x);
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline) solid var(--onboarding-field-border);
+  background-color: var(--onboarding-field-bg);
+}
+
+.id-card-fields-column .etf[data-editing="true"] .etf_frame {
+  padding-block: var(--onboarding-field-pad-y);
+  padding-inline: var(--onboarding-field-pad-x);
+  border-color: var(--theme-primary);
+  background-color: var(--onboarding-field-edit-bg);
+}
+
+.id-card-fields-column .etf_label {
+  opacity: var(--rail-active-opacity);
+  transform: none;
+  inset-block-start: var(--onboarding-field-label-top);
+  inset-inline-start: var(--spacing-2);
+  padding-inline: var(--spacing-1);
+  border-radius: var(--radius-xs);
+  background-color: var(--onboarding-field-label-bg);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--onboarding-field-label-size);
+  font-weight: 700;
+}
+
+.id-card-fields-column .etf[data-editing="true"] .etf_label {
+  color: var(--theme-primary);
+}
+
+.id-card-fields-column .etf[data-invalid="false"] .etf_row {
+  block-size: var(--onboarding-field-inner-height);
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.id-card-fields-column .etf_form_field {
+  --md-sys-density-scale: var(--onboarding-density-compact);
+  text-align: start;
+  margin-inline-start: var(--onboarding-field-pull-start);
+  inline-size: calc(var(--size-full) - var(--onboarding-field-pull-start));
+}
+
+.id-card-fields-column .etf_value {
+  flex: 0 1 auto;
+  min-inline-size: var(--spacing-2);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

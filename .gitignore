@@ -49,3 +49,8 @@ build/
 # Cloudflare Workers
 worker-configuration.d.ts
 # <<< garde-fou managed <<<
+
+# Playwright & Storybook Outputs
+test-results/
+playwright-report/
+storybook-static/

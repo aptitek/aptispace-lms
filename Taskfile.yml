@@ -36,7 +36,7 @@ tasks:
 
   dev:
     desc: Start React Router development server
-    deps: [codegen:panda]
+    deps: [codegen:panda, db:migrate:local]
     cmds:
       - pnpm exec react-router dev
 
@@ -121,6 +121,13 @@ tasks:
     desc: Generate Drizzle D1 SQL migrations
     cmds:
       - pnpm exec drizzle-kit generate
+
+  db:migrate:local:
+    desc: Apply D1 SQL migrations to local Miniflare database
+    env:
+      CI: "true"
+    cmds:
+      - pnpm exec wrangler d1 migrations apply aptispace-lms-db --local
 
   deploy:
     desc: Build and deploy Cloudflare Worker via Wrangler

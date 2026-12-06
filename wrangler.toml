@@ -1,6 +1,6 @@
 name = "aptispace-06"
 main = "workers/app.ts"
-compatibility_date = "2026-12-04"
+compatibility_date = "2026-11-30"
 compatibility_flags = ["nodejs_compat"]
 
 [observability]

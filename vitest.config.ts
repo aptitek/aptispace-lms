@@ -10,17 +10,30 @@ const axeCorePath = fileURLToPath(
     import.meta.url,
   ),
 );
+const litReactPath = fileURLToPath(
+  new URL(
+    "./node_modules/.pnpm/@lit+react@1.0.8_@types+react@19.3.3/node_modules/@lit/react/index.js",
+    import.meta.url,
+  ),
+);
 
 export default defineConfig({
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
       "styled-system": styledSystemPath,
       "axe-core": axeCorePath,
+      "@lit/react": litReactPath,
     },
   },
   test: {
     environment: "happy-dom",
     setupFiles: ["./src/client/dom-polyfills.ts"],
+    server: {
+      deps: {
+        inline: ["@m3e/react", "@lit/react"],
+      },
+    },
     include: [
       "src/**/*.test.{ts,tsx}",
       "app/**/*.test.{ts,tsx}",

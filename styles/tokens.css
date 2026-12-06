@@ -1,4 +1,16 @@
 /* Material Design 3 Expressive Tokens (Solarized Light/Dark baseline for SSR & M3E) */
+@property --flip-card-rotate-x {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --flip-card-rotate-y {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 :root {
   --theme-primary: #268bd2;
   --theme-on-primary: #fdf6e3;
@@ -46,11 +58,156 @@
   --theme-inverse-primary: #2aa198;
   --theme-surface-tint: #268bd2;
   --space-4: 16px;
+  --spacing-0: 0px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --font-sizes-md: 1rem;
+  --font-sizes-heading: 1.75rem;
+  --font-sizes-wordmark-apti: 2.1rem;
+  --font-sizes-rail-wordmark-apti: 1.3rem;
   --radius-md: 12px;
   --motion-zero: 0ms;
+  --touch-target: 48px;
+  --size-full: 100%;
+  --sizes-full: 100%;
+
+  /* Landing, Glassmorphism, NavRail & Brand Tokens */
+  --z-backdrop: 0;
+  --z-landing-chrome: 2;
+  --z-landing-rail: 3;
+  --z-dialog: 50;
+  --glass-blur: 10px;
+  --glass-surface-bg: color-mix(in srgb, var(--theme-surface-container-lowest) 90%, transparent);
+  --glass-rail-bg: color-mix(in srgb, var(--theme-surface-container) 90%, transparent);
+  --glass-border-color: color-mix(in srgb, var(--theme-outline) 32%, transparent);
+  --glass-shadow: 0px 12px 32px 0px color-mix(in srgb, var(--theme-shadow) 22%, transparent);
+  --github-btn-bg: #eee8d5;
+  --github-btn-fg: #002b36;
+  --github-btn-border: color-mix(in srgb, #657b83 36%, transparent);
+  --github-btn-hover-bg: #fdf6e3;
+  --sparkle-contrast-fg: #fdf6e3;
+  --rail-compact-width: 80px;
+  --rail-expanded-width: 224px;
+  --rail-gutter: 104px;
+  --rail-logo-height: 40px;
+  --rail-favicon-size: 36px;
+  --rail-full-logo-width: 168px;
+  --rail-switch-scale-compact: 0.78;
+  --rail-switch-scale-expanded: 1;
+  --rail-discreet-opacity: 0.48;
+  --rail-active-opacity: 1;
+  --rail-avatar-anchor-width: 56px;
+  --rail-avatar-pill-pad-start: 62px;
+  --rail-avatar-icon-btn-size: 36px;
+  --aptitek-logo-height: 18px;
+  --jwst-logo-size: 20px;
+  --jwst-overlay-gradient: linear-gradient(145deg, color-mix(in srgb, #fdf6e3 54%, transparent) 0%, color-mix(in srgb, #2aa198 22%, transparent) 48%, color-mix(in srgb, #268bd2 34%, transparent) 100%);
+  --card-logo-height: 44px;
+  --card-blackhole-size: 240px;
+  --card-blackhole-margin-block: -16px;
+  --landing-card-max-width: 440px;
+  --landing-min-height: 100dvh;
+
+  /* Onboarding Workspace & ISO/IEC 7810 ID-1 Card Tokens */
+  --onboarding-workspace-max-width: 1080px;
+  --onboarding-card-max-width: 580px;
+  --onboarding-dock-min-width: 280px;
+  --onboarding-dock-max-width: 340px;
+  --onboarding-card-header-height: 40px;
+  --onboarding-institution-logo-height: 30px;
+  --onboarding-card-pad-x: 32px;
+  --onboarding-card-pad-top: 20px;
+  --onboarding-card-pad-bottom: 20px;
+  --onboarding-avatar-col-width: 120px;
+  --onboarding-avatar-offset-x: 18px;
+  --onboarding-avatar-offset-y: 40px;
+  --onboarding-fields-offset-y: 33px;
+  --onboarding-back-brand-pad-top: 64px;
+  --onboarding-back-icon-size: 32px;
+  --onboarding-back-wordmark-size: 1.75rem;
+  --onboarding-avatar-popover-width: 348px;
+  --z-card-popover: 20;
+  --onboarding-mrz-bg: #fdf6e3;
+  --onboarding-mrz-fg: #002b36;
+  --onboarding-mrz-border: color-mix(in srgb, #002b36 18%, transparent);
+  --onboarding-mrz-font: "OCR-B", "SFMono-Regular", ui-monospace, "Cascadia Mono", monospace;
+  --onboarding-mrz-font-size: clamp(12.5px, 3.15cqw, 16px);
+  --onboarding-mrz-letter-spacing: clamp(0.2em, 0.78cqw, 0.38em);
+  --onboarding-req-complete-bg: color-mix(in srgb, var(--theme-primary) 16%, transparent);
+  --onboarding-req-complete-border: color-mix(in srgb, var(--theme-primary) 45%, transparent);
+  --onboarding-req-pending-bg: color-mix(in srgb, var(--theme-surface-variant) 55%, transparent);
+  --onboarding-req-pending-border: color-mix(in srgb, var(--theme-outline-variant) 50%, transparent);
+  --onboarding-card-face-bg: color-mix(in srgb, #fdf6e3 20%, transparent);
+  --onboarding-card-border: color-mix(in srgb, var(--theme-primary) 42%, transparent);
+  --onboarding-card-shadow: 0px 20px 48px 0px color-mix(in srgb, var(--theme-shadow) 32%, transparent);
+  --onboarding-card-divider: color-mix(in srgb, var(--theme-outline) 35%, transparent);
+  --onboarding-electronics-opacity: 0.68;
+  --onboarding-guilloche-opacity: 0.16;
+  --onboarding-holo-rest-opacity: 0.14;
+  --onboarding-holo-hover-boost: 0.42;
+  --onboarding-ghost-opacity: 0.22;
+  --onboarding-avatar-pencil-scale: 0.56;
+  --onboarding-density-compact: -3;
+  --onboarding-field-bg: color-mix(in srgb, #fdf6e3 84%, transparent);
+  --onboarding-field-edit-bg: color-mix(in srgb, #fdf6e3 95%, transparent);
+  --onboarding-field-border: color-mix(in srgb, var(--theme-outline) 52%, transparent);
+  --onboarding-field-label-bg: #fdf6e3;
+  --onboarding-field-height: 40px;
+  --onboarding-field-inner-height: 32px;
+  --onboarding-field-pull-start: -12px;
+  --onboarding-field-pad-y: 2px;
+  --onboarding-field-pad-x: 12px;
+  --onboarding-fields-gap: 14px;
+  --onboarding-field-label-top: -9px;
+  --onboarding-field-label-size: 0.6875rem;
+  --onboarding-field-font-size: 1.2rem;
+  --onboarding-field-email-font-size: 1.025rem;
+  --id-chip-primary: #b58900;
+  --id-chip-highlight: #fde68a;
+  --id-chip-glow: #78350f;
+  --id-chip-groove: #073642;
+  --onboarding-font-size-xs: 0.75rem;
+  --onboarding-font-size-sm: 0.85rem;
+  --onboarding-badge-letter-spacing: 0.08em;
+  --spacing-1: 4px;
+  --spacing-4: 16px;
+  --spacing-8: 32px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --z-card-substrate: 0;
+  --z-card-content: 2;
+  --border-hairline: 1px;
+  --border-focus: 2px;
 }
 
 [data-color-mode="dark"] {
+  --onboarding-guilloche-opacity: 0.14;
+  --onboarding-holo-rest-opacity: 0.12;
+  --jwst-overlay-gradient: linear-gradient(145deg, color-mix(in srgb, #002b36 62%, transparent) 0%, color-mix(in srgb, #073642 46%, transparent) 50%, color-mix(in srgb, #268bd2 26%, transparent) 100%);
+  --onboarding-card-face-bg: color-mix(in srgb, #073642 16%, transparent);
+  --onboarding-card-border: color-mix(in srgb, var(--theme-primary) 46%, transparent);
+  --onboarding-card-shadow: 0px 24px 56px 0px color-mix(in srgb, #00141a 68%, transparent);
+  --onboarding-field-bg: color-mix(in srgb, #002b36 78%, transparent);
+  --onboarding-field-edit-bg: color-mix(in srgb, #002b36 92%, transparent);
+  --onboarding-field-border: color-mix(in srgb, var(--theme-outline) 55%, transparent);
+  --onboarding-field-label-bg: #002b36;
+  --id-chip-primary: #eab308;
+  --id-chip-highlight: #fef08a;
+  --id-chip-glow: #a16207;
+  --id-chip-groove: #001e26;
+  --onboarding-mrz-bg: #fdf6e3;
+  --onboarding-mrz-fg: #002b36;
+  --glass-surface-bg: color-mix(in srgb, var(--theme-surface-container) 86%, transparent);
+  --glass-rail-bg: color-mix(in srgb, var(--theme-surface-container) 88%, transparent);
+  --glass-border-color: color-mix(in srgb, var(--theme-outline) 38%, transparent);
+  --glass-shadow: 0px 16px 40px 0px color-mix(in srgb, var(--theme-shadow) 48%, transparent);
+  --github-btn-bg: #073642;
+  --github-btn-fg: #fdf6e3;
+  --github-btn-border: color-mix(in srgb, #839496 36%, transparent);
+  --github-btn-hover-bg: #002b36;
   --theme-primary: #268bd2;
   --theme-on-primary: #fdf6e3;
   --theme-primary-container: #073642;

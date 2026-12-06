@@ -1,0 +1,188 @@
+/* Semantic Landing PillNavRail (reapti) & Diagnostic Trigger styles */
+.landing-rail-shell {
+  position: fixed;
+  inset-block: var(--spacing-0);
+  inset-inline-start: var(--spacing-0);
+  z-index: var(--z-landing-rail);
+  block-size: var(--landing-min-height);
+  display: flex;
+  padding: var(--spacing-3);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.landing-pill-rail {
+  pointer-events: auto;
+  block-size: var(--size-full);
+  background-color: var(--glass-rail-bg);
+  color: var(--theme-on-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-hairline) solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.landing-pill-rail .reapti-pill-nav-rail__rail {
+  flex: 0 0 auto;
+}
+
+.landing-pill-rail [data-testid="landing-pill-nav-rail-children"] {
+  margin-block-start: auto;
+}
+
+.landing-rail-favicon {
+  inline-size: var(--rail-favicon-size);
+  block-size: var(--rail-favicon-size);
+  flex-shrink: 0;
+}
+
+.landing-pill-rail .reapti-pill-nav-rail__pill .brand-wordmark {
+  font-size: var(--font-sizes-md);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.landing-pill-rail .reapti-pill-nav-rail__pill .brand-wordmark-apti {
+  font-size: var(--font-sizes-rail-wordmark-apti);
+}
+
+.landing-rail-switches {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding-block: var(--spacing-2);
+  contain: layout style;
+}
+
+.rail-user-avatar-entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-full);
+  margin-block-end: var(--spacing-2);
+}
+
+.rail-user-avatar-anchor {
+  position: relative;
+  z-index: var(--z-landing-chrome);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--rail-avatar-anchor-width);
+  block-size: var(--touch-target);
+}
+
+.rail-user-pill {
+  position: absolute;
+  inset-block: var(--spacing-0);
+  inset-inline-start: var(--spacing-0);
+  z-index: var(--z-backdrop);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding-inline-start: var(--rail-avatar-pill-pad-start);
+  padding-inline-end: var(--spacing-2);
+  border-radius: var(--radius-full);
+  background-color: var(--glass-surface-bg);
+  color: var(--theme-on-surface);
+  border: var(--border-hairline) solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  opacity: 0;
+  transform: scaleX(0.72) scaleY(0.92);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    transform var(--motion-spring-default) var(--motion-expressive-default-spatial),
+    opacity var(--motion-fast) var(--motion-expressive-fast-effects);
+}
+
+.rail-user-avatar-entry:hover .rail-user-pill,
+.rail-user-avatar-entry:focus-within .rail-user-pill {
+  opacity: var(--rail-active-opacity);
+  transform: scaleX(1) scaleY(1);
+  pointer-events: auto;
+}
+
+.rail-user-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--rail-avatar-icon-btn-size);
+  block-size: var(--rail-avatar-icon-btn-size);
+  padding: var(--spacing-0);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transform: scale(0.8);
+  transition:
+    transform var(--motion-spring-fast) var(--motion-expressive-fast-spatial),
+    opacity var(--motion-fast) var(--motion-expressive-fast-effects);
+}
+
+.rail-user-avatar-entry:hover .rail-user-icon-btn,
+.rail-user-avatar-entry:focus-within .rail-user-icon-btn {
+  transform: scale(1);
+}
+
+.rail-user-icon-btn:hover {
+  transform: scale(1.08);
+}
+
+.rail-user-icon-btn:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.rail-user-action-logout {
+  background-color: var(--theme-error);
+  color: var(--theme-on-error);
+}
+
+.rail-user-action-impersonate {
+  background-color: var(--theme-info);
+  color: var(--theme-on-info);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-user-pill,
+  .rail-user-icon-btn {
+    transition: none;
+    transform: none;
+  }
+}
+
+.landing-rail-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-rail-switch-scale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(var(--rail-switch-scale-compact));
+}
+
+.landing-rail-switch-row
+  .anim_decorator[data-preset="sparkle-burst"]
+  .anim_sparkle_main,
+.landing-rail-switch-row
+  .anim_decorator[data-preset="sparkle-burst"]
+  .anim_sparkle_orb {
+  fill: var(--sparkle-contrast-fg);
+}
+
+.landing-rail-switch-row:not(:hover):not(:focus-within) .anim_decorator,
+.landing-rail-switch-row:not(:hover):not(:focus-within) .anim_decorator *,
+.landing-pill-rail .badge:not(:hover):not(:focus-within),
+.landing-pill-rail .badge:not(:hover):not(:focus-within)::before,
+.landing-pill-rail .badge:not(:hover):not(:focus-within)::after,
+.landing-pill-rail .badge:not(:hover):not(:focus-within) * {
+  animation-play-state: paused;
+}

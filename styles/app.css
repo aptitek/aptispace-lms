@@ -1,8 +1,37 @@
-/* Semantic component styles consuming exclusively Design Tokens */
+/* Semantic base application styles consuming exclusively Design Tokens */
 .app-body {
   background-color: var(--theme-background);
   color: var(--theme-on-background);
   margin: var(--spacing-0);
+  min-block-size: var(--landing-min-height);
+}
+
+[data-effects="off"] *,
+[data-effects="off"] *::before,
+[data-effects="off"] *::after {
+  animation-duration: var(--motion-zero);
+  animation-iteration-count: 1;
+  animation-play-state: paused;
+  transition-duration: var(--motion-zero);
+  scroll-behavior: auto;
+}
+
+[data-effects="off"] .landing-pill-rail,
+[data-effects="off"] .landing-glass-card,
+[data-effects="off"] .onboarding-dock-card,
+[data-effects="off"] .onboarding-flip-button {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-effects="off"] .flip_card_tilt {
+  transform: none;
+  will-change: auto;
+}
+
+[data-effects="off"] .flip_card_holo,
+[data-effects="off"] .flip_card_sheen {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

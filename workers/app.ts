@@ -4,10 +4,14 @@ import {
   buildWorkerLoadContext,
   type WorkerBindings,
 } from "../src/server/context";
+import { installSsrDomShim } from "../src/server/ssr-dom-shim";
 
-const handleReactRouterRequest = createRequestHandler(
-  () => import("virtual:react-router/server-build"),
-);
+installSsrDomShim();
+
+const handleReactRouterRequest = createRequestHandler(async () => {
+  installSsrDomShim();
+  return import("virtual:react-router/server-build");
+});
 
 export default {
   async fetch(

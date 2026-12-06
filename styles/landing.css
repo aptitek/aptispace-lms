@@ -1,0 +1,216 @@
+/* Semantic landing page, Glassmorphism Card, BlackHole, GitHub CTA & Footer styles */
+.landing-viewport {
+  position: relative;
+  min-block-size: var(--landing-min-height);
+  inline-size: var(--size-full);
+  display: flex;
+  overflow-x: clip;
+}
+
+.landing-galaxy-layer,
+.onboarding-aurora-layer {
+  position: fixed;
+  inset: var(--spacing-0);
+  z-index: var(--z-backdrop);
+  border-radius: var(--radius-none);
+  min-block-size: var(--landing-min-height);
+  transform: translateZ(0);
+  contain: strict;
+}
+
+.landing-galaxy-layer[data-mode="fallback"] {
+  background-image:
+    var(--jwst-overlay-gradient),
+    url("/jwst-deep-field.webp");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.landing-galaxy-layer[data-mode="webgl"] .jwst-credit-anchor {
+  display: none;
+}
+
+.jwst-credit-anchor {
+  position: absolute;
+  inset-block-end: var(--spacing-6);
+  inset-inline-end: var(--spacing-6);
+  pointer-events: auto;
+}
+
+.jwst-credit-logo {
+  display: block;
+  block-size: var(--jwst-logo-size);
+  inline-size: auto;
+}
+
+.landing-main-column {
+  position: relative;
+  z-index: var(--z-landing-chrome);
+  flex: 1;
+  min-inline-size: var(--spacing-0);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: var(--spacing-6);
+  padding-inline-end: var(--spacing-6);
+  padding-inline-start: var(--rail-gutter);
+  gap: var(--spacing-6);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.landing-center-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-glass-card {
+  pointer-events: auto;
+  inline-size: var(--size-full);
+  max-inline-size: var(--landing-card-max-width);
+  background-color: var(--glass-surface-bg);
+  color: var(--theme-on-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--border-hairline) solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-xl);
+  contain: layout style;
+  padding-block-start: var(--spacing-2);
+  padding-block-end: var(--spacing-6);
+  padding-inline: var(--spacing-6);
+  --m3e-card-padding: var(--spacing-0);
+  --m3e-card-container-color: transparent;
+  --m3e-elevated-card-container-color: transparent;
+  --m3e-filled-card-container-color: transparent;
+  --m3e-card-outline-color: transparent;
+  --m3e-elevated-card-container-elevation: var(--elevation-0);
+}
+
+.landing-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--spacing-3);
+  inline-size: var(--size-full);
+}
+
+.landing-card-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-0);
+}
+
+.landing-card-hero .landing-blackhole-stage {
+  inline-size: var(--card-blackhole-size);
+  block-size: var(--card-blackhole-size);
+  margin-block: var(--card-blackhole-margin-block);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.landing-card-heading {
+  font-size: var(--font-sizes-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: var(--spacing-0);
+  color: var(--theme-on-surface);
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.brand-wordmark-apti {
+  font-family: var(--font-title);
+  font-size: var(--font-sizes-wordmark-apti);
+  font-weight: 400;
+  color: var(--theme-primary);
+}
+
+.brand-wordmark-space {
+  font-family: var(--font-body);
+  font-weight: 800;
+  color: var(--theme-secondary);
+}
+
+.github-signin-frame {
+  inline-size: var(--size-full);
+}
+
+.github-signin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  inline-size: var(--size-full);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--spacing-6);
+  padding-block: var(--spacing-3);
+  border-radius: var(--radius-full);
+  border: var(--border-hairline) solid var(--github-btn-border);
+  background-color: var(--github-btn-bg);
+  color: var(--github-btn-fg);
+  font-size: var(--font-sizes-md);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--elevation-1);
+  transition:
+    background-color var(--motion-fast) var(--motion-expressive-fast-effects),
+    box-shadow var(--motion-fast) var(--motion-expressive-fast-effects),
+    transform var(--motion-spring-fast) var(--motion-expressive-fast-spatial);
+}
+
+.github-signin-button:hover:not(:disabled) {
+  background-color: var(--github-btn-hover-bg);
+  box-shadow: var(--elevation-2);
+}
+
+.github-signin-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.github-signin-button:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.github-signin-button:disabled {
+  opacity: var(--rail-discreet-opacity);
+  cursor: not-allowed;
+}
+
+.landing-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.landing-footer > * {
+  pointer-events: auto;
+}
+
+.aptitek-chip-logo {
+  display: block;
+  block-size: var(--aptitek-logo-height);
+  inline-size: auto;
+}
+
+.diagnostic-drawer-layer {
+  z-index: var(--z-dialog);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github-signin-button {
+    animation-duration: var(--motion-zero);
+    transition-duration: var(--motion-zero);
+  }
+}

@@ -1,17 +1,14 @@
 import { useTranslation } from "react-i18next";
 import {
-  Form,
   redirect,
   useActionData,
-  useNavigation,
+  useNavigate,
   useSearchParams,
   type ActionFunctionArgs,
 } from "react-router";
-import { Card, CollectionHeader } from "reapti";
-import { css } from "styled-system/css";
 import { translateAppErrorCode } from "../../src/client/i18n/error-messages";
 import { useSystemStatus } from "../../src/client/state/system-status-context";
-import { ActionButton } from "../../src/components/atoms/ActionButton";
+import { LandingAuthCard } from "../../src/components/organisms/LandingAuthCard";
 import type { AppError } from "../../src/core/errors/app-error";
 import {
   extractClientIp,
@@ -32,46 +29,6 @@ interface LoginActionResult {
   readonly ok: false;
   readonly error: AppError;
 }
-
-const formColumnStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "4",
-  width: "full",
-  maxWidth: "lg",
-});
-
-const fieldGroupStyle = css({
-  display: "flex",
-  flexDirection: "column",
-  gap: "1",
-});
-
-const inputStyle = css({
-  minHeight: "touch",
-  paddingInline: "4",
-  borderRadius: "medium",
-  borderWidth: "thin",
-  borderStyle: "solid",
-  borderColor: "outline",
-  bg: "surfaceContainerLowest",
-  color: "onSurface",
-  fontSize: "md",
-});
-
-const alertBannerStyle = css({
-  padding: "4",
-  borderRadius: "medium",
-  bg: "errorContainer",
-  color: "onErrorContainer",
-});
-
-const offlineBannerStyle = css({
-  padding: "4",
-  borderRadius: "medium",
-  bg: "warningContainer",
-  color: "onWarningContainer",
-});
 
 export async function action({ request, context }: ActionFunctionArgs) {
   return runSafeServerHandler("/login", async () => {
@@ -117,97 +74,37 @@ export async function action({ request, context }: ActionFunctionArgs) {
   });
 }
 
-function LoginCredentialsForm(props: {
-  readonly redirectTarget: string;
-  readonly isOffline: boolean;
-  readonly isSubmitting: boolean;
-}) {
-  const { t } = useTranslation();
-  return (
-    <Form method="post" className={formColumnStyle}>
-      {props.redirectTarget ? (
-        <input type="hidden" name="redirectTo" value={props.redirectTarget} />
-      ) : null}
-      <div className={fieldGroupStyle}>
-        <label htmlFor="login-email">{t("login.email_label")}</label>
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          placeholder={t("login.email_placeholder")}
-          className={inputStyle}
-        />
-      </div>
-      <div className={fieldGroupStyle}>
-        <label htmlFor="login-password">{t("login.password_label")}</label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          minLength={8}
-          required
-          placeholder={t("login.password_placeholder")}
-          className={inputStyle}
-        />
-      </div>
-      <ActionButton
-        buttonType="submit"
-        tone="primary"
-        disabled={props.isOffline || props.isSubmitting}
-        label={props.isSubmitting ? t("login.submitting") : t("login.submit")}
-        dataTestId="login-submit-btn"
-      />
-    </Form>
-  );
+function resolveOnboardingPath(redirectTarget: string): string {
+  if (!redirectTarget) return "/onboarding";
+  return `/onboarding?redirect=${encodeURIComponent(redirectTarget)}`;
 }
 
 export default function LoginRoute() {
   const { t } = useTranslation();
   const actionData = useActionData<LoginActionResult>();
-  const navigation = useNavigation();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const sys = useSystemStatus();
 
   const isOffline = sys.state.connectivity === "offline";
-  const isSubmitting = navigation.state === "submitting";
   const redirectTarget = searchParams.get("redirect") ?? "";
+  const errorMessage =
+    actionData && !actionData.ok
+      ? translateAppErrorCode(t, actionData.error.code)
+      : undefined;
+  const errorTraceId =
+    actionData && !actionData.ok ? actionData.error.traceId : undefined;
+
+  const handleGitHubSignIn = () => {
+    void navigate(resolveOnboardingPath(redirectTarget));
+  };
 
   return (
-    <div className={formColumnStyle}>
-      <Card
-        size="lg"
-        dataTestId="login-card"
-        header={<CollectionHeader title={t("login.heading")} />}
-      >
-        <p>{t("login.description")}</p>
-        {isOffline ? (
-          <div
-            role="alert"
-            className={offlineBannerStyle}
-            data-testid="login-offline-banner"
-          >
-            {t("login.offline_banner")}
-          </div>
-        ) : null}
-        {actionData && !actionData.ok ? (
-          <div
-            role="alert"
-            className={alertBannerStyle}
-            data-testid="login-error-alert"
-          >
-            <p>{translateAppErrorCode(t, actionData.error.code)}</p>
-            <small>{actionData.error.traceId}</small>
-          </div>
-        ) : null}
-        <LoginCredentialsForm
-          redirectTarget={redirectTarget}
-          isOffline={isOffline}
-          isSubmitting={isSubmitting}
-        />
-      </Card>
-    </div>
+    <LandingAuthCard
+      isOffline={isOffline}
+      {...(errorMessage ? { errorMessage } : {})}
+      {...(errorTraceId ? { errorTraceId } : {})}
+      onGitHubSignIn={handleGitHubSignIn}
+    />
   );
 }

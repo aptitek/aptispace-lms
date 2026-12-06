@@ -15,11 +15,12 @@ describe("Route manifest, HTML shell & Bootstrap revalidation policy", () => {
     expect(files).toContain("routes/_app.tsx");
   });
 
-  test("builds root HTML Layout shell with Solarized theme defaults", () => {
+  test("builds root HTML Layout shell with Solarized dark and English defaults", () => {
     const element = Layout({ children: "Child" });
     expect(isValidElement(element)).toBe(true);
     expect(element.type).toBe("html");
-    expect(element.props.lang).toBe("fr");
+    expect(element.props.lang).toBe("en");
+    expect(element.props["data-color-mode"]).toBe("dark");
   });
 
   test("blocks _app revalidation on internal GET navigations and allows profile/logout mutations", () => {

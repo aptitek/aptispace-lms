@@ -155,7 +155,10 @@ export function DiagnosticCenterDrawer(props: {
   };
 
   return (
-    <div className={backdropStyle} data-testid="diagnostic-center-backdrop">
+    <div
+      className={`${backdropStyle} diagnostic-drawer-layer`}
+      data-testid="diagnostic-center-backdrop"
+    >
       <section
         id="diagnostic-center-dialog"
         role="dialog"
