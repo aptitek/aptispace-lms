@@ -1,0 +1,102 @@
+/* Responsive Onboarding Workspace, Vertical Compact ID Card & Unclipped Popover (Token-Only) */
+
+.onboarding-id-card-frame .flip_card_face:not(.is-facing-away) {
+  overflow: visible;
+}
+
+.onboarding-id-card-frame .id-card-electronics-layer,
+.onboarding-id-card-frame .id-card-guilloche-canvas,
+.onboarding-id-card-frame .mrz-zone {
+  border-radius: inherit;
+}
+
+.id-card-back-brand .brand-wordmark {
+  font-size: var(--onboarding-back-wordmark-fluid);
+}
+
+@media (max-width: 63.9375em) {
+  .onboarding-workspace {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-6);
+  }
+}
+
+@media (max-width: 37.4375em) {
+  .onboarding-workspace {
+    padding: var(--spacing-0);
+    gap: var(--spacing-4);
+  }
+
+  .onboarding-dock-card {
+    max-inline-size: var(--size-full);
+    padding: var(--spacing-4);
+  }
+
+  .onboarding-id-card-frame .flip_card_root {
+    aspect-ratio: auto;
+    block-size: auto;
+  }
+
+  .onboarding-id-card-frame .flip_card_tilt,
+  .onboarding-id-card-frame .flip_card_flip,
+  .onboarding-id-card-frame .flip_card_root[data-flipped="true"] .flip_card_flip {
+    block-size: auto;
+    transform: none;
+  }
+
+  .onboarding-id-card-frame .flip_card_root[data-flipped="false"] .flip_card_front {
+    position: relative;
+  }
+
+  .onboarding-id-card-frame .flip_card_root[data-flipped="true"] .flip_card_back {
+    position: relative;
+    transform: none;
+  }
+
+  .onboarding-id-card-frame .flip_card_face.is-facing-away {
+    display: none;
+  }
+
+  .id-card-front {
+    padding-inline: var(--spacing-4);
+    padding-block: var(--spacing-4);
+    gap: var(--spacing-3);
+  }
+
+  .id-card-header {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+
+  .id-card-body {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  .id-card-avatar-column {
+    margin-inline-start: var(--spacing-0);
+    margin-block-start: var(--spacing-1);
+  }
+
+  .id-card-avatar-column .eimg_popover {
+    inset-inline-start: 50%;
+    transform-origin: top center;
+    transform: translateX(-50%) translateY(var(--spacing-0)) scale(0.95);
+  }
+
+  .id-card-avatar-column .eimg_popover[data-open="true"] {
+    transform: translateX(-50%) translateY(var(--spacing-0)) scale(1);
+  }
+
+  .id-card-fields-column {
+    inline-size: var(--size-full);
+    margin-block-start: var(--spacing-0);
+  }
+
+  .id-card-back-body {
+    padding-block-start: var(--spacing-6);
+    padding-inline: var(--spacing-4);
+  }
+}

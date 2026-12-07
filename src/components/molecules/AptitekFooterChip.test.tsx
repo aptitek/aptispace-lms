@@ -35,5 +35,17 @@ describe("AptitekFooterChip", () => {
     expect(screen.getByAltText("Logo Aptitek").getAttribute("src")).toBe(
       "/aptitek-logo.svg",
     );
+
+    rerender(
+      <I18nextProvider i18n={enI18n}>
+        <AptitekFooterChip showJwstCredit />
+      </I18nextProvider>,
+    );
+    expect(screen.getByTestId("aptitek-footer-chip").textContent).toContain(
+      "JWST Deep Field",
+    );
+    expect(screen.getByAltText("NASA logo").getAttribute("src")).toBe(
+      "/nasa-logo.svg",
+    );
   });
 });

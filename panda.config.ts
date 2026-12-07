@@ -25,8 +25,10 @@ export default defineConfig({
       ...md3Tokens,
       sizes: {
         ...md3Tokens.sizes,
+        none: { value: "0px" },
         touch: { value: "48px" },
         brand: { value: "40px" },
+        fullViewport: { value: "100dvh" },
       },
     },
     semanticTokens: md3SemanticTokens,

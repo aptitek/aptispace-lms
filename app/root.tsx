@@ -21,7 +21,7 @@ import { ClientPreferencesProvider } from "../src/client/state/client-preference
 import { SystemStatusProvider } from "../src/client/state/system-status-context";
 import { ToastProvider } from "../src/client/state/toast-context";
 import { createTraceId } from "../src/core/id/uuidv7";
-import "../styles/tokens.css";
+import "../styles/tokens.responsive.css";
 import "../styles/app.css";
 
 export function links() {
@@ -36,13 +36,14 @@ export function links() {
 }
 
 const rootBoundaryMainStyle = css({
-  minHeight: "full",
+  minHeight: "fullViewport",
   display: "flex",
   flexDirection: "column",
   gap: "4",
-  padding: "8",
+  padding: { base: "4", sm: "8" },
   bg: "background",
   color: "onBackground",
+  overflowWrap: "anywhere",
 });
 
 const backLinkStyle = css({
@@ -78,7 +79,10 @@ export function Layout({ children }: { readonly children: ReactNode }) {
     <html lang="en" data-theme="solarized" data-color-mode="dark">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Meta />
         <Links />

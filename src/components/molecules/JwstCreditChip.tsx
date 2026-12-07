@@ -1,13 +1,14 @@
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { SplitChip, type SplitChipSegment } from "reapti";
 
 export const JWST_DEEP_FIELD_CREDIT_URL =
   "https://webbtelescope.org/contents/media/images/2022/038/01G7JGTH21B5GN9VCYAHBXKSD1";
 
-export function JwstCreditChip() {
-  const { t, i18n } = useTranslation();
-
-  const segments: readonly SplitChipSegment[] = [
+export function buildJwstCreditSegments(
+  t: TFunction,
+): readonly SplitChipSegment[] {
+  return [
     {
       id: "nasa-logo",
       icon: (
@@ -28,11 +29,15 @@ export function JwstCreditChip() {
       tone: "surface",
     },
   ];
+}
+
+export function JwstCreditChip() {
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="jwst-credit-anchor" data-testid="jwst-credit-anchor">
       <SplitChip
-        segments={segments}
+        segments={buildJwstCreditSegments(t)}
         shape="pill"
         variant="tonal"
         size="sm"

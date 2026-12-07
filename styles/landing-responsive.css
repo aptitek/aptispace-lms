@@ -1,0 +1,154 @@
+/* Responsive Public Shell & Compact (< 600px) Top Glass Bar (Token-Only) */
+
+.landing-footer-split-chip {
+  max-inline-size: var(--size-full);
+}
+
+.landing-footer-split-chip .split_chip_segment {
+  min-block-size: var(--touch-target);
+}
+
+.github-signin-button .reapti-icon {
+  flex-shrink: 0;
+}
+
+.landing-pill-rail .badge_btn {
+  min-inline-size: var(--hit-target-min);
+  min-block-size: var(--hit-target-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-rail-switch-row {
+  min-inline-size: var(--hit-target-min);
+  min-block-size: var(--hit-target-min);
+}
+
+.rail-user-avatar-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--hit-target-min);
+  min-block-size: var(--hit-target-min);
+  padding: var(--spacing-0);
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-full);
+}
+
+.rail-user-avatar-trigger:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.rail-user-avatar-entry[data-open="true"] .rail-user-pill {
+  opacity: var(--rail-active-opacity);
+  transform: scaleX(1) scaleY(1);
+  pointer-events: auto;
+}
+
+.rail-user-avatar-entry[data-open="true"] .rail-user-icon-btn {
+  transform: scale(1);
+}
+
+@media (max-width: 37.4375em) {
+  .landing-rail-shell {
+    inset-block-end: auto;
+    inset-inline-end: var(--spacing-0);
+    block-size: auto;
+    inline-size: var(--size-full);
+    padding-block-start: calc(var(--spacing-2) + var(--safe-top));
+    padding-block-end: var(--spacing-0);
+    padding-inline-start: calc(var(--spacing-3) + var(--safe-left));
+    padding-inline-end: calc(var(--spacing-3) + var(--safe-right));
+  }
+
+  .landing-pill-rail {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: var(--size-full);
+    block-size: auto;
+    min-block-size: var(--rail-mobile-bar-height);
+    padding-block: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+    gap: var(--spacing-1);
+  }
+
+  .landing-pill-rail .reapti-pill-nav-rail__rail {
+    flex-direction: row;
+    align-items: center;
+    inline-size: auto;
+    gap: var(--spacing-1);
+  }
+
+  .landing-pill-rail .reapti-pill-nav-rail__entry {
+    inline-size: auto;
+  }
+
+  .landing-pill-rail .reapti-pill-nav-rail__spacer,
+  .landing-pill-rail .reapti-pill-nav-rail__divider {
+    display: none;
+  }
+
+  .landing-pill-rail .reapti-pill-nav-rail__slotArea {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--rail-mobile-gap);
+  }
+
+  .landing-pill-rail [data-testid="landing-pill-nav-rail-children"] {
+    margin-block-start: var(--spacing-0);
+    margin-inline-start: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--rail-mobile-gap);
+  }
+
+  .landing-rail-switches {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-0);
+    padding-block: var(--spacing-0);
+  }
+
+  .landing-rail-switch-row {
+    min-inline-size: var(--rail-avatar-icon-btn-size);
+    min-block-size: var(--hit-target-min);
+  }
+
+  .rail-user-avatar-entry {
+    inline-size: auto;
+    margin-block-end: var(--spacing-0);
+  }
+
+  .rail-user-pill {
+    inset-block-start: calc(var(--size-full) + var(--spacing-1));
+    inset-block-end: auto;
+    inset-inline-start: auto;
+    inset-inline-end: var(--spacing-0);
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-1);
+    transform-origin: top right;
+  }
+
+  .landing-main-column {
+    padding-block-start: calc(var(--rail-mobile-top-gutter) + var(--safe-top));
+    padding-block-end: calc(var(--spacing-4) + var(--safe-bottom));
+    padding-inline-start: calc(var(--spacing-4) + var(--safe-left));
+    padding-inline-end: calc(var(--spacing-4) + var(--safe-right));
+    gap: var(--spacing-4);
+  }
+
+  .landing-glass-card {
+    padding-inline: var(--spacing-4);
+    padding-block-end: var(--spacing-4);
+  }
+
+  .landing-footer-split-chip .split_chip {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -186,7 +186,7 @@ export default function SettingsPreferencesRoute() {
 
   return (
     <Card
-      size="lg"
+      size="md"
       dataTestId="settings-preferences-card"
       header={<CollectionHeader title={t("settings.preferences_title")} />}
     >

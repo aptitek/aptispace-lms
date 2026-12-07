@@ -26,6 +26,7 @@ const errorBannerStyle = css({
   bg: "errorContainer",
   color: "onErrorContainer",
   fontSize: "md",
+  overflowWrap: "anywhere",
 });
 
 function ErrorAlertBanner(props: {

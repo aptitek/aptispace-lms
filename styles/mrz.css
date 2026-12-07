@@ -9,7 +9,8 @@
   background-color: var(--onboarding-mrz-bg);
   color: var(--onboarding-mrz-fg);
   border-block-start: var(--border-hairline) solid var(--onboarding-mrz-border);
-  padding-block: var(--spacing-3);
+  padding-block-start: var(--onboarding-mrz-status-clearance);
+  padding-block-end: var(--spacing-3);
   padding-inline: var(--spacing-4);
   user-select: all;
   overflow: hidden;
@@ -20,9 +21,9 @@
   padding: var(--spacing-0);
   inline-size: var(--size-full);
   font-family: var(--onboarding-mrz-font);
-  font-size: var(--onboarding-mrz-font-size);
+  font-size: var(--onboarding-mrz-font-size-fluid);
   line-height: 1.45;
-  letter-spacing: var(--onboarding-mrz-letter-spacing);
+  letter-spacing: var(--onboarding-mrz-letter-spacing-fluid);
   font-weight: 700;
   text-transform: uppercase;
   white-space: pre;

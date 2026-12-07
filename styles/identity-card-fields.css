@@ -22,7 +22,7 @@
 
 .id-card-avatar-column .eimg_popover {
   z-index: var(--z-card-popover);
-  inline-size: var(--onboarding-avatar-popover-width);
+  inline-size: var(--onboarding-avatar-popover-fluid);
   inset-block-start: calc(var(--size-full) + var(--spacing-2));
 }
 
@@ -105,7 +105,10 @@
 
 .id-card-fields-column .etf_value {
   flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
   min-inline-size: var(--spacing-2);
+  min-block-size: var(--onboarding-field-inner-height);
   text-align: start;
   white-space: nowrap;
   overflow: hidden;

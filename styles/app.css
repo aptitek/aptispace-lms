@@ -1,4 +1,6 @@
 /* Semantic base application styles consuming exclusively Design Tokens */
+@layer reset, base, tokens, recipes, utilities;
+
 .app-body {
   background-color: var(--theme-background);
   color: var(--theme-on-background);

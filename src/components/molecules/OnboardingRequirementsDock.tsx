@@ -1,5 +1,13 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Card, FancyBorder, Icon, SplitChip } from "reapti";
+import {
+  Card,
+  FancyBorder,
+  Icon,
+  SplitChip,
+  Timeline,
+  type TimelineEntry,
+} from "reapti";
 import type {
   OnboardingProgress,
   RequiredFieldKey,
@@ -7,47 +15,70 @@ import type {
 
 export type OnboardingSubmissionState = "idle" | "saving" | "submitted";
 
-function RequirementLabel(props: { readonly fieldKey: RequiredFieldKey }) {
-  const { t } = useTranslation();
-  if (props.fieldKey === "firstName") {
-    return <span>{t("onboarding.requirements.first_name")}</span>;
+function resolveRequirementLabel(
+  fieldKey: RequiredFieldKey,
+  t: (key: string) => string,
+): string {
+  if (fieldKey === "firstName") {
+    return t("onboarding.requirements.first_name");
   }
-  if (props.fieldKey === "familyName") {
-    return <span>{t("onboarding.requirements.family_name")}</span>;
+  if (fieldKey === "familyName") {
+    return t("onboarding.requirements.family_name");
   }
-  return <span>{t("onboarding.requirements.email")}</span>;
+  return t("onboarding.requirements.email");
+}
+
+function resolveActiveStepIndex(progress: OnboardingProgress): number {
+  const firstPending = progress.items.findIndex(
+    (item) => item.status === "pending",
+  );
+  if (firstPending >= 0) return firstPending;
+  return Math.max(0, progress.items.length - 1);
 }
 
 function RequirementChecklist(props: {
   readonly progress: OnboardingProgress;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const activeStepIndex = resolveActiveStepIndex(props.progress);
+
+  const entries = useMemo<readonly TimelineEntry[]>(
+    () =>
+      props.progress.items.map((item) => {
+        const isDone = item.status === "complete";
+        const label = resolveRequirementLabel(item.key, t);
+        return {
+          id: item.key,
+          label,
+          tone: isDone ? "secondary" : "primary",
+          ...(isDone ? { icon: "check" } : {}),
+          children: (
+            <div
+              className="onboarding-requirement-step"
+              data-status={item.status}
+              data-testid={`requirement-${item.key}`}
+            >
+              <span>{label}</span>
+            </div>
+          ),
+        };
+      }),
+    [props.progress.items, t],
+  );
 
   return (
-    <ul
-      className="onboarding-requirements-list"
-      aria-label={t("onboarding.requirements.list_aria")}
-      data-testid="onboarding-requirements-list"
-    >
-      {props.progress.items.map((item) => {
-        const isDone = item.status === "complete";
-        return (
-          <li
-            key={item.key}
-            className="onboarding-requirement-pill"
-            data-status={item.status}
-            data-testid={`requirement-${item.key}`}
-          >
-            <RequirementLabel fieldKey={item.key} />
-            <Icon
-              name={isDone ? "check_circle" : "radio_button_unchecked"}
-              opticalSize={18}
-              dataTestId={`requirement-${item.key}-icon`}
-            />
-          </li>
-        );
-      })}
-    </ul>
+    <Timeline
+      key={activeStepIndex}
+      entries={entries}
+      orientation="vertical"
+      scrollMode="free"
+      labelPlacement="on-node"
+      initialIndex={activeStepIndex}
+      locale={i18n.language}
+      ariaLabel={t("onboarding.requirements.list_aria")}
+      className="onboarding-requirements-timeline"
+      dataTestId="onboarding-requirements-list"
+    />
   );
 }
 

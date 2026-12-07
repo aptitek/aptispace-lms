@@ -43,6 +43,8 @@ const fieldStackStyle = css({
 });
 
 const textInputStyle = css({
+  width: "full",
+  minWidth: "none",
   minHeight: "touch",
   paddingInline: "4",
   borderRadius: "medium",
@@ -186,6 +188,7 @@ function ProfileAvatarCard(props: { readonly user: AuthenticatedUser }) {
             type="file"
             accept="image/webp,image/png,image/jpeg"
             required
+            className="app-file-input"
           />
         </div>
         <div>

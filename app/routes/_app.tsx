@@ -1,49 +1,41 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Form,
-  Outlet,
-  redirect,
-  useLoaderData,
-  useLocation,
-  useNavigate,
-  type ClientLoaderFunctionArgs,
-  type LoaderFunctionArgs,
-  type ShouldRevalidateFunctionArgs,
+  Form, Outlet, redirect, useLoaderData, useLocation, useNavigate,
+  type ClientLoaderFunctionArgs, type LoaderFunctionArgs, type ShouldRevalidateFunctionArgs,
 } from "react-router";
 import {
-  Avatar,
-  PillNavRail,
-  StrategicSectionBoundary,
-  type PillNavRailItem,
+  Avatar, PillNavRail, StrategicSectionBoundary, type PillNavRailItem,
 } from "reapti";
 import { css } from "styled-system/css";
+import "../../styles/app-shell.css";
 import {
-  BOOTSTRAP_CACHE_KEY,
-  readCachedRoute,
-  writeCachedRoute,
+  BOOTSTRAP_CACHE_KEY, readCachedRoute, writeCachedRoute,
 } from "../../src/client/cache/route-cache";
 import { getBrowserClientRuntime } from "../../src/client/runtime";
 import { useSystemStatus } from "../../src/client/state/system-status-context";
 import { ActionButton } from "../../src/components/atoms/ActionButton";
+import { AppBottomNav } from "../../src/components/molecules/AppBottomNav";
 import { SystemStatusBadge } from "../../src/components/molecules/SystemStatusBadge";
 import type { AppBootstrapPayload } from "../../src/core/contracts/settings";
 import { loadAppBootstrap } from "../../src/server/auth/service";
 import { openAuthenticatedScope } from "../../src/server/http-helpers";
 
 const appShellStyle = css({
-  minHeight: "full",
+  minHeight: "fullViewport",
   display: "flex",
+  overflowX: "clip",
   bg: "background",
   color: "onBackground",
 });
 
 const contentColumnStyle = css({
   flex: "1",
+  minWidth: "none",
   display: "flex",
   flexDirection: "column",
   gap: "6",
-  padding: "6",
+  padding: { base: "4", sm: "6" },
 });
 
 const topBarStyle = css({
@@ -60,8 +52,10 @@ const topBarStyle = css({
 
 const userClusterStyle = css({
   display: "flex",
+  flexWrap: "wrap",
   alignItems: "center",
   gap: "3",
+  minWidth: "none",
 });
 
 function buildLoginRedirectUrl(requestUrl: string): string {
@@ -145,7 +139,7 @@ function AppTopHeader(props: { readonly bootstrap: AppBootstrapPayload }) {
           locale={i18n.language}
           testId="header-user-avatar"
         />
-        <div>
+        <div className="app-user-identity">
           <strong>{user.displayName}</strong>
           <p>{user.email}</p>
         </div>
@@ -171,30 +165,54 @@ function AppTopHeader(props: { readonly bootstrap: AppBootstrapPayload }) {
   );
 }
 
+function useExpandedRailMedia(): boolean {
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia("(min-width: 840px)");
+    const sync = () => setExpanded(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return expanded;
+}
+
+const NAV_TARGETS: Readonly<Record<string, string>> = {
+  dashboard: "/",
+  settings: "/settings/preferences",
+  security: "/settings/security",
+};
+
+function buildNavConfig(t: (key: string) => string) {
+  const railItems: readonly PillNavRailItem[] = [
+    { id: "dashboard", label: t("nav.dashboard"), icon: "dashboard" },
+    { id: "settings", label: t("nav.settings"), icon: "settings" },
+    { id: "security", label: t("nav.security"), icon: "shield", section: "bottom" },
+  ];
+  const bottomItems = [
+    { to: "/", label: t("nav.dashboard"), icon: "dashboard" },
+    { to: "/settings/preferences", label: t("nav.settings"), icon: "settings" },
+    { to: "/settings/security", label: t("nav.security"), icon: "shield" },
+  ] as const;
+  return { railItems, bottomItems };
+}
+
 export default function AuthenticatedAppLayout() {
   const { t, i18n } = useTranslation();
   const bootstrap = useLoaderData<AppBootstrapPayload>();
   const location = useLocation();
   const navigate = useNavigate();
   const sys = useSystemStatus();
+  const isExpandedRail = useExpandedRailMedia();
+  const { railItems, bottomItems } = buildNavConfig(t);
 
   useEffect(() => {
     sys.syncVisualPreferences(bootstrap.preferences);
   }, [bootstrap.preferences, sys]);
 
-  const navItems: readonly PillNavRailItem[] = [
-    { id: "dashboard", label: t("nav.dashboard"), icon: "dashboard" },
-    { id: "settings", label: t("nav.settings"), icon: "settings" },
-    { id: "security", label: t("nav.security"), icon: "shield", section: "bottom" },
-  ];
-
   const handleNavSelect = (_idx: number, item: PillNavRailItem) => {
-    const targets: Readonly<Record<string, string>> = {
-      dashboard: "/",
-      settings: "/settings/preferences",
-      security: "/settings/security",
-    };
-    void navigate(targets[item.id] ?? "/");
+    void navigate(NAV_TARGETS[item.id] ?? "/");
   };
 
   return (
@@ -203,24 +221,25 @@ export default function AuthenticatedAppLayout() {
       data-motion={bootstrap.preferences.motionPreference}
       data-contrast={bootstrap.preferences.contrastPreference}
     >
-      <PillNavRail
-        items={navItems}
-        selectedIndex={resolveActiveRailIndex(location.pathname)}
-        ariaLabel={t("app.nav_aria")}
-        locale={i18n.language}
-        onSelect={handleNavSelect}
-      />
-      <div className={contentColumnStyle}>
+      <div className="app-rail-desktop">
+        <PillNavRail
+          mode={isExpandedRail ? "expanded" : "compact"}
+          items={railItems}
+          selectedIndex={resolveActiveRailIndex(location.pathname)}
+          ariaLabel={t("app.nav_aria")}
+          locale={i18n.language}
+          onSelect={handleNavSelect}
+        />
+      </div>
+      <div className={`${contentColumnStyle} app-content-column`}>
         <AppTopHeader bootstrap={bootstrap} />
         <main>
-          <StrategicSectionBoundary
-            boundary="section:app-workspace"
-            locale={i18n.language}
-          >
+          <StrategicSectionBoundary boundary="section:app-workspace" locale={i18n.language}>
             <Outlet context={bootstrap} />
           </StrategicSectionBoundary>
         </main>
       </div>
+      <AppBottomNav ariaLabel={t("app.nav_aria")} items={bottomItems} />
     </div>
   );
 }

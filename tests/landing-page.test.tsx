@@ -81,18 +81,22 @@ describe("Landing / Login Page (Galaxy 6-spikes, NavRail, Switches, Diagnostic &
     const galaxy = await screen.findByTestId("landing-galaxy");
     expect(galaxy.getAttribute("data-spikes")).toBe("6");
     expect(galaxy.getAttribute("data-mode")).toBe("fallback");
-    expect(screen.getByTestId("jwst-credit-chip").textContent).toContain(
-      "JWST Deep Field",
-    );
-    expect(screen.getByAltText("NASA logo").getAttribute("src")).toBe(
-      "/nasa-logo.svg",
-    );
 
     expect(document.documentElement.getAttribute("data-color-mode")).toBe(
       "dark",
     );
     expect(screen.getByTestId("aptitek-footer-chip").textContent).toContain(
       "Made by",
+    );
+    const effectsSwitch = screen.getByTestId("landing-effects-switch");
+    fireEvent(effectsSwitch, new Event("change", { bubbles: true }));
+    await waitFor(() => {
+      expect(screen.getByTestId("aptitek-footer-chip").textContent).toContain(
+        "JWST Deep Field",
+      );
+    });
+    expect(screen.getByAltText("NASA logo").getAttribute("src")).toBe(
+      "/nasa-logo.svg",
     );
     expect(screen.getByTestId("login-submit-btn").textContent).toContain(
       "Continue with GitHub",

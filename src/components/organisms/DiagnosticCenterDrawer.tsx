@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CollectionHeader, GridTrackLayout } from "reapti";
 import { css } from "styled-system/css";
@@ -15,7 +15,7 @@ const backdropStyle = css({
   justifyContent: "flex-end",
   bg: "surfaceDim",
   color: "onSurface",
-  padding: "4",
+  padding: { base: "2", sm: "4" },
 });
 
 const drawerPanelStyle = css({
@@ -26,12 +26,13 @@ const drawerPanelStyle = css({
   maxWidth: "lg",
   bg: "surfaceContainerLow",
   color: "onSurface",
-  padding: "6",
+  padding: { base: "4", sm: "6" },
   borderRadius: "extraLarge",
   borderWidth: "thin",
   borderStyle: "solid",
   borderColor: "outlineVariant",
   overflowY: "auto",
+  overscrollBehavior: "contain",
 });
 
 const rowToolbarStyle = css({
@@ -136,6 +137,17 @@ function GuaranteeSummaryPanel(props: {
   );
 }
 
+function useEscapeToClose(isOpen: boolean, onClose: () => void): void {
+  useEffect(() => {
+    if (!isOpen || typeof window === "undefined") return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+}
+
 export function DiagnosticCenterDrawer(props: {
   readonly isOpen: boolean;
   readonly connectivityLabel: string;
@@ -147,6 +159,8 @@ export function DiagnosticCenterDrawer(props: {
   readonly onCopyTraceId?: (traceId: string) => void;
 }) {
   const [copiedTrace, setCopiedTrace] = useState<string | null>(null);
+  useEscapeToClose(props.isOpen, props.onClose);
+
   if (!props.isOpen) return null;
 
   const handleCopy = (traceId: string) => {

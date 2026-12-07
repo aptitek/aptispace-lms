@@ -11,6 +11,7 @@ import "../../styles/identity-card.css";
 import "../../styles/identity-card-fields.css";
 import "../../styles/mrz.css";
 import "../../styles/onboarding.css";
+import "../../styles/onboarding-responsive.css";
 import { useToast } from "../../src/client/state/toast-context";
 import {
   OnboardingRequirementsDock,

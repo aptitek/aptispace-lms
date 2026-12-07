@@ -6,6 +6,8 @@ const actionButtonRecipe = cva({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
+    maxWidth: "full",
+    textAlign: "center",
     minHeight: "touch",
     paddingInline: "5",
     paddingBlock: "2",

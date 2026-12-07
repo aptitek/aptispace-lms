@@ -106,8 +106,9 @@
 }
 
 .landing-card-hero .landing-blackhole-stage {
-  inline-size: var(--card-blackhole-size);
-  block-size: var(--card-blackhole-size);
+  inline-size: var(--card-blackhole-fluid);
+  block-size: auto;
+  aspect-ratio: 1 / 1;
   margin-block: var(--card-blackhole-margin-block);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -117,7 +118,7 @@
 }
 
 .landing-card-heading {
-  font-size: var(--font-sizes-heading);
+  font-size: var(--font-sizes-heading-fluid);
   font-weight: 700;
   line-height: 1.25;
   margin: var(--spacing-0);
@@ -131,7 +132,7 @@
 
 .brand-wordmark-apti {
   font-family: var(--font-title);
-  font-size: var(--font-sizes-wordmark-apti);
+  font-size: var(--font-sizes-wordmark-apti-fluid);
   font-weight: 400;
   color: var(--theme-primary);
 }
@@ -190,8 +191,11 @@
 
 .landing-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+  gap: var(--spacing-2);
+  max-inline-size: var(--size-full);
 }
 
 .landing-footer > * {

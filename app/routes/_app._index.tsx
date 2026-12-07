@@ -92,7 +92,7 @@ export function DashboardOverview(props: {
         dataTestId="dashboard-edge-card"
         header={<CollectionHeader title={t("dashboard.edge_card_title")} />}
       >
-        <p data-testid="dashboard-etag-text">
+        <p className="app-etag-text" data-testid="dashboard-etag-text">
           {t("dashboard.edge_etag", { etag })}
         </p>
       </Card>

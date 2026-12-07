@@ -1,0 +1,85 @@
+/* Adaptive Authenticated App Shell & Compact (< 600px) Bottom Navigation Bar (Token-Only) */
+
+.app-rail-desktop {
+  flex-shrink: 0;
+}
+
+.app-bottom-nav {
+  display: none;
+}
+
+.app-user-identity {
+  min-inline-size: var(--spacing-0);
+  overflow-wrap: anywhere;
+}
+
+.app-etag-text {
+  overflow-wrap: anywhere;
+}
+
+.app-file-input {
+  inline-size: var(--size-full);
+  max-inline-size: var(--size-full);
+  min-block-size: var(--touch-target);
+  padding-block: var(--spacing-2);
+  color: var(--theme-on-surface);
+}
+
+@media (max-width: 37.4375em) {
+  .app-rail-desktop {
+    display: none;
+  }
+
+  .app-content-column {
+    padding-block-end: calc(var(--app-bottom-nav-clearance) + var(--safe-bottom));
+    padding-inline-start: calc(var(--spacing-4) + var(--safe-left));
+    padding-inline-end: calc(var(--spacing-4) + var(--safe-right));
+  }
+
+  .app-bottom-nav {
+    position: fixed;
+    inset-block-end: var(--spacing-0);
+    inset-inline: var(--spacing-0);
+    z-index: var(--z-app-bottom-nav);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--spacing-1);
+    min-block-size: var(--app-bottom-nav-height);
+    padding-block-start: var(--spacing-2);
+    padding-block-end: calc(var(--spacing-2) + var(--safe-bottom));
+    padding-inline-start: calc(var(--spacing-2) + var(--safe-left));
+    padding-inline-end: calc(var(--spacing-2) + var(--safe-right));
+    background-color: var(--theme-surface-container);
+    color: var(--theme-on-surface);
+    border-block-start: var(--border-hairline) solid var(--theme-outline-variant);
+    box-sizing: border-box;
+  }
+
+  .app-bottom-nav-item {
+    flex: 1 1 var(--spacing-0);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1);
+    min-block-size: var(--touch-target);
+    padding-block: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+    border-radius: var(--radius-full);
+    color: var(--theme-on-surface-variant);
+    text-decoration: none;
+    font-size: var(--onboarding-font-size-xs);
+    font-weight: 600;
+  }
+
+  .app-bottom-nav-item[aria-current="page"] {
+    background-color: var(--theme-secondary-container);
+    color: var(--theme-on-secondary-container);
+  }
+
+  .app-bottom-nav-item:focus-visible {
+    outline: var(--border-focus) solid var(--theme-primary);
+    outline-offset: var(--border-focus);
+  }
+}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Avatar, Icon } from "reapti";
 import type { SupportedLocale } from "../../core/contracts/settings";
@@ -67,25 +68,35 @@ export function RailUserAvatar(props: {
   readonly onStopImpersonating?: () => void;
 }) {
   const { t } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
   const roleToken = resolveRoleVisualToken(props.profile.role);
 
   return (
     <div
       className="rail-user-avatar-entry"
       data-role={props.profile.role}
+      data-open={isOpen ? "true" : "false"}
       data-testid="rail-user-avatar-shell"
     >
       <div className="rail-user-avatar-anchor" data-home-anchor="true">
-        <Avatar
-          shape={roleToken.shape}
-          tone={roleToken.avatarTone}
-          size="sm"
-          ring
-          {...resolveAvatarProps(props.profile)}
-          locale={props.locale}
-          ariaLabel={t("rail.avatar_menu_aria")}
-          testId="rail-user-avatar"
-        />
+        <button
+          type="button"
+          className="rail-user-avatar-trigger"
+          aria-expanded={isOpen}
+          aria-label={t("rail.avatar_menu_aria")}
+          data-testid="rail-user-avatar-trigger"
+          onClick={() => setIsOpen((prev) => !prev)}
+        >
+          <Avatar
+            shape={roleToken.shape}
+            tone={roleToken.avatarTone}
+            size="sm"
+            ring
+            {...resolveAvatarProps(props.profile)}
+            locale={props.locale}
+            testId="rail-user-avatar"
+          />
+        </button>
       </div>
       <RailUserPillActions
         isImpersonating={Boolean(props.isImpersonating)}

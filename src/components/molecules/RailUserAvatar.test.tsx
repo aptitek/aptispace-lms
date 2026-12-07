@@ -36,6 +36,13 @@ describe("RailUserAvatar", () => {
     expect(avatar.getAttribute("data-shape")).toBe("hexagon");
     expect(avatar.getAttribute("data-tone")).toBe("tertiary");
 
+    const shell = screen.getByTestId("rail-user-avatar-shell");
+    const trigger = screen.getByTestId("rail-user-avatar-trigger");
+    expect(shell.getAttribute("data-open")).toBe("false");
+    fireEvent.click(trigger);
+    expect(shell.getAttribute("data-open")).toBe("true");
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+
     const pill = screen.getByTestId("rail-user-menu");
     expect(pill.getAttribute("data-pill")).toBe("true");
 

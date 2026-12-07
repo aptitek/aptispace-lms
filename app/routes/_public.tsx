@@ -9,6 +9,7 @@ import {
 } from "react-router";
 import "../../styles/landing.css";
 import "../../styles/landing-rail.css";
+import "../../styles/landing-responsive.css";
 import { useClientPreferences } from "../../src/client/state/client-preferences-context";
 import { useSystemStatus } from "../../src/client/state/system-status-context";
 import { useToast } from "../../src/client/state/toast-context";
@@ -18,7 +19,6 @@ import {
 } from "../../src/components/atoms/AuroraBackdrop";
 import { GalaxyBackdrop } from "../../src/components/atoms/GalaxyBackdrop";
 import { AptitekFooterChip } from "../../src/components/molecules/AptitekFooterChip";
-import { JwstCreditChip } from "../../src/components/molecules/JwstCreditChip";
 import { LandingNavRail } from "../../src/components/organisms/LandingNavRail";
 import {
   DEV_ONBOARDING_PROFILE,
@@ -116,9 +116,7 @@ function PublicBackdropSlot(props: {
     );
   }
   return (
-    <GalaxyBackdrop interactive={props.effectsEnabled} {...fallbackProps}>
-      <JwstCreditChip />
-    </GalaxyBackdrop>
+    <GalaxyBackdrop interactive={props.effectsEnabled} {...fallbackProps} />
   );
 }
 
@@ -164,7 +162,9 @@ export default function PublicLayout() {
           <Outlet context={outletContext} />
         </main>
         <footer className="landing-footer">
-          <AptitekFooterChip />
+          <AptitekFooterChip
+            showJwstCredit={!isOnboarding && !prefHandlers.prefs.effectsEnabled}
+          />
         </footer>
       </div>
     </div>
