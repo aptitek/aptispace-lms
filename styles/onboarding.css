@@ -101,37 +101,15 @@
   gap: var(--spacing-0);
 }
 
-.tl.onboarding-requirements-timeline[data-orientation="vertical"] .tl_item {
-  grid-template-columns: var(--spacing-10) minmax(var(--spacing-0), 1fr);
-  column-gap: var(--spacing-3);
-}
-
-.tl.onboarding-requirements-timeline[data-orientation="vertical"] .tl_lbl {
-  display: none;
-}
-
-.tl.onboarding-requirements-timeline[data-orientation="vertical"] .tl_axis {
-  grid-column: 1;
-  min-block-size: var(--touch-target);
-}
-
-.tl.onboarding-requirements-timeline[data-orientation="vertical"] .tl_stack {
-  grid-column: 2;
-  padding-block: var(--spacing-1);
-}
-
 .tl.onboarding-requirements-timeline .tl_item .tl_card {
-  padding-block: var(--spacing-2);
-  padding-inline: var(--spacing-3);
   background-color: var(--onboarding-req-pending-bg);
   border-color: var(--onboarding-req-pending-border);
-  box-shadow: none;
 }
 
-.tl.onboarding-requirements-timeline .tl_item[data-tone="secondary"] .tl_card {
+.tl.onboarding-requirements-timeline .tl_item[data-tone="success"] .tl_card {
   background-color: var(--onboarding-req-complete-bg);
   border-color: var(--onboarding-req-complete-border);
-  border-inline-start-color: var(--theme-secondary);
+  border-inline-start-color: var(--colors-green);
 }
 
 .onboarding-requirement-step {

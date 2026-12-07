@@ -39,12 +39,20 @@ describe("OnboardingRequirementsDock molecule", () => {
 
     const timeline = screen.getByTestId("onboarding-requirements-list");
     expect(timeline.getAttribute("data-orientation")).toBe("vertical");
+    expect(timeline.getAttribute("data-variant")).toBe("compact");
+    expect(timeline.getAttribute("data-interactive")).toBe("false");
+    expect(
+      screen.getByTestId("timeline-node-badge-firstName").getAttribute("data-tone"),
+    ).toBe("success");
+    expect(
+      screen.getByTestId("timeline-node-badge-familyName").getAttribute("data-tone"),
+    ).toBe("muted");
     const items = screen.getAllByRole("listitem");
     expect(items).toHaveLength(3);
-    expect(items[0]?.getAttribute("data-tone")).toBe("secondary");
-    expect(items[1]?.getAttribute("data-tone")).toBe("primary");
+    expect(items[0]?.getAttribute("data-tone")).toBe("success");
+    expect(items[1]?.getAttribute("data-tone")).toBe("muted");
     expect(items[1]?.getAttribute("data-active")).toBe("true");
-    expect(items[2]?.getAttribute("data-tone")).toBe("primary");
+    expect(items[2]?.getAttribute("data-tone")).toBe("muted");
 
     expect(
       screen.getByTestId("requirement-firstName").getAttribute("data-status"),
@@ -93,7 +101,7 @@ describe("OnboardingRequirementsDock molecule", () => {
     );
 
     const items = screen.getAllByRole("listitem");
-    expect(items.every((item) => item.getAttribute("data-tone") === "secondary")).toBe(
+    expect(items.every((item) => item.getAttribute("data-tone") === "success")).toBe(
       true,
     );
     expect(items[2]?.getAttribute("data-active")).toBe("true");

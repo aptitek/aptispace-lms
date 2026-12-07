@@ -49,9 +49,8 @@ function RequirementChecklist(props: {
         const label = resolveRequirementLabel(item.key, t);
         return {
           id: item.key,
-          label,
-          tone: isDone ? "secondary" : "primary",
-          ...(isDone ? { icon: "check" } : {}),
+          tone: isDone ? "success" : "muted",
+          icon: isDone ? "check" : null,
           children: (
             <div
               className="onboarding-requirement-step"
@@ -71,6 +70,8 @@ function RequirementChecklist(props: {
       key={activeStepIndex}
       entries={entries}
       orientation="vertical"
+      variant="compact"
+      interaction="static"
       scrollMode="free"
       labelPlacement="on-node"
       initialIndex={activeStepIndex}
