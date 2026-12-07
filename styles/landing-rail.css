@@ -178,8 +178,13 @@
   fill: var(--sparkle-contrast-fg);
 }
 
-.landing-rail-switch-row:not(:hover):not(:focus-within) .anim_decorator,
-.landing-rail-switch-row:not(:hover):not(:focus-within) .anim_decorator *,
+.landing-rail-switch-row:not(:hover):not(:focus-within)
+  [data-slot="background"]
+  .anim_decorator,
+.landing-rail-switch-row:not(:hover):not(:focus-within)
+  [data-slot="background"]
+  .anim_decorator
+  *,
 .landing-pill-rail .badge:not(:hover):not(:focus-within),
 .landing-pill-rail .badge:not(:hover):not(:focus-within)::before,
 .landing-pill-rail .badge:not(:hover):not(:focus-within)::after,

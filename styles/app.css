@@ -11,7 +11,6 @@
 [data-effects="off"] *::after {
   animation-duration: var(--motion-zero);
   animation-iteration-count: 1;
-  animation-play-state: paused;
   transition-duration: var(--motion-zero);
   scroll-behavior: auto;
 }
