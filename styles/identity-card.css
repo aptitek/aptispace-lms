@@ -185,7 +185,7 @@
   gap: var(--spacing-3);
   flex: 1;
   min-block-size: var(--spacing-0);
-  align-items: flex-start;
+  align-items: center;
   contain: layout style;
 }
 
@@ -194,7 +194,6 @@
   z-index: var(--z-card-popover);
   inline-size: var(--onboarding-avatar-col-width);
   margin-inline-start: var(--onboarding-avatar-offset-x);
-  margin-block-start: var(--onboarding-avatar-offset-y);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -213,7 +212,6 @@
 .id-card-fields-column {
   flex: 1;
   min-inline-size: var(--spacing-0);
-  margin-block-start: var(--onboarding-fields-offset-y);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

@@ -98,17 +98,20 @@
 
 .id-card-fields-column .etf_form_field {
   --md-sys-density-scale: var(--onboarding-density-compact);
+  --md-sys-density-size: var(--spacing-2);
   text-align: start;
   margin-inline-start: var(--onboarding-field-pull-start);
   inline-size: calc(var(--size-full) - var(--onboarding-field-pull-start));
 }
 
 .id-card-fields-column .etf_value {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+  inline-size: var(--size-full);
+  block-size: var(--onboarding-field-inner-height);
   min-inline-size: var(--spacing-2);
-  min-block-size: var(--onboarding-field-inner-height);
   text-align: start;
   white-space: nowrap;
   overflow: hidden;
