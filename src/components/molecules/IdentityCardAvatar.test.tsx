@@ -10,20 +10,50 @@ afterEach(() => {
 });
 
 describe("IdentityCardAvatar molecule", () => {
-  test("renders editable avatar, role chip, and GitHub handle chip", () => {
+  test("renders role-shaped editable avatar, role chip, and GitHub handle chip for student, instructor, and admin", () => {
     const i18n = createAppI18n("en");
-    render(
-      <I18nextProvider i18n={i18n}>
-        <IdentityCardAvatar profile={DEV_ONBOARDING_PROFILE} />
-      </I18nextProvider>,
-    );
+    const cases = [
+      {
+        role: "student" as const,
+        label: "Student",
+        avatarShape: "pill",
+        chipShape: "asymmetric",
+      },
+      {
+        role: "instructor" as const,
+        label: "Instructor",
+        avatarShape: "ghost-ish",
+        chipShape: "arch",
+      },
+      {
+        role: "admin" as const,
+        label: "Admin",
+        avatarShape: "9-sided-cookie",
+        chipShape: "bun",
+      },
+    ];
 
-    expect(screen.getByTestId("profile-card-editable-avatar")).toBeTruthy();
-    expect(screen.getByTestId("profile-role-chip").textContent).toContain(
-      "Student",
-    );
-    expect(screen.getByTestId("profile-github-chip").textContent).toContain(
-      "dev-cadet",
-    );
+    for (const c of cases) {
+      render(
+        <I18nextProvider i18n={i18n}>
+          <IdentityCardAvatar
+            profile={{ ...DEV_ONBOARDING_PROFILE, role: c.role }}
+          />
+        </I18nextProvider>,
+      );
+
+      expect(
+        screen
+          .getByTestId("profile-card-editable-avatar-shape")
+          .getAttribute("data-shape"),
+      ).toBe(c.avatarShape);
+      const roleChip = screen.getByTestId("profile-role-chip");
+      expect(roleChip.textContent).toContain(c.label);
+      expect(roleChip.getAttribute("data-shape")).toBe(c.chipShape);
+      expect(screen.getByTestId("profile-github-chip").textContent).toContain(
+        "dev-cadet",
+      );
+      cleanup();
+    }
   });
 });

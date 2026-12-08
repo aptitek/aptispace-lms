@@ -32,7 +32,7 @@ function AvatarMetaBadges(props: {
             tone: roleToken.chipTone,
           },
         ]}
-        shape="pill"
+        shape={roleToken.chipShape}
         variant="filled"
         size="sm"
         locale={i18n.language}

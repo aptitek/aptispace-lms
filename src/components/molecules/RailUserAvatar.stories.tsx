@@ -22,6 +22,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Student: Story = {};
 
+export const Instructor: Story = {
+  args: {
+    profile: {
+      ...DEV_ONBOARDING_PROFILE,
+      firstName: "Ada",
+      familyName: "LOVELACE",
+      role: "instructor",
+    },
+  },
+};
+
 export const AdminImpersonating: Story = {
   args: {
     profile: {

@@ -6,16 +6,9 @@ import {
   DEV_ONBOARDING_SCHOOL,
   evaluateOnboardingProgress,
   extractEmailPrefix,
-  resolveAvatarShapeForRole,
 } from "./profile";
 
 describe("Onboarding profile helpers and progress evaluation", () => {
-  test("maps roles to distinct M3E avatar shapes", () => {
-    expect(resolveAvatarShapeForRole("student")).toBe("circle");
-    expect(resolveAvatarShapeForRole("instructor")).toBe("square");
-    expect(resolveAvatarShapeForRole("admin")).toBe("hexagon");
-  });
-
   test("extracts email prefixes and enforces fixed institutional domain", () => {
     expect(extractEmailPrefix("alex.mercer@aptitek.io")).toBe("alex.mercer");
     expect(extractEmailPrefix("alex")).toBe("alex");

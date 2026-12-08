@@ -33,7 +33,7 @@ describe("RailUserAvatar", () => {
     );
 
     const avatar = screen.getByTestId("rail-user-avatar");
-    expect(avatar.getAttribute("data-shape")).toBe("hexagon");
+    expect(avatar.getAttribute("data-shape")).toBe("9-sided-cookie");
     expect(avatar.getAttribute("data-tone")).toBe("tertiary");
 
     const shell = screen.getByTestId("rail-user-avatar-shell");
@@ -57,5 +57,35 @@ describe("RailUserAvatar", () => {
     expect(logoutBtn.textContent?.trim()).toBe("");
     fireEvent.click(logoutBtn);
     expect(onLogout).toHaveBeenCalledTimes(1);
+  });
+
+  test("applies pill shape for student and ghost-ish shape for instructor", () => {
+    const i18n = createAppI18n("en");
+    render(
+      <I18nextProvider i18n={i18n}>
+        <RailUserAvatar
+          profile={{ ...DEV_ONBOARDING_PROFILE, role: "student" }}
+          locale="en"
+          onLogout={vi.fn()}
+        />
+      </I18nextProvider>,
+    );
+    expect(
+      screen.getByTestId("rail-user-avatar").getAttribute("data-shape"),
+    ).toBe("pill");
+    cleanup();
+
+    render(
+      <I18nextProvider i18n={i18n}>
+        <RailUserAvatar
+          profile={{ ...DEV_ONBOARDING_PROFILE, role: "instructor" }}
+          locale="en"
+          onLogout={vi.fn()}
+        />
+      </I18nextProvider>,
+    );
+    expect(
+      screen.getByTestId("rail-user-avatar").getAttribute("data-shape"),
+    ).toBe("ghost-ish");
   });
 });

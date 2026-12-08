@@ -9,7 +9,6 @@ import type { Td1MrzData } from "./icao9303";
 export type OnboardingRole = "student" | "instructor" | "admin";
 export type RequiredFieldKey = "firstName" | "familyName" | "email";
 type RequirementStatus = "complete" | "pending";
-type OnboardingAvatarShape = "circle" | "square" | "hexagon";
 
 export interface CohortConfig {
   readonly diploma?: string;
@@ -74,20 +73,6 @@ export const DEV_ONBOARDING_PROFILE: OnboardingProfile = {
   role: "student",
   githubUsername: "dev-cadet",
 };
-
-const ROLE_AVATAR_SHAPES: Readonly<
-  Record<OnboardingRole, OnboardingAvatarShape>
-> = {
-  student: "circle",
-  instructor: "square",
-  admin: "hexagon",
-};
-
-export function resolveAvatarShapeForRole(
-  role: OnboardingRole,
-): OnboardingAvatarShape {
-  return ROLE_AVATAR_SHAPES[role];
-}
 
 export function extractEmailPrefix(email?: string): string {
   if (!email) return "";

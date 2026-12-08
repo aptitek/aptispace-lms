@@ -1,26 +1,41 @@
 import { describe, expect, test } from "vitest";
 import {
+  normalizeRole,
   resolveCohortDiplomaTone,
   resolveRoleVisualToken,
 } from "./role-tokens";
 
 describe("Role & Cohort visual tokens", () => {
-  test("maps student, instructor, and admin to distinct M3E shapes and Solarized tones", () => {
+  test("maps student, instructor, and admin to distinct M3E avatar and chip shapes with Solarized tones", () => {
     expect(resolveRoleVisualToken("student")).toMatchObject({
-      shape: "circle",
+      role: "student",
+      shape: "pill",
+      chipShape: "asymmetric",
       avatarTone: "primary",
       chipTone: "primary",
     });
     expect(resolveRoleVisualToken("instructor")).toMatchObject({
-      shape: "square",
+      role: "instructor",
+      shape: "ghost-ish",
+      chipShape: "arch",
       avatarTone: "secondary",
       chipTone: "secondary",
     });
     expect(resolveRoleVisualToken("admin")).toMatchObject({
-      shape: "hexagon",
+      role: "admin",
+      shape: "9-sided-cookie",
+      chipShape: "bun",
       avatarTone: "tertiary",
       chipTone: "tertiary",
     });
+  });
+
+  test("normalizes teacher and administrator aliases and falls back to student", () => {
+    expect(normalizeRole("teacher")).toBe("instructor");
+    expect(normalizeRole("Administrator")).toBe("admin");
+    expect(normalizeRole(undefined)).toBe("student");
+    expect(resolveRoleVisualToken("teacher").shape).toBe("ghost-ish");
+    expect(resolveRoleVisualToken("teacher").chipShape).toBe("arch");
   });
 
   test("maps cohort diploma levels to distinct tones", () => {

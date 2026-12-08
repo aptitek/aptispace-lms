@@ -17,6 +17,7 @@ import { getBrowserClientRuntime } from "../../src/client/runtime";
 import { ActionButton } from "../../src/components/atoms/ActionButton";
 import type { AppBootstrapPayload } from "../../src/core/contracts/settings";
 import type { AuthenticatedUser } from "../../src/core/contracts/user";
+import { resolveRoleVisualToken } from "../../src/core/onboarding/role-tokens";
 import type { AppError } from "../../src/core/errors/app-error";
 import { processProfileMultipartForm } from "../../src/server/auth/profile-settings";
 import { verifyCsrfOrigin } from "../../src/server/auth/security";
@@ -164,6 +165,7 @@ function ProfileIdentityCard(props: { readonly user: AuthenticatedUser }) {
 
 function ProfileAvatarCard(props: { readonly user: AuthenticatedUser }) {
   const { t, i18n } = useTranslation();
+  const roleToken = resolveRoleVisualToken(props.user.globalRole);
   return (
     <Card
       size="md"
@@ -173,6 +175,8 @@ function ProfileAvatarCard(props: { readonly user: AuthenticatedUser }) {
         <input type="hidden" name="intent" value="upload_avatar" />
         <Avatar
           name={props.user.displayName}
+          shape={roleToken.shape}
+          tone={roleToken.avatarTone}
           {...(props.user.avatarUrl ? { src: props.user.avatarUrl } : {})}
           size="lg"
           locale={i18n.language}

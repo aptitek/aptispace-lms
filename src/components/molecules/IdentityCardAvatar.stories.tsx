@@ -14,3 +14,23 @@ export default meta;
 type Story = StoryObj<typeof IdentityCardAvatar>;
 
 export const Default: Story = {};
+
+export const Instructor: Story = {
+  args: {
+    profile: {
+      ...DEV_ONBOARDING_PROFILE,
+      role: "instructor",
+      githubUsername: "prof-ada",
+    },
+  },
+};
+
+export const Admin: Story = {
+  args: {
+    profile: {
+      ...DEV_ONBOARDING_PROFILE,
+      role: "admin",
+      githubUsername: "sys-admin",
+    },
+  },
+};

@@ -18,6 +18,7 @@ import { ActionButton } from "../../src/components/atoms/ActionButton";
 import { AppBottomNav } from "../../src/components/molecules/AppBottomNav";
 import { SystemStatusBadge } from "../../src/components/molecules/SystemStatusBadge";
 import type { AppBootstrapPayload } from "../../src/core/contracts/settings";
+import { resolveRoleVisualToken } from "../../src/core/onboarding/role-tokens";
 import { loadAppBootstrap } from "../../src/server/auth/service";
 import { openAuthenticatedScope } from "../../src/server/http-helpers";
 
@@ -129,12 +130,15 @@ function AppTopHeader(props: { readonly bootstrap: AppBootstrapPayload }) {
   const { t, i18n } = useTranslation();
   const sys = useSystemStatus();
   const { user } = props.bootstrap;
+  const roleToken = resolveRoleVisualToken(user.globalRole);
 
   return (
     <header className={topBarStyle}>
       <div className={userClusterStyle}>
         <Avatar
           name={user.displayName}
+          shape={roleToken.shape}
+          tone={roleToken.avatarTone}
           {...(user.avatarUrl ? { src: user.avatarUrl } : {})}
           locale={i18n.language}
           testId="header-user-avatar"
