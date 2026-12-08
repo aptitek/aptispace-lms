@@ -1,0 +1,38 @@
+/* Material Design 3 Expressive Tokens for Schools & Cohorts Directory */
+:root {
+  --schools-workspace-max-width: 1120px;
+  --schools-tile-width: 184px;
+  --schools-tile-min-height: 92px;
+  --schools-logo-max-height: 30px;
+  --schools-logo-max-width: 120px;
+  --schools-monogram-size: 40px;
+  --schools-count-min-width: 28px;
+  --schools-chip-min-height: 48px;
+  --schools-add-btn-size: 48px;
+  --schools-timeline-min-col: 230px;
+  --schools-title-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  --schools-section-title-size: 1.05rem;
+  --schools-body-size: 0.9rem;
+  --schools-caption-size: 0.78rem;
+  --schools-tile-hover-lift: -2px;
+  --schools-tile-selected-ring: 0px 0px 0px 2px var(--theme-primary);
+  --schools-tile-bg: color-mix(in srgb, var(--theme-surface-container-lowest) 78%, transparent);
+  --schools-tile-selected-bg: color-mix(in srgb, var(--theme-primary-container) 92%, transparent);
+  --schools-chip-bg: color-mix(in srgb, var(--theme-surface-container-high) 85%, transparent);
+  --schools-chip-hover-bg: color-mix(in srgb, var(--theme-primary) 14%, var(--theme-surface-container-high));
+  --schools-chip-selected-bg: var(--theme-secondary-container);
+  --schools-chip-selected-border: var(--theme-secondary);
+  --schools-add-bg: color-mix(in srgb, var(--theme-primary-container) 70%, transparent);
+  --schools-add-hover-bg: var(--theme-primary-container);
+  --schools-accordion-divider: color-mix(in srgb, var(--theme-outline-variant) 42%, transparent);
+  --schools-chevron-open-rotate: 180deg;
+  --schools-chevron-closed-rotate: 0deg;
+  --schools-border-dashed: 2px;
+}
+
+[data-color-mode="dark"] {
+  --schools-tile-bg: color-mix(in srgb, var(--theme-surface-container-lowest) 82%, transparent);
+  --schools-tile-selected-bg: color-mix(in srgb, var(--theme-primary-container) 94%, transparent);
+  --schools-chip-bg: color-mix(in srgb, var(--theme-surface-container-high) 88%, transparent);
+  --schools-add-bg: color-mix(in srgb, var(--theme-primary-container) 78%, transparent);
+}

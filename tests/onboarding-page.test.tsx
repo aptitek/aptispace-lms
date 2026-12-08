@@ -13,6 +13,7 @@ import PublicLayout from "../app/routes/_public";
 import { loader as authGitHubLoader } from "../app/routes/_public.auth-github";
 import LoginRoute from "../app/routes/_public.login";
 import OnboardingRoute from "../app/routes/_public.onboarding";
+import SchoolsRoute from "../app/routes/_public.schools";
 import { createAppI18n } from "../src/client/i18n/instance";
 import {
   LOCALE_STORAGE_KEY,
@@ -53,6 +54,7 @@ function renderPublicFlow(options: {
       children: [
         { path: "login", Component: LoginRoute },
         { path: "onboarding", Component: OnboardingRoute },
+        { path: "schools", Component: SchoolsRoute },
       ],
     },
   ]);
@@ -128,11 +130,9 @@ describe("Dev Onboarding flow (GitHub CTA -> Editable ID-1 Card & WCAG axe-core)
     );
 
     fireEvent.click(screen.getByTestId("onboarding-submit-btn"));
-    const submittedBanner = await screen.findByTestId(
-      "onboarding-dev-submitted",
-    );
-    expect(submittedBanner.textContent).toContain("Camille MARTIN");
-    expect(submittedBanner.textContent).toContain("camille.martin@aptitek.io");
+    await screen.findByTestId("schools-workspace");
+    expect(screen.getByTestId("schools-item-grid")).toBeTruthy();
+    expect(screen.getByTestId("schools-cohort-timeline")).toBeTruthy();
   });
 
   test("redirects /auth/github directly to /onboarding in dev mode", () => {

@@ -7,7 +7,7 @@
     "back_home": "Back to dashboard"
   },
   "nav": {
-    "home": "Home",
+    "schools": "Schools",
     "dashboard": "Dashboard",
     "settings": "Settings",
     "profile": "Profile",
@@ -113,6 +113,20 @@
     "avatar_actions_aria": "User session actions",
     "stop_impersonating": "Stop impersonating"
   },
+  "schools": {
+    "title": "Schools & Cohorts",
+    "subtitle": "Select an institution to explore its academic years and cohorts.",
+    "admin_dev_badge": "Admin preview · Dev mode",
+    "filter_section_title": "Schools",
+    "timeline_section_title": "Academic timeline",
+    "grid_aria": "Schools horizontal grid",
+    "timeline_aria": "Academic years and cohorts timeline for {{school}}",
+    "school_logo_alt": "{{name}} logo",
+    "add_school_aria": "Add a new school",
+    "add_cohort_aria": "Add a cohort to {{year}} for {{school}}",
+    "cohorts_group_aria": "Cohorts for {{year}}",
+    "empty_school_prompt": "Highlight a school above to inspect its academic timeline."
+  },
   "toasts": {
     "theme_dark": "Dark mode enabled",
     "theme_light": "Light mode enabled",
@@ -122,7 +136,11 @@
     "effects_off": "Animations disabled — static JWST backdrop active",
     "diagnostic_opened": "Diagnostic center opened",
     "signed_out": "Signed out of session",
-    "onboarding_submitted": "Identity badge validated — welcome aboard!"
+    "onboarding_submitted": "Identity badge validated — welcome aboard!",
+    "school_selected": "School selected: {{name}}",
+    "cohort_selected": "Cohort selected: {{cohort}} ({{school}})",
+    "add_school_dev": "Add school action triggered (dev mode)",
+    "add_cohort_dev": "Add cohort to {{year}} for {{school}} (dev mode)"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",

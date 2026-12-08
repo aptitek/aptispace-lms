@@ -20,7 +20,8 @@
 [data-effects="off"] .landing-pill-rail,
 [data-effects="off"] .landing-glass-card,
 [data-effects="off"] .onboarding-dock-card,
-[data-effects="off"] .onboarding-flip-button {
+[data-effects="off"] .onboarding-flip-button,
+[data-effects="off"] .schools-accordion-item {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }

@@ -1,0 +1,122 @@
+/* Semantic Academic Timeline, Cohort Chips & Icon Add Button Styles (Token-Only) */
+
+.schools-grid-add-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-full);
+  min-block-size: var(--schools-tile-min-height);
+}
+
+.schools-icon-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--schools-add-btn-size);
+  block-size: var(--schools-add-btn-size);
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  border: var(--schools-border-dashed) dashed var(--theme-primary);
+  background-color: var(--schools-add-bg);
+  color: var(--theme-on-primary-container);
+  cursor: pointer;
+  transition:
+    transform var(--motion-spring-fast) var(--motion-expressive-fast-spatial),
+    background-color var(--motion-spring-fast) var(--motion-expressive-fast-effects);
+}
+
+.schools-icon-add-btn:hover {
+  transform: translateY(var(--schools-tile-hover-lift));
+  background-color: var(--schools-add-hover-bg);
+}
+
+.schools-icon-add-btn:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.schools-year-cohorts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-inline-size: var(--spacing-0);
+  inline-size: var(--size-full);
+}
+
+.schools-cohort-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-inline-size: var(--spacing-0);
+  max-inline-size: var(--size-full);
+  min-block-size: var(--schools-chip-min-height);
+  padding-block: var(--spacing-2);
+  padding-inline: var(--spacing-3);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  border: var(--border-hairline) solid var(--glass-border-color);
+  background-color: var(--schools-chip-bg);
+  color: var(--theme-on-surface);
+  font-size: var(--schools-body-size);
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-spring-fast) var(--motion-expressive-fast-effects),
+    border-color var(--motion-spring-fast) var(--motion-expressive-fast-effects),
+    color var(--motion-spring-fast) var(--motion-expressive-fast-effects);
+}
+
+.schools-cohort-chip:hover {
+  background-color: var(--schools-chip-hover-bg);
+  border-color: var(--theme-primary);
+}
+
+.schools-cohort-chip:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.schools-cohort-chip[data-selected="true"] {
+  background-color: var(--schools-chip-selected-bg);
+  color: var(--theme-on-secondary-container);
+  border-color: var(--schools-chip-selected-border);
+}
+
+.schools-cohort-chip-code {
+  font-size: var(--schools-caption-size);
+  color: var(--theme-on-surface-variant);
+}
+
+.schools-cohort-chip[data-selected="true"] .schools-cohort-chip-code {
+  color: var(--theme-on-secondary-container);
+}
+
+.tl.schools-academic-timeline .tl_card {
+  background-color: var(--schools-tile-bg);
+  border-color: var(--glass-border-color);
+}
+
+.tl.schools-academic-timeline[data-orientation="horizontal"] .tl_item {
+  flex: 1 0 var(--schools-timeline-min-col);
+}
+
+.schools-empty-prompt {
+  margin: var(--spacing-0);
+  padding: var(--spacing-4);
+  text-align: center;
+  color: var(--theme-on-surface-variant);
+  font-size: var(--schools-body-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schools-accordion-chevron,
+  .schools-tile-btn,
+  .schools-icon-add-btn,
+  .schools-cohort-chip {
+    transition: none;
+  }
+}

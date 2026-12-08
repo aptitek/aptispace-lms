@@ -27,8 +27,8 @@ function RailBrandIcon() {
   );
 }
 
-function buildHomeNavItems(label: string): readonly PillNavRailItem[] {
-  return [{ id: "home", label, icon: "home", selectedIcon: "home" }];
+function buildSchoolsNavItems(label: string): readonly PillNavRailItem[] {
+  return [{ id: "schools", label, icon: "school", selectedIcon: "school" }];
 }
 
 type DiagnosticBadgeSpec = Readonly<{
@@ -168,16 +168,24 @@ function RailPreferenceSlot(props: {
 function RailShellContent(props: {
   readonly locale: SupportedLocale;
   readonly railAria: string;
-  readonly homeLabel: string;
+  readonly schoolsLabel: string;
+  readonly activeNavId?: "schools" | null | undefined;
+  readonly onNavigateSchools?: (() => void) | undefined;
   readonly footer: ReactNode;
   readonly children: ReactNode;
 }) {
+  const handleSelect = (_idx: number, item: PillNavRailItem) => {
+    if (item.id === "schools") {
+      props.onNavigateSchools?.();
+    }
+  };
+
   return (
     <PillNavRail
       side="left"
       mode="compact"
-      items={buildHomeNavItems(props.homeLabel)}
-      selectedIndex={0}
+      items={buildSchoolsNavItems(props.schoolsLabel)}
+      selectedIndex={props.activeNavId === "schools" ? 0 : -1}
       ariaLabel={props.railAria}
       locale={props.locale}
       className="landing-pill-rail"
@@ -185,6 +193,7 @@ function RailShellContent(props: {
       home={<RailBrandIcon />}
       homeLabel={<BrandWordmark dataTestId="landing-rail-brand-wordmark" />}
       footer={props.footer}
+      onSelect={handleSelect}
     >
       {props.children}
     </PillNavRail>
@@ -195,6 +204,8 @@ export function LandingNavRail(props: {
   readonly themeMode: ThemeMode;
   readonly locale: SupportedLocale;
   readonly effectsEnabled?: boolean;
+  readonly activeNavId?: "schools" | null;
+  readonly onNavigateSchools?: () => void;
   readonly userProfile?: OnboardingProfile;
   readonly isImpersonating?: boolean;
   readonly onLogout?: () => void;
@@ -219,7 +230,9 @@ export function LandingNavRail(props: {
       <RailShellContent
         locale={props.locale}
         railAria={railAria}
-        homeLabel={t("nav.home")}
+        schoolsLabel={t("nav.schools")}
+        activeNavId={props.activeNavId}
+        onNavigateSchools={props.onNavigateSchools}
         footer={<RailDiagnosticFooter {...props} />}
       >
         <RailPreferenceSlot {...props} />

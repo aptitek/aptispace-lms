@@ -101,16 +101,20 @@ function useSessionRailHandlers(
     void navigate("/login");
   };
 
-  return { sys, onOpenCenter, onLogout };
+  const onNavigateSchools = () => {
+    void navigate("/schools");
+  };
+
+  return { sys, onOpenCenter, onLogout, onNavigateSchools };
 }
 
 function PublicBackdropSlot(props: {
-  readonly isOnboarding: boolean;
+  readonly useAurora: boolean;
   readonly effectsEnabled: boolean;
   readonly themeMode: ThemeMode;
 }) {
   const fallbackProps = props.effectsEnabled ? {} : { forceFallback: true };
-  if (props.isOnboarding) {
+  if (props.useAurora) {
     return (
       <AuroraBackdrop themeMode={props.themeMode} {...fallbackProps} />
     );
@@ -120,26 +124,40 @@ function PublicBackdropSlot(props: {
   );
 }
 
+function PublicMainColumn(props: {
+  readonly outletContext: PublicOutletContext;
+  readonly showJwstCredit: boolean;
+}) {
+  return (
+    <div className="landing-main-column">
+      <main className="landing-center-stage">
+        <Outlet context={props.outletContext} />
+      </main>
+      <footer className="landing-footer">
+        <AptitekFooterChip showJwstCredit={props.showJwstCredit} />
+      </footer>
+    </div>
+  );
+}
+
 export default function PublicLayout() {
   const location = useLocation();
-  const isOnboarding = location.pathname.startsWith("/onboarding");
+  const isSchools = location.pathname.startsWith("/schools");
+  const isWorkspaceStage =
+    location.pathname.startsWith("/onboarding") || isSchools;
   const [onboardingProfile, setOnboardingProfile] = useState<OnboardingProfile>(
     DEV_ONBOARDING_PROFILE,
   );
   const prefHandlers = usePreferenceToastHandlers();
   const sessionHandlers = useSessionRailHandlers(setOnboardingProfile);
-  const userRailProps = isOnboarding
+  const userRailProps = isWorkspaceStage
     ? { userProfile: onboardingProfile, onLogout: sessionHandlers.onLogout }
     : {};
-  const outletContext: PublicOutletContext = {
-    onboardingProfile,
-    setOnboardingProfile,
-  };
 
   return (
     <div className="landing-viewport" data-testid="landing-viewport">
       <PublicBackdropSlot
-        isOnboarding={isOnboarding}
+        useAurora={isWorkspaceStage}
         effectsEnabled={prefHandlers.prefs.effectsEnabled}
         themeMode={prefHandlers.prefs.themeMode}
       />
@@ -147,6 +165,8 @@ export default function PublicLayout() {
         themeMode={prefHandlers.prefs.themeMode}
         locale={prefHandlers.prefs.locale}
         effectsEnabled={prefHandlers.prefs.effectsEnabled}
+        activeNavId={isSchools ? "schools" : null}
+        onNavigateSchools={sessionHandlers.onNavigateSchools}
         {...userRailProps}
         status={sessionHandlers.sys.state.indicator}
         pendingCount={sessionHandlers.sys.state.pendingMutations}
@@ -157,16 +177,12 @@ export default function PublicLayout() {
         onToggleEffects={prefHandlers.onToggleEffects}
         onOpenCenter={sessionHandlers.onOpenCenter}
       />
-      <div className="landing-main-column">
-        <main className="landing-center-stage">
-          <Outlet context={outletContext} />
-        </main>
-        <footer className="landing-footer">
-          <AptitekFooterChip
-            showJwstCredit={!isOnboarding && !prefHandlers.prefs.effectsEnabled}
-          />
-        </footer>
-      </div>
+      <PublicMainColumn
+        outletContext={{ onboardingProfile, setOnboardingProfile }}
+        showJwstCredit={
+          !isWorkspaceStage && !prefHandlers.prefs.effectsEnabled
+        }
+      />
     </div>
   );
 }

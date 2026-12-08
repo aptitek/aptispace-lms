@@ -7,7 +7,7 @@
     "back_home": "Retour au tableau de bord"
   },
   "nav": {
-    "home": "Accueil",
+    "schools": "Écoles",
     "dashboard": "Tableau de bord",
     "settings": "Paramètres",
     "profile": "Profil",
@@ -113,6 +113,20 @@
     "avatar_actions_aria": "Actions de session utilisateur",
     "stop_impersonating": "Arrêter l'impersonation"
   },
+  "schools": {
+    "title": "Écoles & Cohortes",
+    "subtitle": "Sélectionnez un établissement pour explorer ses années académiques et cohortes.",
+    "admin_dev_badge": "Aperçu admin · Mode dev",
+    "filter_section_title": "Écoles",
+    "timeline_section_title": "Chronologie académique",
+    "grid_aria": "Grille horizontale des écoles",
+    "timeline_aria": "Chronologie des années académiques et cohortes pour {{school}}",
+    "school_logo_alt": "Logo {{name}}",
+    "add_school_aria": "Ajouter une nouvelle école",
+    "add_cohort_aria": "Ajouter une cohorte à {{year}} pour {{school}}",
+    "cohorts_group_aria": "Cohortes pour {{year}}",
+    "empty_school_prompt": "Sélectionnez une école ci-dessus pour consulter sa chronologie académique."
+  },
   "toasts": {
     "theme_dark": "Mode sombre activé",
     "theme_light": "Mode clair activé",
@@ -122,7 +136,11 @@
     "effects_off": "Animations désactivées — fond statique JWST actif",
     "diagnostic_opened": "Centre de diagnostic ouvert",
     "signed_out": "Session fermée",
-    "onboarding_submitted": "Badge d'identité validé — bienvenue !"
+    "onboarding_submitted": "Badge d'identité validé — bienvenue !",
+    "school_selected": "École sélectionnée : {{name}}",
+    "cohort_selected": "Cohorte sélectionnée : {{cohort}} ({{school}})",
+    "add_school_dev": "Ajout d'une école déclenché (mode dev)",
+    "add_cohort_dev": "Ajout d'une cohorte en {{year}} pour {{school}} (mode dev)"
   },
   "dashboard": {
     "welcome": "Bienvenue, {{name}}",

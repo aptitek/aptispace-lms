@@ -34,7 +34,9 @@ describe("LandingNavRail", () => {
     const pillRail = screen.getByTestId("landing-pill-nav-rail");
     expect(pillRail.getAttribute("data-mode")).toBe("compact");
     expect(pillRail.getAttribute("data-side")).toBe("left");
-    expect(screen.getByTestId("landing-pill-nav-rail-pill-home")).toBeTruthy();
+    expect(
+      screen.getByTestId("landing-pill-nav-rail-pill-schools"),
+    ).toBeTruthy();
     expect(screen.getByTestId("landing-pill-nav-rail-home-pill")).toBeTruthy();
     expect(screen.getByTestId("landing-rail-favicon").getAttribute("src")).toBe(
       "/favicon.svg",

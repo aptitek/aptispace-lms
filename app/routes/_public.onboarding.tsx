@@ -6,7 +6,7 @@ import {
   type SetStateAction,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { useOutletContext } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import "../../styles/identity-card.css";
 import "../../styles/identity-card-fields.css";
 import "../../styles/mrz.css";
@@ -63,6 +63,7 @@ function useOnboardingCallbacks(
 ) {
   const { t } = useTranslation();
   const { pushToast } = useToast();
+  const navigate = useNavigate();
 
   const handleFieldChange = useCallback(
     (field: EditableIdentityField, value: string) => {
@@ -87,7 +88,8 @@ function useOnboardingCallbacks(
       message: t("toasts.onboarding_submitted"),
       severity: "success",
     });
-  }, [isComplete, pushToast, setSubmissionState, t]);
+    void navigate("/schools");
+  }, [isComplete, navigate, pushToast, setSubmissionState, t]);
 
   return { handleFieldChange, handleAvatarChange, handleValidate };
 }

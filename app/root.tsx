@@ -22,6 +22,7 @@ import { SystemStatusProvider } from "../src/client/state/system-status-context"
 import { ToastProvider } from "../src/client/state/toast-context";
 import { createTraceId } from "../src/core/id/uuidv7";
 import "../styles/tokens.responsive.css";
+import "../styles/tokens.schools.css";
 import "../styles/app.css";
 
 export function links() {

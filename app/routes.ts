@@ -9,6 +9,7 @@ export default [
   layout("routes/_public.tsx", [
     route("login", "routes/_public.login.tsx"),
     route("onboarding", "routes/_public.onboarding.tsx"),
+    route("schools", "routes/_public.schools.tsx"),
     route("auth/github", "routes/_public.auth-github.ts"),
   ]),
   route("logout", "routes/logout.ts"),

@@ -37,7 +37,7 @@ function PreferencesProbe() {
     <div>
       <span data-testid="probe-theme">{prefs.themeMode}</span>
       <span data-testid="probe-locale">{prefs.locale}</span>
-      <span data-testid="probe-copy">{t("nav.home")}</span>
+      <span data-testid="probe-copy">{t("nav.schools")}</span>
       <button
         type="button"
         data-testid="toggle-theme"
@@ -74,7 +74,7 @@ describe("ClientPreferencesProvider", () => {
 
     expect(screen.getByTestId("probe-theme").textContent).toBe("dark");
     expect(screen.getByTestId("probe-locale").textContent).toBe("en");
-    expect(screen.getByTestId("probe-copy").textContent).toBe("Home");
+    expect(screen.getByTestId("probe-copy").textContent).toBe("Schools");
     expect(document.documentElement.getAttribute("data-color-mode")).toBe(
       "dark",
     );
@@ -89,7 +89,7 @@ describe("ClientPreferencesProvider", () => {
     fireEvent.click(screen.getByTestId("toggle-locale"));
     expect(screen.getByTestId("probe-locale").textContent).toBe("fr");
     expect(storage.read(LOCALE_STORAGE_KEY)).toBe("fr");
-    expect(screen.getByTestId("probe-copy").textContent).toBe("Accueil");
+    expect(screen.getByTestId("probe-copy").textContent).toBe("Écoles");
     expect(document.documentElement.lang).toBe("fr");
 
     expect(fetchSpy).not.toHaveBeenCalled();
