@@ -60,18 +60,9 @@ function TimelineSectionBody(props: {
   );
 }
 
-function resolveTimelineSummary(
-  schoolName: string | undefined,
-  cohortName: string | undefined,
-): string | undefined {
-  if (!schoolName) return undefined;
-  return cohortName ? `${schoolName} · ${cohortName}` : schoolName;
-}
-
 function SchoolsFilterPanel(props: {
   readonly schools: readonly SchoolCatalogEntry[];
   readonly selectedSchoolId: string | null;
-  readonly summary: string | undefined;
   readonly isOpen: boolean;
   readonly onToggle: () => void;
   readonly onSelectSchool: (school: SchoolCatalogEntry) => void;
@@ -83,7 +74,6 @@ function SchoolsFilterPanel(props: {
       id="schools-filter"
       title={t("schools.filter_section_title")}
       count={props.schools.length}
-      {...(props.summary ? { summary: props.summary } : {})}
       isOpen={props.isOpen}
       onToggle={props.onToggle}
       dataTestId="accordion-schools-filter"
@@ -105,11 +95,7 @@ export function SchoolsDirectoryWorkspace(props: {
   const { t } = useTranslation();
   const orientation = useTimelineOrientation();
   const state = useSchoolsDirectoryState(props.schools, props.onNotify);
-  const schoolSummary = state.selectedSchool?.name;
-  const timelineSummary = resolveTimelineSummary(
-    schoolSummary,
-    state.selectedCohortMatch?.cohort.name,
-  );
+  const selectedCohortName = state.selectedCohortMatch?.cohort.name;
   const yearCount = state.selectedSchool?.academicYears.length;
 
   return (
@@ -119,7 +105,6 @@ export function SchoolsDirectoryWorkspace(props: {
         <SchoolsFilterPanel
           schools={props.schools}
           selectedSchoolId={state.selectedSchoolId}
-          summary={schoolSummary}
           isOpen={state.isSchoolsOpen}
           onToggle={state.toggleSchools}
           onSelectSchool={state.handleSelectSchool}
@@ -129,7 +114,7 @@ export function SchoolsDirectoryWorkspace(props: {
           id="schools-timeline"
           title={t("schools.timeline_section_title")}
           {...(yearCount !== undefined ? { count: yearCount } : {})}
-          {...(timelineSummary ? { summary: timelineSummary } : {})}
+          {...(selectedCohortName ? { summary: selectedCohortName } : {})}
           isOpen={state.isTimelineOpen}
           onToggle={state.toggleTimeline}
           dataTestId="accordion-schools-timeline"

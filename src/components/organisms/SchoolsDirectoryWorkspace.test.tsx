@@ -24,24 +24,22 @@ describe("SchoolsDirectoryWorkspace", () => {
     );
 
     expect(screen.getByTestId("schools-workspace")).toBeTruthy();
-    expect(screen.getByTestId("accordion-schools-filter-summary").textContent).toBe(
-      "Aptitek",
-    );
+    expect(screen.queryByTestId("accordion-schools-filter-summary")).toBeNull();
 
     fireEvent.click(screen.getByTestId("school-tile-school-nova-tech"));
     expect(onNotify).toHaveBeenCalledWith({
       id: "school-selected",
       message: "School selected: Nova Tech Institute",
     });
-    expect(screen.getByTestId("accordion-schools-filter-summary").textContent).toBe(
-      "Nova Tech Institute",
-    );
 
     fireEvent.click(screen.getByTestId("cohort-chip-nova-26-m1"));
     expect(onNotify).toHaveBeenCalledWith({
       id: "cohort-selected",
       message: "Cohort selected: M1 Distributed Web (Nova Tech Institute)",
     });
+    expect(
+      screen.getByTestId("accordion-schools-timeline-summary").textContent,
+    ).toBe("M1 Distributed Web");
 
     fireEvent.click(screen.getByTestId("add-school-btn"));
     expect(onNotify).toHaveBeenCalledWith({

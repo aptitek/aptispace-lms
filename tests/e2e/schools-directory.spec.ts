@@ -52,7 +52,10 @@ test.describe("Schools Directory, Dev Login & Teacher Onboarding", () => {
     await expect(page.getByTestId("accordion-schools-filter-panel")).toBeHidden();
     await expect(
       page.getByTestId("accordion-schools-filter-summary"),
-    ).toContainText("Nova Tech Institute");
+    ).toHaveCount(0);
+    await expect(
+      page.getByTestId("accordion-schools-timeline-summary"),
+    ).toContainText("M1 Distributed Web");
   });
 
   test("dev red button signs in with Aptitek Dev Account and New Teacher opens cohort-free onboarding", async ({
