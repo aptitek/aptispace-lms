@@ -1,0 +1,83 @@
+/* Dev-Only Login Shortcut Buttons (Token-Only M3E Styling) */
+
+.dev-login-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-2);
+  inline-size: var(--size-full);
+  padding-block-start: var(--spacing-3);
+  border-block-start: var(--border-hairline) solid var(--schools-accordion-divider);
+}
+
+.dev-login-divider-label {
+  font-size: var(--schools-caption-size);
+  font-weight: 700;
+  letter-spacing: var(--onboarding-badge-letter-spacing);
+  text-transform: uppercase;
+  color: var(--theme-on-surface-variant);
+}
+
+.dev-aptitek-red-btn,
+.dev-new-teacher-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  inline-size: var(--size-full);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--spacing-5);
+  padding-block: var(--spacing-2);
+  border-radius: var(--radius-full);
+  font-size: var(--schools-body-size);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform var(--motion-spring-fast) var(--motion-expressive-fast-spatial),
+    background-color var(--motion-spring-fast) var(--motion-expressive-fast-effects),
+    box-shadow var(--motion-spring-fast) var(--motion-expressive-fast-effects),
+    border-color var(--motion-spring-fast) var(--motion-expressive-fast-effects);
+}
+
+.dev-aptitek-red-btn {
+  border: var(--border-hairline) solid var(--dev-red-btn-border);
+  background-color: var(--theme-error);
+  color: var(--theme-on-error);
+  box-shadow: var(--dev-red-btn-shadow);
+}
+
+.dev-aptitek-red-btn:hover:not(:disabled) {
+  transform: translateY(var(--schools-tile-hover-lift));
+  background-color: var(--dev-red-btn-hover-bg);
+  box-shadow: var(--dev-red-btn-hover-shadow);
+}
+
+.dev-new-teacher-btn {
+  border: var(--border-hairline) solid var(--glass-border-color);
+  background-color: var(--theme-secondary-container);
+  color: var(--theme-on-secondary-container);
+}
+
+.dev-new-teacher-btn:hover:not(:disabled) {
+  transform: translateY(var(--schools-tile-hover-lift));
+  border-color: var(--theme-secondary);
+}
+
+.dev-aptitek-red-btn:focus-visible,
+.dev-new-teacher-btn:focus-visible {
+  outline: var(--border-focus) solid var(--theme-primary);
+  outline-offset: var(--border-focus);
+}
+
+.dev-aptitek-red-btn:disabled,
+.dev-new-teacher-btn:disabled {
+  opacity: var(--rail-discreet-opacity);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-aptitek-red-btn,
+  .dev-new-teacher-btn {
+    transition: none;
+  }
+}

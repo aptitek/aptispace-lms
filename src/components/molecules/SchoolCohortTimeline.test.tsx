@@ -31,7 +31,9 @@ describe("SchoolCohortTimeline", () => {
 
     const timeline = screen.getByTestId("schools-cohort-timeline");
     expect(timeline.getAttribute("data-orientation")).toBe("horizontal");
-    expect(screen.getByText("2026-2027")).toBeTruthy();
+    expect(timeline.getAttribute("data-labels")).toBe("between");
+    expect(screen.getByText("2026")).toBeTruthy();
+    expect(screen.getByText("2028")).toBeTruthy();
 
     fireEvent.click(screen.getByTestId("cohort-chip-apt-26-m2"));
     expect(onSelectCohort).toHaveBeenCalledTimes(1);

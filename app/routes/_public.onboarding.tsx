@@ -1,12 +1,13 @@
 import {
   useCallback,
+  useEffect,
   useMemo,
   useState,
   type Dispatch,
   type SetStateAction,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useOutletContext } from "react-router";
+import { useNavigate, useOutletContext, useSearchParams } from "react-router";
 import "../../styles/identity-card.css";
 import "../../styles/identity-card-fields.css";
 import "../../styles/mrz.css";
@@ -26,8 +27,11 @@ import {
   composeOnboardingEmail,
   DEV_ONBOARDING_PROFILE,
   DEV_ONBOARDING_SCHOOL,
+  DEV_TEACHER_ONBOARDING_PROFILE,
   evaluateOnboardingProgress,
+  resolveOnboardingRole,
   type OnboardingProfile,
+  type OnboardingRole,
 } from "../../src/core/onboarding/profile";
 import type { PublicOutletContext } from "./_public";
 
@@ -44,15 +48,24 @@ function applyProfileFieldChange(
   return { ...prev, email: composeOnboardingEmail(value, emailDomain) };
 }
 
-function useSyncedOnboardingProfile() {
+function useSyncedOnboardingProfile(requestedRole: OnboardingRole) {
   const outlet = useOutletContext<PublicOutletContext | null>();
-  const [localProfile, setLocalProfile] = useState<OnboardingProfile>(
-    DEV_ONBOARDING_PROFILE,
-  );
-  return {
-    profile: outlet?.onboardingProfile ?? localProfile,
-    setProfile: outlet?.setOnboardingProfile ?? setLocalProfile,
-  };
+  const fallbackProfile =
+    requestedRole === "instructor"
+      ? DEV_TEACHER_ONBOARDING_PROFILE
+      : DEV_ONBOARDING_PROFILE;
+  const [localProfile, setLocalProfile] =
+    useState<OnboardingProfile>(fallbackProfile);
+  const profile = outlet?.onboardingProfile ?? localProfile;
+  const setProfile = outlet?.setOnboardingProfile ?? setLocalProfile;
+
+  useEffect(() => {
+    if (profile.role !== requestedRole) {
+      setProfile((prev) => ({ ...prev, role: requestedRole }));
+    }
+  }, [profile.role, requestedRole, setProfile]);
+
+  return { profile, setProfile };
 }
 
 function useOnboardingCallbacks(
@@ -95,8 +108,10 @@ function useOnboardingCallbacks(
 }
 
 function useDevOnboardingState() {
+  const [searchParams] = useSearchParams();
+  const requestedRole = resolveOnboardingRole(searchParams.get("role"));
   const school = DEV_ONBOARDING_SCHOOL;
-  const { profile, setProfile } = useSyncedOnboardingProfile();
+  const { profile, setProfile } = useSyncedOnboardingProfile(requestedRole);
   const [submissionState, setSubmissionState] =
     useState<OnboardingSubmissionState>("idle");
 
@@ -125,6 +140,13 @@ function useDevOnboardingState() {
 
 export default function OnboardingRoute() {
   const state = useDevOnboardingState();
+  const isTeacher = state.profile.role === "instructor";
+  const cohortProps = isTeacher
+    ? {}
+    : {
+        cohort: state.school.defaultCohort,
+        year: state.school.cohortYear,
+      };
   const submittedSummary =
     state.submissionState === "submitted"
       ? {
@@ -140,8 +162,7 @@ export default function OnboardingRoute() {
         <EditableIdentityCard
           institutionName={state.school.name}
           schoolLogoUrl={state.school.logoUrl}
-          cohort={state.school.defaultCohort}
-          year={state.school.cohortYear}
+          {...cohortProps}
           emailDomain={state.school.emailDomain}
           usernamePattern={state.school.usernamePattern}
           profile={state.profile}

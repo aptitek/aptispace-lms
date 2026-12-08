@@ -46,33 +46,22 @@
 
 .schools-cohort-chip {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-2);
-  min-inline-size: var(--spacing-0);
-  max-inline-size: var(--size-full);
+  justify-content: center;
   min-block-size: var(--schools-chip-min-height);
-  padding-block: var(--spacing-2);
-  padding-inline: var(--spacing-3);
-  box-sizing: border-box;
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline) solid var(--glass-border-color);
-  background-color: var(--schools-chip-bg);
-  color: var(--theme-on-surface);
-  font-size: var(--schools-body-size);
-  font-weight: 600;
-  text-align: start;
-  overflow-wrap: anywhere;
+  padding: var(--spacing-1);
+  border-radius: var(--radius-full);
+  border: var(--border-focus) solid transparent;
+  background-color: transparent;
   cursor: pointer;
   transition:
-    background-color var(--motion-spring-fast) var(--motion-expressive-fast-effects),
+    transform var(--motion-spring-fast) var(--motion-expressive-fast-spatial),
     border-color var(--motion-spring-fast) var(--motion-expressive-fast-effects),
-    color var(--motion-spring-fast) var(--motion-expressive-fast-effects);
+    box-shadow var(--motion-spring-fast) var(--motion-expressive-fast-effects);
 }
 
 .schools-cohort-chip:hover {
-  background-color: var(--schools-chip-hover-bg);
-  border-color: var(--theme-primary);
+  transform: translateY(var(--schools-tile-hover-lift));
 }
 
 .schools-cohort-chip:focus-visible {
@@ -81,18 +70,8 @@
 }
 
 .schools-cohort-chip[data-selected="true"] {
-  background-color: var(--schools-chip-selected-bg);
-  color: var(--theme-on-secondary-container);
-  border-color: var(--schools-chip-selected-border);
-}
-
-.schools-cohort-chip-code {
-  font-size: var(--schools-caption-size);
-  color: var(--theme-on-surface-variant);
-}
-
-.schools-cohort-chip[data-selected="true"] .schools-cohort-chip-code {
-  color: var(--theme-on-secondary-container);
+  border-color: var(--theme-primary);
+  box-shadow: var(--schools-tile-selected-ring);
 }
 
 .tl.schools-academic-timeline .tl_card {

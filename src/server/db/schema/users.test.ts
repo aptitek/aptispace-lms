@@ -15,11 +15,18 @@ describe("users, institutions, cohorts & affiliations schema", () => {
     expect(instCfg.indexes.map((i) => i.config.name)).toContain(
       "idx_institutions_slug",
     );
+    expect(instCfg.columns.map((c) => c.name)).toContain("username_pattern");
 
     const cohortCfg = getTableConfig(cohorts);
-    expect(cohortCfg.indexes.map((i) => i.config.name)).toContain(
+    expect(cohortCfg.indexes.map((i) => i.config.name)).toEqual([
       "idx_cohorts_institution_id",
-    );
+      "idx_cohorts_institution_year",
+    ]);
+    const cohortCols = cohortCfg.columns.map((c) => c.name);
+    expect(cohortCols).toContain("level_year");
+    expect(cohortCols).toContain("tags_json");
+    expect(cohortCols).toContain("academic_year_start");
+    expect(cohortCols).toContain("academic_year_end");
 
     const affCfg = getTableConfig(affiliations);
     expect(affCfg.indexes.map((i) => i.config.name)).toEqual([

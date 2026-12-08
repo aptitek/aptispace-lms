@@ -2,14 +2,24 @@ import { useTranslation } from "react-i18next";
 import {
   redirect,
   useActionData,
+  useLoaderData,
   useNavigate,
+  useOutletContext,
   useSearchParams,
   type ActionFunctionArgs,
+  type LoaderFunctionArgs,
 } from "react-router";
+import "../../styles/dev-login.css";
 import { translateAppErrorCode } from "../../src/client/i18n/error-messages";
 import { useSystemStatus } from "../../src/client/state/system-status-context";
+import { useToast } from "../../src/client/state/toast-context";
 import { LandingAuthCard } from "../../src/components/organisms/LandingAuthCard";
+import { isDevAuthAllowed } from "../../src/core/auth/dev-mode";
 import type { AppError } from "../../src/core/errors/app-error";
+import {
+  DEV_APTITEK_ADMIN_PROFILE,
+  DEV_TEACHER_ONBOARDING_PROFILE,
+} from "../../src/core/onboarding/profile";
 import {
   extractClientIp,
   verifyCsrfOrigin,
@@ -24,10 +34,20 @@ import {
   jsonErrorResponse,
   runSafeServerHandler,
 } from "../../src/server/http-helpers";
+import type { PublicOutletContext } from "./_public";
 
 interface LoginActionResult {
   readonly ok: false;
   readonly error: AppError;
+}
+
+export function loader({ request }: LoaderFunctionArgs) {
+  return {
+    devAuthEnabled: isDevAuthAllowed({
+      isDevBuild: import.meta.env.DEV,
+      hostname: new URL(request.url).hostname,
+    }),
+  };
 }
 
 export async function action({ request, context }: ActionFunctionArgs) {
@@ -79,8 +99,40 @@ function resolveOnboardingPath(redirectTarget: string): string {
   return `/onboarding?redirect=${encodeURIComponent(redirectTarget)}`;
 }
 
+function useDevLoginHandlers(devAuthEnabled: boolean) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { pushToast } = useToast();
+  const outlet = useOutletContext<PublicOutletContext | null>();
+
+  if (!import.meta.env.DEV || !devAuthEnabled) return {};
+
+  const onDevAptitekSignIn = () => {
+    outlet?.setOnboardingProfile(DEV_APTITEK_ADMIN_PROFILE);
+    pushToast({
+      id: "dev-aptitek-login",
+      message: t("toasts.dev_aptitek_signed_in"),
+      severity: "success",
+    });
+    void navigate("/schools");
+  };
+
+  const onNewTeacherOnboarding = () => {
+    outlet?.setOnboardingProfile(DEV_TEACHER_ONBOARDING_PROFILE);
+    pushToast({
+      id: "dev-teacher-onboarding",
+      message: t("toasts.teacher_onboarding_started"),
+      severity: "info",
+    });
+    void navigate("/onboarding?role=instructor");
+  };
+
+  return { onDevAptitekSignIn, onNewTeacherOnboarding };
+}
+
 export default function LoginRoute() {
   const { t } = useTranslation();
+  const loaderData = useLoaderData<{ readonly devAuthEnabled: boolean } | undefined>();
   const actionData = useActionData<LoginActionResult>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -95,6 +147,12 @@ export default function LoginRoute() {
   const errorTraceId =
     actionData && !actionData.ok ? actionData.error.traceId : undefined;
 
+  const devAuthEnabled =
+    import.meta.env.DEV &&
+    (loaderData?.devAuthEnabled ??
+      isDevAuthAllowed({ isDevBuild: import.meta.env.DEV }));
+  const devHandlers = useDevLoginHandlers(devAuthEnabled);
+
   const handleGitHubSignIn = () => {
     void navigate(resolveOnboardingPath(redirectTarget));
   };
@@ -105,6 +163,7 @@ export default function LoginRoute() {
       {...(errorMessage ? { errorMessage } : {})}
       {...(errorTraceId ? { errorTraceId } : {})}
       onGitHubSignIn={handleGitHubSignIn}
+      {...devHandlers}
     />
   );
 }

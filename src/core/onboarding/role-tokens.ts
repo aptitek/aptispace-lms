@@ -76,6 +76,8 @@ export function resolveRoleVisualToken(
   return ROLE_VISUAL_TOKENS[normalizeRole(role)];
 }
 
+export const ACADEMIC_YEAR_TONE = "primary" as const;
+
 export function resolveCohortDiplomaTone(diploma: string): SplitChipTone {
   const key = diploma.trim().toUpperCase();
   return DIPLOMA_TONE_MAP[key] ?? "primary";

@@ -56,6 +56,7 @@ export const institutions = sqliteTable(
       .default("academic"),
     logoKey: text("logo_key"),
     emailDomain: text("email_domain"),
+    usernamePattern: text("username_pattern"),
     createdAt: integer("created_at")
       .notNull()
       .$defaultFn(() => Date.now()),
@@ -77,7 +78,11 @@ export const cohorts = sqliteTable(
       .references(() => institutions.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
     diploma: text("diploma"),
+    levelYear: integer("level_year"),
+    tagsJson: text("tags_json").notNull().default("[]"),
     academicYear: integer("academic_year"),
+    academicYearStart: integer("academic_year_start"),
+    academicYearEnd: integer("academic_year_end"),
     startAt: integer("start_at"),
     endAt: integer("end_at"),
     createdAt: integer("created_at")
@@ -87,7 +92,13 @@ export const cohorts = sqliteTable(
       .notNull()
       .$defaultFn(() => Date.now()),
   },
-  (table) => [index("idx_cohorts_institution_id").on(table.institutionId)],
+  (table) => [
+    index("idx_cohorts_institution_id").on(table.institutionId),
+    index("idx_cohorts_institution_year").on(
+      table.institutionId,
+      table.academicYearStart,
+    ),
+  ],
 );
 
 export const affiliations = sqliteTable(

@@ -6,7 +6,6 @@ const fallbackFixture = {
   id: "school-fallback",
   name: "Nova Tech Institute",
   slug: "nova-tech",
-  city: "Lyon",
   academicYears: [],
 };
 const withLogo = DEV_SCHOOLS_CATALOG[0] ?? fallbackFixture;

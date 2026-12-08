@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  resolveSchoolInitials,
-  type SchoolCatalogEntry,
-} from "../../core/schools/catalog";
+import type { SchoolCatalogEntry } from "../../core/schools/catalog";
 
 export function SchoolTile(props: {
   readonly school: SchoolCatalogEntry;
@@ -19,33 +16,27 @@ export function SchoolTile(props: {
     <button
       type="button"
       className="schools-tile-btn"
+      aria-label={school.name}
       aria-pressed={selected}
       data-selected={String(selected)}
       data-testid={`school-tile-${school.id}`}
       onClick={() => onSelect(school)}
     >
-      <span className="schools-tile-visual">
-        {showLogo ? (
-          <img
-            src={school.logoUrl}
-            alt={t("schools.school_logo_alt", { name: school.name })}
-            className="schools-tile-logo"
-            onError={() => setLogoFailed(true)}
-          />
-        ) : (
-          <span
-            className="schools-tile-monogram"
-            aria-hidden="true"
-            data-testid={`school-fallback-${school.id}`}
-          >
-            {resolveSchoolInitials(school.name)}
-          </span>
-        )}
-      </span>
-      <span className="schools-tile-meta">
-        <span className="schools-tile-name">{school.name}</span>
-        <span className="schools-tile-city">{school.city}</span>
-      </span>
+      {showLogo ? (
+        <img
+          src={school.logoUrl}
+          alt={t("schools.school_logo_alt", { name: school.name })}
+          className="schools-tile-logo"
+          onError={() => setLogoFailed(true)}
+        />
+      ) : (
+        <span
+          className="schools-tile-fallback-name"
+          data-testid={`school-fallback-${school.id}`}
+        >
+          {school.name}
+        </span>
+      )}
     </button>
   );
 }

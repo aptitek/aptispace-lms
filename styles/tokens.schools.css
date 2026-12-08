@@ -2,9 +2,9 @@
 :root {
   --schools-workspace-max-width: 1120px;
   --schools-tile-width: 184px;
-  --schools-tile-min-height: 92px;
-  --schools-logo-max-height: 30px;
-  --schools-logo-max-width: 120px;
+  --schools-tile-min-height: 80px;
+  --schools-logo-max-height: 36px;
+  --schools-logo-max-width: 136px;
   --schools-monogram-size: 40px;
   --schools-count-min-width: 28px;
   --schools-chip-min-height: 48px;
@@ -28,6 +28,10 @@
   --schools-chevron-open-rotate: 180deg;
   --schools-chevron-closed-rotate: 0deg;
   --schools-border-dashed: 2px;
+  --dev-red-btn-border: color-mix(in srgb, #dc322f 65%, #fdf6e3);
+  --dev-red-btn-hover-bg: color-mix(in srgb, #dc322f 88%, #002b36);
+  --dev-red-btn-shadow: 0px 8px 22px 0px color-mix(in srgb, #dc322f 36%, transparent);
+  --dev-red-btn-hover-shadow: 0px 12px 28px 0px color-mix(in srgb, #dc322f 52%, transparent);
 }
 
 [data-color-mode="dark"] {

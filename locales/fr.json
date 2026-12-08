@@ -62,7 +62,10 @@
     "delivery_circuit_open": "Protection anti-surcharge active, nouvel essai différé"
   },
   "login": {
-    "offline_banner": "Mode hors-ligne détecté : rétablissez votre connexion Internet pour ouvrir une nouvelle session."
+    "offline_banner": "Mode hors-ligne détecté : rétablissez votre connexion Internet pour ouvrir une nouvelle session.",
+    "dev_zone_label": "Raccourcis dev local",
+    "dev_aptitek_cta": "Compte Dev Aptitek",
+    "dev_new_teacher_cta": "Nouveau formateur"
   },
   "onboarding": {
     "title": "Commencez votre parcours",
@@ -140,7 +143,9 @@
     "school_selected": "École sélectionnée : {{name}}",
     "cohort_selected": "Cohorte sélectionnée : {{cohort}} ({{school}})",
     "add_school_dev": "Ajout d'une école déclenché (mode dev)",
-    "add_cohort_dev": "Ajout d'une cohorte en {{year}} pour {{school}} (mode dev)"
+    "add_cohort_dev": "Ajout d'une cohorte en {{year}} pour {{school}} (mode dev)",
+    "dev_aptitek_signed_in": "Connecté avec le compte Dev Aptitek",
+    "teacher_onboarding_started": "Inscription formateur démarrée (sans cohorte)"
   },
   "dashboard": {
     "welcome": "Bienvenue, {{name}}",

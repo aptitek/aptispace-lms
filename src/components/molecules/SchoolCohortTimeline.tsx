@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Timeline, type TimelineEntry } from "reapti";
+import { ACADEMIC_YEAR_TONE } from "../../core/onboarding/role-tokens";
 import {
   resolveDefaultYearIndex,
   type AcademicYearEntry,
@@ -56,14 +57,16 @@ function buildTimelineEntry(
   year: AcademicYearEntry,
   selectedCohortId: string | null,
   handlers: {
+    readonly isLast: boolean;
     readonly onSelectCohort: (cohort: CohortItem, year: AcademicYearEntry) => void;
     readonly onAddCohort: (year: AcademicYearEntry) => void;
   },
 ): TimelineEntry {
   return {
     id: year.id,
-    label: year.label,
-    tone: year.isCurrent ? "primary" : "secondary",
+    label: year.startYear,
+    ...(handlers.isLast ? { endLabel: year.endYear } : {}),
+    tone: ACADEMIC_YEAR_TONE,
     icon: year.isCurrent ? "school" : "calendar_month",
     children: (
       <YearCohortChipGroup
@@ -98,8 +101,9 @@ export function SchoolCohortTimeline(props: {
 
   const entries = useMemo<readonly TimelineEntry[]>(
     () =>
-      school.academicYears.map((year) =>
+      school.academicYears.map((year, idx) =>
         buildTimelineEntry(school.name, year, selectedCohortId, {
+          isLast: idx === school.academicYears.length - 1,
           onSelectCohort,
           onAddCohort,
         }),
@@ -115,7 +119,7 @@ export function SchoolCohortTimeline(props: {
       variant={orientation === "vertical" ? "compact" : "default"}
       interaction="interactive"
       scrollMode="free"
-      labelPlacement="on-node"
+      labelPlacement="between"
       initialIndex={initialIndex}
       locale={i18n.language}
       ariaLabel={t("schools.timeline_aria", { school: school.name })}

@@ -6,7 +6,6 @@ const sampleSchool = DEV_SCHOOLS_CATALOG[0] ?? {
   id: "school-aptitek",
   name: "Aptitek",
   slug: "aptitek",
-  city: "Paris",
   academicYears: [],
 };
 

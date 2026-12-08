@@ -3,6 +3,7 @@ import { BlackHole, Card } from "reapti";
 import { css } from "styled-system/css";
 import { BrandWordmark } from "../atoms/BrandWordmark";
 import { GitHubSignInButton } from "../atoms/GitHubSignInButton";
+import { DevLoginActions } from "../molecules/DevLoginActions";
 
 const taglineStyle = css({
   fontSize: "md",
@@ -68,6 +69,8 @@ export function LandingAuthCard(props: {
   readonly errorMessage?: string;
   readonly errorTraceId?: string;
   readonly onGitHubSignIn?: () => void;
+  readonly onDevAptitekSignIn?: () => void;
+  readonly onNewTeacherOnboarding?: () => void;
 }) {
   const { t } = useTranslation();
 
@@ -99,10 +102,15 @@ export function LandingAuthCard(props: {
         <GitHubSignInButton
           disabled={props.isOffline}
           dataTestId="login-submit-btn"
-          {...(props.onGitHubSignIn
-            ? { onClick: props.onGitHubSignIn }
-            : {})}
+          {...(props.onGitHubSignIn ? { onClick: props.onGitHubSignIn } : {})}
         />
+        {props.onDevAptitekSignIn && props.onNewTeacherOnboarding ? (
+          <DevLoginActions
+            disabled={props.isOffline}
+            onDevAptitekSignIn={props.onDevAptitekSignIn}
+            onNewTeacherOnboarding={props.onNewTeacherOnboarding}
+          />
+        ) : null}
       </div>
     </Card>
   );

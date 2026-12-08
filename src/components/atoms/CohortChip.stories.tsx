@@ -8,8 +8,9 @@ const meta: Meta<typeof CohortChip> = {
     cohort: {
       id: "apt-26-m1",
       name: "M1 IA & Dev",
-      code: "M1-IAD",
-      memberCount: 32,
+      diploma: "M",
+      year: 1,
+      tags: ["IA", "Dev"],
     },
     selected: false,
     onSelect: () => undefined,

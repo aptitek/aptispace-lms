@@ -74,6 +74,30 @@ export const DEV_ONBOARDING_PROFILE: OnboardingProfile = {
   githubUsername: "dev-cadet",
 };
 
+export const DEV_TEACHER_ONBOARDING_PROFILE: OnboardingProfile = {
+  firstName: "",
+  familyName: "",
+  email: "",
+  avatarUrl: "",
+  role: "instructor",
+  githubUsername: "dev-instructor",
+};
+
+export const DEV_APTITEK_ADMIN_PROFILE: OnboardingProfile = {
+  firstName: "Aptitek",
+  familyName: "DEV",
+  email: "dev@aptitek.io",
+  avatarUrl: "",
+  role: "admin",
+  githubUsername: "aptitek-dev",
+};
+
+export function resolveOnboardingRole(param: string | null): OnboardingRole {
+  if (param === "instructor" || param === "teacher") return "instructor";
+  if (param === "admin") return "admin";
+  return "student";
+}
+
 export function extractEmailPrefix(email?: string): string {
   if (!email) return "";
   const atIndex = email.indexOf("@");

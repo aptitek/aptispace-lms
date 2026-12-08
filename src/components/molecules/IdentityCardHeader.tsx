@@ -8,7 +8,10 @@ import type {
   CohortConfig,
   OnboardingRole,
 } from "../../core/onboarding/profile";
-import { resolveCohortDiplomaTone } from "../../core/onboarding/role-tokens";
+import {
+  ACADEMIC_YEAR_TONE,
+  resolveCohortDiplomaTone,
+} from "../../core/onboarding/role-tokens";
 
 type IdentityCardHeaderProps = {
   readonly institutionName: string;
@@ -53,7 +56,11 @@ function buildCohortSegments(
     segments.push({ id: "cohort-name", label: cohort.name, tone: "primary" });
   }
   if (year) {
-    segments.push({ id: "academic-year", label: year, tone: "primary" });
+    segments.push({
+      id: "academic-year",
+      label: year,
+      tone: ACADEMIC_YEAR_TONE,
+    });
   }
   return segments;
 }

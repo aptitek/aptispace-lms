@@ -62,7 +62,10 @@
     "delivery_circuit_open": "Circuit-breaker active, retry scheduled with backoff"
   },
   "login": {
-    "offline_banner": "Offline mode detected: restore your Internet connection to open a new session."
+    "offline_banner": "Offline mode detected: restore your Internet connection to open a new session.",
+    "dev_zone_label": "Local dev shortcuts",
+    "dev_aptitek_cta": "Aptitek Dev Account",
+    "dev_new_teacher_cta": "New Teacher"
   },
   "onboarding": {
     "title": "Start your journey",
@@ -140,7 +143,9 @@
     "school_selected": "School selected: {{name}}",
     "cohort_selected": "Cohort selected: {{cohort}} ({{school}})",
     "add_school_dev": "Add school action triggered (dev mode)",
-    "add_cohort_dev": "Add cohort to {{year}} for {{school}} (dev mode)"
+    "add_cohort_dev": "Add cohort to {{year}} for {{school}} (dev mode)",
+    "dev_aptitek_signed_in": "Signed in with Aptitek Dev Account",
+    "teacher_onboarding_started": "Teacher onboarding started (no cohort required)"
   },
   "dashboard": {
     "welcome": "Welcome, {{name}}",

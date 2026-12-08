@@ -202,13 +202,6 @@
   box-shadow: var(--schools-tile-selected-ring);
 }
 
-.schools-tile-visual {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: var(--schools-monogram-size);
-}
-
 .schools-tile-logo {
   display: block;
   max-block-size: var(--schools-logo-max-height);
@@ -217,33 +210,9 @@
   object-fit: contain;
 }
 
-.schools-tile-monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--schools-monogram-size);
-  block-size: var(--schools-monogram-size);
-  border-radius: var(--radius-full);
-  background-color: var(--theme-primary-container);
-  color: var(--theme-on-primary-container);
-  font-weight: 800;
-  font-size: var(--schools-body-size);
-}
-
-.schools-tile-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-0);
-  text-align: center;
-}
-
-.schools-tile-name {
-  font-size: var(--schools-body-size);
+.schools-tile-fallback-name {
+  font-size: var(--schools-section-title-size);
   font-weight: 700;
-}
-
-.schools-tile-city {
-  font-size: var(--schools-caption-size);
-  color: var(--theme-on-surface-variant);
+  text-align: center;
+  line-height: 1.25;
 }
